@@ -2,14 +2,14 @@
 
 **Fix — Free browser-local utility tools in KO/EN/JA/ZH/HI. © fix_c**
 
-A zero-build static site with **20 free online tools**. Every tool runs 100% inside your browser — no signup, no uploads, no external fonts, CDNs, or trackers.
+A zero-build static site with **25 free online tools**. Every tool runs 100% inside your browser — no signup, no uploads, no external fonts, CDNs, or trackers.
 
 - **Live site:** https://1004fix.pages.dev
 - **Languages:** 한국어 · English · 日本語 · 中文 · हिन्दी (auto-detected, switchable)
 - **Theme:** light / dark
 - **Privacy:** all input and files stay on your device
 
-## Tools (20)
+## Tools (25)
 
 ### Finance & Tax (7)
 - [Loan & Installment Calculator](tools/loan-calculator.html)
@@ -20,7 +20,7 @@ A zero-build static site with **20 free online tools**. Every tool runs 100% ins
 - [VAT Calculator](tools/vat-calculator.html)
 - [Stock Average Price & P/L Calculator](tools/stock-avg-profit.html)
 
-### Text, Code & Web (7)
+### Text, Code & Web (9)
 - [Base64 Encoder & Decoder](tools/base64-codec.html)
 - [JSON Formatter, Validator & Minifier](tools/json-formatter.html)
 - [Markdown ↔ HTML Converter](tools/markdown-html-converter.html)
@@ -28,15 +28,20 @@ A zero-build static site with **20 free online tools**. Every tool runs 100% ins
 - [Text Counter & Formatter](tools/text-cleaner-counter.html)
 - [URL Encoder & Decoder + Query Parser](tools/url-encoder-decoder.html)
 - [Campaign UTM Link Builder](tools/utm-builder.html)
+- [Unix Timestamp Converter](tools/unix-timestamp-converter.html)
+- [Color Converter (HEX · RGB · HSL)](tools/color-converter.html)
 
 ### Image & QR (3)
 - [Passport & ID Photo Resizer](tools/id-photo-maker.html)
 - [Batch Image Resize & Compress](tools/image-compress-resize.html)
 - [QR Code Generator](tools/qr-code-generator.html)
 
-### Everyday & Home (3)
+### Everyday & Home (6)
 - [Winter Heating & Electricity Savings Calculator](tools/heating-cost-calc.html)
 - [All-in-One Everyday Calculator](tools/percent-unit-date-calc.html)
+- [Tip & Bill Split Calculator](tools/tip-bill-split-calculator.html)
+- [Travel Budget Calculator](tools/travel-budget-calculator.html)
+- [BMI Calculator](tools/bmi-calculator.html)
 - [World Time Converter & Meeting Planner](tools/world-time-converter.html)
 
 ## Deploy
