@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Upload a photo, crop it to passport / ID presets (US 2×2 in, EU/Japan/Korea 35×45 mm, China 1-inch/2-inch) and switch between white, blue or gray backgrounds. Save as JPG — 100% in your browser.">
+<meta name="robots" content="index,follow">
+<title>Passport &amp; ID Photo Resizer — Size &amp; Background Maker — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:960px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  .workspace{display:grid;grid-template-columns:1fr;gap:14px;margin-top:14px}
+  .workspace .card{margin:0}
+  @media (min-width:840px){
+    .workspace{grid-template-columns:minmax(0,1fr) 280px;align-items:start}
+    .c-preview{grid-column:2;grid-row:1 / span 4;position:sticky;top:72px;align-self:start}
+    .c-notes{grid-column:1 / -1}
+  }
+  .card-title{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input[type=number]{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:15px;font-family:inherit;font-variant-numeric:tabular-nums}
+  input:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .msgbox{margin:10px 0 0;padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+  .msgbox[hidden]{display:none}
+
+  /* Upload */
+  .dropzone{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;border:2px dashed var(--border-strong);border-radius:var(--radius-sm);padding:22px 16px;cursor:pointer;background:var(--surface2);transition:border-color .15s,background .15s}
+  .dropzone:hover,.dropzone.drag{border-color:var(--accent);background:var(--accent-soft)}
+  .dz-icon{font-size:28px;line-height:1}
+  .dz-btn{display:inline-flex;align-items:center;justify-content:center;min-height:40px;padding:8px 16px;border-radius:10px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px}
+  .dz-hint{font-size:12.5px;color:var(--muted);max-width:440px;line-height:1.5}
+  .visually-hidden{position:absolute;width:1px;height:1px;opacity:0;overflow:hidden;pointer-events:none}
+
+  /* Presets */
+  .chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:8px}
+  .chip{appearance:none;border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);border-radius:var(--radius-sm);padding:10px 12px;text-align:left;cursor:pointer;font-family:inherit;font-size:13.5px;font-weight:700;line-height:1.3}
+  .chip small{display:block;font-weight:500;font-size:11.5px;color:var(--muted);margin-top:3px}
+  .chip:hover{border-color:var(--accent)}
+  .chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);box-shadow:0 0 0 1px var(--accent)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .custom-row{margin-top:12px}
+  .custom-row[hidden]{display:none}
+
+  /* Swatches */
+  .swatches{display:flex;gap:8px;flex-wrap:wrap}
+  .swatch{appearance:none;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);border-radius:999px;padding:7px 14px 7px 8px;font-family:inherit;font-size:13px;font-weight:700;cursor:pointer;min-height:40px}
+  .swatch i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.18);display:inline-block;flex:0 0 22px}
+  .swatch[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent);background:var(--accent-soft)}
+  .toggle-row{margin-top:12px}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none;min-height:40px}
+  .switch input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+  .tol-row{margin-top:6px}
+  .tol-row[hidden]{display:none}
+  input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:0;display:block}
+
+  /* Buttons */
+  .btn{appearance:none;border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font-weight:700;font-size:13.5px;padding:10px 14px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;line-height:1.2}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+  .btn.small{padding:7px 12px;font-size:12.5px;min-height:36px;border-radius:9px}
+  .btn:disabled{opacity:.45;cursor:not-allowed}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+
+  /* Preview */
+  .stage-wrap{position:relative;width:100%;max-width:230px;margin:0 auto}
+  #stage{width:100%;height:auto;display:block;border:1px solid var(--border-strong);border-radius:8px;touch-action:none;cursor:grab;background:var(--surface2)}
+  #stage:active{cursor:grabbing}
+  .guides{position:absolute;inset:0;pointer-events:none;display:none;border-radius:8px;overflow:hidden}
+  .guides.on{display:block}
+  .gl{position:absolute}
+  .gl-eye{left:0;right:0;top:40%;border-top:1.5px dashed rgba(37,99,235,.9)}
+  .gl-chin{left:0;right:0;top:72%;border-top:1.5px dashed rgba(37,99,235,.9)}
+  .gl-mid{top:0;bottom:0;left:50%;border-left:1.5px dashed rgba(37,99,235,.55)}
+  .out-info{margin:10px 0 0;font-size:12.5px;color:var(--muted);text-align:center;font-variant-numeric:tabular-nums}
+  .c-preview .row{justify-content:center}
+
+  .notes{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.65}
+  .notes li{margin-bottom:6px}
+  .notes li:last-child{margin-bottom:0}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="../index.html" data-i18n="back">← All tools</a>
+    </div>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">ZH</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" data-i18n-aria="themeToggle">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">Passport &amp; ID Photo Resizer</h1>
+    <p class="sub" data-i18n="sub">Upload a photo, pick a standard size and background color, then save a 300 DPI JPG — crop, zoom and move it all inside your browser.</p>
+  </div>
+
+  <div class="workspace">
+
+    <section class="card c-upload">
+      <h2 class="card-title" data-i18n="s1Title">1. Upload a photo</h2>
+      <label class="dropzone" id="dropzone" for="fileIn">
+        <input type="file" id="fileIn" accept="image/*" class="visually-hidden">
+        <span class="dz-icon" aria-hidden="true">🖼️</span>
+        <span class="dz-btn" data-i18n="pickPhoto">Choose photo</span>
+        <span class="dz-hint" data-i18n="dropHint">Choose a JPG or PNG photo, or drop it here. Your photo never leaves your device.</span>
+      </label>
+      <p class="note" id="origInfo"></p>
+      <p class="msgbox" id="msgBox" role="status" aria-live="polite" hidden></p>
+    </section>
+
+    <aside class="card c-preview" aria-label="Preview">
+      <h2 class="card-title" data-i18n="previewTitle">Preview</h2>
+      <div class="stage-wrap" id="stageWrap">
+        <canvas id="stage" width="413" height="531" aria-label="Photo preview"></canvas>
+        <div class="guides" id="guides" aria-hidden="true"><div class="gl gl-eye"></div><div class="gl gl-chin"></div><div class="gl gl-mid"></div></div>
+      </div>
+      <p class="out-info" id="outInfo"></p>
+      <div class="row">
+        <button type="button" class="btn primary" id="dlJpg" data-i18n="dlJpg" disabled>Download JPG</button>
+        <button type="button" class="btn" id="dlPng" data-i18n="dlPng" disabled>PNG</button>
+      </div>
+    </aside>
+
+    <section class="card c-size">
+      <h2 class="card-title" data-i18n="s2Title">2. Choose a size</h2>
+      <div class="chips" id="presetRow" role="group" aria-label="Photo size presets">
+        <button type="button" class="chip" data-preset="us2x2" aria-pressed="false"><span data-i18n="pUs">US · India 2×2 in</span><small>51×51 mm · 600×600 px</small></button>
+        <button type="button" class="chip" data-preset="eu3545" aria-pressed="true"><span data-i18n="pEu">EU · Japan · Korea 35×45 mm</span><small>35×45 mm · 413×531 px</small></button>
+        <button type="button" class="chip" data-preset="cn1" aria-pressed="false"><span data-i18n="pCn1">China 1-inch 25×35 mm</span><small>25×35 mm · 295×413 px</small></button>
+        <button type="button" class="chip" data-preset="cn2" aria-pressed="false"><span data-i18n="pCn2">China 2-inch 35×49 mm</span><small>35×49 mm · 413×579 px</small></button>
+        <button type="button" class="chip" data-preset="custom" aria-pressed="false"><span data-i18n="pCustom">Custom size</span><small>10–200 mm · 300 DPI</small></button>
+      </div>
+      <div class="grid2 custom-row" id="customRow" hidden>
+        <div>
+          <label class="lbl" for="customW" data-i18n="customW">Width (mm)</label>
+          <input type="number" id="customW" min="10" max="200" step="1" value="35" inputmode="numeric">
+        </div>
+        <div>
+          <label class="lbl" for="customH" data-i18n="customH">Height (mm)</label>
+          <input type="number" id="customH" min="10" max="200" step="1" value="45" inputmode="numeric">
+        </div>
+      </div>
+    </section>
+
+    <section class="card c-bg">
+      <h2 class="card-title" data-i18n="s3Title">3. Background color</h2>
+      <div class="swatches" id="bgRow" role="group" aria-label="Background color">
+        <button type="button" class="swatch" data-bg="#ffffff" aria-pressed="true"><i style="background:#ffffff"></i><span data-i18n="bgWhite">White</span></button>
+        <button type="button" class="swatch" data-bg="#438edb" aria-pressed="false"><i style="background:#438edb"></i><span data-i18n="bgBlue">Blue</span></button>
+        <button type="button" class="swatch" data-bg="#d9d9d9" aria-pressed="false"><i style="background:#d9d9d9"></i><span data-i18n="bgGray">Gray</span></button>
+      </div>
+      <div class="toggle-row">
+        <label class="switch"><input type="checkbox" id="removeBg"><span data-i18n="bgRemove">Auto-remove background (plain backdrop works best)</span></label>
+      </div>
+      <div class="tol-row" id="tolRow" hidden>
+        <label class="lbl" for="tol" data-i18n="tolLabel">Removal strength</label>
+        <input type="range" id="tol" min="10" max="120" step="5" value="45">
+      </div>
+      <p class="note" data-i18n="bgHint">The chosen background color shows through when auto-remove is on or when you upload a transparent PNG.</p>
+    </section>
+
+    <section class="card c-adjust">
+      <h2 class="card-title" data-i18n="s4Title">4. Position &amp; zoom</h2>
+      <label class="lbl" for="zoom" data-i18n="zoomLabel">Zoom</label>
+      <input type="range" id="zoom" min="1" max="3" step="0.05" value="1">
+      <p class="note" data-i18n="panHint">Drag the preview photo to move it.</p>
+      <div class="row">
+        <label class="switch"><input type="checkbox" id="guideChk" checked><span data-i18n="guideToggle">Face guide lines</span></label>
+        <button type="button" class="btn small" id="resetBtn" data-i18n="resetBtn">Reset</button>
+      </div>
+    </section>
+
+    <section class="card c-notes">
+      <h2 class="card-title" data-i18n="noteTitle">Notes</h2>
+      <ul class="notes">
+        <li data-i18n="note1"></li>
+        <li data-i18n="note2"></li>
+        <li data-i18n="note3"></li>
+      </ul>
+    </section>
+
+  </div>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="disclaimer">Sizes are for reference. Check the receiving office's photo rules (size, background, head ratio) before submitting.</p>
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© fix_c · <span data-i18n="footNote">Fix — free online tools</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = typeof window !== "undefined" ? window : globalThis;
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var DPI = 300;
+  var PX_PER_MM = DPI / 25.4;
+
+  var PRESETS = {
+    us2x2: { wmm: 50.8, hmm: 50.8 },
+    eu3545: { wmm: 35, hmm: 45 },
+    cn1: { wmm: 25, hmm: 35 },
+    cn2: { wmm: 35, hmm: 49 }
+  };
+
+  var I18N = {
+    ko: {
+      metaTitle: "여권사진 · 증명사진 크기 변경 · 배경색 만들기 — Fix 무료 도구",
+      metaDesc: "사진을 올려 여권·증명사진 규격(미국 2×2인치, EU·한국·일본 35×45mm, 중국 1·2인치)으로 자르고 흰색·파랑·회색 배경으로 바꿔 JPG로 저장하세요. 100% 브라우저 로컬.",
+      back: "← 전체 도구",
+      h1: "여권 · 증명사진 규격 변환기",
+      sub: "사진을 올리고 규격과 배경색을 고르면 300 DPI JPG로 바로 저장 — 자르기·확대·이동까지 브라우저 안에서.",
+      s1Title: "1. 사진 올리기",
+      pickPhoto: "사진 선택",
+      dropHint: "JPG·PNG 사진을 고르거나 여기로 끌어다 놓으세요. 사진은 기기를 벗어나지 않습니다.",
+      s2Title: "2. 규격 선택",
+      pUs: "미국 · 인도 2×2인치",
+      pEu: "EU · 일본 · 한국 35×45mm",
+      pCn1: "중국 1인치 25×35mm",
+      pCn2: "중국 2인치 35×49mm",
+      pCustom: "직접 입력",
+      customW: "가로 (mm)", customH: "세로 (mm)",
+      s3Title: "3. 배경색",
+      bgWhite: "흰색", bgBlue: "파랑", bgGray: "회색",
+      bgRemove: "배경 자동 제거 (단색 배경 권장)",
+      tolLabel: "제거 강도",
+      bgHint: "배경 자동 제거를 켜거나 투명 PNG를 올리면 선택한 배경색이 채워집니다.",
+      s4Title: "4. 위치 · 크기 조정",
+      zoomLabel: "확대",
+      panHint: "미리보기 사진을 드래그해 위치를 옮기세요.",
+      guideToggle: "얼굴 위치 가이드라인",
+      resetBtn: "초기화",
+      previewTitle: "미리보기",
+      noPhoto: "사진을 올려 주세요",
+      dlJpg: "JPG 다운로드",
+      dlPng: "PNG",
+      outInfo: "{w}×{h} px · {wmm}×{hmm} mm · 300 DPI",
+      origInfo: "원본: {w}×{h} px",
+      errLoad: "이미지 파일을 불러올 수 없습니다. JPG·PNG 사진을 선택하세요.",
+      needPhoto: "먼저 사진을 올려 주세요.",
+      noteTitle: "참고",
+      note1: "규격은 일반적인 기준이며, 접수 기관의 최신 요구사항을 꼭 확인하세요.",
+      note2: "배경 자동 제거는 단색에 가까운 배경에서 가장 잘 동작합니다.",
+      note3: "사진은 서버로 전송되지 않고 브라우저 안에서만 처리됩니다.",
+      disclaimer: "규격은 참고용입니다. 제출 전 접수 기관의 사진 규격(크기·배경·얼굴 비율)을 확인하세요.",
+      aiDisc: "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+      footNote: "Fix — 무료 온라인 도구",
+      themeToggle: "밝게 / 어둡게 테마 전환", langLabel: "언어 선택"
+    },
+    en: {
+      metaTitle: "Passport & ID Photo Resizer — Size & Background Maker — Fix",
+      metaDesc: "Upload a photo, crop it to passport / ID presets (US 2×2 in, EU/Japan/Korea 35×45 mm, China 1-inch/2-inch) and switch between white, blue or gray backgrounds. Save as JPG — 100% in your browser.",
+      back: "← All tools",
+      h1: "Passport & ID Photo Resizer",
+      sub: "Upload a photo, pick a standard size and background color, then save a 300 DPI JPG — crop, zoom and move it all inside your browser.",
+      s1Title: "1. Upload a photo",
+      pickPhoto: "Choose photo",
+      dropHint: "Choose a JPG or PNG photo, or drop it here. Your photo never leaves your device.",
+      s2Title: "2. Choose a size",
+      pUs: "US · India 2×2 in",
+      pEu: "EU · Japan · Korea 35×45 mm",
+      pCn1: "China 1-inch 25×35 mm",
+      pCn2: "China 2-inch 35×49 mm",
+      pCustom: "Custom size",
+      customW: "Width (mm)", customH: "Height (mm)",
+      s3Title: "3. Background color",
+      bgWhite: "White", bgBlue: "Blue", bgGray: "Gray",
+      bgRemove: "Auto-remove background (plain backdrop works best)",
+      tolLabel: "Removal strength",
+      bgHint: "The chosen background color shows through when auto-remove is on or when you upload a transparent PNG.",
+      s4Title: "4. Position & zoom",
+      zoomLabel: "Zoom",
+      panHint: "Drag the preview photo to move it.",
+      guideToggle: "Face guide lines",
+      resetBtn: "Reset",
+      previewTitle: "Preview",
+      noPhoto: "Upload a photo to start",
+      dlJpg: "Download JPG",
+      dlPng: "PNG",
+      outInfo: "{w}×{h} px · {wmm}×{hmm} mm · 300 DPI",
+      origInfo: "Original: {w}×{h} px",
+      errLoad: "Could not load this image. Choose a JPG or PNG photo.",
+      needPhoto: "Please upload a photo first.",
+      noteTitle: "Notes",
+      note1: "Sizes follow common standards — always check the latest requirements of the office you are submitting to.",
+      note2: "Auto background removal works best with a plain, evenly lit backdrop.",
+      note3: "Your photo is processed only in your browser and is never uploaded.",
+      disclaimer: "Sizes are for reference. Check the receiving office's photo rules (size, background, head ratio) before submitting.",
+      aiDisc: "Built with AI assistance and reviewed for accuracy.",
+      footNote: "Fix — free online tools",
+      themeToggle: "Toggle light / dark theme", langLabel: "Language"
+    },
+    ja: {
+      metaTitle: "パスポート・証明写真サイズ変換 — 背景色メーカー — Fix 無料ツール",
+      metaDesc: "写真をアップロードし、規格（US 2×2インチ、EU・日本・韓国 35×45mm、中国1寸・2寸）に合わせて切り抜き、白・青・グレーの背景に変更してJPG保存。100%ブラウザ内処理。",
+      back: "← すべてのツール",
+      h1: "パスポート・証明写真サイズ変換",
+      sub: "写真をアップロードして規格と背景色を選ぶだけ — 300 DPI の JPG で保存。切り抜き・拡大・移動もブラウザ内で完結。",
+      s1Title: "1. 写真をアップロード",
+      pickPhoto: "写真を選択",
+      dropHint: "JPG・PNG の写真を選ぶか、ここにドロップしてください。写真は端末から出ません。",
+      s2Title: "2. 規格を選ぶ",
+      pUs: "米国・インド 2×2インチ",
+      pEu: "EU・日本・韓国 35×45mm",
+      pCn1: "中国 1寸 25×35mm",
+      pCn2: "中国 2寸 35×49mm",
+      pCustom: "任意サイズ",
+      customW: "幅 (mm)", customH: "高さ (mm)",
+      s3Title: "3. 背景色",
+      bgWhite: "白", bgBlue: "青", bgGray: "グレー",
+      bgRemove: "背景を自動削除（無地の背景がおすすめ）",
+      tolLabel: "削除の強さ",
+      bgHint: "背景自動削除をオンにするか、透過PNGをアップロードすると選んだ背景色が表示されます。",
+      s4Title: "4. 位置・サイズ調整",
+      zoomLabel: "拡大",
+      panHint: "プレビューの写真をドラッグして位置を動かせます。",
+      guideToggle: "顔の位置ガイドライン",
+      resetBtn: "リセット",
+      previewTitle: "プレビュー",
+      noPhoto: "写真をアップロードしてください",
+      dlJpg: "JPG ダウンロード",
+      dlPng: "PNG",
+      outInfo: "{w}×{h} px · {wmm}×{hmm} mm · 300 DPI",
+      origInfo: "元画像: {w}×{h} px",
+      errLoad: "画像を読み込めませんでした。JPG・PNG の写真を選んでください。",
+      needPhoto: "先に写真をアップロードしてください。",
+      noteTitle: "補足",
+      note1: "規格は一般的な基準です。提出先の最新の要件を必ず確認してください。",
+      note2: "背景の自動削除は、単色に近い背景で最もよく動作します。",
+      note3: "写真はサーバーに送信されず、ブラウザ内だけで処理されます。",
+      disclaimer: "規格は参考用です。提出前に受付機関の写真要件（サイズ・背景・顔の比率）をご確認ください。",
+      aiDisc: "AIの支援を受けて制作し、正確性を確認しています。",
+      footNote: "Fix — 無料オンラインツール",
+      themeToggle: "ライト / ダークテーマ切替", langLabel: "言語"
+    },
+    zh: {
+      metaTitle: "护照照 · 证件照尺寸调整 · 背景色制作 — Fix 免费工具",
+      metaDesc: "上传照片，按证件照规格（美国2×2英寸，欧盟/日本/韩国35×45mm，中国1寸/2寸）裁切，切换白、蓝、灰背景并保存为 JPG。100% 浏览器本地处理。",
+      back: "← 全部工具",
+      h1: "护照照 · 证件照尺寸与背景制作",
+      sub: "上传照片，选择规格和背景色，一键保存 300 DPI 的 JPG — 裁切、缩放、移动全在浏览器内完成。",
+      s1Title: "1. 上传照片",
+      pickPhoto: "选择照片",
+      dropHint: "选择 JPG 或 PNG 照片，或拖放到这里。照片不会离开你的设备。",
+      s2Title: "2. 选择规格",
+      pUs: "美国 · 印度 2×2 英寸",
+      pEu: "欧盟 · 日本 · 韩国 35×45mm",
+      pCn1: "中国 1 寸 25×35mm",
+      pCn2: "中国 2 寸 35×49mm",
+      pCustom: "自定义尺寸",
+      customW: "宽 (mm)", customH: "高 (mm)",
+      s3Title: "3. 背景颜色",
+      bgWhite: "白色", bgBlue: "蓝色", bgGray: "灰色",
+      bgRemove: "自动去除背景（纯色背景效果最佳）",
+      tolLabel: "去除强度",
+      bgHint: "开启自动去背景或上传透明 PNG 时，所选背景色会显示出来。",
+      s4Title: "4. 位置 · 缩放",
+      zoomLabel: "缩放",
+      panHint: "拖动预览照片调整位置。",
+      guideToggle: "脸部位置参考线",
+      resetBtn: "重置",
+      previewTitle: "预览",
+      noPhoto: "请先上传照片",
+      dlJpg: "下载 JPG",
+      dlPng: "PNG",
+      outInfo: "{w}×{h} px · {wmm}×{hmm} mm · 300 DPI",
+      origInfo: "原图：{w}×{h} px",
+      errLoad: "无法加载该图片，请选择 JPG 或 PNG 照片。",
+      needPhoto: "请先上传照片。",
+      noteTitle: "说明",
+      note1: "规格为常见标准，请务必核对受理机构的最新要求。",
+      note2: "自动去背景在接近纯色的背景下效果最好。",
+      note3: "照片只在本机浏览器中处理，不会上传到服务器。",
+      disclaimer: "规格仅供参考。提交前请确认受理机构的照片要求（尺寸、背景、头部比例）。",
+      aiDisc: "本工具在 AI 协助下制作，并已审核准确性。",
+      footNote: "Fix — 免费在线工具",
+      themeToggle: "切换浅色 / 深色主题", langLabel: "选择语言"
+    },
+    hi: {
+      metaTitle: "पासपोर्ट और आईडी फोटो साइज़ राइज़र — बैकग्राउंड मेकर — Fix मुफ़्त टूल",
+      metaDesc: "फोटो अपलोड करें, पासपोर्ट/आईडी प्रीसेट (US 2×2 इंच, EU/जापान/कोरिया 35×45 mm, चीन 1-इंच/2-इंच) में क्रॉप करें और सफ़ेद, नीले या ग्रे बैकग्राउंड में बदलें। JPG सेव करें — 100% ब्राउज़र में।",
+      back: "← सभी टूल",
+      h1: "पासपोर्ट और आईडी फोटो साइज़ कन्वर्टर",
+      sub: "फोटो अपलोड करें, साइज़ और बैकग्राउंड रंग चुनें और 300 DPI JPG सेव करें — क्रॉप, ज़ूम और मूव सब ब्राउज़र में।",
+      s1Title: "1. फोटो अपलोड करें",
+      pickPhoto: "फोटो चुनें",
+      dropHint: "JPG या PNG फोटो चुनें, या यहाँ ड्रॉप करें। फोटो आपके डिवाइस से बाहर नहीं जाती।",
+      s2Title: "2. साइज़ चुनें",
+      pUs: "US · भारत 2×2 इंच",
+      pEu: "EU · जापान · कोरिया 35×45 mm",
+      pCn1: "चीन 1-इंच 25×35 mm",
+      pCn2: "चीन 2-इंच 35×49 mm",
+      pCustom: "कस्टम साइज़",
+      customW: "चौड़ाई (mm)", customH: "ऊँचाई (mm)",
+      s3Title: "3. बैकग्राउंड रंग",
+      bgWhite: "सफ़ेद", bgBlue: "नीला", bgGray: "ग्रे",
+      bgRemove: "बैकग्राउंड अपने-आप हटाएँ (एक रंग का बैकग्राउंड सबसे अच्छा)",
+      tolLabel: "हटाने की तीव्रता",
+      bgHint: "ऑटो-रिमूव चालू करने पर या पारदर्शी PNG अपलोड करने पर चुना गया बैकग्राउंड रंग दिखता है।",
+      s4Title: "4. स्थिति · ज़ूम",
+      zoomLabel: "ज़ूम",
+      panHint: "प्रीव्यू फोटो को खींचकर स्थान बदलें।",
+      guideToggle: "चेहरा गाइडलाइन",
+      resetBtn: "रीसेट",
+      previewTitle: "प्रीव्यू",
+      noPhoto: "शुरू करने के लिए फोटो अपलोड करें",
+      dlJpg: "JPG डाउनलोड",
+      dlPng: "PNG",
+      outInfo: "{w}×{h} px · {wmm}×{hmm} mm · 300 DPI",
+      origInfo: "मूल: {w}×{h} px",
+      errLoad: "यह इमेज लोड नहीं हो सकी। JPG या PNG फोटो चुनें।",
+      needPhoto: "कृपया पहले फोटो अपलोड करें।",
+      noteTitle: "नोट",
+      note1: "साइज़ सामान्य मानकों पर आधारित हैं — जमा करने वाली संस्था की नवीनतम शर्तें ज़रूर देखें।",
+      note2: "ऑटो बैकग्राउंड रिमूवल एक रंग के, समान रोशनी वाले बैकग्राउंड में सबसे अच्छा काम करता है।",
+      note3: "फोटो केवल ब्राउज़र में प्रोसेस होती है, सर्वर पर अपलोड नहीं होती।",
+      disclaimer: "साइज़ केवल संदर्भ के लिए। जमा करने से पहले संस्था के फोटो नियम (साइज़, बैकग्राउंड, सिर का अनुपात) देखें।",
+      aiDisc: "AI की सहायता से बनाया गया और सटीकता के लिए जाँचा गया।",
+      footNote: "Fix — मुफ़्त ऑनलाइन टूल",
+      themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा"
+    }
+  };
+
+  var lang = "en";
+  var presetId = "eu3545";
+  var bgColor = "#ffffff";
+  var img = null;
+  var procCanvas = null;
+  var zoom = 1;
+  var panX = 0, panY = 0;
+  var rebuildTimer = null;
+
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (Object.prototype.hasOwnProperty.call(I18N.en, k) ? I18N.en[k] : k);
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, g) { return (vars[g] !== undefined && vars[g] !== null) ? String(vars[g]) : m; });
+    }
+    return s;
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function clamp(v, lo, hi) { return Math.min(hi, Math.max(lo, v)); }
+
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function toggleTheme() {
+    var t = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet(THEME_KEY, t);
+  }
+
+  /* ---------- Pure helpers (exposed for self-test) ---------- */
+  function sizeFor(pid, wmm, hmm) {
+    var w, h;
+    if (pid !== "custom" && PRESETS[pid]) {
+      w = PRESETS[pid].wmm; h = PRESETS[pid].hmm;
+    } else {
+      w = clamp(Number(wmm) || 35, 10, 200);
+      h = clamp(Number(hmm) || 45, 10, 200);
+    }
+    return {
+      wmm: w, hmm: h,
+      pw: Math.max(1, Math.round(w * PX_PER_MM)),
+      ph: Math.max(1, Math.round(h * PX_PER_MM))
+    };
+  }
+  function fmtMm(v) {
+    var r = Math.round(v * 10) / 10;
+    return (r === Math.round(r)) ? String(Math.round(r)) : r.toFixed(1);
+  }
+  function coverFit(srcW, srcH, dstW, dstH) {
+    var s = Math.max(dstW / srcW, dstH / srcH);
+    var dw = srcW * s, dh = srcH * s;
+    return { s: s, dw: dw, dh: dh, dx: (dstW - dw) / 2, dy: (dstH - dh) / 2 };
+  }
+  function viewTransform(dstW, dstH, srcW, srcH, z, px, py) {
+    var s = Math.max(dstW / srcW, dstH / srcH) * z;
+    var dw = srcW * s, dh = srcH * s;
+    return { dx: (dstW - dw) / 2 + px * dstW, dy: (dstH - dh) / 2 + py * dstH, dw: dw, dh: dh };
+  }
+  function hexLuminance(hex) {
+    var m = /^#?([0-9a-f]{6})$/i.exec(String(hex));
+    if (!m) return 1;
+    var n = parseInt(m[1], 16);
+    var r = (n >> 16) & 255, g = (n >> 8) & 255, b = n & 255;
+    return (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+  }
+
+  /* ---------- Canvas processing ---------- */
+  function floodRemove(ctx, w, h, tol) {
+    var id = ctx.getImageData(0, 0, w, h);
+    var d = id.data;
+    var rs = 0, gs = 0, bs = 0, cnt = 0;
+    function sample(idx) {
+      var p = idx * 4;
+      rs += d[p]; gs += d[p + 1]; bs += d[p + 2]; cnt++;
+    }
+    for (var x = 0; x < w; x++) { sample(x); sample((h - 1) * w + x); }
+    for (var y = 0; y < h; y++) { sample(y * w); sample(y * w + w - 1); }
+    var br = rs / cnt, bg = gs / cnt, bb = bs / cnt;
+    var visited = new Uint8Array(w * h);
+    var stack = [];
+    var tol2 = tol * tol;
+    function consider(idx) {
+      if (visited[idx]) return;
+      visited[idx] = 1;
+      var p = idx * 4;
+      var dr = d[p] - br, dg = d[p + 1] - bg, db = d[p + 2] - bb;
+      if (dr * dr + dg * dg + db * db < tol2) {
+        d[p + 3] = 0;
+        stack.push(idx);
+      }
+    }
+    for (var x2 = 0; x2 < w; x2++) { consider(x2); consider((h - 1) * w + x2); }
+    for (var y2 = 0; y2 < h; y2++) { consider(y2 * w); consider(y2 * w + w - 1); }
+    while (stack.length) {
+      var idx2 = stack.pop();
+      var px = idx2 % w, py = (idx2 / w) | 0;
+      if (px > 0) consider(idx2 - 1);
+      if (px < w - 1) consider(idx2 + 1);
+      if (py > 0) consider(idx2 - w);
+      if (py < h - 1) consider(idx2 + w);
+    }
+    ctx.putImageData(id, 0, 0);
+  }
+
+  function currentSize() {
+    return sizeFor(presetId, $("customW").value, $("customH").value);
+  }
+
+  function buildProcessed() {
+    if (!img) { procCanvas = null; return; }
+    var t = currentSize();
+    var maxSide = Math.max(t.pw, t.ph);
+    var scale = Math.min(2, 1400 / maxSide);
+    if (scale < 1) scale = 1;
+    var cw = Math.max(1, Math.round(t.pw * scale));
+    var ch = Math.max(1, Math.round(t.ph * scale));
+    var c = document.createElement("canvas");
+    c.width = cw; c.height = ch;
+    var ctx = c.getContext("2d");
+    var fit = coverFit(img.naturalWidth, img.naturalHeight, cw, ch);
+    ctx.drawImage(img, fit.dx, fit.dy, fit.dw, fit.dh);
+    if ($("removeBg").checked) {
+      try { floodRemove(ctx, cw, ch, Number($("tol").value) || 45); } catch (e) {}
+    }
+    procCanvas = c;
+  }
+
+  function scheduleRebuild() {
+    if (rebuildTimer) clearTimeout(rebuildTimer);
+    rebuildTimer = setTimeout(function () {
+      rebuildTimer = null;
+      buildProcessed();
+      render();
+    }, 70);
+  }
+
+  function drawPlaceholder(ctx, t) {
+    var fs = Math.max(12, Math.round(Math.min(t.pw, t.ph) * 0.055));
+    ctx.font = "600 " + fs + "px system-ui, -apple-system, sans-serif";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = hexLuminance(bgColor) > 0.6 ? "#586a82" : "#ffffff";
+    var words = T("noPhoto").split(" ");
+    var lines = [], cur = "";
+    var maxW = t.pw * 0.82;
+    for (var i = 0; i < words.length; i++) {
+      var test = cur ? cur + " " + words[i] : words[i];
+      if (cur && ctx.measureText(test).width > maxW) { lines.push(cur); cur = words[i]; }
+      else cur = test;
+    }
+    if (cur) lines.push(cur);
+    var lh = fs * 1.35;
+    var y0 = t.ph / 2 - (lines.length - 1) * lh / 2;
+    for (var j = 0; j < lines.length; j++) ctx.fillText(lines[j], t.pw / 2, y0 + j * lh);
+  }
+
+  function render() {
+    var t = currentSize();
+    var cv = $("stage");
+    if (cv.width !== t.pw || cv.height !== t.ph) { cv.width = t.pw; cv.height = t.ph; }
+    var ctx = cv.getContext("2d");
+    ctx.fillStyle = bgColor;
+    ctx.fillRect(0, 0, t.pw, t.ph);
+    if (procCanvas) {
+      var v = viewTransform(t.pw, t.ph, procCanvas.width, procCanvas.height, zoom, panX, panY);
+      try { ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high"; } catch (e) {}
+      ctx.drawImage(procCanvas, v.dx, v.dy, v.dw, v.dh);
+    } else {
+      drawPlaceholder(ctx, t);
+    }
+    $("outInfo").textContent = T("outInfo", { w: t.pw, h: t.ph, wmm: fmtMm(t.wmm), hmm: fmtMm(t.hmm) });
+    $("origInfo").textContent = img ? T("origInfo", { w: img.naturalWidth, h: img.naturalHeight }) : "";
+    var guides = $("guides");
+    guides.className = "guides" + (($("guideChk").checked && procCanvas) ? " on" : "");
+    $("dlJpg").disabled = !procCanvas;
+    $("dlPng").disabled = !procCanvas;
+  }
+
+  function resetView() {
+    zoom = 1; panX = 0; panY = 0;
+    $("zoom").value = "1";
+  }
+
+  function updatePresetUI() {
+    var btns = document.querySelectorAll("#presetRow .chip");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-preset") === presetId;
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) btns[i].classList.add("on"); else btns[i].classList.remove("on");
+    }
+    $("customRow").hidden = presetId !== "custom";
+  }
+
+  function showMsg(text) {
+    var m = $("msgBox");
+    if (!text) { m.hidden = true; m.textContent = ""; return; }
+    m.textContent = text;
+    m.hidden = false;
+  }
+
+  function loadFile(f) {
+    if (!f) return;
+    if (!/^image\//.test(f.type || "") && !/\.(jpe?g|png|webp|bmp|gif)$/i.test(f.name || "")) {
+      showMsg(T("errLoad"));
+      return;
+    }
+    var url;
+    try { url = URL.createObjectURL(f); } catch (e) { showMsg(T("errLoad")); return; }
+    var im = new Image();
+    im.onload = function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      img = im;
+      showMsg("");
+      resetView();
+      buildProcessed();
+      render();
+    };
+    im.onerror = function () {
+      try { URL.revokeObjectURL(url); } catch (e) {}
+      showMsg(T("errLoad"));
+    };
+    im.src = url;
+  }
+
+  function downloadImage(kind) {
+    if (!procCanvas) { showMsg(T("needPhoto")); return; }
+    render();
+    var cv = $("stage");
+    var t = currentSize();
+    var mime = kind === "png" ? "image/png" : "image/jpeg";
+    var ext = kind === "png" ? "png" : "jpg";
+    var name = "fix-id-photo-" + fmtMm(t.wmm) + "x" + fmtMm(t.hmm) + "mm." + ext;
+    function trigger(blobOrUrl) {
+      var url = (typeof blobOrUrl === "string") ? blobOrUrl : URL.createObjectURL(blobOrUrl);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      if (typeof blobOrUrl !== "string") {
+        setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+      }
+    }
+    try {
+      if (cv.toBlob) {
+        cv.toBlob(function (blob) {
+          if (blob) trigger(blob);
+        }, mime, 0.92);
+      } else {
+        trigger(cv.toDataURL(mime, 0.92));
+      }
+    } catch (e) {}
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    document.documentElement.lang = HTML_LANG[l] || l;
+    var d = I18N[l];
+    document.title = d.metaTitle || "Fix";
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", d.metaDesc || "");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (d[k] != null) nodes[i].textContent = d[k];
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) {
+      var k3 = ars[a].getAttribute("data-i18n-aria");
+      if (d[k3] != null) ars[a].setAttribute("aria-label", d[k3]);
+    }
+    var btns = document.querySelectorAll(".lang-switch button");
+    for (var j = 0; j < btns.length; j++) {
+      var b = btns[j];
+      var on = b.getAttribute("data-lang") === l;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) b.classList.add("active"); else b.classList.remove("active");
+    }
+    render();
+  }
+
+  function bind() {
+    $("fileIn").addEventListener("change", function (ev) {
+      var f = ev.target.files && ev.target.files[0];
+      loadFile(f);
+      ev.target.value = "";
+    });
+    var dz = $("dropzone");
+    ["dragenter", "dragover"].forEach(function (t) {
+      dz.addEventListener(t, function (ev) { ev.preventDefault(); dz.classList.add("drag"); });
+    });
+    ["dragleave", "dragend"].forEach(function (t) {
+      dz.addEventListener(t, function () { dz.classList.remove("drag"); });
+    });
+    dz.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      dz.classList.remove("drag");
+      var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      loadFile(f);
+    });
+    var sw = $("stageWrap");
+    ["dragenter", "dragover"].forEach(function (t) {
+      sw.addEventListener(t, function (ev) { ev.preventDefault(); });
+    });
+    sw.addEventListener("drop", function (ev) {
+      ev.preventDefault();
+      var f = ev.dataTransfer && ev.dataTransfer.files && ev.dataTransfer.files[0];
+      loadFile(f);
+    });
+
+    $("presetRow").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-preset"))) t = t.parentNode;
+      if (!t || t === this) return;
+      presetId = t.getAttribute("data-preset");
+      updatePresetUI();
+      resetView();
+      buildProcessed();
+      render();
+    });
+    ["customW", "customH"].forEach(function (id) {
+      $(id).addEventListener("input", function () {
+        presetId = "custom";
+        updatePresetUI();
+        scheduleRebuild();
+      });
+    });
+
+    $("bgRow").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-bg"))) t = t.parentNode;
+      if (!t || t === this) return;
+      bgColor = t.getAttribute("data-bg");
+      var btns = this.querySelectorAll(".swatch");
+      for (var i = 0; i < btns.length; i++) {
+        var on = btns[i] === t;
+        btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+      }
+      render();
+    });
+
+    $("removeBg").addEventListener("change", function () {
+      $("tolRow").hidden = !$("removeBg").checked;
+      buildProcessed();
+      render();
+    });
+    $("tol").addEventListener("input", scheduleRebuild);
+
+    $("zoom").addEventListener("input", function () {
+      zoom = parseFloat($("zoom").value) || 1;
+      render();
+    });
+    $("guideChk").addEventListener("change", render);
+    $("resetBtn").addEventListener("click", function () {
+      resetView();
+      render();
+    });
+
+    var cv = $("stage");
+    var dragging = false, lastX = 0, lastY = 0;
+    cv.addEventListener("pointerdown", function (ev) {
+      if (!procCanvas) return;
+      dragging = true;
+      lastX = ev.clientX; lastY = ev.clientY;
+      try { cv.setPointerCapture(ev.pointerId); } catch (e) {}
+      ev.preventDefault();
+    });
+    cv.addEventListener("pointermove", function (ev) {
+      if (!dragging) return;
+      var r = cv.getBoundingClientRect();
+      if (!r.width || !r.height) return;
+      panX = clamp(panX + (ev.clientX - lastX) / r.width, -1.5, 1.5);
+      panY = clamp(panY + (ev.clientY - lastY) / r.height, -1.5, 1.5);
+      lastX = ev.clientX; lastY = ev.clientY;
+      render();
+    });
+    function endDrag() { dragging = false; }
+    cv.addEventListener("pointerup", endDrag);
+    cv.addEventListener("pointercancel", endDrag);
+
+    $("dlJpg").addEventListener("click", function () { downloadImage("jpg"); });
+    $("dlPng").addEventListener("click", function () { downloadImage("png"); });
+  }
+
+  function init() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") document.documentElement.setAttribute("data-theme", s);
+    var lsw = $("langSwitch");
+    if (lsw && lsw.addEventListener) {
+      lsw.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== lsw && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+        if (t && t !== lsw) {
+          var l = t.getAttribute("data-lang");
+          if (l && I18N[l]) { lsSet(LANG_KEY, l); applyLang(l); }
+        }
+      });
+    }
+    var tb = $("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+    bind();
+    updatePresetUI();
+    lang = detectLang();
+    applyLang(lang);
+  }
+
+  root.FixTool = {
+    I18N: I18N,
+    PX_PER_MM: PX_PER_MM,
+    PRESETS: PRESETS,
+    sizeFor: sizeFor,
+    fmtMm: fmtMm,
+    coverFit: coverFit,
+    viewTransform: viewTransform,
+    hexLuminance: hexLuminance,
+    floodRemove: floodRemove,
+    setLang: function (l) { lang = l; },
+    applyLang: applyLang
+  };
+
+  if (typeof document === "undefined") return;
+
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

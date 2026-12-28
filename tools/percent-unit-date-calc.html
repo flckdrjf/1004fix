@@ -1,0 +1,731 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free everyday calculator — discount, margin, percent change, unit converter (m² ↔ pyeong), D-Day, workdays counter, date add/subtract. Works offline in your browser.">
+<meta name="robots" content="index,follow">
+<title>All-in-One Everyday Calculator (Percent · Units · Dates) — Fix Tools</title>
+<style>
+  :root{
+    --bg:#0f1b2d; --bg-card:#162844; --bg-card2:#1d3454; --accent:#4fc3f7; --accent2:#ffb74d;
+    --text:#eef3f9; --text-muted:#9fb0c3; --border:rgba(255,255,255,0.08); --good:#66d9a0; --bad:#ff8a8a; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,var(--bg) 0%,#0a1420 100%); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans Devanagari",Arial,sans-serif;
+    min-height:100vh; padding:14px; line-height:1.5;
+  }
+  .wrap{max-width:580px;margin:0 auto;}
+  a{color:var(--accent);}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .home{font-size:12.5px;text-decoration:none;color:var(--text-muted);border:1px solid var(--border);padding:6px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+  .home:hover{color:var(--text);}
+  .lang-sel{background:var(--bg-card2);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:10px;font-size:13px;font-weight:600;max-width:150px;}
+  h1{font-size:19px;margin:0 0 4px;font-weight:700;letter-spacing:-0.2px;}
+  .sub{font-size:12.5px;color:var(--text-muted);margin:0 0 12px;}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+  .card h2{font-size:14px;margin:0 0 10px;color:var(--accent);font-weight:700;}
+  label.f{display:block;font-size:12.5px;margin-bottom:5px;color:var(--text-muted);}
+  input[type=number],input[type=date],select{
+    width:100%;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);
+    padding:11px 12px;border-radius:10px;font-size:15px;font-family:inherit;color-scheme:dark;
+  }
+  input[type=number]{-moz-appearance:textfield;}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;}
+  .tabs{display:flex;gap:6px;margin-bottom:12px;}
+  .tab{flex:1;background:var(--bg-card);border:1px solid var(--border);color:var(--text);border-radius:11px;padding:10px 4px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .tab.on{background:var(--accent);color:#06263a;border-color:transparent;font-weight:700;}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{background:var(--bg-card2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:7px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+  .chip.on{background:var(--accent);color:#06263a;border-color:transparent;font-weight:700;}
+  .field{margin-bottom:11px;}
+  .field:last-child{margin-bottom:0;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .row3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;}
+  .with-swap{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:end;}
+  .swap-btn{background:var(--bg-card2);border:1px solid var(--border);color:var(--accent);border-radius:10px;padding:10px 11px;font-size:15px;cursor:pointer;font-family:inherit;}
+  .result-card{background:linear-gradient(135deg,#1d3454 0%,#162844 100%);border-color:rgba(79,195,247,0.5);}
+  .rbox{background:var(--bg-card2);border-radius:10px;padding:11px 8px;text-align:center;}
+  .rbox .v{font-size:17px;font-weight:800;color:var(--good);word-break:break-word;}
+  .rbox .l{font-size:11px;color:var(--text-muted);margin-top:3px;}
+  .big{font-size:30px;font-weight:800;color:var(--good);text-align:center;letter-spacing:-0.5px;line-height:1.2;}
+  .bigsub{font-size:12.5px;color:var(--text-muted);text-align:center;margin-top:4px;}
+  .allunits{display:grid;grid-template-columns:1fr 1fr;gap:7px;margin-top:11px;}
+  .urow{display:flex;justify-content:space-between;gap:8px;background:var(--bg-card2);border-radius:9px;padding:8px 10px;font-size:12.5px;}
+  .urow .un{color:var(--text-muted);}
+  .urow .uv{font-weight:700;color:var(--text);word-break:break-all;text-align:right;}
+  .hint{font-size:11.5px;color:var(--text-muted);margin-top:5px;}
+  .ad-slot{margin:12px 0;min-height:1px;}
+  footer{text-align:center;font-size:11px;color:var(--text-muted);margin-top:14px;padding-bottom:10px;}
+  @media (max-width:420px){.row3{grid-template-columns:1fr 1fr;} .allunits{grid-template-columns:1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="home" href="../index.html" id="t-home">← Fix Tools</a>
+    <select class="lang-sel" id="langSel" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+
+  <h1 id="t-title">🧮 만능 생활 계산기</h1>
+  <p class="sub" id="t-sub">할인·마진·단위 변환(㎡↔평)·D-Day·영업일 — 한 페이지에서 바로</p>
+
+  <div class="tabs" id="mainTabs" role="tablist">
+    <button type="button" class="tab on" data-tab="percent" id="t-tabPercent">% 계산</button>
+    <button type="button" class="tab" data-tab="units" id="t-tabUnits">단위 변환</button>
+    <button type="button" class="tab" data-tab="date" id="t-tabDate">날짜 계산</button>
+  </div>
+
+  <!-- ================= PERCENT TAB ================= -->
+  <div id="panel-percent">
+    <div class="card">
+      <div class="chips" id="modeChips">
+        <button type="button" class="chip on" data-mode="discount" id="t-mDiscount">할인</button>
+        <button type="button" class="chip" data-mode="margin" id="t-mMargin">마진</button>
+        <button type="button" class="chip" data-mode="change" id="t-mChange">증감</button>
+        <button type="button" class="chip" data-mode="rate" id="t-mRate">변화율 (A→B)</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div id="in-discount">
+        <div class="field"><label class="f" for="dPrice" id="t-price">정가</label><input type="number" id="dPrice" step="any" inputmode="decimal" placeholder="10000"></div>
+        <div class="field"><label class="f" for="dPct" id="t-pct">할인율 (%)</label><input type="number" id="dPct" step="any" inputmode="decimal" placeholder="20"></div>
+      </div>
+      <div id="in-margin" style="display:none;">
+        <div class="field"><label class="f" for="mCost" id="t-cost">원가</label><input type="number" id="mCost" step="any" inputmode="decimal" placeholder="6000"></div>
+        <div class="field"><label class="f" for="mSell" id="t-sell">판매가</label><input type="number" id="mSell" step="any" inputmode="decimal" placeholder="10000"></div>
+      </div>
+      <div id="in-change" style="display:none;">
+        <div class="field"><label class="f" for="cValue" id="t-value">기준값</label><input type="number" id="cValue" step="any" inputmode="decimal" placeholder="1000"></div>
+        <div class="field"><label class="f" for="cPct" id="t-changePct">증감률 (%, − 가능)</label><input type="number" id="cPct" step="any" inputmode="decimal" placeholder="15"></div>
+      </div>
+      <div id="in-rate" style="display:none;">
+        <div class="field"><label class="f" for="rFrom" id="t-fromVal">이전 값 (A)</label><input type="number" id="rFrom" step="any" inputmode="decimal" placeholder="1000"></div>
+        <div class="field"><label class="f" for="rTo" id="t-toVal">이후 값 (B)</label><input type="number" id="rTo" step="any" inputmode="decimal" placeholder="1200"></div>
+      </div>
+    </div>
+
+    <div class="card result-card">
+      <div class="row2" id="resultRow">
+        <div class="rbox"><div class="v" id="r1v">—</div><div class="l" id="r1l">—</div></div>
+        <div class="rbox"><div class="v" id="r2v">—</div><div class="l" id="r2l">—</div></div>
+      </div>
+      <div class="row3" style="margin-top:8px;" id="resultRow3">
+        <div class="rbox" id="r3box"><div class="v" id="r3v">—</div><div class="l" id="r3l">—</div></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= UNITS TAB ================= -->
+  <div id="panel-units" style="display:none;">
+    <div class="card">
+      <div class="chips" id="catChips">
+        <button type="button" class="chip on" data-cat="length" id="t-catLength">길이</button>
+        <button type="button" class="chip" data-cat="weight" id="t-catWeight">무게</button>
+        <button type="button" class="chip" data-cat="area" id="t-catArea">넓이</button>
+        <button type="button" class="chip" data-cat="temp" id="t-catTemp">온도</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="field"><label class="f" for="unitVal" id="t-amount">값</label><input type="number" id="unitVal" step="any" inputmode="decimal" value="1"></div>
+      <div class="with-swap">
+        <div class="field"><label class="f" for="unitFrom" id="t-fromUnit">변환 전</label><select id="unitFrom"></select></div>
+        <button type="button" class="swap-btn" id="swapBtn" aria-label="Swap">⇄</button>
+        <div class="field"><label class="f" for="unitTo" id="t-toUnit">변환 후</label><select id="unitTo"></select></div>
+      </div>
+    </div>
+
+    <div class="card result-card">
+      <div class="big" id="unitResult">—</div>
+      <div class="bigsub" id="unitResultSub"></div>
+      <div class="allunits" id="allUnits"></div>
+    </div>
+  </div>
+
+  <!-- ================= DATE TAB ================= -->
+  <div id="panel-date" style="display:none;">
+    <div class="card">
+      <h2 id="t-ddayTitle">① D-Day</h2>
+      <div class="field"><label class="f" for="ddayDate" id="t-ddayDate">목표 날짜</label><input type="date" id="ddayDate"></div>
+      <div class="big" id="ddayBig">—</div>
+      <div class="bigsub" id="ddaySub"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="t-diffTitle">② 날짜 차이 · 영업일</h2>
+      <div class="row2">
+        <div class="field"><label class="f" for="diffStart" id="t-startDate">시작일</label><input type="date" id="diffStart"></div>
+        <div class="field"><label class="f" for="diffEnd" id="t-endDate">종료일</label><input type="date" id="diffEnd"></div>
+      </div>
+      <div class="row3">
+        <div class="rbox"><div class="v" id="diffTotal">—</div><div class="l" id="t-totalDays">총 일수</div></div>
+        <div class="rbox"><div class="v" id="diffWork">—</div><div class="l" id="t-workdays">평일 수 (주말 제외)</div></div>
+        <div class="rbox"><div class="v" id="diffWeekend">—</div><div class="l" id="t-weekendDays">주말 수</div></div>
+      </div>
+      <div class="hint" id="diffSub"></div>
+    </div>
+
+    <div class="card">
+      <h2 id="t-addTitle">③ 날짜 더하기 / 빼기</h2>
+      <div class="row2">
+        <div class="field"><label class="f" for="addBase" id="t-baseDate">기준 날짜</label><input type="date" id="addBase"></div>
+        <div class="field"><label class="f" for="addDays" id="t-addDays">일수 (+ / −)</label><input type="number" id="addDays" step="1" inputmode="numeric" value="100"></div>
+      </div>
+      <div class="big" id="addResult">—</div>
+      <div class="bigsub" id="addSub"></div>
+    </div>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+
+  <footer id="t-footer">100% 브라우저 로컬 처리 — 입력값이 서버로 전송되지 않습니다 · Fix Tools</footer>
+</div>
+
+<script>
+/* ============================================================
+   I18N — KO / EN / JA / ZH / HI
+   ============================================================ */
+const I18N = {
+  ko: {
+    pageTitle: "만능 생활 계산기 (%, 단위, 날짜) — Fix Tools",
+    home: "← Fix Tools",
+    title: "🧮 만능 생활 계산기",
+    sub: "할인·마진·단위 변환(㎡↔평)·D-Day·영업일 — 한 페이지에서 바로",
+    tabPercent: "% 계산", tabUnits: "단위 변환", tabDate: "날짜 계산",
+    mDiscount: "할인", mMargin: "마진", mChange: "증감", mRate: "변화율 (A→B)",
+    price: "정가", pct: "할인율 (%)", cost: "원가", sell: "판매가",
+    value: "기준값", changePct: "증감률 (%, − 가능)", fromVal: "이전 값 (A)", toVal: "이후 값 (B)",
+    finalPrice: "할인가", savedAmt: "할인 금액", profit: "이익", marginPct: "마진율 (이익÷판매가)", markupPct: "마크업 (이익÷원가)",
+    newValue: "변경 후 값", changeAmt: "증감액", ratePct: "변화율", diffAmt: "차이",
+    catLength: "길이", catWeight: "무게", catArea: "넓이", catTemp: "온도",
+    amount: "값", fromUnit: "변환 전", toUnit: "변환 후",
+    ddayTitle: "① D-Day", ddayDate: "목표 날짜",
+    ddayLeft: "{n}일 남음", ddayAgo: "{n}일 지남", ddayToday: "바로 오늘입니다 (D-Day)",
+    ddayLabel: "D-Day 기준",
+    diffTitle: "② 날짜 차이 · 영업일", startDate: "시작일", endDate: "종료일",
+    totalDays: "총 일수", workdays: "평일 수 (주말 제외)", weekendDays: "주말 수",
+    weeksDays: "{w}주 {d}일", inclusiveNote: "평일 수는 시작일·종료일을 모두 포함해 계산합니다",
+    addTitle: "③ 날짜 더하기 / 빼기", baseDate: "기준 날짜", addDays: "일수 (+ / −)",
+    addSub: "요일 포함",
+    unitPyeong: "평", unitMile: "마일", unitInch: "인치",
+    footer: "100% 브라우저 로컬 처리 — 입력값이 서버로 전송되지 않습니다 · Fix Tools"
+  },
+  en: {
+    pageTitle: "All-in-One Everyday Calculator (%, Units, Dates) — Fix Tools",
+    home: "← Fix Tools",
+    title: "🧮 All-in-One Everyday Calculator",
+    sub: "Discount, margin, unit converter (m² ↔ pyeong), D-Day, workdays — all on one page",
+    tabPercent: "Percent", tabUnits: "Units", tabDate: "Dates",
+    mDiscount: "Discount", mMargin: "Margin", mChange: "Increase/Decrease", mRate: "Change (A→B)",
+    price: "Regular price", pct: "Discount (%)", cost: "Cost", sell: "Selling price",
+    value: "Base value", changePct: "Change % (negative allowed)", fromVal: "Old value (A)", toVal: "New value (B)",
+    finalPrice: "Sale price", savedAmt: "You save", profit: "Profit", marginPct: "Margin (profit ÷ price)", markupPct: "Markup (profit ÷ cost)",
+    newValue: "New value", changeAmt: "Amount changed", ratePct: "Percent change", diffAmt: "Difference",
+    catLength: "Length", catWeight: "Weight", catArea: "Area", catTemp: "Temperature",
+    amount: "Value", fromUnit: "From", toUnit: "To",
+    ddayTitle: "① D-Day", ddayDate: "Target date",
+    ddayLeft: "{n} day(s) left", ddayAgo: "{n} day(s) ago", ddayToday: "Today is the day",
+    ddayLabel: "Days from today",
+    diffTitle: "② Date difference · Workdays", startDate: "Start date", endDate: "End date",
+    totalDays: "Total days", workdays: "Weekdays (excl. weekends)", weekendDays: "Weekend days",
+    weeksDays: "{w}w {d}d", inclusiveNote: "Weekday count includes both the start and end dates",
+    addTitle: "③ Add / subtract days", baseDate: "Base date", addDays: "Days (+ / −)",
+    addSub: "Weekday included",
+    unitPyeong: "pyeong (평)", unitMile: "mile", unitInch: "inch",
+    footer: "100% processed locally in your browser — nothing is sent anywhere · Fix Tools"
+  },
+  ja: {
+    pageTitle: "万能生活電卓（%・単位・日付）— Fix Tools",
+    home: "← Fix Tools",
+    title: "🧮 万能生活電卓",
+    sub: "割引・利益率・単位換算（㎡↔坪）・D-Day・営業日 — 1ページで完結",
+    tabPercent: "% 計算", tabUnits: "単位換算", tabDate: "日付計算",
+    mDiscount: "割引", mMargin: "マージン", mChange: "増減", mRate: "変化率 (A→B)",
+    price: "定価", pct: "割引率 (%)", cost: "原価", sell: "販売価格",
+    value: "基準値", changePct: "増減率 (%, −可)", fromVal: "変更前 (A)", toVal: "変更後 (B)",
+    finalPrice: "割引価格", savedAmt: "割引額", profit: "利益", marginPct: "利益率 (利益÷販売価格)", markupPct: "マークアップ (利益÷原価)",
+    newValue: "変更後の値", changeAmt: "増減額", ratePct: "変化率", diffAmt: "差額",
+    catLength: "長さ", catWeight: "重さ", catArea: "面積", catTemp: "温度",
+    amount: "値", fromUnit: "変換元", toUnit: "変換先",
+    ddayTitle: "① D-Day", ddayDate: "目標日",
+    ddayLeft: "あと {n} 日", ddayAgo: "{n} 日経過", ddayToday: "今日がその日です (D-Day)",
+    ddayLabel: "今日からの日数",
+    diffTitle: "② 日付の差・営業日", startDate: "開始日", endDate: "終了日",
+    totalDays: "合計日数", workdays: "平日数（週末除く）", weekendDays: "週末の日数",
+    weeksDays: "{w}週 {d}日", inclusiveNote: "平日数は開始日・終了日の両方を含みます",
+    addTitle: "③ 日付の加算 / 減算", baseDate: "基準日", addDays: "日数 (+ / −)",
+    addSub: "曜日を含む",
+    unitPyeong: "坪 (평)", unitMile: "マイル", unitInch: "インチ",
+    footer: "100%ブラウザ内で処理 — 入力値はどこにも送信されません · Fix Tools"
+  },
+  zh: {
+    pageTitle: "万能生活计算器（百分比・单位・日期）— Fix Tools",
+    home: "← Fix Tools",
+    title: "🧮 万能生活计算器",
+    sub: "折扣、利润率、单位换算（㎡↔坪）、D-Day、工作日 — 一页全搞定",
+    tabPercent: "% 计算", tabUnits: "单位换算", tabDate: "日期计算",
+    mDiscount: "折扣", mMargin: "利润", mChange: "增减", mRate: "变化率 (A→B)",
+    price: "原价", pct: "折扣 (%)", cost: "成本", sell: "售价",
+    value: "基准值", changePct: "增减率 (%，可为负)", fromVal: "原值 (A)", toVal: "新值 (B)",
+    finalPrice: "折后价", savedAmt: "优惠金额", profit: "利润", marginPct: "利润率 (利润÷售价)", markupPct: "加价率 (利润÷成本)",
+    newValue: "变化后数值", changeAmt: "增减金额", ratePct: "变化率", diffAmt: "差额",
+    catLength: "长度", catWeight: "重量", catArea: "面积", catTemp: "温度",
+    amount: "数值", fromUnit: "从", toUnit: "到",
+    ddayTitle: "① D-Day", ddayDate: "目标日期",
+    ddayLeft: "还剩 {n} 天", ddayAgo: "已过 {n} 天", ddayToday: "就是今天 (D-Day)",
+    ddayLabel: "距今天的天数",
+    diffTitle: "② 日期差 · 工作日", startDate: "开始日期", endDate: "结束日期",
+    totalDays: "总天数", workdays: "工作日 (不含周末)", weekendDays: "周末天数",
+    weeksDays: "{w}周 {d}天", inclusiveNote: "工作日包含开始日和结束日",
+    addTitle: "③ 日期加减", baseDate: "基准日期", addDays: "天数 (+ / −)",
+    addSub: "含星期",
+    unitPyeong: "坪 (평)", unitMile: "英里", unitInch: "英寸",
+    footer: "100% 浏览器本地处理 — 输入数据不会发送到任何地方 · Fix Tools"
+  },
+  hi: {
+    pageTitle: "बहुउद्देशीय कैलकुलेटर (%, इकाई, तारीख़) — Fix Tools",
+    home: "← Fix Tools",
+    title: "🧮 बहुउद्देशीय रोज़मर्रा कैलकुलेटर",
+    sub: "छूट, मार्जिन, इकाई परिवर्तन (m² ↔ pyeong), D-Day, कार्यदिवस — एक ही पेज पर",
+    tabPercent: "% गणना", tabUnits: "इकाई", tabDate: "तारीख़",
+    mDiscount: "छूट", mMargin: "मार्जिन", mChange: "बढ़त/कमी", mRate: "बदलाव (A→B)",
+    price: "अंकित मूल्य", pct: "छूट (%)", cost: "लागत", sell: "विक्रय मूल्य",
+    value: "आधार मान", changePct: "बदलाव % (− भी)", fromVal: "पुराना मान (A)", toVal: "नया मान (B)",
+    finalPrice: "छूट के बाद मूल्य", savedAmt: "बचत", profit: "लाभ", marginPct: "मार्जिन (लाभ ÷ विक्रय मूल्य)", markupPct: "मार्कअप (लाभ ÷ लागत)",
+    newValue: "नया मान", changeAmt: "बदलाव राशि", ratePct: "प्रतिशत बदलाव", diffAmt: "अंतर",
+    catLength: "लंबाई", catWeight: "वज़न", catArea: "क्षेत्रफल", catTemp: "तापमान",
+    amount: "मान", fromUnit: "से", toUnit: "तक",
+    ddayTitle: "① D-Day", ddayDate: "लक्ष्य तारीख़",
+    ddayLeft: "{n} दिन बाकी", ddayAgo: "{n} दिन पहले", ddayToday: "आज ही वह दिन है (D-Day)",
+    ddayLabel: "आज से दिन",
+    diffTitle: "② तारीख़ अंतर · कार्यदिवस", startDate: "आरंभ तारीख़", endDate: "अंतिम तारीख़",
+    totalDays: "कुल दिन", workdays: "कार्यदिवस (सप्ताहांत छोड़कर)", weekendDays: "सप्ताहांत दिन",
+    weeksDays: "{w} सप्ताह {d} दिन", inclusiveNote: "कार्यदिवस में आरंभ और अंतिम दोनों तारीख़ें शामिल हैं",
+    addTitle: "③ दिन जोड़ें / घटाएँ", baseDate: "आधार तारीख़", addDays: "दिन (+ / −)",
+    addSub: "वार सहित",
+    unitPyeong: "pyeong (평)", unitMile: "मील", unitInch: "इंच",
+    footer: "100% ब्राउज़र में लोकल प्रोसेसिंग — कोई डेटा कहीं नहीं भेजा जाता · Fix Tools"
+  }
+};
+
+let LANG = "ko";
+function T(key, vars){
+  const dict = I18N[LANG] || I18N.en;
+  let s = dict[key];
+  if (s === undefined) s = I18N.en[key];
+  if (s === undefined) s = key;
+  if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+  return s;
+}
+function detectLang(){
+  try {
+    const saved = localStorage.getItem("fix_lang");
+    if (saved && I18N[saved]) return saved;
+  } catch(e){}
+  const nav = ((navigator.language || navigator.userLanguage || "en") + "").toLowerCase();
+  if (nav.indexOf("ko") === 0) return "ko";
+  if (nav.indexOf("ja") === 0) return "ja";
+  if (nav.indexOf("zh") === 0) return "zh";
+  if (nav.indexOf("hi") === 0) return "hi";
+  return "en";
+}
+const INTL_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN" };
+
+/* ============================================================
+   PURE HELPERS
+   ============================================================ */
+function fmtNum(x){
+  if (x === null || x === undefined || !isFinite(x)) return "—";
+  const a = Math.abs(x);
+  if (a !== 0 && (a >= 1e12 || a < 1e-6)) return x.toExponential(4);
+  const r = Math.round(x * 1e6) / 1e6;
+  return r.toLocaleString("en-US", { maximumFractionDigits: 6 });
+}
+function fmtPct(x){
+  if (x === null || x === undefined || !isFinite(x)) return "—";
+  return (Math.round(x * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }) + "%";
+}
+
+/* --- percent math --- */
+function calcDiscount(price, pct){
+  return { final: price * (1 - pct / 100), saved: price * pct / 100 };
+}
+function calcMargin(cost, sell){
+  const profit = sell - cost;
+  return { profit: profit, margin: sell !== 0 ? profit / sell * 100 : NaN, markup: cost !== 0 ? profit / cost * 100 : NaN };
+}
+function calcChange(value, pct){
+  return { next: value * (1 + pct / 100), delta: value * pct / 100 };
+}
+function calcRate(from, to){
+  return { rate: from !== 0 ? (to - from) / Math.abs(from) * 100 : NaN, delta: to - from };
+}
+
+/* --- units --- */
+const UNITS = {
+  length: [
+    { id: "m", f: 1 }, { id: "cm", f: 0.01 }, { id: "mm", f: 0.001 }, { id: "km", f: 1000 },
+    { id: "in", f: 0.0254 }, { id: "ft", f: 0.3048 }, { id: "yd", f: 0.9144 }, { id: "mi", f: 1609.344 }
+  ],
+  weight: [
+    { id: "kg", f: 1 }, { id: "g", f: 0.001 }, { id: "mg", f: 0.000001 }, { id: "t", f: 1000 },
+    { id: "lb", f: 0.45359237 }, { id: "oz", f: 0.028349523125 }
+  ],
+  area: [
+    { id: "m2", f: 1 }, { id: "pyeong", f: 400 / 121 }, { id: "ft2", f: 0.09290304 }, { id: "cm2", f: 0.0001 },
+    { id: "km2", f: 1000000 }, { id: "ha", f: 10000 }, { id: "acre", f: 4046.8564224 }
+  ],
+  temp: [ { id: "C" }, { id: "F" }, { id: "K" } ]
+};
+function unitLabel(id){
+  if (id === "pyeong") return T("unitPyeong");
+  if (id === "mi") return T("unitMile");
+  if (id === "in") return T("unitInch");
+  if (id === "m2") return "m²";
+  if (id === "ft2") return "ft²";
+  if (id === "cm2") return "cm²";
+  if (id === "km2") return "km²";
+  if (id === "C") return "°C";
+  if (id === "F") return "°F";
+  return id;
+}
+function convertUnit(cat, val, fromId, toId){
+  if (cat === "temp"){
+    let c;
+    if (fromId === "C") c = val;
+    else if (fromId === "F") c = (val - 32) * 5 / 9;
+    else c = val - 273.15;
+    if (toId === "C") return c;
+    if (toId === "F") return c * 9 / 5 + 32;
+    return c + 273.15;
+  }
+  const list = UNITS[cat];
+  let ff = null, ft = null;
+  for (let i = 0; i < list.length; i++){
+    if (list[i].id === fromId) ff = list[i].f;
+    if (list[i].id === toId) ft = list[i].f;
+  }
+  if (ff === null || ft === null) return NaN;
+  return val * ff / ft;
+}
+
+/* --- dates --- */
+function pad2(n){ return (n < 10 ? "0" : "") + n; }
+function toYMD(d){ return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate()); }
+function parseYMD(s){
+  if (!s) return null;
+  const p = s.split("-");
+  if (p.length !== 3) return null;
+  const d = new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10));
+  if (isNaN(d.getTime())) return null;
+  return d;
+}
+function dayDiff(a, b){ return Math.round((b.getTime() - a.getTime()) / 86400000); }
+function isWeekend(d){ const w = d.getDay(); return w === 0 || w === 6; }
+function countWeekdaysInclusive(a, b){
+  let s = a, e = b;
+  if (s > e){ const tmp = s; s = e; e = tmp; }
+  let count = 0;
+  const cur = new Date(s.getFullYear(), s.getMonth(), s.getDate());
+  while (cur <= e){
+    if (!isWeekend(cur)) count++;
+    cur.setDate(cur.getDate() + 1);
+  }
+  return count;
+}
+function addDaysDate(base, n){
+  return new Date(base.getFullYear(), base.getMonth(), base.getDate() + Math.trunc(n));
+}
+function fmtDateHuman(d, withWeekday){
+  try {
+    const opt = { year: "numeric", month: "long", day: "numeric" };
+    if (withWeekday) opt.weekday = "long";
+    return d.toLocaleDateString(INTL_LOCALE[LANG] || "en-US", opt);
+  } catch(e){
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+}
+
+/* ============================================================
+   DOM APP
+   ============================================================ */
+let currentTab = "percent";
+let percentMode = "discount";
+let unitCat = "length";
+let today = new Date();
+today = new Date(today.getFullYear(), today.getMonth(), today.getDate());
+
+const $ = function(id){ return document.getElementById(id); };
+
+/* ---- Tab switching ---- */
+function showTab(){
+  ["percent", "units", "date"].forEach(function(t){
+    $("panel-" + t).style.display = (t === currentTab) ? "block" : "none";
+  });
+  document.querySelectorAll("#mainTabs .tab").forEach(function(b){ b.classList.toggle("on", b.dataset.tab === currentTab); });
+}
+document.getElementById("mainTabs").addEventListener("click", function(e){
+  const b = e.target.closest(".tab");
+  if (!b) return;
+  currentTab = b.dataset.tab;
+  showTab();
+});
+
+/* ---- Percent ---- */
+function showPercentMode(){
+  ["discount", "margin", "change", "rate"].forEach(function(m){
+    $("in-" + m).style.display = (m === percentMode) ? "block" : "none";
+  });
+  document.querySelectorAll("#modeChips .chip").forEach(function(c){ c.classList.toggle("on", c.dataset.mode === percentMode); });
+  calcPercent();
+}
+document.getElementById("modeChips").addEventListener("click", function(e){
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  percentMode = c.dataset.mode;
+  showPercentMode();
+});
+
+function setBox(idx, value, label){
+  $("r" + idx + "v").textContent = value;
+  $("r" + idx + "l").textContent = label;
+}
+
+function calcPercent(){
+  const row3 = $("resultRow3");
+  if (percentMode === "discount"){
+    const price = parseFloat($("dPrice").value), pct = parseFloat($("dPct").value);
+    if (!isFinite(price) || !isFinite(pct)){ setBox(1, "—", T("finalPrice")); setBox(2, "—", T("savedAmt")); row3.style.display = "none"; return; }
+    const r = calcDiscount(price, pct);
+    setBox(1, fmtNum(r.final), T("finalPrice"));
+    setBox(2, fmtNum(r.saved), T("savedAmt"));
+    row3.style.display = "none";
+  } else if (percentMode === "margin"){
+    const cost = parseFloat($("mCost").value), sell = parseFloat($("mSell").value);
+    row3.style.display = "block";
+    if (!isFinite(cost) || !isFinite(sell)){ setBox(1, "—", T("profit")); setBox(2, "—", T("marginPct")); setBox(3, "—", T("markupPct")); return; }
+    const r = calcMargin(cost, sell);
+    setBox(1, fmtNum(r.profit), T("profit"));
+    setBox(2, fmtPct(r.margin), T("marginPct"));
+    setBox(3, fmtPct(r.markup), T("markupPct"));
+  } else if (percentMode === "change"){
+    const value = parseFloat($("cValue").value), pct = parseFloat($("cPct").value);
+    if (!isFinite(value) || !isFinite(pct)){ setBox(1, "—", T("newValue")); setBox(2, "—", T("changeAmt")); row3.style.display = "none"; return; }
+    const r = calcChange(value, pct);
+    setBox(1, fmtNum(r.next), T("newValue"));
+    setBox(2, fmtNum(r.delta), T("changeAmt"));
+    row3.style.display = "none";
+  } else {
+    const from = parseFloat($("rFrom").value), to = parseFloat($("rTo").value);
+    if (!isFinite(from) || !isFinite(to)){ setBox(1, "—", T("ratePct")); setBox(2, "—", T("diffAmt")); row3.style.display = "none"; return; }
+    const r = calcRate(from, to);
+    setBox(1, fmtPct(r.rate), T("ratePct"));
+    setBox(2, fmtNum(r.delta), T("diffAmt"));
+    row3.style.display = "none";
+  }
+}
+["dPrice", "dPct", "mCost", "mSell", "cValue", "cPct", "rFrom", "rTo"].forEach(function(id){
+  $(id).addEventListener("input", calcPercent);
+});
+
+/* ---- Units ---- */
+function fillUnitSelects(){
+  const list = UNITS[unitCat];
+  [$("unitFrom"), $("unitTo")].forEach(function(sel){
+    sel.innerHTML = "";
+    list.forEach(function(u){
+      const o = document.createElement("option");
+      o.value = u.id;
+      o.textContent = unitLabel(u.id);
+      sel.appendChild(o);
+    });
+  });
+  if (unitCat === "temp"){
+    $("unitFrom").value = "C"; $("unitTo").value = "F";
+  } else if (unitCat === "area"){
+    $("unitFrom").value = "m2"; $("unitTo").value = "pyeong";
+  } else {
+    $("unitFrom").value = list[0].id;
+    $("unitTo").value = list[1].id;
+  }
+}
+function calcUnits(){
+  const val = parseFloat($("unitVal").value);
+  const fromId = $("unitFrom").value, toId = $("unitTo").value;
+  const list = UNITS[unitCat];
+  if (!isFinite(val)){
+    $("unitResult").textContent = "—";
+    $("unitResultSub").textContent = "";
+    $("allUnits").innerHTML = "";
+    return;
+  }
+  const out = convertUnit(unitCat, val, fromId, toId);
+  $("unitResult").textContent = fmtNum(out) + " " + unitLabel(toId);
+  $("unitResultSub").textContent = fmtNum(val) + " " + unitLabel(fromId) + " = " + fmtNum(out) + " " + unitLabel(toId);
+  const box = $("allUnits");
+  box.innerHTML = "";
+  list.forEach(function(u){
+    const v = convertUnit(unitCat, val, fromId, u.id);
+    const row = document.createElement("div");
+    row.className = "urow";
+    const n = document.createElement("span");
+    n.className = "un";
+    n.textContent = unitLabel(u.id);
+    const vv = document.createElement("span");
+    vv.className = "uv";
+    vv.textContent = fmtNum(v);
+    row.appendChild(n); row.appendChild(vv);
+    box.appendChild(row);
+  });
+}
+document.getElementById("catChips").addEventListener("click", function(e){
+  const c = e.target.closest(".chip");
+  if (!c) return;
+  unitCat = c.dataset.cat;
+  document.querySelectorAll("#catChips .chip").forEach(function(x){ x.classList.toggle("on", x === c); });
+  fillUnitSelects();
+  calcUnits();
+});
+$("unitVal").addEventListener("input", calcUnits);
+$("unitFrom").addEventListener("change", calcUnits);
+$("unitTo").addEventListener("change", calcUnits);
+$("swapBtn").addEventListener("click", function(){
+  const a = $("unitFrom").value;
+  $("unitFrom").value = $("unitTo").value;
+  $("unitTo").value = a;
+  calcUnits();
+});
+
+/* ---- Dates ---- */
+function calcDday(){
+  const target = parseYMD($("ddayDate").value);
+  if (!target){ $("ddayBig").textContent = "—"; $("ddaySub").textContent = ""; return; }
+  const n = dayDiff(today, target);
+  let big;
+  if (n === 0) big = "D-Day";
+  else if (n > 0) big = "D-" + n;
+  else big = "D+" + (-n);
+  $("ddayBig").textContent = big;
+  let sub = fmtDateHuman(target, true);
+  if (n === 0) sub += " · " + T("ddayToday");
+  else if (n > 0) sub += " · " + T("ddayLeft", { n: n });
+  else sub += " · " + T("ddayAgo", { n: -n });
+  $("ddaySub").textContent = sub;
+}
+function calcDiff(){
+  const a = parseYMD($("diffStart").value), b = parseYMD($("diffEnd").value);
+  if (!a || !b){ $("diffTotal").textContent = "—"; $("diffWork").textContent = "—"; $("diffWeekend").textContent = "—"; $("diffSub").textContent = ""; return; }
+  const total = Math.abs(dayDiff(a, b));
+  const work = countWeekdaysInclusive(a, b);
+  const inclusive = total + 1;
+  const weekend = inclusive - work;
+  $("diffTotal").textContent = fmtNum(total);
+  $("diffWork").textContent = fmtNum(work);
+  $("diffWeekend").textContent = fmtNum(weekend);
+  const w = Math.floor(total / 7), d = total % 7;
+  $("diffSub").textContent = T("weeksDays", { w: w, d: d }) + " · " + T("inclusiveNote");
+}
+function calcAdd(){
+  const base = parseYMD($("addBase").value);
+  const n = parseInt($("addDays").value, 10);
+  if (!base || !isFinite(n)){ $("addResult").textContent = "—"; $("addSub").textContent = ""; return; }
+  const res = addDaysDate(base, n);
+  $("addResult").textContent = toYMD(res);
+  $("addSub").textContent = fmtDateHuman(res, true);
+}
+["ddayDate"].forEach(function(id){ $(id).addEventListener("input", calcDday); $(id).addEventListener("change", calcDday); });
+["diffStart", "diffEnd"].forEach(function(id){ $(id).addEventListener("input", calcDiff); $(id).addEventListener("change", calcDiff); });
+["addBase", "addDays"].forEach(function(id){ $(id).addEventListener("input", calcAdd); $(id).addEventListener("change", calcAdd); });
+
+function initDateInputs(){
+  const ymd = toYMD(today);
+  $("ddayDate").value = ymd;
+  $("diffStart").value = ymd;
+  $("diffEnd").value = ymd;
+  $("addBase").value = ymd;
+  calcDday(); calcDiff(); calcAdd();
+}
+
+/* ---- Language ---- */
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.title = T("pageTitle");
+  $("t-home").textContent = T("home");
+  $("t-title").textContent = T("title");
+  $("t-sub").textContent = T("sub");
+  $("t-tabPercent").textContent = T("tabPercent");
+  $("t-tabUnits").textContent = T("tabUnits");
+  $("t-tabDate").textContent = T("tabDate");
+  $("t-mDiscount").textContent = T("mDiscount");
+  $("t-mMargin").textContent = T("mMargin");
+  $("t-mChange").textContent = T("mChange");
+  $("t-mRate").textContent = T("mRate");
+  $("t-price").textContent = T("price");
+  $("t-pct").textContent = T("pct");
+  $("t-cost").textContent = T("cost");
+  $("t-sell").textContent = T("sell");
+  $("t-value").textContent = T("value");
+  $("t-changePct").textContent = T("changePct");
+  $("t-fromVal").textContent = T("fromVal");
+  $("t-toVal").textContent = T("toVal");
+  $("t-catLength").textContent = T("catLength");
+  $("t-catWeight").textContent = T("catWeight");
+  $("t-catArea").textContent = T("catArea");
+  $("t-catTemp").textContent = T("catTemp");
+  $("t-amount").textContent = T("amount");
+  $("t-fromUnit").textContent = T("fromUnit");
+  $("t-toUnit").textContent = T("toUnit");
+  $("t-ddayTitle").textContent = T("ddayTitle");
+  $("t-ddayDate").textContent = T("ddayDate");
+  $("t-diffTitle").textContent = T("diffTitle");
+  $("t-startDate").textContent = T("startDate");
+  $("t-endDate").textContent = T("endDate");
+  $("t-totalDays").textContent = T("totalDays");
+  $("t-workdays").textContent = T("workdays");
+  $("t-weekendDays").textContent = T("weekendDays");
+  $("t-addTitle").textContent = T("addTitle");
+  $("t-baseDate").textContent = T("baseDate");
+  $("t-addDays").textContent = T("addDays");
+  $("t-footer").textContent = T("footer");
+  // unit labels inside selects need re-render
+  const f = $("unitFrom").value, t = $("unitTo").value;
+  fillUnitSelects();
+  if (f) $("unitFrom").value = f;
+  if (t) $("unitTo").value = t;
+  showTab();
+  showPercentMode();
+  calcUnits();
+  calcDday(); calcDiff(); calcAdd();
+}
+
+document.getElementById("langSel").addEventListener("change", function(e){
+  LANG = e.target.value;
+  try { localStorage.setItem("fix_lang", LANG); } catch(err){}
+  applyLang();
+});
+
+/* ---- init ---- */
+LANG = detectLang();
+document.getElementById("langSel").value = LANG;
+initDateInputs();
+fillUnitSelects();
+applyLang();
+showTab();
+showPercentMode();
+calcUnits();
+</script>
+</body>
+</html>

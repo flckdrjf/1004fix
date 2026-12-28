@@ -1,0 +1,803 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="See how your initial investment and monthly contributions grow with compound interest. Inflation-adjusted value, growth chart and year-by-year table. 100% browser-local.">
+<meta name="robots" content="index,follow">
+<title>Compound Interest &amp; Investment Growth Calculator — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:860px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  .card-title{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=number],textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:15px;font-family:inherit;font-variant-numeric:tabular-nums}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+  @media (max-width:560px){.grid2{grid-template-columns:1fr}}
+  .infl-row{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:end;margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:13.5px;font-weight:600;cursor:pointer;user-select:none;min-height:44px}
+  .switch input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+  .infl-rate{flex:0 1 220px;min-width:170px}
+  .infl-rate[hidden]{display:none}
+  .result-card{border-color:var(--accent)}
+  .rm-label{margin:0;font-size:12.5px;font-weight:600;color:var(--muted)}
+  .rm-value{margin:2px 0 0;font-size:clamp(26px,5vw,36px);font-weight:800;letter-spacing:-.02em;color:var(--accent);word-break:break-word;font-variant-numeric:tabular-nums;line-height:1.15}
+  .rm-sub{margin:4px 0 14px;font-size:12.5px;color:var(--muted)}
+  .result-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  @media (min-width:640px){.result-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  .box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;min-width:0}
+  .box .l{font-size:11.5px;font-weight:600;color:var(--muted)}
+  .box .v{margin-top:2px;font-size:15.5px;font-weight:700;word-break:break-word;font-variant-numeric:tabular-nums}
+  .box .v.good{color:var(--green)}
+  .legend{display:flex;gap:16px;font-size:12.5px;color:var(--muted);margin:2px 0 8px;flex-wrap:wrap}
+  .legend span{display:inline-flex;align-items:center;gap:6px}
+  .legend i{width:12px;height:12px;border-radius:3px;display:inline-block}
+  .sw-contrib{background:var(--accent);opacity:.4}
+  .sw-interest{background:var(--green);opacity:.5}
+  .chart-box svg{width:100%;height:auto;display:block;overflow:visible}
+  .chart-box .grid{stroke:var(--border);stroke-width:1}
+  .chart-box .axis{fill:var(--muted);font-size:11px}
+  .chart-box .axis-line{stroke:var(--border-strong);stroke-width:1}
+  .chart-box .area-contrib{fill:var(--accent);opacity:.26}
+  .chart-box .area-interest{fill:var(--green);opacity:.30}
+  .chart-box .line-balance{fill:none;stroke:var(--text);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+  .tbl-wrap{overflow:auto;max-height:380px;border:1px solid var(--border);border-radius:var(--radius-sm)}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl th{position:sticky;top:0;background:var(--surface2);text-align:right;font-size:11.5px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border-strong);white-space:nowrap;z-index:1}
+  .tbl td{padding:7px 10px;border-bottom:1px solid var(--border);text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+  .tbl th:first-child,.tbl td:first-child{text-align:left;position:sticky;left:0;background:var(--surface)}
+  .tbl th:first-child{background:var(--surface2)}
+  .tbl tbody tr:last-child td{border-bottom:0}
+  .tbl td.good{color:var(--green);font-weight:600}
+  .notes{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.65}
+  .notes li{margin-bottom:6px}
+  .notes li:last-child{margin-bottom:0}
+  .note{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="../index.html" data-i18n="back">← All tools</a>
+    </div>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">ZH</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" data-i18n-aria="themeToggle">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">Compound Interest &amp; Investment Growth Calculator</h1>
+    <p class="sub" data-i18n="sub">See how much your initial investment and monthly contributions grow — with inflation-adjusted value and a growth chart.</p>
+  </div>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="inTitle">1. Your plan</h2>
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="principal" data-i18n="principal">Initial investment</label>
+        <input type="number" id="principal" inputmode="decimal" min="0" step="any" value="10000">
+      </div>
+      <div class="field">
+        <label class="lbl" for="monthly" data-i18n="monthly">Monthly contribution</label>
+        <input type="number" id="monthly" inputmode="decimal" min="0" step="any" value="500">
+      </div>
+      <div class="field">
+        <label class="lbl" for="rate" data-i18n="rate">Annual interest rate (%)</label>
+        <input type="number" id="rate" inputmode="decimal" min="0" max="100" step="0.1" value="7">
+      </div>
+      <div class="field">
+        <label class="lbl" for="years" data-i18n="years">Years</label>
+        <input type="number" id="years" inputmode="numeric" min="1" max="80" step="1" value="20">
+      </div>
+      <div class="field">
+        <label class="lbl" for="freq" data-i18n="freq">Compounding frequency</label>
+        <select id="freq">
+          <option value="1" data-i18n="fAnnually">Annually (1×)</option>
+          <option value="2" data-i18n="fSemi">Semiannually (2×)</option>
+          <option value="4" data-i18n="fQuarterly">Quarterly (4×)</option>
+          <option value="12" selected data-i18n="fMonthly">Monthly (12×)</option>
+          <option value="365" data-i18n="fDaily">Daily (365×)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label class="lbl" for="currency" data-i18n="currency">Currency</label>
+        <select id="currency">
+          <option value="USD">USD $</option>
+          <option value="EUR">EUR €</option>
+          <option value="GBP">GBP £</option>
+          <option value="KRW">KRW ₩</option>
+          <option value="JPY">JPY ¥</option>
+          <option value="CNY">CNY ¥</option>
+          <option value="INR">INR ₹</option>
+        </select>
+      </div>
+    </div>
+    <div class="infl-row">
+      <label class="switch"><input type="checkbox" id="inflOn"><span data-i18n="inflToggle">Adjust for inflation (real value)</span></label>
+      <div class="infl-rate" id="inflBox" hidden>
+        <label class="lbl" for="inflRate" data-i18n="inflRate">Annual inflation rate (%)</label>
+        <input type="number" id="inflRate" inputmode="decimal" min="0" max="30" step="0.1" value="2.5">
+      </div>
+    </div>
+  </section>
+
+  <section class="card result-card">
+    <p class="rm-label" data-i18n="fvLabel">Future value</p>
+    <p class="rm-value" id="fvOut">—</p>
+    <p class="rm-sub" id="fvSub"></p>
+    <div class="result-grid">
+      <div class="box"><div class="l" data-i18n="totalContrib">Total contributions</div><div class="v" id="contribOut">—</div></div>
+      <div class="box"><div class="l" data-i18n="totalInterest">Total interest earned</div><div class="v good" id="interestOut">—</div></div>
+      <div class="box"><div class="l" data-i18n="realValue">Inflation-adjusted value</div><div class="v" id="realOut">—</div></div>
+      <div class="box"><div class="l" data-i18n="effRate">Effective annual rate</div><div class="v" id="effOut">—</div></div>
+    </div>
+    <p class="note" id="simpleNote"></p>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="chartTitle">Growth chart</h2>
+    <div class="legend">
+      <span><i class="sw sw-contrib"></i><span data-i18n="legContrib">Contributions</span></span>
+      <span><i class="sw sw-interest"></i><span data-i18n="legInterest">Interest earned</span></span>
+    </div>
+    <div id="chartBox" class="chart-box"></div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="tableTitle">Year-by-year growth</h2>
+    <div class="tbl-wrap">
+      <table class="tbl">
+        <thead>
+          <tr>
+            <th data-i18n="thYear">Year</th>
+            <th data-i18n="thBalance">Balance</th>
+            <th data-i18n="thContrib">Contributions</th>
+            <th data-i18n="thInterest">Interest</th>
+          </tr>
+        </thead>
+        <tbody id="tbody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2 class="card-title" data-i18n="noteTitle">How it's calculated</h2>
+    <ul class="notes">
+      <li data-i18n="note1"></li>
+      <li data-i18n="note2"></li>
+      <li data-i18n="note3"></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="disclaimer">Reference estimate only. Taxes, fees and rate changes are not included. This is not investment advice.</p>
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© fix_c · <span data-i18n="footNote">Fix — free online tools</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = typeof window !== "undefined" ? window : globalThis;
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN" };
+
+  var I18N = {
+    ko: {
+      metaTitle: "복리 계산기 · 투자 성장 계산기 — Fix 무료 도구",
+      metaDesc: "초기 투자금·월 적립금·연 이자율·복리 주기로 미래 가치를 계산합니다. 물가상승률 반영, 성장 그래프, 연도별 표. 100% 브라우저 로컬 처리.",
+      back: "← 전체 도구",
+      h1: "복리 계산기 · 투자 성장 계산",
+      sub: "초기 투자금과 매월 적립금이 복리로 얼마까지 불어나는지 — 물가상승률 반영과 성장 그래프까지 한눈에.",
+      inTitle: "1. 투자 조건",
+      principal: "초기 투자금", monthly: "월 적립금", rate: "연 이자율 (%)", years: "기간 (년)", freq: "복리 주기",
+      fAnnually: "매년 (1회)", fSemi: "반기 (2회)", fQuarterly: "분기 (4회)", fMonthly: "매월 (12회)", fDaily: "매일 (365회)",
+      fShort1: "매년", fShort2: "반기", fShort4: "분기", fShort12: "매월", fShort365: "매일",
+      currency: "통화",
+      inflToggle: "물가상승률 반영 (실질 가치 보기)", inflRate: "연 물가상승률 (%)",
+      fvLabel: "미래 가치", fvSub: "{years}년 후 · 연 {rate}% · {freq} 복리",
+      totalContrib: "총 납입 원금", totalInterest: "총 이자 수익", realValue: "물가 반영 실질 가치", effRate: "실효 연이율",
+      chartTitle: "성장 그래프", legContrib: "납입 원금", legInterest: "이자 수익",
+      tableTitle: "연도별 성장 표", thYear: "연도", thBalance: "잔액", thContrib: "누적 납입", thInterest: "누적 이자", yearLabel: "{n}년",
+      noteTitle: "계산 방식",
+      note1: "매월 말에 적립금을 납입하고, 연 이자율을 복리 주기로 나눈 월 환산 이율로 매월 복리 계산합니다.",
+      note2: "물가 반영 실질 가치는 미래 가치를 (1 + 물가상승률)^기간으로 나눈 값입니다. 물가상승률을 켜야 계산됩니다.",
+      note3: "참고용 추정치이며 세금·수수료·금리 변동은 반영되지 않았습니다. 투자 조언이 아닙니다.",
+      simpleNote: "단리로 계산하면 {simple} — 복리 효과로 {diff} 더 많습니다.",
+      noData: "값을 입력하면 결과가 표시됩니다.",
+      disclaimer: "참고용 추정치입니다. 세금·수수료·금리 변동은 반영되지 않았으며 투자 조언이 아닙니다.",
+      aiDisc: "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+      footNote: "Fix — 무료 온라인 도구",
+      themeToggle: "밝게 / 어둡게 테마 전환", langLabel: "언어 선택"
+    },
+    en: {
+      metaTitle: "Compound Interest & Investment Growth Calculator — Fix",
+      metaDesc: "See how your initial investment and monthly contributions grow with compound interest. Inflation-adjusted value, growth chart and year-by-year table. 100% browser-local.",
+      back: "← All tools",
+      h1: "Compound Interest & Investment Growth Calculator",
+      sub: "See how much your initial investment and monthly contributions grow — with inflation-adjusted value and a growth chart.",
+      inTitle: "1. Your plan",
+      principal: "Initial investment", monthly: "Monthly contribution", rate: "Annual interest rate (%)", years: "Years", freq: "Compounding frequency",
+      fAnnually: "Annually (1×)", fSemi: "Semiannually (2×)", fQuarterly: "Quarterly (4×)", fMonthly: "Monthly (12×)", fDaily: "Daily (365×)",
+      fShort1: "annually", fShort2: "semiannually", fShort4: "quarterly", fShort12: "monthly", fShort365: "daily",
+      currency: "Currency",
+      inflToggle: "Adjust for inflation (real value)", inflRate: "Annual inflation rate (%)",
+      fvLabel: "Future value", fvSub: "After {years} years · {rate}% p.a. · compounded {freq}",
+      totalContrib: "Total contributions", totalInterest: "Total interest earned", realValue: "Inflation-adjusted value", effRate: "Effective annual rate",
+      chartTitle: "Growth chart", legContrib: "Contributions", legInterest: "Interest earned",
+      tableTitle: "Year-by-year growth", thYear: "Year", thBalance: "Balance", thContrib: "Contributions", thInterest: "Interest", yearLabel: "Year {n}",
+      noteTitle: "How it's calculated",
+      note1: "Contributions are added at the end of each month. The annual rate is converted to a monthly effective rate using the chosen compounding frequency.",
+      note2: "The inflation-adjusted value divides the future value by (1 + inflation)^years. Turn on the inflation option to calculate it.",
+      note3: "Reference estimate only — taxes, fees and rate changes are not included. Not investment advice.",
+      simpleNote: "With simple interest: {simple} — compounding adds {diff} more.",
+      noData: "Enter values to see results.",
+      disclaimer: "Reference estimate only. Taxes, fees and rate changes are not included. This is not investment advice.",
+      aiDisc: "Built with AI assistance and reviewed for accuracy.",
+      footNote: "Fix — free online tools",
+      themeToggle: "Toggle light / dark theme", langLabel: "Language"
+    },
+    ja: {
+      metaTitle: "複利計算機・投資成長シミュレーター — Fix 無料ツール",
+      metaDesc: "初期投資額・毎月の積立額・年利・複利頻度から将来価値を計算。インフレ調整後の実質価値、成長グラフ、年ごとの表付き。100%ブラウザ内処理。",
+      back: "← すべてのツール",
+      h1: "複利計算機・投資成長シミュレーター",
+      sub: "初期投資額と毎月の積立額が複利でいくらになるか — インフレ調整後の実質価値と成長グラフも一目で。",
+      inTitle: "1. 投資の条件",
+      principal: "初期投資額", monthly: "毎月の積立額", rate: "年利率 (%)", years: "期間（年）", freq: "複利の頻度",
+      fAnnually: "年1回", fSemi: "半年ごと（2回）", fQuarterly: "四半期ごと（4回）", fMonthly: "毎月（12回）", fDaily: "毎日（365回）",
+      fShort1: "年1回", fShort2: "半年ごと", fShort4: "四半期ごと", fShort12: "毎月", fShort365: "毎日",
+      currency: "通貨",
+      inflToggle: "インフレを反映（実質価値）", inflRate: "年間インフレ率 (%)",
+      fvLabel: "将来価値", fvSub: "{years}年後 · 年{rate}% · {freq}複利",
+      totalContrib: "累計積立額", totalInterest: "累計利息", realValue: "インフレ調整後の価値", effRate: "実効年利率",
+      chartTitle: "成長グラフ", legContrib: "積立額", legInterest: "利息",
+      tableTitle: "年ごとの成長表", thYear: "年", thBalance: "残高", thContrib: "累計積立", thInterest: "累計利息", yearLabel: "{n}年目",
+      noteTitle: "計算方法",
+      note1: "毎月末に積立金を拠出する前提です。年利率を複利頻度で割った実効月率で毎月複利計算します。",
+      note2: "インフレ調整後の価値は、将来価値を (1 + インフレ率)^年数 で割った値です。インフレをオンにすると計算されます。",
+      note3: "参考値であり、税金・手数料・金利変動は含まれません。投資助言ではありません。",
+      simpleNote: "単利の場合：{simple} — 複利効果で {diff} 多くなります。",
+      noData: "値を入力すると結果が表示されます。",
+      disclaimer: "参考値です。税金・手数料・金利変動は含まれておらず、投資助言ではありません。",
+      aiDisc: "AIの支援を受けて制作し、正確性を確認しています。",
+      footNote: "Fix — 無料オンラインツール",
+      themeToggle: "ライト / ダークテーマ切替", langLabel: "言語"
+    },
+    zh: {
+      metaTitle: "复利计算器 · 投资增长计算器 — Fix 免费工具",
+      metaDesc: "根据初始投资、每月定投、年利率和复利频率计算未来价值。支持通胀调整、增长图表和逐年明细表。100% 浏览器本地计算。",
+      back: "← 全部工具",
+      h1: "复利计算器 · 投资增长计算",
+      sub: "看看初始投资和每月定投在复利下能增长到多少 — 含通胀调整后的实际价值和增长图表。",
+      inTitle: "1. 投资条件",
+      principal: "初始投资", monthly: "每月定投", rate: "年利率 (%)", years: "年限", freq: "复利频率",
+      fAnnually: "每年（1次）", fSemi: "每半年（2次）", fQuarterly: "每季度（4次）", fMonthly: "每月（12次）", fDaily: "每天（365次）",
+      fShort1: "每年", fShort2: "每半年", fShort4: "每季度", fShort12: "每月", fShort365: "每天",
+      currency: "货币",
+      inflToggle: "考虑通货膨胀（实际价值）", inflRate: "年通胀率 (%)",
+      fvLabel: "未来价值", fvSub: "{years}年后 · 年利率 {rate}% · {freq}复利",
+      totalContrib: "累计投入本金", totalInterest: "累计利息收益", realValue: "通胀调整后价值", effRate: "实际年利率",
+      chartTitle: "增长图表", legContrib: "投入本金", legInterest: "利息收益",
+      tableTitle: "逐年增长表", thYear: "年份", thBalance: "余额", thContrib: "累计投入", thInterest: "累计利息", yearLabel: "第 {n} 年",
+      noteTitle: "计算方式",
+      note1: "假设每月末投入定投金额，按年利率换算的月实际利率每月复利计算。",
+      note2: "通胀调整后价值 = 未来价值 ÷ (1 + 通胀率)^年数。开启通胀选项后计算。",
+      note3: "仅供参考的估算，未计入税费和利率变动，不构成投资建议。",
+      simpleNote: "若按单利计算：{simple} — 复利多出 {diff}。",
+      noData: "输入数值后显示结果。",
+      disclaimer: "仅供参考的估算。未计入税费和利率变动，不构成投资建议。",
+      aiDisc: "本工具在 AI 协助下制作，并已审核准确性。",
+      footNote: "Fix — 免费在线工具",
+      themeToggle: "切换浅色 / 深色主题", langLabel: "选择语言"
+    },
+    hi: {
+      metaTitle: "चक्रवृद्धि ब्याज कैलकुलेटर · निवेश वृद्धि कैलकुलेटर — Fix मुफ़्त टूल",
+      metaDesc: "प्रारंभिक निवेश, मासिक योगदान, वार्षिक दर और चक्रवृद्धि आवृत्ति से भविष्य मूल्य निकालें। महँगाई-समायोजित मूल्य, वृद्धि चार्ट और वर्ष-दर-वर्ष तालिका। 100% ब्राउज़र में।",
+      back: "← सभी टूल",
+      h1: "चक्रवृद्धि ब्याज और निवेश वृद्धि कैलकुलेटर",
+      sub: "देखें आपका प्रारंभिक निवेश और मासिक योगदान चक्रवृद्धि से कितना बढ़ेगा — महँगाई-समायोजित मूल्य और वृद्धि चार्ट के साथ।",
+      inTitle: "1. आपकी योजना",
+      principal: "प्रारंभिक निवेश", monthly: "मासिक योगदान", rate: "वार्षिक ब्याज दर (%)", years: "वर्ष", freq: "चक्रवृद्धि आवृत्ति",
+      fAnnually: "सालाना (1×)", fSemi: "छमाही (2×)", fQuarterly: "तिमाही (4×)", fMonthly: "मासिक (12×)", fDaily: "दैनिक (365×)",
+      fShort1: "सालाना", fShort2: "छमाही", fShort4: "तिमाही", fShort12: "मासिक", fShort365: "दैनिक",
+      currency: "मुद्रा",
+      inflToggle: "महँगाई समायोजन (वास्तविक मूल्य)", inflRate: "वार्षिक महँगाई दर (%)",
+      fvLabel: "भविष्य मूल्य", fvSub: "{years} वर्ष बाद · {rate}% वार्षिक · {freq} चक्रवृद्धि",
+      totalContrib: "कुल जमा राशि", totalInterest: "कुल ब्याज कमाई", realValue: "महँगाई-समायोजित मूल्य", effRate: "प्रभावी वार्षिक दर",
+      chartTitle: "वृद्धि चार्ट", legContrib: "जमा राशि", legInterest: "ब्याज कमाई",
+      tableTitle: "वर्ष-दर-वर्ष वृद्धि", thYear: "वर्ष", thBalance: "शेष", thContrib: "कुल जमा", thInterest: "कुल ब्याज", yearLabel: "वर्ष {n}",
+      noteTitle: "गणना कैसे होती है",
+      note1: "हर महीने के अंत में योगदान जोड़ा जाता है। वार्षिक दर को चुनी गई चक्रवृद्धि आवृत्ति से मासिक प्रभावी दर में बदला जाता है।",
+      note2: "महँगाई-समायोजित मूल्य = भविष्य मूल्य ÷ (1 + महँगाई)^वर्ष। महँगाई विकल्प चालू करने पर यह निकलता है।",
+      note3: "केवल संदर्भ अनुमान — कर, शुल्क और दर परिवर्तन शामिल नहीं। निवेश सलाह नहीं।",
+      simpleNote: "साधारण ब्याज से: {simple} — चक्रवृद्धि से {diff} अधिक।",
+      noData: "मान डालने पर परिणाम दिखेंगे।",
+      disclaimer: "केवल संदर्भ अनुमान। कर, शुल्क और दर परिवर्तन शामिल नहीं। यह निवेश सलाह नहीं है।",
+      aiDisc: "AI की सहायता से बनाया गया और सटीकता के लिए जाँचा गया।",
+      footNote: "Fix — मुफ़्त ऑनलाइन टूल",
+      themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा"
+    }
+  };
+
+  var lang = "en";
+  var curTouched = false;
+
+  var DEFAULTS = {
+    USD: [10000, 500], EUR: [10000, 500], GBP: [10000, 500],
+    KRW: [10000000, 500000], JPY: [1000000, 30000], CNY: [50000, 2000], INR: [100000, 5000]
+  };
+  var SUGGEST = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (Object.prototype.hasOwnProperty.call(I18N.en, k) ? I18N.en[k] : k);
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, g) { return (vars[g] !== undefined && vars[g] !== null) ? String(vars[g]) : m; });
+    }
+    return s;
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function toggleTheme() {
+    var t = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet(THEME_KEY, t);
+  }
+
+  /* ---------- Core math (pure, exposed for self-test) ---------- */
+  function project(opts) {
+    var P = Math.max(0, Number(opts.principal) || 0);
+    var m = Math.max(0, Number(opts.monthly) || 0);
+    var r = Math.max(0, Number(opts.rate) || 0) / 100;
+    var years = Math.max(0, Math.round(Number(opts.years) || 0));
+    var n = Number(opts.freq) || 12;
+    var infl = Math.max(0, Number(opts.inflation) || 0) / 100;
+    var monthlyRate = r === 0 ? 0 : Math.pow(1 + r / n, n / 12) - 1;
+    var months = years * 12;
+    var bal = P, contrib = P;
+    var rows = [{ year: 0, balance: bal, contributions: contrib, interest: 0 }];
+    for (var i = 1; i <= months; i++) {
+      bal = bal * (1 + monthlyRate) + m;
+      contrib += m;
+      if (i % 12 === 0) rows.push({ year: i / 12, balance: bal, contributions: contrib, interest: bal - contrib });
+    }
+    var realValue = bal / Math.pow(1 + infl, years);
+    var effectiveRate = n === 0 ? 0 : Math.pow(1 + r / n, n) - 1;
+    var simpleValue = P + m * months + P * r * years + m * r * months * (months - 1) / (2 * 12);
+    return {
+      futureValue: bal,
+      totalContributions: contrib,
+      totalInterest: bal - contrib,
+      realValue: realValue,
+      effectiveRate: effectiveRate,
+      simpleValue: simpleValue,
+      monthlyRate: monthlyRate,
+      years: years,
+      months: months,
+      rows: rows
+    };
+  }
+
+  function niceMax(v) {
+    if (!(v > 0)) return 1;
+    var exp = Math.floor(Math.log10(v));
+    var base = Math.pow(10, exp);
+    var f = v / base;
+    var nf = f <= 1 ? 1 : f <= 2 ? 2 : f <= 2.5 ? 2.5 : f <= 5 ? 5 : 10;
+    return nf * base;
+  }
+
+  function fmtMoney(v, cur, l) {
+    var zero = (cur === "KRW" || cur === "JPY");
+    var dec = zero ? 0 : 2;
+    try {
+      return new Intl.NumberFormat(LOCALES[l] || "en-US", {
+        style: "currency", currency: cur,
+        minimumFractionDigits: dec, maximumFractionDigits: dec
+      }).format(v);
+    } catch (e) {
+      return (zero ? Math.round(v).toLocaleString("en-US") : v.toFixed(2)) + " " + cur;
+    }
+  }
+  function fmtCompact(v, l) {
+    try {
+      return new Intl.NumberFormat(LOCALES[l] || "en-US", { notation: "compact", maximumFractionDigits: 1 }).format(v);
+    } catch (e) { return String(Math.round(v)); }
+  }
+  function fmtPct(v) {
+    return (Math.round(v * 1000) / 10).toFixed(1) + "%";
+  }
+  function fmtRate(v) {
+    return String(Math.round(v * 1000) / 1000);
+  }
+
+  /* ---------- DOM rendering ---------- */
+  function readInputs() {
+    return {
+      principal: $("principal").value,
+      monthly: $("monthly").value,
+      rate: $("rate").value,
+      years: $("years").value,
+      freq: parseInt($("freq").value, 10) || 12,
+      inflation: $("inflOn").checked ? $("inflRate").value : 0,
+      cur: $("currency").value || "USD"
+    };
+  }
+
+  function renderChart(res) {
+    var box = $("chartBox");
+    var rows = res.rows;
+    var n = rows.length - 1;
+    if (n < 1) { box.innerHTML = ""; return; }
+    var W = 660, H = 290, pl = 56, pr = 16, pt = 14, pb = 32;
+    var maxV = niceMax(rows[n].balance);
+    function X(y) { return pl + (y / n) * (W - pl - pr); }
+    function Y(v) { return H - pb - (v / maxV) * (H - pt - pb); }
+    var baseY = Y(0);
+    var cPts = [], bPts = [];
+    for (var i = 0; i <= n; i++) {
+      cPts.push(X(rows[i].year).toFixed(1) + "," + Y(rows[i].contributions).toFixed(1));
+      bPts.push(X(rows[i].year).toFixed(1) + "," + Y(rows[i].balance).toFixed(1));
+    }
+    var revC = [];
+    for (var j = n; j >= 0; j--) revC.push(X(rows[j].year).toFixed(1) + "," + Y(rows[j].contributions).toFixed(1));
+    var cPoly = cPts.join(" ") + " " + X(n).toFixed(1) + "," + baseY.toFixed(1) + " " + X(0).toFixed(1) + "," + baseY.toFixed(1);
+    var iPoly = bPts.join(" ") + " " + revC.join(" ");
+
+    var grid = "";
+    for (var k = 1; k <= 4; k++) {
+      var gv = maxV * k / 4;
+      var gy = Y(gv).toFixed(1);
+      grid += '<line class="grid" x1="' + pl + '" y1="' + gy + '" x2="' + (W - pr) + '" y2="' + gy + '"></line>';
+      grid += '<text class="axis" x="' + (pl - 6) + '" y="' + (Number(gy) + 4).toFixed(1) + '" text-anchor="end">' + esc(fmtCompact(gv, lang)) + "</text>";
+    }
+    var step = Math.max(1, Math.ceil(n / 6));
+    var xt = "";
+    for (var yr = 0; yr <= n; yr += step) {
+      xt += '<text class="axis" x="' + X(yr).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + yr + "</text>";
+    }
+    if (n % step !== 0) {
+      xt += '<text class="axis" x="' + X(n).toFixed(1) + '" y="' + (H - 10) + '" text-anchor="middle">' + n + "</text>";
+    }
+    box.innerHTML = '<svg viewBox="0 0 ' + W + " " + H + '" role="img" aria-label="' + esc(T("chartTitle")) + '">' +
+      '<polygon class="area-contrib" points="' + cPoly + '"></polygon>' +
+      '<polygon class="area-interest" points="' + iPoly + '"></polygon>' +
+      '<polyline class="line-balance" points="' + bPts.join(" ") + '"></polyline>' +
+      grid + xt +
+      '<line class="axis-line" x1="' + pl + '" y1="' + baseY.toFixed(1) + '" x2="' + (W - pr) + '" y2="' + baseY.toFixed(1) + '"></line>' +
+      "</svg>";
+  }
+
+  function renderTable(res, cur) {
+    var tb = $("tbody");
+    tb.innerHTML = "";
+    var frag = document.createDocumentFragment();
+    for (var i = 1; i < res.rows.length; i++) {
+      var r = res.rows[i];
+      var tr = document.createElement("tr");
+      var td0 = document.createElement("td");
+      td0.textContent = T("yearLabel", { n: r.year });
+      var td1 = document.createElement("td");
+      td1.textContent = fmtMoney(r.balance, cur, lang);
+      var td2 = document.createElement("td");
+      td2.textContent = fmtMoney(r.contributions, cur, lang);
+      var td3 = document.createElement("td");
+      td3.className = "good";
+      td3.textContent = "+" + fmtMoney(r.interest, cur, lang);
+      tr.appendChild(td0); tr.appendChild(td1); tr.appendChild(td2); tr.appendChild(td3);
+      frag.appendChild(tr);
+    }
+    tb.appendChild(frag);
+  }
+
+  function recalc() {
+    var inp = readInputs();
+    var cur = inp.cur;
+    if (!isFinite(Number(inp.principal)) || inp.principal === "" || inp.years === "") {
+      $("fvOut").textContent = "—";
+      $("fvSub").textContent = T("noData");
+      $("contribOut").textContent = "—";
+      $("interestOut").textContent = "—";
+      $("realOut").textContent = "—";
+      $("effOut").textContent = "—";
+      $("simpleNote").textContent = "";
+      $("chartBox").innerHTML = "";
+      $("tbody").innerHTML = "";
+      return;
+    }
+    var res = project(inp);
+    $("fvOut").textContent = fmtMoney(res.futureValue, cur, lang);
+    var freqShort = T("fShort" + inp.freq);
+    if (!freqShort || freqShort === "fShort" + inp.freq) freqShort = T("fShort12");
+    $("fvSub").textContent = T("fvSub", { years: res.years, rate: fmtRate(Number(inp.rate) || 0), freq: freqShort });
+    $("contribOut").textContent = fmtMoney(res.totalContributions, cur, lang);
+    $("interestOut").textContent = fmtMoney(res.totalInterest, cur, lang);
+    $("realOut").textContent = $("inflOn").checked ? fmtMoney(res.realValue, cur, lang) : "—";
+    $("effOut").textContent = fmtPct(res.effectiveRate * 100);
+    $("simpleNote").textContent = T("simpleNote", {
+      simple: fmtMoney(res.simpleValue, cur, lang),
+      diff: fmtMoney(Math.max(0, res.futureValue - res.simpleValue), cur, lang)
+    });
+    renderChart(res);
+    renderTable(res, cur);
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    document.documentElement.lang = HTML_LANG[l] || l;
+    var d = I18N[l];
+    document.title = d.metaTitle || "Fix";
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", d.metaDesc || "");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (d[k] != null) nodes[i].textContent = d[k];
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) {
+      var k3 = ars[a].getAttribute("data-i18n-aria");
+      if (d[k3] != null) ars[a].setAttribute("aria-label", d[k3]);
+    }
+    var btns = document.querySelectorAll(".lang-switch button");
+    for (var j = 0; j < btns.length; j++) {
+      var b = btns[j];
+      var on = b.getAttribute("data-lang") === l;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) b.classList.add("active"); else b.classList.remove("active");
+    }
+    recalc();
+  }
+
+  function setCurrency(cur, applyDefaults) {
+    var sel = $("currency");
+    sel.value = cur;
+    if (applyDefaults && DEFAULTS[cur]) {
+      $("principal").value = DEFAULTS[cur][0];
+      $("monthly").value = DEFAULTS[cur][1];
+    }
+  }
+
+  function bind() {
+    var ids = ["principal", "monthly", "rate", "years", "inflRate"];
+    for (var i = 0; i < ids.length; i++) {
+      $(ids[i]).addEventListener("input", recalc);
+      $(ids[i]).addEventListener("change", recalc);
+    }
+    $("freq").addEventListener("change", recalc);
+    $("currency").addEventListener("change", function () { curTouched = true; recalc(); });
+    $("inflOn").addEventListener("change", function () {
+      $("inflBox").hidden = !$("inflOn").checked;
+      recalc();
+    });
+  }
+
+  function init() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") document.documentElement.setAttribute("data-theme", s);
+    var lsw = $("langSwitch");
+    if (lsw && lsw.addEventListener) {
+      lsw.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== lsw && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+        if (t && t !== lsw) {
+          var l = t.getAttribute("data-lang");
+          if (l && I18N[l]) { lsSet(LANG_KEY, l); applyLang(l); }
+        }
+      });
+    }
+    var tb = $("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+    bind();
+    lang = detectLang();
+    setCurrency(SUGGEST[lang] || "USD", true);
+    applyLang(lang);
+  }
+
+  root.FixTool = {
+    I18N: I18N,
+    project: project,
+    niceMax: niceMax,
+    fmtMoney: fmtMoney,
+    fmtCompact: fmtCompact,
+    fmtPct: fmtPct,
+    setLang: function (l) { lang = l; },
+    applyLang: applyLang
+  };
+
+  if (typeof document === "undefined") return;
+
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

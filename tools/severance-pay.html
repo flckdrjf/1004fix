@@ -1,0 +1,931 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Calculate Korean severance pay (퇴직금) from start/end dates and the last 3 months of wages, and convert hourly ↔ monthly pay. Editable 2026 minimum wage, transparent breakdown. 100% local.">
+<meta name="robots" content="index,follow">
+<title>Severance Pay Calculator &amp; Hourly↔Monthly Wage Converter — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:860px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  .card h2{margin:0 0 14px;font-size:16.5px;letter-spacing:-.01em}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  label.sub-lbl{display:block;font-size:11.5px;font-weight:600;color:var(--muted);margin-bottom:4px}
+  input[type=text],input[type=number],input[type=date],textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:15px;font-family:inherit}
+  input[type=number]{-moz-appearance:textfield}
+  input[type=number]::-webkit-outer-spin-button,input[type=number]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:700;font-size:14px;padding:10px 15px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2}
+  .btn.small{padding:8px 11px;font-size:12.5px;border-radius:9px}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+  .chip input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+  .chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap;margin:14px 0 0}
+  .tab{flex:1 1 120px;appearance:none;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;padding:9px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .tab.active{background:var(--accent);color:var(--accent-ink)}
+  .panel[hidden]{display:none}
+  .subtabs{margin:0 0 14px}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}.grid3{grid-template-columns:1fr}}
+  .note{font-size:12.5px;color:var(--muted);margin:8px 0 0;line-height:1.55}
+  .result{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:16px 14px;margin-top:6px}
+  .big{font-size:clamp(26px,5.4vw,36px);font-weight:800;letter-spacing:-.02em;color:var(--accent);text-align:center;word-break:break-word;font-variant-numeric:tabular-nums;line-height:1.15}
+  .bigsub{font-size:12.5px;color:var(--muted);text-align:center;margin:6px 0 10px}
+  .kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13.5px;border-top:1px dashed var(--border);padding-top:12px}
+  .kv .k{color:var(--muted)}
+  .kv .v{font-weight:700;text-align:right;word-break:break-word;font-variant-numeric:tabular-nums}
+  .warnbox{margin-top:12px;padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber);line-height:1.5}
+  .warnbox[hidden]{display:none}
+  .inline-num{width:120px}
+  .minrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+  .disclaim{font-weight:700;color:var(--text)}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="../index.html" data-i18n="back">← All tools</a>
+    </div>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">ZH</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" data-i18n-aria="themeToggle">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">Severance Pay &amp; Hourly ↔ Monthly Wage Calculator</h1>
+    <p class="sub" data-i18n="sub">Estimate statutory severance pay from your last 3 months of wages and convert hourly to monthly or back. Everything is computed inside your browser.</p>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="sev" id="tabSev" role="tab" aria-selected="true" data-i18n="tabSev">Severance pay</button>
+    <button type="button" class="tab" data-tab="wage" id="tabWage" role="tab" aria-selected="false" data-i18n="tabWage">Hourly ↔ Monthly</button>
+  </div>
+
+  <!-- ============ SEVERANCE PAY ============ -->
+  <section class="card panel" id="panel-sev" role="tabpanel" aria-labelledby="tabSev">
+    <h2 data-i18n="sevTitle">Severance pay calculator</h2>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="hireDate" data-i18n="hireLabel">Start date</label>
+        <input type="date" id="hireDate">
+      </div>
+      <div class="field">
+        <label class="lbl" for="quitDate" data-i18n="quitLabel">End date</label>
+        <input type="date" id="quitDate">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" data-i18n="wage3Label">Wages for the last 3 months (before tax, KRW)</label>
+      <div class="grid3">
+        <div>
+          <label class="sub-lbl" for="m1" data-i18n="m1Label">3 months ago</label>
+          <input type="number" id="m1" min="0" step="1000" inputmode="numeric" placeholder="0">
+        </div>
+        <div>
+          <label class="sub-lbl" for="m2" data-i18n="m2Label">2 months ago</label>
+          <input type="number" id="m2" min="0" step="1000" inputmode="numeric" placeholder="0">
+        </div>
+        <div>
+          <label class="sub-lbl" for="m3" data-i18n="m3Label">Last month</label>
+          <input type="number" id="m3" min="0" step="1000" inputmode="numeric" placeholder="0">
+        </div>
+      </div>
+      <p class="note" data-i18n="wage3Note">Enter gross wages (base pay + allowances + bonuses paid) for each of the three months before leaving.</p>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="bonusAnnual" data-i18n="bonusLabel">Annual bonus total (optional)</label>
+        <input type="number" id="bonusAnnual" min="0" step="1000" inputmode="numeric" placeholder="0">
+        <p class="note" data-i18n="bonusNote">Adds 3/12 of the annual bonus to the 3-month total.</p>
+      </div>
+      <div class="field">
+        <label class="lbl" for="minWage" data-i18n="minWageLabel">Minimum hourly wage (editable)</label>
+        <input type="number" id="minWage" min="0" step="10" value="10320" inputmode="numeric">
+        <p class="note" data-i18n="minWageNote">2026 Korea minimum wage: 10,320 KRW/h (2027 announced: 10,700).</p>
+      </div>
+    </div>
+
+    <div class="result">
+      <div class="big" id="sevBig">—</div>
+      <div class="bigsub" id="sevBigSub"></div>
+      <div class="kv" id="sevKv"></div>
+      <p class="note" id="sevBreak"></p>
+    </div>
+    <div id="sevWarn" class="warnbox" role="status" aria-live="polite" hidden></div>
+
+    <p class="note" data-i18n="formulaNote">Statutory formula: severance = 1-day average wage × 30 × (service days ÷ 365). 1-day average wage = 3-month total wages ÷ calendar days in that period.</p>
+    <p class="note" data-i18n="lawNote">Eligible after 1 year (365 days) of continuous service with 15+ hours per week on average. Must be paid within 14 days of leaving.</p>
+    <p class="note disclaim" data-i18n="disclaimerSev">Reference estimate only — verify with Ministry of Employment &amp; Labor (1350).</p>
+  </section>
+
+  <!-- ============ HOURLY <-> MONTHLY ============ -->
+  <section class="card panel" id="panel-wage" role="tabpanel" aria-labelledby="tabWage" hidden>
+    <h2 data-i18n="wageTitle">Hourly ↔ Monthly wage converter</h2>
+
+    <div class="tabs subtabs" id="wageTabs" role="tablist">
+      <button type="button" class="tab active" data-mode="h2m" id="wTabH2M" role="tab" aria-selected="true" data-i18n="modeH2M">Hourly → Monthly</button>
+      <button type="button" class="tab" data-mode="m2h" id="wTabM2H" role="tab" aria-selected="false" data-i18n="modeM2H">Monthly → Hourly</button>
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="wageInput" id="wageInputLabel">Hourly wage (KRW)</label>
+        <input type="number" id="wageInput" min="0" step="10" value="10320" inputmode="numeric">
+      </div>
+      <div class="field">
+        <label class="lbl" for="weeklyHours" data-i18n="weeklyLabel">Contracted hours per week</label>
+        <input type="number" id="weeklyHours" min="1" max="52" step="1" value="40" inputmode="numeric">
+      </div>
+    </div>
+
+    <div class="row field">
+      <label class="chip"><input type="checkbox" id="holidayChk" checked><span data-i18n="holidayLabel">Include weekly holiday pay (15+ h/week)</span></label>
+      <span class="minrow">
+        <label class="lbl" style="margin:0" for="minWage2" data-i18n="minWageShort">Min. hourly wage</label>
+        <input type="number" id="minWage2" class="inline-num" min="0" step="10" value="10320" inputmode="numeric">
+      </span>
+    </div>
+
+    <div class="result">
+      <div class="big" id="wageBig">—</div>
+      <div class="bigsub" id="wageBigSub"></div>
+      <div class="kv" id="wageKv"></div>
+    </div>
+    <div id="wageWarn" class="warnbox" role="status" aria-live="polite" hidden></div>
+
+    <p class="note" data-i18n="wageNote">Monthly hours = (weekly hours + holiday hours) × 365 ÷ 7 ÷ 12. At 40 h/week with holiday pay this is 209 h/month — 2,156,880 KRW at the 2026 minimum wage.</p>
+    <p class="note disclaim" data-i18n="disclaimerSev">Reference estimate only — verify with Ministry of Employment &amp; Labor (1350).</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© fix_c · <span data-i18n="footNote">Fix — free online tools</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+
+  var I18N = {
+    ko: {
+      metaTitle: "퇴직금 계산기 · 시급↔월급 환산기 — Fix 무료 도구",
+      metaDesc: "입사일·퇴사일과 최근 3개월 임금으로 퇴직금을 계산하고 시급↔월급·주급·연봉을 환산하세요. 2026 최저시급 10,320원 수정 가능, 계산 과정 투명 공개. 100% 브라우저 로컬.",
+      back: "← 전체 도구", themeToggle: "밝게 / 어둡게 테마 전환", langLabel: "언어 선택",
+      h1: "퇴직금 · 시급↔월급 계산기",
+      sub: "최근 3개월 평균임금으로 퇴직금을 계산하고 시급과 월급을 서로 환산합니다. 모든 계산은 브라우저 안에서만 이루어집니다.",
+      tabSev: "퇴직금", tabWage: "시급 ↔ 월급",
+      sevTitle: "퇴직금 계산", hireLabel: "입사일", quitLabel: "퇴사일",
+      wage3Label: "최근 3개월 임금 (세전, 원)",
+      m1Label: "3개월 전", m2Label: "2개월 전", m3Label: "직전 달(1개월 전)",
+      wage3Note: "퇴사 전 3개월 동안 지급된 세전 임금(기본급+수당+지급 상여)을 월별로 입력하세요.",
+      bonusLabel: "연간 상여금 총액 (선택)", bonusNote: "연간 상여금의 3/12을 3개월 임금에 더합니다.",
+      minWageLabel: "최저시급 (수정 가능)", minWageNote: "2026 대한민국 최저시급 10,320원 (2027년 10,700원 예고).",
+      sevBigSub: "재직 {days}일 기준 · 1일 평균임금 {avg}",
+      kService: "재직일수", kEligible: "지급 대상 여부", kEligibleYes: "대상 (1년 이상 근무)", kEligibleNo: "대상 아님 (1년 미만)",
+      kPeriod: "최근 3개월 기간", kTotal3: "3개월 임금총액", kAvgDaily: "1일 평균임금", kFormula: "계산식",
+      kFormulaVal: "평균임금 × 30 × {days}일 ÷ 365",
+      kBreakdown: "월별: {m1} + {m2} + {m3}", kBonus3: " + 상여 3/12 {v}",
+      unitDay: "{n}일",
+      warnFloor: "1일 평균임금이 최저임금 일급({min})보다 낮아 최저임금 일급으로 계산했습니다 (최저임금법 제6조).",
+      warnEligible: "재직기간이 1년(365일) 미만({days})이어서 법정 퇴직금 지급 대상이 아닙니다.",
+      warnNoWage: "최근 3개월 임금을 입력하면 퇴직금을 계산합니다.",
+      errDates: "입사일과 퇴사일을 올바르게 입력하세요.",
+      errOrder: "퇴사일은 입사일과 같거나 그 이후여야 합니다.",
+      formulaNote: "법정 계산식: 퇴직금 = 1일 평균임금 × 30일 × (재직일수 ÷ 365). 1일 평균임금 = 최근 3개월 임금총액 ÷ 그 기간의 일수.",
+      lawNote: "계속 1년(365일) 이상, 주 평균 15시간 이상 근무하면 지급 대상이며, 퇴직 후 14일 이내에 지급해야 합니다.",
+      disclaimerSev: "참고용 추정치입니다. 정확한 금액은 고용노동부(1350) 또는 공인노무사와 확인하세요. — Reference estimate only — verify with Ministry of Employment & Labor.",
+      wageTitle: "시급 ↔ 월급 환산",
+      modeH2M: "시급 → 월급", modeM2H: "월급 → 시급",
+      hourlyLabel: "시급 (원)", monthlyLabel: "월급 (세전, 원)", weeklyLabel: "주 소정근로시간 (시간)",
+      holidayLabel: "주휴수당 포함 (주 15시간 이상)", minWageShort: "최저시급",
+      wageBigSub: "월 환산 {h}시간 (주 {w}시간 + 주휴 {hh}시간)",
+      kHourly: "시급", kDaily: "일급 (8시간)", kWeeklyPay: "주급 (주휴 포함)", kMonthly: "월급 (세전)", kAnnual: "연봉 (세전)",
+      kMinRatio: "최저임금 대비",
+      warnBelow: "최저시급({min})보다 낮습니다.",
+      wageNoHoliday: "주 15시간 미만이면 주휴수당이 적용되지 않습니다.",
+      wageNote: "월 환산시간 = (주 근로시간 + 주휴시간) × 365 ÷ 7 ÷ 12. 주 40시간·주휴 포함 시 월 209시간으로 2026 최저시급 기준 2,156,880원입니다.",
+      aiDisc: "이 도구는 AI의 도움을 받아 제작했으며 정확성을 검토했습니다.",
+      footNote: "Fix — 무료 온라인 도구"
+    },
+    en: {
+      metaTitle: "Severance Pay Calculator & Hourly↔Monthly Wage Converter — Fix Free Tools",
+      metaDesc: "Calculate Korean severance pay (퇴직금) from start/end dates and the last 3 months of wages, and convert hourly ↔ monthly pay. Editable 2026 minimum wage, transparent breakdown. 100% local.",
+      back: "← All tools", themeToggle: "Toggle light / dark theme", langLabel: "Language",
+      h1: "Severance Pay & Hourly ↔ Monthly Wage Calculator",
+      sub: "Estimate statutory severance pay from your last 3 months of wages and convert hourly to monthly or back. Everything is computed inside your browser.",
+      tabSev: "Severance pay", tabWage: "Hourly ↔ Monthly",
+      sevTitle: "Severance pay calculator", hireLabel: "Start date", quitLabel: "End date",
+      wage3Label: "Wages for the last 3 months (before tax, KRW)",
+      m1Label: "3 months ago", m2Label: "2 months ago", m3Label: "Last month",
+      wage3Note: "Enter the gross wages (base pay + allowances + bonuses paid) for each of the three months before leaving.",
+      bonusLabel: "Annual bonus total (optional)", bonusNote: "Adds 3/12 of the annual bonus to the 3-month total.",
+      minWageLabel: "Minimum hourly wage (editable)", minWageNote: "2026 Korea minimum wage: 10,320 KRW/h (2027 announced: 10,700).",
+      sevBigSub: "Based on {days} days of service · 1-day average wage {avg}",
+      kService: "Service days", kEligible: "Eligibility", kEligibleYes: "Eligible (1 year or more)", kEligibleNo: "Not eligible (under 1 year)",
+      kPeriod: "Last 3-month window", kTotal3: "3-month total wages", kAvgDaily: "1-day average wage", kFormula: "Formula",
+      kFormulaVal: "avg × 30 × {days} ÷ 365",
+      kBreakdown: "Monthly: {m1} + {m2} + {m3}", kBonus3: " + bonus 3/12 {v}",
+      unitDay: "{n} days",
+      warnFloor: "The 1-day average wage was below the minimum-wage daily rate ({min}), so that rate was used (Minimum Wage Act §6).",
+      warnEligible: "Service is under 1 year (365 days: {days}), so statutory severance pay is not due.",
+      warnNoWage: "Enter the last 3 months of wages to calculate.",
+      errDates: "Enter valid start and end dates.",
+      errOrder: "The end date must be on or after the start date.",
+      formulaNote: "Statutory formula: severance = 1-day average wage × 30 × (service days ÷ 365). 1-day average wage = 3-month total wages ÷ calendar days in that period.",
+      lawNote: "Eligible after 1 year (365 days) of continuous service with 15+ hours per week on average. Must be paid within 14 days of leaving.",
+      disclaimerSev: "Reference estimate only — verify with Ministry of Employment & Labor (1350).",
+      wageTitle: "Hourly ↔ Monthly wage converter",
+      modeH2M: "Hourly → Monthly", modeM2H: "Monthly → Hourly",
+      hourlyLabel: "Hourly wage (KRW)", monthlyLabel: "Monthly wage (before tax, KRW)", weeklyLabel: "Contracted hours per week",
+      holidayLabel: "Include weekly holiday pay (15+ h/week)", minWageShort: "Min. hourly wage",
+      wageBigSub: "Monthly hours: {h} h (weekly {w} h + holiday {hh} h)",
+      kHourly: "Hourly", kDaily: "Daily (8 h)", kWeeklyPay: "Weekly (incl. holiday pay)", kMonthly: "Monthly (before tax)", kAnnual: "Annual (before tax)",
+      kMinRatio: "vs. minimum wage",
+      warnBelow: "Below the minimum hourly wage ({min}).",
+      wageNoHoliday: "Under 15 hours per week, weekly holiday pay does not apply.",
+      wageNote: "Monthly hours = (weekly hours + holiday hours) × 365 ÷ 7 ÷ 12. At 40 h/week with holiday pay this is 209 h/month — 2,156,880 KRW at the 2026 minimum wage.",
+      aiDisc: "Built with AI assistance and reviewed for accuracy.",
+      footNote: "Fix — free online tools"
+    },
+    ja: {
+      metaTitle: "退職金計算・時給↔月給換算 — Fix 無料ツール",
+      metaDesc: "入社日・退職日と直近3か月の賃金から退職金（韓国・勤労基準法）を計算し、時給↔月給・週給・年収を換算。2026年最低時給10,320ウォン編集可、計算過程を公開。100% ブラウザ内処理。",
+      back: "← ツール一覧", themeToggle: "ライト / ダークテーマ切替", langLabel: "言語",
+      h1: "退職金・時給↔月給 計算ツール",
+      sub: "直近3か月の平均賃金から退職金を計算し、時給と月給を相互に換算します。計算はすべてブラウザ内で行われます。",
+      tabSev: "退職金", tabWage: "時給 ↔ 月給",
+      sevTitle: "退職金の計算", hireLabel: "入社日", quitLabel: "退職日",
+      wage3Label: "直近3か月の賃金（税引前・ウォン）",
+      m1Label: "3か月前", m2Label: "2か月前", m3Label: "前月",
+      wage3Note: "退職前3か月に支給された税引前賃金（基本給＋手当＋支給賞与）を月ごとに入力してください。",
+      bonusLabel: "年間賞与の合計（任意）", bonusNote: "年間賞与の 3/12 を3か月分に加算します。",
+      minWageLabel: "最低時給（編集可）", minWageNote: "2026年 韓国の最低時給 10,320ウォン（2027年は10,700ウォン予告）。",
+      sevBigSub: "勤続 {days} 日基準 · 1日平均賃金 {avg}",
+      kService: "勤続日数", kEligible: "支給対象", kEligibleYes: "対象（1年以上勤務）", kEligibleNo: "対象外（1年未満）",
+      kPeriod: "直近3か月の期間", kTotal3: "3か月の賃金総額", kAvgDaily: "1日平均賃金", kFormula: "計算式",
+      kFormulaVal: "平均賃金 × 30 × {days}日 ÷ 365",
+      kBreakdown: "月別: {m1} + {m2} + {m3}", kBonus3: " + 賞与 3/12 {v}",
+      unitDay: "{n}日",
+      warnFloor: "1日平均賃金が最低賃金の日額（{min}）を下回ったため、最低賃金日額で計算しました（最低賃金法第6条）。",
+      warnEligible: "勤続期間が1年（365日）未満（{days}）のため、法定退職金の支給対象ではありません。",
+      warnNoWage: "直近3か月の賃金を入力すると退職金を計算します。",
+      errDates: "入社日と退職日を正しく入力してください。",
+      errOrder: "退職日は入社日と同じか、その後の日付にしてください。",
+      formulaNote: "法定計算式: 退職金 = 1日平均賃金 × 30日 × (勤続日数 ÷ 365)。1日平均賃金 = 直近3か月の賃金総額 ÷ その期間の日数。",
+      lawNote: "継続勤務1年（365日）以上・週平均15時間以上で支給対象。退職後14日以内に支払う必要があります。",
+      disclaimerSev: "参考値です。正確な金額は雇用労働部（1350）または労務士にご確認ください。 — Reference estimate only — verify with Ministry of Employment & Labor.",
+      wageTitle: "時給 ↔ 月給 換算",
+      modeH2M: "時給 → 月給", modeM2H: "月給 → 時給",
+      hourlyLabel: "時給（ウォン）", monthlyLabel: "月給（税引前・ウォン）", weeklyLabel: "週の所定労働時間",
+      holidayLabel: "週休手当を含む（週15時間以上）", minWageShort: "最低時給",
+      wageBigSub: "月換算 {h} 時間（週 {w} 時間 + 週休 {hh} 時間）",
+      kHourly: "時給", kDaily: "日給（8時間）", kWeeklyPay: "週給（週休手当込）", kMonthly: "月給（税引前）", kAnnual: "年収（税引前）",
+      kMinRatio: "最低賃金との比較",
+      warnBelow: "最低時給（{min}）を下回っています。",
+      wageNoHoliday: "週15時間未満では週休手当は適用されません。",
+      wageNote: "月換算時間 = (週労働時間 + 週休時間) × 365 ÷ 7 ÷ 12。週40時間・週休込みで月209時間、2026年最低時給では2,156,880ウォンです。",
+      aiDisc: "AIの支援を受けて制作し、正確性を確認しています。",
+      footNote: "Fix — 無料オンラインツール"
+    },
+    zh: {
+      metaTitle: "退职金计算器 · 时薪↔月薪换算 — Fix 免费工具",
+      metaDesc: "根据入职日、离职日与最近3个月工资计算退职金（韩国劳动基准法），并换算时薪↔月薪、周薪、年薪。2026 年最低时薪 10,320 韩元可编辑，计算过程公开。100% 浏览器本地处理。",
+      back: "← 全部工具", themeToggle: "切换浅色 / 深色主题", langLabel: "语言",
+      h1: "退职金 · 时薪↔月薪 计算器",
+      sub: "用最近 3 个月的平均工资计算退职金，并互相换算时薪与月薪。所有计算都在浏览器本地完成。",
+      tabSev: "退职金", tabWage: "时薪 ↔ 月薪",
+      sevTitle: "退职金计算", hireLabel: "入职日", quitLabel: "离职日",
+      wage3Label: "最近 3 个月工资（税前，韩元）",
+      m1Label: "3 个月前", m2Label: "2 个月前", m3Label: "上个月",
+      wage3Note: "请输入离职前 3 个月各月发放的税前工资（基本工资＋津贴＋已发奖金）。",
+      bonusLabel: "年度奖金总额（选填）", bonusNote: "把年度奖金的 3/12 加入 3 个月工资合计。",
+      minWageLabel: "最低时薪（可修改）", minWageNote: "2026 年韩国最低时薪 10,320 韩元（2027 年预告 10,700 韩元）。",
+      sevBigSub: "按在职 {days} 天计算 · 1 日平均工资 {avg}",
+      kService: "在职天数", kEligible: "是否符合资格", kEligibleYes: "符合（满 1 年）", kEligibleNo: "不符合（未满 1 年）",
+      kPeriod: "最近 3 个月区间", kTotal3: "3 个月工资总额", kAvgDaily: "1 日平均工资", kFormula: "计算公式",
+      kFormulaVal: "平均工资 × 30 × {days} ÷ 365",
+      kBreakdown: "按月：{m1} + {m2} + {m3}", kBonus3: " + 奖金 3/12 {v}",
+      unitDay: "{n} 天",
+      warnFloor: "1 日平均工资低于最低工资日额（{min}），已按最低工资日额计算（《最低工资法》第6条）。",
+      warnEligible: "在职时间未满 1 年（365 天：{days}），不属于法定退职金支付对象。",
+      warnNoWage: "输入最近 3 个月的工资即可计算退职金。",
+      errDates: "请输入有效的入职日与离职日。",
+      errOrder: "离职日必须等于或晚于入职日。",
+      formulaNote: "法定公式：退职金 = 1 日平均工资 × 30 × (在职天数 ÷ 365)。1 日平均工资 = 最近 3 个月工资总额 ÷ 该期间天数。",
+      lawNote: "连续工作满 1 年（365 天）、周平均 15 小时以上即符合资格，应在离职后 14 天内支付。",
+      disclaimerSev: "仅供参考的估算值，请向雇用劳动部（1350）或专业劳务师核实。 — Reference estimate only — verify with Ministry of Employment & Labor.",
+      wageTitle: "时薪 ↔ 月薪 换算",
+      modeH2M: "时薪 → 月薪", modeM2H: "月薪 → 时薪",
+      hourlyLabel: "时薪（韩元）", monthlyLabel: "月薪（税前，韩元）", weeklyLabel: "每周约定工时",
+      holidayLabel: "包含周休津贴（每周 15 小时以上）", minWageShort: "最低时薪",
+      wageBigSub: "月折算 {h} 小时（每周 {w} 小时 + 周休 {hh} 小时）",
+      kHourly: "时薪", kDaily: "日薪（8 小时）", kWeeklyPay: "周薪（含周休）", kMonthly: "月薪（税前）", kAnnual: "年薪（税前）",
+      kMinRatio: "对比最低工资",
+      warnBelow: "低于最低时薪（{min}）。",
+      wageNoHoliday: "每周不足 15 小时不适用周休津贴。",
+      wageNote: "月折算工时 =（每周工时 + 周休工时）× 365 ÷ 7 ÷ 12。每周 40 小时含周休为每月 209 小时，按 2026 最低时薪为 2,156,880 韩元。",
+      aiDisc: "本工具在 AI 协助下制作，并已进行准确性审核。",
+      footNote: "Fix — 免费在线工具"
+    },
+    hi: {
+      metaTitle: "सेवरेंस पे कैलकुलेटर और घंटा↔मासिक वेतन कन्वर्टर — Fix मुफ़्त टूल्स",
+      metaDesc: "शुरुआत/अंत तारीख और पिछले 3 महीनों के वेतन से कोरियाई सेवरेंस पे (퇴직금) निकालें और घंटा ↔ मासिक वेतन बदलें। 2026 न्यूनतम घंटा वेतन 10,320 KRW संपादन योग्य, पारदर्शी विवरण। 100% लोकल।",
+      back: "← सभी टूल्स", themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा",
+      h1: "सेवरेंस पे और घंटा ↔ मासिक वेतन कैलकुलेटर",
+      sub: "पिछले 3 महीनों के औसत वेतन से सेवरेंस पे का अनुमान लगाएँ और घंटा व मासिक वेतन एक-दूसरे में बदलें। सारी गणना आपके ब्राउज़र में होती है।",
+      tabSev: "सेवरेंस पे", tabWage: "घंटा ↔ मासिक",
+      sevTitle: "सेवरेंस पे कैलकुलेशन", hireLabel: "शुरुआत की तारीख", quitLabel: "अंतिम तारीख",
+      wage3Label: "पिछले 3 महीनों का वेतन (टैक्स से पहले, KRW)",
+      m1Label: "3 महीने पहले", m2Label: "2 महीने पहले", m3Label: "पिछला महीना",
+      wage3Note: "जाने से पहले के तीन महीनों में मिला सकल वेतन (बेसिक + भत्ते + मिला बोनस) हर महीने के लिए डालें।",
+      bonusLabel: "सालाना बोनस कुल (वैकल्पिक)", bonusNote: "सालाना बोनस का 3/12 हिस्सा 3 महीने के कुल में जुड़ता है।",
+      minWageLabel: "न्यूनतम घंटा वेतन (संपादन योग्य)", minWageNote: "2026 कोरिया न्यूनतम वेतन: 10,320 KRW/घंटा (2027 का एलान: 10,700)।",
+      sevBigSub: "{days} दिन की सेवा के आधार पर · 1 दिन का औसत वेतन {avg}",
+      kService: "सेवा दिन", kEligible: "पात्रता", kEligibleYes: "पात्र (1 साल या अधिक)", kEligibleNo: "पात्र नहीं (1 साल से कम)",
+      kPeriod: "पिछले 3 महीनों की अवधि", kTotal3: "3 महीने का कुल वेतन", kAvgDaily: "1 दिन का औसत वेतन", kFormula: "फ़ॉर्मूला",
+      kFormulaVal: "औसत × 30 × {days} ÷ 365",
+      kBreakdown: "महीने के हिसाब से: {m1} + {m2} + {m3}", kBonus3: " + बोनस 3/12 {v}",
+      unitDay: "{n} दिन",
+      warnFloor: "1 दिन का औसत वेतन न्यूनतम वेतन की दैनिक दर ({min}) से कम था, इसलिए न्यूनतम वेतन दर का उपयोग किया गया (न्यूनतम वेतन अधिनियम §6)।",
+      warnEligible: "सेवा अवधि 1 साल (365 दिन) से कम है ({days}), इसलिए कानूनी सेवरेंस पे नहीं बनता।",
+      warnNoWage: "गणना के लिए पिछले 3 महीनों का वेतन डालें।",
+      errDates: "शुरुआत और अंत की सही तारीखें डालें।",
+      errOrder: "अंतिम तारीख शुरुआत की तारीख या उसके बाद की होनी चाहिए।",
+      formulaNote: "कानूनी फ़ॉर्मूला: सेवरेंस पे = 1 दिन का औसत वेतन × 30 × (सेवा दिन ÷ 365)। 1 दिन का औसत वेतन = 3 महीने का कुल वेतन ÷ उस अवधि के दिन।",
+      lawNote: "लगातार 1 साल (365 दिन) और औसतन हफ़्ते में 15+ घंटे काम पर पात्रता; छोड़ने के 14 दिन के भीतर भुगतान ज़रूरी।",
+      disclaimerSev: "यह केवल अनुमान है — कृपया Ministry of Employment & Labor (1350) से पुष्टि करें। — Reference estimate only — verify with Ministry of Employment & Labor.",
+      wageTitle: "घंटा ↔ मासिक वेतन कन्वर्टर",
+      modeH2M: "घंटा → मासिक", modeM2H: "मासिक → घंटा",
+      hourlyLabel: "घंटा वेतन (KRW)", monthlyLabel: "मासिक वेतन (टैक्स से पहले, KRW)", weeklyLabel: "हफ़्ते के तय घंटे",
+      holidayLabel: "साप्ताहिक छुट्टी वेतन शामिल (हफ़्ते में 15+ घंटे)", minWageShort: "न्यूनतम घंटा वेतन",
+      wageBigSub: "मासिक घंटे: {h} घंटे (साप्ताहिक {w} घंटे + छुट्टी {hh} घंटे)",
+      kHourly: "घंटा वेतन", kDaily: "दैनिक (8 घंटे)", kWeeklyPay: "साप्ताहिक (छुट्टी वेतन सहित)", kMonthly: "मासिक (टैक्स से पहले)", kAnnual: "सालाना (टैक्स से पहले)",
+      kMinRatio: "न्यूनतम वेतन की तुलना",
+      warnBelow: "न्यूनतम घंटा वेतन ({min}) से कम है।",
+      wageNoHoliday: "हफ़्ते में 15 घंटे से कम पर साप्ताहिक छुट्टी वेतन लागू नहीं होता।",
+      wageNote: "मासिक घंटे = (साप्ताहिक घंटे + छुट्टी घंटे) × 365 ÷ 7 ÷ 12। हफ़्ते में 40 घंटे और छुट्टी वेतन सहित यह 209 घंटे/माह है — 2026 न्यूनतम वेतन पर 2,156,880 KRW।",
+      aiDisc: "इस टूल को AI की मदद से बनाया गया है और सटीकता के लिए जाँचा गया है।",
+      footNote: "Fix — मुफ़्त ऑनलाइन टूल्स"
+    }
+  };
+
+  var lang = "en";
+  var mainTab = "sev";
+  var wageMode = "h2m";
+
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (Object.prototype.hasOwnProperty.call(I18N.en, k) ? I18N.en[k] : k);
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, g) { return (vars[g] !== undefined && vars[g] !== null) ? String(vars[g]) : m; });
+    }
+    return s;
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;"); }
+
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+  function systemDark() {
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; }
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    return systemDark() ? "dark" : "light";
+  }
+  function toggleTheme() {
+    var t = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet(THEME_KEY, t);
+  }
+
+  /* ---------- Formatting ---------- */
+  function groupInt(n) {
+    var neg = n < 0;
+    var s = String(Math.round(Math.abs(n))).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    return (neg ? "-" : "") + s;
+  }
+  function groupDec(n) {
+    var neg = n < 0;
+    var r = Math.round(Math.abs(n) * 100) / 100;
+    var parts = r.toFixed(2).split(".");
+    var ip = parts[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    var fp = parts[1].replace(/0+$/, "");
+    return (neg ? "-" : "") + ip + (fp ? "." + fp : "");
+  }
+  function won(n) {
+    var s = (typeof n === "number" && Math.abs(n - Math.round(n)) > 0.004) ? groupDec(n) : groupInt(n);
+    return lang === "ko" ? s + "원" : s + " KRW";
+  }
+
+  /* ---------- Date helpers (UTC, calendar-safe) ---------- */
+  function toUTC(ymd) {
+    var p = String(ymd || "").split("-");
+    if (p.length !== 3) return NaN;
+    var y = parseInt(p[0], 10), m = parseInt(p[1], 10), dd = parseInt(p[2], 10);
+    if (!y || !m || !dd) return NaN;
+    var t = Date.UTC(y, m - 1, dd);
+    var dt = new Date(t);
+    if (dt.getUTCFullYear() !== y || dt.getUTCMonth() !== m - 1 || dt.getUTCDate() !== dd) return NaN;
+    return t;
+  }
+  function p2(n) { return n < 10 ? "0" + n : String(n); }
+  function ymdUTC(ms) {
+    var d = new Date(ms);
+    return d.getUTCFullYear() + "-" + p2(d.getUTCMonth() + 1) + "-" + p2(d.getUTCDate());
+  }
+  function daysBetween(a, b) { return Math.round((b - a) / 86400000); }
+  function addMonthsClamped(ms, delta) {
+    var d = new Date(ms);
+    var y = d.getUTCFullYear(), m = d.getUTCMonth(), day = d.getUTCDate();
+    var total = m + delta;
+    var ty = y + Math.floor(total / 12);
+    var tm = ((total % 12) + 12) % 12;
+    var dim = new Date(Date.UTC(ty, tm + 1, 0)).getUTCDate();
+    return Date.UTC(ty, tm, Math.min(day, dim));
+  }
+
+  /* ---------- Severance core (pure, exposed for self-test) ---------- */
+  function computeSeverance(input) {
+    input = input || {};
+    var hire = toUTC(input.hire), quit = toUTC(input.quit);
+    if (!isFinite(hire) || !isFinite(quit)) return { ok: false, error: "errDates" };
+    if (quit < hire) return { ok: false, error: "errOrder" };
+    var serviceDays = daysBetween(hire, quit) + 1;
+    var eligible = serviceDays >= 365;
+    var start3 = addMonthsClamped(quit, -3) + 86400000;
+    var days3 = daysBetween(start3, quit) + 1;
+    var m1 = Math.max(0, Number(input.m1) || 0);
+    var m2 = Math.max(0, Number(input.m2) || 0);
+    var m3 = Math.max(0, Number(input.m3) || 0);
+    var bonusAnnual = Math.max(0, Number(input.bonusAnnual) || 0);
+    var bonus3 = bonusAnnual * 3 / 12;
+    var total3 = m1 + m2 + m3 + bonus3;
+    var avgRaw = days3 > 0 ? total3 / days3 : 0;
+    var minWage = Math.max(0, Number(input.minWage) || 0);
+    var minDaily = minWage * 8;
+    var floorApplied = total3 > 0 && minDaily > 0 && avgRaw < minDaily;
+    var dailyAvg = floorApplied ? minDaily : avgRaw;
+    var dailyAvgWon = Math.floor(dailyAvg);
+    var formulaValue = Math.floor(dailyAvgWon * 30 * serviceDays / 365);
+    return {
+      ok: true,
+      serviceDays: serviceDays,
+      eligible: eligible,
+      start3: start3,
+      quitMs: quit,
+      days3: days3,
+      m1: m1, m2: m2, m3: m3, bonus3: bonus3,
+      total3: total3,
+      avgRaw: avgRaw,
+      minDaily: minDaily,
+      floorApplied: floorApplied,
+      dailyAvgWon: dailyAvgWon,
+      severance: eligible ? formulaValue : 0,
+      formulaValue: formulaValue
+    };
+  }
+
+  /* ---------- Wage core (pure, exposed for self-test) ---------- */
+  function computeWage(input) {
+    input = input || {};
+    var weekly = Math.max(1, Math.min(52, Math.floor(Number(input.weekly) || 40)));
+    var holiday = !!input.holiday && weekly >= 15;
+    var holidayHours = holiday ? Math.min(weekly, 40) / 5 : 0;
+    var monthlyExact = (weekly + holidayHours) * 365 / 7 / 12;
+    var monthlyHours = Math.round(monthlyExact);
+    var amount = Math.max(0, Number(input.amount) || 0);
+    var hourly, monthly;
+    if (input.mode === "m2h") {
+      monthly = amount;
+      hourly = monthlyHours > 0 ? monthly / monthlyHours : 0;
+    } else {
+      hourly = amount;
+      monthly = hourly * monthlyHours;
+    }
+    var minWage = Math.max(0, Number(input.minWage) || 0);
+    return {
+      weekly: weekly,
+      holidayHours: holidayHours,
+      holidayApplied: holiday,
+      monthlyHours: monthlyHours,
+      hourly: hourly,
+      daily: hourly * 8,
+      weeklyPay: hourly * (weekly + holidayHours),
+      monthly: monthly,
+      annual: monthly * 12,
+      below: minWage > 0 && hourly > 0 && hourly < minWage,
+      ratio: minWage > 0 && hourly > 0 ? Math.round(hourly / minWage * 100) : 0
+    };
+  }
+
+  /* ---------- Render: severance ---------- */
+  function kvRow(k, v) { return '<div class="k">' + esc(k) + '</div><div class="v">' + esc(v) + '</div>'; }
+
+  function renderSev() {
+    var res = computeSeverance({
+      hire: $("hireDate").value,
+      quit: $("quitDate").value,
+      m1: $("m1").value,
+      m2: $("m2").value,
+      m3: $("m3").value,
+      bonusAnnual: $("bonusAnnual").value,
+      minWage: $("minWage").value
+    });
+    var warn = $("sevWarn");
+    var big = $("sevBig"), sub = $("sevBigSub"), kv = $("sevKv"), brk = $("sevBreak");
+    if (!res.ok) {
+      big.textContent = "—"; sub.textContent = ""; kv.innerHTML = ""; brk.textContent = "";
+      warn.hidden = false; warn.textContent = T(res.error);
+      return;
+    }
+    var rows = "";
+    rows += kvRow(T("kService"), T("unitDay", { n: groupInt(res.serviceDays) }));
+    rows += kvRow(T("kEligible"), res.eligible ? T("kEligibleYes") : T("kEligibleNo"));
+    rows += kvRow(T("kPeriod"), ymdUTC(res.start3) + " ~ " + ymdUTC(res.quitMs) + " · " + T("unitDay", { n: groupInt(res.days3) }));
+
+    if (res.total3 <= 0) {
+      big.textContent = "—"; sub.textContent = "";
+      kv.innerHTML = rows; brk.textContent = "";
+      warn.hidden = false; warn.textContent = T("warnNoWage");
+      return;
+    }
+
+    rows += kvRow(T("kTotal3"), won(res.total3));
+    rows += kvRow(T("kAvgDaily"), won(res.dailyAvgWon) + " (÷ " + groupInt(res.days3) + ")");
+    if (res.eligible) rows += kvRow(T("kFormula"), T("kFormulaVal", { days: groupInt(res.serviceDays) }));
+    kv.innerHTML = rows;
+
+    var breakdown = T("kBreakdown", { m1: won(res.m1), m2: won(res.m2), m3: won(res.m3) });
+    if (res.bonus3 > 0) breakdown += T("kBonus3", { v: won(res.bonus3) });
+    brk.textContent = breakdown;
+
+    if (res.eligible) big.textContent = won(res.severance); else big.textContent = "—";
+    sub.textContent = T("sevBigSub", { days: groupInt(res.serviceDays), avg: won(res.dailyAvgWon) });
+
+    if (!res.eligible) {
+      warn.hidden = false; warn.textContent = T("warnEligible", { days: T("unitDay", { n: groupInt(res.serviceDays) }) });
+    } else if (res.floorApplied) {
+      warn.hidden = false; warn.textContent = T("warnFloor", { min: won(res.minDaily) });
+    } else {
+      warn.hidden = true; warn.textContent = "";
+    }
+  }
+
+  /* ---------- Render: wage ---------- */
+  function renderWage() {
+    $("wageInputLabel").textContent = wageMode === "h2m" ? T("hourlyLabel") : T("monthlyLabel");
+    ["h2m", "m2h"].forEach(function (m) {
+      var b = m === "h2m" ? $("wTabH2M") : $("wTabM2H");
+      var on = wageMode === m;
+      if (on) b.classList.add("active"); else b.classList.remove("active");
+      b.setAttribute("aria-selected", on ? "true" : "false");
+    });
+
+    var res = computeWage({
+      mode: wageMode,
+      amount: $("wageInput").value,
+      weekly: $("weeklyHours").value,
+      holiday: $("holidayChk").checked,
+      minWage: $("minWage2").value
+    });
+    var big = $("wageBig"), sub = $("wageBigSub"), kv = $("wageKv"), warn = $("wageWarn");
+    big.textContent = wageMode === "h2m" ? won(Math.round(res.monthly)) : won(res.hourly);
+    sub.textContent = T("wageBigSub", { h: groupInt(res.monthlyHours), w: groupInt(res.weekly), hh: groupDec(res.holidayHours) });
+
+    var rows = "";
+    rows += kvRow(T("kHourly"), won(res.hourly));
+    rows += kvRow(T("kDaily"), won(res.daily));
+    rows += kvRow(T("kWeeklyPay"), won(res.weeklyPay));
+    rows += kvRow(T("kMonthly"), won(res.monthly));
+    rows += kvRow(T("kAnnual"), won(res.annual));
+    if (res.ratio > 0) rows += kvRow(T("kMinRatio"), res.ratio + "%");
+    kv.innerHTML = rows;
+
+    var msgs = [];
+    if (res.below) msgs.push(T("warnBelow", { min: won(Math.max(0, Number($("minWage2").value) || 0)) }));
+    if (!$("holidayChk").checked && res.weekly >= 15) { /* user opted out */ }
+    if (res.weekly < 15) msgs.push(T("wageNoHoliday"));
+    if (msgs.length) { warn.hidden = false; warn.textContent = msgs.join(" "); }
+    else { warn.hidden = true; warn.textContent = ""; }
+  }
+
+  function refresh() {
+    renderSev();
+    renderWage();
+  }
+
+  function showTab(name) {
+    mainTab = name;
+    $("panel-sev").hidden = (name !== "sev");
+    $("panel-wage").hidden = (name !== "wage");
+    var btns = $("tabs").querySelectorAll(".tab");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-tab") === name;
+      if (on) btns[i].classList.add("active"); else btns[i].classList.remove("active");
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  function setWageMode(mode) {
+    if (mode === wageMode) return;
+    // carry the current value across so the number stays meaningful
+    var cur = computeWage({
+      mode: wageMode, amount: $("wageInput").value, weekly: $("weeklyHours").value,
+      holiday: $("holidayChk").checked, minWage: $("minWage2").value
+    });
+    wageMode = mode;
+    if (mode === "m2h") $("wageInput").value = String(Math.round(cur.monthly));
+    else $("wageInput").value = String(Math.round(cur.hourly));
+    renderWage();
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    document.documentElement.lang = HTML_LANG[l] || l;
+    var d = I18N[l];
+    document.title = d.metaTitle || "Fix";
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", d.metaDesc || "");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var k = el.getAttribute("data-i18n");
+      if (d[k] != null) el.textContent = d[k];
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) {
+      var k3 = ars[a].getAttribute("data-i18n-aria");
+      if (d[k3] != null) ars[a].setAttribute("aria-label", d[k3]);
+    }
+    var btns = document.querySelectorAll(".lang-switch button");
+    for (var j = 0; j < btns.length; j++) {
+      var b = btns[j];
+      var on = b.getAttribute("data-lang") === l;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) b.classList.add("active"); else b.classList.remove("active");
+    }
+    refresh();
+  }
+
+  function syncMinWage(src) {
+    var other = src === "minWage" ? "minWage2" : "minWage";
+    $(other).value = $(src).value;
+  }
+
+  function bind() {
+    $("tabs").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-tab"))) t = t.parentNode;
+      if (t && t !== this) showTab(t.getAttribute("data-tab"));
+    });
+    $("wageTabs").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-mode"))) t = t.parentNode;
+      if (t && t !== this) setWageMode(t.getAttribute("data-mode"));
+    });
+    ["hireDate", "quitDate", "m1", "m2", "m3", "bonusAnnual", "minWage"].forEach(function (id) {
+      $(id).addEventListener("input", function () { if (id === "minWage") syncMinWage("minWage"); renderSev(); });
+      $(id).addEventListener("change", function () { if (id === "minWage") syncMinWage("minWage"); renderSev(); });
+    });
+    ["wageInput", "weeklyHours", "minWage2"].forEach(function (id) {
+      $(id).addEventListener("input", function () { if (id === "minWage2") syncMinWage("minWage2"); renderWage(); });
+      $(id).addEventListener("change", function () { if (id === "minWage2") syncMinWage("minWage2"); renderWage(); });
+    });
+    $("holidayChk").addEventListener("change", renderWage);
+  }
+
+  function init() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") document.documentElement.setAttribute("data-theme", s);
+    var lsw = $("langSwitch");
+    if (lsw && lsw.addEventListener) {
+      lsw.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== lsw && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+        if (t && t !== lsw) {
+          var l = t.getAttribute("data-lang");
+          if (l && I18N[l]) { lsSet(LANG_KEY, l); applyLang(l); }
+        }
+      });
+    }
+    var tb = $("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+
+    // sensible default dates: end = today, start = 3 years ago
+    try {
+      var now = new Date();
+      var q = now.getFullYear() + "-" + p2(now.getMonth() + 1) + "-" + p2(now.getDate());
+      var h = (now.getFullYear() - 3) + "-" + p2(now.getMonth() + 1) + "-" + p2(now.getDate());
+      $("quitDate").value = q;
+      $("hireDate").value = h;
+    } catch (e) {}
+
+    bind();
+    showTab("sev");
+    applyLang(detectLang());
+  }
+
+  window.FixTool = {
+    I18N: I18N,
+    computeSeverance: computeSeverance,
+    computeWage: computeWage,
+    toUTC: toUTC,
+    ymdUTC: ymdUTC,
+    addMonthsClamped: addMonthsClamped,
+    setLang: function (l) { lang = l; },
+    applyLang: applyLang
+  };
+
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

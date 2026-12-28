@@ -1,0 +1,1210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Type Markdown and instantly get safe HTML with live preview. Convert HTML back to Markdown, copy, and download .md or .html. Scripts and on* handlers are stripped — 100% in your browser.">
+<meta name="robots" content="index,follow">
+<title>Markdown ↔ HTML Converter (Live Preview) — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:960px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  textarea{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:13.5px;font-family:inherit;resize:vertical;line-height:1.55}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .mono{font-family:var(--mono);font-size:13px}
+  .tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap;margin:14px 0 0}
+  .tab{flex:1 1 150px;appearance:none;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;padding:9px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .tab.active{background:var(--accent);color:var(--accent-ink)}
+  .panel[hidden]{display:none}
+  .split{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:780px){.split{grid-template-columns:1fr 1fr}}
+  .pane{min-width:0}
+  .preview{width:100%;height:330px;border:1px solid var(--border);border-radius:var(--radius-sm);background:#ffffff;display:block}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:700;font-size:13px;padding:8px 12px;border-radius:9px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:38px;line-height:1.2}
+  .btn:hover{border-color:var(--accent)}
+  .stats{margin:6px 0 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:18px}
+  .note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="../index.html" data-i18n="back">← All tools</a>
+    </div>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">ZH</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" data-i18n-aria="themeToggle">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">Markdown ↔ HTML Converter</h1>
+    <p class="sub" data-i18n="sub">Type Markdown to get safe HTML and a live preview instantly — or convert HTML back to Markdown.</p>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="md2html" id="tabMd" role="tab" aria-selected="true" data-i18n="tabMd2Html">Markdown → HTML</button>
+    <button type="button" class="tab" data-tab="html2md" id="tabHtml" role="tab" aria-selected="false" data-i18n="tabHtml2Md">HTML → Markdown</button>
+  </div>
+
+  <!-- Markdown -> HTML -->
+  <section class="card panel" id="panel-md2html" role="tabpanel" aria-labelledby="tabMd">
+    <div class="split">
+      <div class="pane">
+        <label class="lbl" for="mdIn" data-i18n="mdLabel">Markdown input</label>
+        <textarea id="mdIn" class="mono" rows="14" spellcheck="false" data-i18n-ph="mdPh"></textarea>
+        <p class="stats" id="mdStats"></p>
+      </div>
+      <div class="pane">
+        <span class="lbl" data-i18n="previewLabel">Preview (sandboxed)</span>
+        <iframe id="preview" class="preview" title="Preview" sandbox="" referrerpolicy="no-referrer"></iframe>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn" id="sampleBtn" data-i18n="sample">Load sample</button>
+      <button type="button" class="btn" id="mdClear" data-i18n="clear">Clear</button>
+      <button type="button" class="btn" id="copyHtml" data-i18n="copyHtml">Copy HTML</button>
+      <button type="button" class="btn" id="dlHtml" data-i18n="dlHtml">Download .html</button>
+      <button type="button" class="btn" id="dlMd" data-i18n="dlMd">Download .md</button>
+    </div>
+    <label class="lbl" for="htmlOut" style="margin-top:14px" data-i18n="htmlOutLabel">HTML output</label>
+    <textarea id="htmlOut" class="mono" rows="8" readonly spellcheck="false"></textarea>
+    <p class="note" data-i18n="noteMd"></p>
+  </section>
+
+  <!-- HTML -> Markdown -->
+  <section class="card panel" id="panel-html2md" role="tabpanel" aria-labelledby="tabHtml" hidden>
+    <label class="lbl" for="htmlIn" data-i18n="htmlInLabel">HTML input</label>
+    <textarea id="htmlIn" class="mono" rows="10" spellcheck="false" data-i18n-ph="htmlInPh"></textarea>
+    <p class="stats" id="htmlStats"></p>
+    <div class="row">
+      <button type="button" class="btn" id="h2mClear" data-i18n="clear">Clear</button>
+      <button type="button" class="btn" id="copyMd" data-i18n="copyMd">Copy Markdown</button>
+      <button type="button" class="btn" id="dlMd2" data-i18n="dlMd">Download .md</button>
+    </div>
+    <label class="lbl" for="mdOut" style="margin-top:14px" data-i18n="mdOutLabel">Markdown output</label>
+    <textarea id="mdOut" class="mono" rows="10" readonly spellcheck="false"></textarea>
+    <p class="note" data-i18n="noteHtml"></p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="disclaimer">Conversion results are for reference. Keep a backup of important documents.</p>
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© fix_c · <span data-i18n="footNote">Fix — free online tools</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = typeof window !== "undefined" ? window : globalThis;
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+
+  var PREVIEW_CSS = "html,body{margin:0;padding:0}" +
+    "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans Devanagari',Arial,sans-serif;color:#111827;background:#fff;padding:14px 16px;line-height:1.6;word-break:break-word}" +
+    "h1,h2,h3,h4,h5,h6{line-height:1.25;margin:1em 0 .5em}" +
+    "h1{font-size:1.6em;border-bottom:1px solid #e5e7eb;padding-bottom:.25em}" +
+    "h2{font-size:1.35em;border-bottom:1px solid #e5e7eb;padding-bottom:.2em}" +
+    "p{margin:.6em 0}ul,ol{padding-left:1.4em;margin:.6em 0}" +
+    "blockquote{margin:.8em 0;padding:.2em 0 .2em 1em;border-left:4px solid #93c5fd;color:#374151;background:#f8fafc}" +
+    "code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;background:#f1f5f9;padding:.1em .35em;border-radius:4px;font-size:.92em}" +
+    "pre{background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow:auto}" +
+    "pre code{background:transparent;padding:0;color:inherit;font-size:.9em}" +
+    "table{border-collapse:collapse;margin:.8em 0;font-size:.95em}" +
+    "th,td{border:1px solid #cbd5e1;padding:6px 10px}th{background:#f1f5f9}" +
+    "img{max-width:100%;height:auto;border-radius:6px}a{color:#2563eb}" +
+    "hr{border:0;border-top:1px solid #e5e7eb;margin:1.2em 0}" +
+    "body>*:first-child{margin-top:0}";
+
+  var SAMPLE_KO = [
+    "# Fix 마크다운 변환기",
+    "",
+    "**마크다운**을 입력하면 오른쪽에서 바로 미리보기되고, 아래에서 안전한 HTML을 복사할 수 있습니다.",
+    "",
+    "## 지원 기능",
+    "- 제목, **굵게**, *기울임*, ~~취소선~~, `인라인 코드`",
+    "- [링크](https://example.com)와 이미지",
+    "- 표, 인용문, 코드 블록, 번호 목록",
+    "",
+    "1. 첫 번째 단계",
+    "2. 두 번째 단계",
+    "",
+    "> 모든 처리는 브라우저 안에서만 이뤄집니다.",
+    "",
+    "| 기능 | 지원 |",
+    "| --- | :---: |",
+    "| 표 | 예 |",
+    "| 코드 블록 | 예 |",
+    "",
+    "```js",
+    "console.log(\"안녕하세요\");",
+    "```",
+    "",
+    "원본 <script>alert('xss')<\/script> 태그는 글자 그대로 표시됩니다."
+  ].join("\n");
+
+  var SAMPLE_EN = [
+    "# Fix Markdown Converter",
+    "",
+    "Type **Markdown** and the preview updates on the right, with safe HTML output below.",
+    "",
+    "## What's supported",
+    "- Headings, **bold**, *italic*, ~~strikethrough~~, `inline code`",
+    "- [Links](https://example.com) and images",
+    "- Tables, blockquotes, code blocks, numbered lists",
+    "",
+    "1. First step",
+    "2. Second step",
+    "",
+    "> Everything is processed inside your browser.",
+    "",
+    "| Feature | Supported |",
+    "| --- | :---: |",
+    "| Tables | Yes |",
+    "| Code blocks | Yes |",
+    "",
+    "```js",
+    "console.log(\"Hello\");",
+    "```",
+    "",
+    "Raw <script>alert('xss')<\/script> tags are shown as plain text."
+  ].join("\n");
+
+  var SAMPLE_JA = [
+    "# Fix Markdown 変換ツール",
+    "",
+    "**Markdown** を入力すると右側にプレビューが出て、下に安全な HTML が表示されます。",
+    "",
+    "## 対応機能",
+    "- 見出し、**太字**、*斜体*、~~取り消し線~~、`インラインコード`",
+    "- [リンク](https://example.com)と画像",
+    "- 表、引用、コードブロック、番号付きリスト",
+    "",
+    "1. ステップ 1",
+    "2. ステップ 2",
+    "",
+    "> 処理はすべてブラウザ内で行われます。",
+    "",
+    "| 機能 | 対応 |",
+    "| --- | :---: |",
+    "| 表 | はい |",
+    "| コードブロック | はい |",
+    "",
+    "```js",
+    "console.log(\"こんにちは\");",
+    "```",
+    "",
+    "元の <script>alert('xss')<\/script> タグは文字として表示されます。"
+  ].join("\n");
+
+  var SAMPLE_ZH = [
+    "# Fix Markdown 转换器",
+    "",
+    "输入 **Markdown** 后右侧会实时预览，下方输出安全的 HTML。",
+    "",
+    "## 支持功能",
+    "- 标题、**粗体**、*斜体*、~~删除线~~、`行内代码`",
+    "- [链接](https://example.com)和图片",
+    "- 表格、引用、代码块、有序列表",
+    "",
+    "1. 第一步",
+    "2. 第二步",
+    "",
+    "> 所有处理都在浏览器中完成。",
+    "",
+    "| 功能 | 支持 |",
+    "| --- | :---: |",
+    "| 表格 | 是 |",
+    "| 代码块 | 是 |",
+    "",
+    "```js",
+    "console.log(\"你好\");",
+    "```",
+    "",
+    "原始 <script>alert('xss')<\/script> 标签会按文字显示。"
+  ].join("\n");
+
+  var SAMPLE_HI = [
+    "# Fix Markdown कन्वर्टर",
+    "",
+    "**Markdown** लिखें और दाईं ओर तुरंत प्रीव्यू देखें, नीचे सुरक्षित HTML मिलेगा।",
+    "",
+    "## समर्थित सुविधाएँ",
+    "- शीर्षक, **बोल्ड**, *इटैलिक*, ~~स्ट्राइकथ्रू~~, `इनलाइन कोड`",
+    "- [लिंक](https://example.com) और इमेज",
+    "- तालिका, कोट, कोड ब्लॉक, क्रमांकित सूची",
+    "",
+    "1. पहला चरण",
+    "2. दूसरा चरण",
+    "",
+    "> सारी प्रोसेसिंग ब्राउज़र में ही होती है।",
+    "",
+    "| सुविधा | समर्थित |",
+    "| --- | :---: |",
+    "| तालिका | हाँ |",
+    "| कोड ब्लॉक | हाँ |",
+    "",
+    "```js",
+    "console.log(\"नमस्ते\");",
+    "```",
+    "",
+    "मूल <script>alert('xss')<\/script> टैग सादे टेक्स्ट के रूप में दिखते हैं।"
+  ].join("\n");
+
+  var I18N = {
+    ko: {
+      metaTitle: "마크다운 ↔ HTML 변환기 (실시간 미리보기) — Fix 무료 도구",
+      metaDesc: "마크다운을 쓴 즉시 안전한 HTML로 변환하고 미리보기하세요. HTML→마크다운 변환, 복사, .md/.html 다운로드. 스크립트·on* 속성 자동 제거, 100% 브라우저 로컬.",
+      back: "← 전체 도구",
+      h1: "마크다운 ↔ HTML 변환기",
+      sub: "마크다운을 입력하면 안전한 HTML과 실시간 미리보기가 바로 나옵니다. HTML을 마크다운으로 되돌릴 수도 있습니다.",
+      tabMd2Html: "마크다운 → HTML", tabHtml2Md: "HTML → 마크다운",
+      mdLabel: "마크다운 입력",
+      mdPh: "# 제목\n\n**굵게**, *기울임*, [링크](https://example.com)\n\n- 항목 1\n- 항목 2",
+      previewLabel: "미리보기 (샌드박스)",
+      htmlOutLabel: "HTML 출력",
+      htmlInLabel: "HTML 입력",
+      htmlInPh: "<h1>제목</h1>\n<p>문단 <strong>굵게</strong></p>",
+      mdOutLabel: "마크다운 출력",
+      sample: "예시 넣기", clear: "지우기", copyHtml: "HTML 복사", copyMd: "마크다운 복사",
+      dlHtml: ".html 다운로드", dlMd: ".md 다운로드", copied: "복사됨!",
+      statsMd: "{chars}자 · {words}단어", statsHtml: "{chars}자",
+      noteMd: "원본 HTML 태그는 글자 그대로 표시되며, <script>·on* 속성·javascript: 링크는 제거됩니다. 미리보기는 스크립트가 실행되지 않는 샌드박스입니다. 한 줄 바꿈은 <br>로 변환됩니다.",
+      noteHtml: "HTML 입력은 스크립트를 실행하지 않고 읽어 마크다운으로 변환합니다.",
+      disclaimer: "변환 결과는 참고용입니다. 중요한 문서는 원본을 백업하세요.",
+      aiDisc: "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+      footNote: "Fix — 무료 온라인 도구",
+      themeToggle: "밝게 / 어둡게 테마 전환", langLabel: "언어 선택",
+      sampleMd: SAMPLE_KO
+    },
+    en: {
+      metaTitle: "Markdown ↔ HTML Converter (Live Preview) — Fix",
+      metaDesc: "Type Markdown and instantly get safe HTML with live preview. Convert HTML back to Markdown, copy, and download .md or .html. Scripts and on* handlers are stripped — 100% in your browser.",
+      back: "← All tools",
+      h1: "Markdown ↔ HTML Converter",
+      sub: "Type Markdown to get safe HTML and a live preview instantly — or convert HTML back to Markdown.",
+      tabMd2Html: "Markdown → HTML", tabHtml2Md: "HTML → Markdown",
+      mdLabel: "Markdown input",
+      mdPh: "# Heading\n\n**Bold**, *italic*, [link](https://example.com)\n\n- Item 1\n- Item 2",
+      previewLabel: "Preview (sandboxed)",
+      htmlOutLabel: "HTML output",
+      htmlInLabel: "HTML input",
+      htmlInPh: "<h1>Heading</h1>\n<p>A paragraph with <strong>bold</strong> text</p>",
+      mdOutLabel: "Markdown output",
+      sample: "Load sample", clear: "Clear", copyHtml: "Copy HTML", copyMd: "Copy Markdown",
+      dlHtml: "Download .html", dlMd: "Download .md", copied: "Copied!",
+      statsMd: "{chars} chars · {words} words", statsHtml: "{chars} chars",
+      noteMd: "Raw HTML tags are shown as text, and <script>, on* attributes and javascript: links are stripped. The preview is a sandbox that never runs scripts. Single line breaks become <br>.",
+      noteHtml: "HTML input is read without running scripts and converted to Markdown.",
+      disclaimer: "Conversion results are for reference. Keep a backup of important documents.",
+      aiDisc: "Built with AI assistance and reviewed for accuracy.",
+      footNote: "Fix — free online tools",
+      themeToggle: "Toggle light / dark theme", langLabel: "Language",
+      sampleMd: SAMPLE_EN
+    },
+    ja: {
+      metaTitle: "Markdown ↔ HTML 変換ツール（リアルタイムプレビュー）— Fix 無料ツール",
+      metaDesc: "Markdown を書くと安全な HTML とライブプレビューがすぐに表示。HTML から Markdown への逆変換、コピー、.md/.html ダウンロード。スクリプトや on* 属性は自動除去、100%ブラウザ内処理。",
+      back: "← すべてのツール",
+      h1: "Markdown ↔ HTML 変換ツール",
+      sub: "Markdown を入力すると安全な HTML とライブプレビューがすぐに表示されます。HTML を Markdown に戻すこともできます。",
+      tabMd2Html: "Markdown → HTML", tabHtml2Md: "HTML → Markdown",
+      mdLabel: "Markdown 入力",
+      mdPh: "# 見出し\n\n**太字**、*斜体*、[リンク](https://example.com)\n\n- 項目1\n- 項目2",
+      previewLabel: "プレビュー（サンドボックス）",
+      htmlOutLabel: "HTML 出力",
+      htmlInLabel: "HTML 入力",
+      htmlInPh: "<h1>見出し</h1>\n<p><strong>太字</strong>の段落</p>",
+      mdOutLabel: "Markdown 出力",
+      sample: "サンプルを入れる", clear: "クリア", copyHtml: "HTML をコピー", copyMd: "Markdown をコピー",
+      dlHtml: ".html をダウンロード", dlMd: ".md をダウンロード", copied: "コピーしました!",
+      statsMd: "{chars} 文字 · {words} 語", statsHtml: "{chars} 文字",
+      noteMd: "元の HTML タグは文字として表示され、<script>・on* 属性・javascript: リンクは削除されます。プレビューはスクリプトを実行しないサンドボックスです。改行は <br> に変換されます。",
+      noteHtml: "HTML 入力はスクリプトを実行せずに読み取り、Markdown に変換します。",
+      disclaimer: "変換結果は参考用です。大切な文書は元データをバックアップしてください。",
+      aiDisc: "AIの支援を受けて制作し、正確性を確認しています。",
+      footNote: "Fix — 無料オンラインツール",
+      themeToggle: "ライト / ダークテーマ切替", langLabel: "言語",
+      sampleMd: SAMPLE_JA
+    },
+    zh: {
+      metaTitle: "Markdown ↔ HTML 转换器（实时预览）— Fix 免费工具",
+      metaDesc: "输入 Markdown 立即得到安全的 HTML 和实时预览。支持 HTML 转 Markdown、复制、下载 .md/.html。自动清除脚本与 on* 属性，100% 浏览器本地。",
+      back: "← 全部工具",
+      h1: "Markdown ↔ HTML 转换器",
+      sub: "输入 Markdown 立即生成安全的 HTML 和实时预览，也可以把 HTML 转回 Markdown。",
+      tabMd2Html: "Markdown → HTML", tabHtml2Md: "HTML → Markdown",
+      mdLabel: "Markdown 输入",
+      mdPh: "# 标题\n\n**粗体**、*斜体*、[链接](https://example.com)\n\n- 项目 1\n- 项目 2",
+      previewLabel: "预览（沙盒）",
+      htmlOutLabel: "HTML 输出",
+      htmlInLabel: "HTML 输入",
+      htmlInPh: "<h1>标题</h1>\n<p><strong>粗体</strong>段落</p>",
+      mdOutLabel: "Markdown 输出",
+      sample: "载入示例", clear: "清空", copyHtml: "复制 HTML", copyMd: "复制 Markdown",
+      dlHtml: "下载 .html", dlMd: "下载 .md", copied: "已复制！",
+      statsMd: "{chars} 字符 · {words} 词", statsHtml: "{chars} 字符",
+      noteMd: "原始 HTML 标签会按文字显示，<script>、on* 属性和 javascript: 链接会被移除。预览是禁止脚本的沙盒。单换行会转换为 <br>。",
+      noteHtml: "读取 HTML 输入时不执行脚本，并转换为 Markdown。",
+      disclaimer: "转换结果仅供参考。重要文档请保留原始备份。",
+      aiDisc: "本工具在 AI 协助下制作，并已审核准确性。",
+      footNote: "Fix — 免费在线工具",
+      themeToggle: "切换浅色 / 深色主题", langLabel: "选择语言",
+      sampleMd: SAMPLE_ZH
+    },
+    hi: {
+      metaTitle: "Markdown ↔ HTML कन्वर्टर (लाइव प्रीव्यू) — Fix मुफ़्त टूल",
+      metaDesc: "Markdown लिखें और तुरंत सुरक्षित HTML व लाइव प्रीव्यू पाएँ। HTML को Markdown में बदलें, कॉपी करें और .md/.html डाउनलोड करें। स्क्रिप्ट और on* attributes हटाए जाते हैं — 100% ब्राउज़र में।",
+      back: "← सभी टूल",
+      h1: "Markdown ↔ HTML कन्वर्टर",
+      sub: "Markdown लिखते ही सुरक्षित HTML और लाइव प्रीव्यू दिखता है — या HTML को वापस Markdown में बदलें।",
+      tabMd2Html: "Markdown → HTML", tabHtml2Md: "HTML → Markdown",
+      mdLabel: "Markdown इनपुट",
+      mdPh: "# शीर्षक\n\n**बोल्ड**, *इटैलिक*, [लिंक](https://example.com)\n\n- आइटम 1\n- आइटम 2",
+      previewLabel: "प्रीव्यू (सैंडबॉक्स)",
+      htmlOutLabel: "HTML आउटपुट",
+      htmlInLabel: "HTML इनपुट",
+      htmlInPh: "<h1>शीर्षक</h1>\n<p><strong>बोल्ड</strong> पैराग्राफ</p>",
+      mdOutLabel: "Markdown आउटपुट",
+      sample: "नमूना डालें", clear: "साफ़ करें", copyHtml: "HTML कॉपी करें", copyMd: "Markdown कॉपी करें",
+      dlHtml: ".html डाउनलोड", dlMd: ".md डाउनलोड", copied: "कॉपी हो गया!",
+      statsMd: "{chars} अक्षर · {words} शब्द", statsHtml: "{chars} अक्षर",
+      noteMd: "मूल HTML टैग टेक्स्ट के रूप में दिखते हैं, और <script>, on* attributes तथा javascript: लिंक हटा दिए जाते हैं। प्रीव्यू एक सैंडबॉक्स है जो स्क्रिप्ट नहीं चलाता। एक पंक्ति का ब्रेक <br> में बदलता है।",
+      noteHtml: "HTML इनपुट को बिना स्क्रिप्ट चलाए पढ़कर Markdown में बदला जाता है।",
+      disclaimer: "रूपांतरण केवल संदर्भ के लिए हैं। ज़रूरी दस्तावेज़ों का बैकअप रखें।",
+      aiDisc: "AI की सहायता से बनाया गया और सटीकता के लिए जाँचा गया।",
+      footNote: "Fix — मुफ़्त ऑनलाइन टूल",
+      themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा",
+      sampleMd: SAMPLE_HI
+    }
+  };
+
+  var lang = "en";
+  var currentTab = "md2html";
+
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (Object.prototype.hasOwnProperty.call(I18N.en, k) ? I18N.en[k] : k);
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, g) { return (vars[g] !== undefined && vars[g] !== null) ? String(vars[g]) : m; });
+    }
+    return s;
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function toggleTheme() {
+    var t = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet(THEME_KEY, t);
+  }
+
+  /* ============================================================
+     Markdown -> HTML (pure; own escaping + sanitizer)
+     ============================================================ */
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function sanitizeUrl(u) {
+    var s = String(u == null ? "" : u).trim();
+    var probe = s.replace(/[\u0000-\u0020\u007f-\u009f]/g, "").toLowerCase();
+    if (!probe) return "";
+    if (/^(javascript|vbscript|data|file|blob):/.test(probe)) return null;
+    if (/^[a-z][a-z0-9+.-]*:/.test(probe)) {
+      if (/^(https?|mailto|tel):/.test(probe)) return s;
+      return null;
+    }
+    return s;
+  }
+
+  function inlineMd(src, depth) {
+    depth = depth || 0;
+    if (depth > 6) return escHtml(src);
+    var stores = [];
+    function stash(html) { stores.push(html); return "\u0000" + (stores.length - 1) + "\u0000"; }
+    var s = String(src == null ? "" : src);
+
+    // code spans first
+    s = s.replace(/`([^`\n]+)`/g, function (m, code) { return stash("<code>" + escHtml(code) + "</code>"); });
+    // images
+    s = s.replace(/!\[([^\]]*)\]\(\s*([^)\s]+)(?:\s+"([^"]*)")?\s*\)/g, function (m, alt, url, title) {
+      var safe = sanitizeUrl(url);
+      if (safe === null) return stash(escHtml(alt));
+      return stash('<img src="' + escHtml(safe) + '" alt="' + escHtml(alt) + '"' + (title ? ' title="' + escHtml(title) + '"' : "") + ' loading="lazy">');
+    });
+    // links
+    s = s.replace(/\[([^\]]+)\]\(\s*([^)\s]+)(?:\s+"([^"]*)")?\s*\)/g, function (m, label, url, title) {
+      var safe = sanitizeUrl(url);
+      if (safe === null) return stash(inlineMd(label, depth + 1));
+      return stash('<a href="' + escHtml(safe) + '"' + (title ? ' title="' + escHtml(title) + '"' : "") + ' rel="noopener noreferrer">' + inlineMd(label, depth + 1) + "</a>");
+    });
+    // autolinks <https://...>
+    s = s.replace(/<((?:https?:\/\/|mailto:)[^\s<>]+)>/g, function (m, url) {
+      var safe = sanitizeUrl(url);
+      if (safe === null) return escHtml(m);
+      return stash('<a href="' + escHtml(safe) + '" rel="noopener noreferrer">' + escHtml(url) + "</a>");
+    });
+    // escape everything else (raw HTML becomes text)
+    s = escHtml(s);
+    // emphasis
+    s = s.replace(/\*\*([^*\n]+)\*\*/g, "<strong>$1</strong>");
+    s = s.replace(/__([^_\n]+)__/g, "<strong>$1</strong>");
+    s = s.replace(/~~([^~\n]+)~~/g, "<del>$1</del>");
+    s = s.replace(/(^|[^*])\*([^*\n]+)\*(?!\*)/g, "$1<em>$2</em>");
+    s = s.replace(/(^|[^_\w])_([^_\n]+)_(?![_\w])/g, "$1<em>$2</em>");
+    // restore
+    s = s.replace(/\u0000(\d+)\u0000/g, function (m, i) { return stores[Number(i)] || ""; });
+    return s;
+  }
+
+  function paraInline(text) {
+    var lines = String(text).split("\n");
+    var parts = [];
+    for (var i = 0; i < lines.length; i++) {
+      var ln = lines[i].replace(/\s+$/, "");
+      var hard = false;
+      if (/\\$/.test(ln)) { ln = ln.replace(/\\$/, ""); hard = true; }
+      parts.push(inlineMd(ln) + (i < lines.length - 1 || hard ? "<br>" : ""));
+    }
+    return parts.join("\n");
+  }
+
+  function splitTableRow(line) {
+    var s = String(line).trim();
+    if (s.charAt(0) === "|") s = s.slice(1);
+    if (s.charAt(s.length - 1) === "|") s = s.slice(0, -1);
+    return s.split("|");
+  }
+  function leadingSpaces(s) {
+    var m = /^(\s*)/.exec(s);
+    return m ? m[1].replace(/\t/g, "  ").length : 0;
+  }
+  function isTableStart(lines, i) {
+    return lines[i].indexOf("|") !== -1 && i + 1 < lines.length &&
+      /^\s*\|?\s*:?-{2,}:?\s*(\|\s*:?-{2,}:?\s*)+\|?\s*$/.test(lines[i + 1]);
+  }
+  function isBlockStart(line) {
+    return /^\s{0,3}(#{1,6})\s+/.test(line) ||
+      /^\s{0,3}(```+|~~~+)/.test(line) ||
+      /^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line) ||
+      /^\s{0,3}>/.test(line) ||
+      /^\s{0,3}([-*+]|\d{1,9}[.)])\s+/.test(line);
+  }
+
+  function parseList(lines, start) {
+    var baseIndent = leadingSpaces(lines[start]);
+    var ordered = /^\s*\d{1,9}[.)]\s+/.test(lines[start]);
+    var items = [];
+    var i = start;
+    while (i < lines.length) {
+      var ln = lines[i];
+      if (/^\s*$/.test(ln)) {
+        if (i + 1 < lines.length && /^\s*(?:[-*+]|\d{1,9}[.)])\s+/.test(lines[i + 1]) && leadingSpaces(lines[i + 1]) >= baseIndent) { i++; continue; }
+        break;
+      }
+      var m = /^(\s*)([-*+]|\d{1,9}[.)])\s+(.*)$/.exec(ln);
+      if (!m) {
+        if (items.length && leadingSpaces(ln) > baseIndent) { items[items.length - 1].text += "\n" + ln.trim(); i++; continue; }
+        break;
+      }
+      var ind = m[1].replace(/\t/g, "  ").length;
+      var isOrdered = /\d/.test(m[2]);
+      if (ind < baseIndent) break;
+      if (ind === baseIndent) {
+        if (isOrdered !== ordered) break;
+        items.push({ text: m[3] });
+        i++;
+      } else {
+        if (!items.length) break;
+        var sub = parseList(lines, i);
+        if (sub.next <= i) break;
+        items[items.length - 1].sub = (items[items.length - 1].sub || "") + sub.html;
+        i = sub.next;
+      }
+    }
+    var html = "<" + (ordered ? "ol" : "ul") + ">";
+    for (var k = 0; k < items.length; k++) {
+      html += "<li>" + paraInline(items[k].text) + (items[k].sub || "") + "</li>";
+    }
+    html += "</" + (ordered ? "ol" : "ul") + ">";
+    return { html: html, next: i };
+  }
+
+  /* DOM-based defense-in-depth sanitizer (browser only) */
+  var ALLOWED_TAGS = { P: 1, BR: 1, HR: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, STRONG: 1, EM: 1, DEL: 1, CODE: 1, PRE: 1, BLOCKQUOTE: 1, UL: 1, OL: 1, LI: 1, A: 1, IMG: 1, TABLE: 1, THEAD: 1, TBODY: 1, TR: 1, TH: 1, TD: 1 };
+  var ALLOWED_ATTRS = { A: ["href", "title", "rel"], IMG: ["src", "alt", "title", "loading"], CODE: ["class"], TH: ["style"], TD: ["style"] };
+  var DROP_TAGS = { SCRIPT: 1, STYLE: 1, IFRAME: 1, OBJECT: 1, EMBED: 1, TEMPLATE: 1, SVG: 1, MATH: 1, FORM: 1, INPUT: 1, TEXTAREA: 1, SELECT: 1, BUTTON: 1, LINK: 1, META: 1, BASE: 1, NOSCRIPT: 1 };
+
+  function cleanNode(node) {
+    var child = node.firstChild;
+    while (child) {
+      var next = child.nextSibling;
+      if (child.nodeType === 1) {
+        var tag = child.tagName.toUpperCase();
+        if (!ALLOWED_TAGS[tag]) {
+          if (DROP_TAGS[tag]) {
+            node.removeChild(child);
+          } else {
+            while (child.firstChild) node.insertBefore(child.firstChild, child);
+            node.removeChild(child);
+          }
+        } else {
+          var allow = ALLOWED_ATTRS[tag] || [];
+          var names = [];
+          for (var i = 0; i < child.attributes.length; i++) names.push(child.attributes[i].name);
+          for (var j = 0; j < names.length; j++) {
+            var name = names[j].toLowerCase();
+            var val = child.getAttribute(names[j]) || "";
+            var ok = allow.indexOf(name) !== -1;
+            if (name.indexOf("on") === 0) ok = false;
+            if (ok && (name === "href" || name === "src")) {
+              var safe = sanitizeUrl(val);
+              if (safe === null || safe === "") ok = false; else child.setAttribute(name, safe);
+            }
+            if (ok && name === "style") {
+              if (!/^text-align:\s*(left|right|center)\s*;?$/i.test(val)) ok = false;
+            }
+            if (ok && name === "class") {
+              if (!/^language-[\w+#.-]+$/.test(val)) ok = false;
+            }
+            if (ok && name === "rel") {
+              if (val !== "noopener noreferrer") ok = false;
+            }
+            if (ok && name === "loading") {
+              if (val !== "lazy") ok = false;
+            }
+            if (!ok) child.removeAttribute(names[j]);
+          }
+          cleanNode(child);
+        }
+      } else if (child.nodeType === 8) {
+        node.removeChild(child);
+      }
+      child = next;
+    }
+  }
+
+  function sanitizeHtml(html) {
+    if (typeof DOMParser === "undefined") return html;
+    try {
+      var doc = new DOMParser().parseFromString('<div id="fx-root">' + html + "</div>", "text/html");
+      var rootEl = doc.getElementById("fx-root");
+      if (!rootEl) return "";
+      cleanNode(rootEl);
+      return rootEl.innerHTML;
+    } catch (e) {
+      return html;
+    }
+  }
+
+  function mdToHtml(md) {
+    var src = String(md == null ? "" : md).replace(/\r\n?/g, "\n");
+    var lines = src.split("\n");
+    var out = [];
+    var i = 0;
+    while (i < lines.length) {
+      var line = lines[i];
+      if (/^\s*$/.test(line)) { i++; continue; }
+
+      var fm = /^(\s{0,3})(```+|~~~+)\s*([\w+#.-]*)\s*$/.exec(line);
+      if (fm) {
+        var fenceChar = fm[2].charAt(0);
+        var closeRe = fenceChar === "`" ? /^\s{0,3}`{3,}\s*$/ : /^\s{0,3}~{3,}\s*$/;
+        var buf = [];
+        i++;
+        while (i < lines.length && !closeRe.test(lines[i])) { buf.push(lines[i]); i++; }
+        if (i < lines.length) i++;
+        var langName = fm[3];
+        var cls = /^[\w+#.-]+$/.test(langName) ? ' class="language-' + escHtml(langName) + '"' : "";
+        out.push("<pre><code" + cls + ">" + escHtml(buf.join("\n")) + "</code></pre>");
+        continue;
+      }
+
+      var hm = /^\s{0,3}(#{1,6})\s+(.*?)\s*#*\s*$/.exec(line);
+      if (hm) {
+        var lv = hm[1].length;
+        out.push("<h" + lv + ">" + inlineMd(hm[2]) + "</h" + lv + ">");
+        i++;
+        continue;
+      }
+
+      if (/^\s{0,3}([-*_])(\s*\1){2,}\s*$/.test(line)) { out.push("<hr>"); i++; continue; }
+
+      if (/^\s{0,3}>/.test(line)) {
+        var qbuf = [];
+        while (i < lines.length && /^\s{0,3}>/.test(lines[i])) {
+          qbuf.push(lines[i].replace(/^\s{0,3}>\s?/, ""));
+          i++;
+        }
+        out.push("<blockquote>" + mdToHtml(qbuf.join("\n")) + "</blockquote>");
+        continue;
+      }
+
+      if (isTableStart(lines, i)) {
+        var headCells = splitTableRow(line);
+        var aligns = splitTableRow(lines[i + 1]).map(function (c) {
+          var t = c.trim();
+          if (/^:.*:$/.test(t)) return "center";
+          if (/:$/.test(t)) return "right";
+          if (/^:/.test(t)) return "left";
+          return "";
+        });
+        i += 2;
+        var rows = [];
+        while (i < lines.length && lines[i].indexOf("|") !== -1 && !/^\s*$/.test(lines[i])) { rows.push(splitTableRow(lines[i])); i++; }
+        var tbl = "<table><thead><tr>";
+        for (var c1 = 0; c1 < headCells.length; c1++) {
+          tbl += "<th" + (aligns[c1] ? ' style="text-align:' + aligns[c1] + '"' : "") + ">" + inlineMd(headCells[c1].trim()) + "</th>";
+        }
+        tbl += "</tr></thead><tbody>";
+        for (var r = 0; r < rows.length; r++) {
+          tbl += "<tr>";
+          for (var c2 = 0; c2 < headCells.length; c2++) {
+            tbl += "<td" + (aligns[c2] ? ' style="text-align:' + aligns[c2] + '"' : "") + ">" + inlineMd((rows[r][c2] || "").trim()) + "</td>";
+          }
+          tbl += "</tr>";
+        }
+        tbl += "</tbody></table>";
+        out.push(tbl);
+        continue;
+      }
+
+      if (/^\s{0,3}([-*+]|\d{1,9}[.)])\s+/.test(line)) {
+        var lr = parseList(lines, i);
+        if (lr.next > i) { out.push(lr.html); i = lr.next; continue; }
+      }
+
+      var pbuf = [line];
+      i++;
+      while (i < lines.length && !/^\s*$/.test(lines[i]) && !isBlockStart(lines[i]) && !isTableStart(lines, i)) {
+        pbuf.push(lines[i]);
+        i++;
+      }
+      out.push("<p>" + paraInline(pbuf.join("\n")) + "</p>");
+    }
+    return sanitizeHtml(out.join("\n"));
+  }
+
+  /* ============================================================
+     HTML -> Markdown (browser DOM walker)
+     ============================================================ */
+  var MD_BLOCK = { P: 1, DIV: 1, SECTION: 1, ARTICLE: 1, MAIN: 1, HEADER: 1, FOOTER: 1, ASIDE: 1, NAV: 1, H1: 1, H2: 1, H3: 1, H4: 1, H5: 1, H6: 1, UL: 1, OL: 1, LI: 1, BLOCKQUOTE: 1, PRE: 1, HR: 1, TABLE: 1, FIGURE: 1, FIGCAPTION: 1, DL: 1, DT: 1, DD: 1 };
+
+  function inlineEl(n) {
+    var tag = n.tagName.toLowerCase();
+    if (tag === "br") return "\n";
+    if (tag === "strong" || tag === "b") return "**" + mdInline(n).trim() + "**";
+    if (tag === "em" || tag === "i") return "*" + mdInline(n).trim() + "*";
+    if (tag === "del" || tag === "s" || tag === "strike") return "~~" + mdInline(n).trim() + "~~";
+    if (tag === "code") return "`" + n.textContent.replace(/`/g, "\\`") + "`";
+    if (tag === "a") {
+      var href = n.getAttribute("href") || "";
+      var txt = mdInline(n).trim() || href;
+      return "[" + txt + "](" + href + ")";
+    }
+    if (tag === "img") {
+      return "![" + (n.getAttribute("alt") || "") + "](" + (n.getAttribute("src") || "") + ")";
+    }
+    return mdInline(n);
+  }
+  function mdInline(node) {
+    var out = "";
+    var ch = node.childNodes;
+    for (var i = 0; i < ch.length; i++) {
+      var n = ch[i];
+      if (n.nodeType === 3) out += n.nodeValue.replace(/\s+/g, " ");
+      else if (n.nodeType === 1) out += inlineEl(n);
+    }
+    return out;
+  }
+
+  function listToMd(listEl, depth) {
+    var ordered = listEl.tagName.toLowerCase() === "ol";
+    var lines = [];
+    var num = parseInt(listEl.getAttribute("start") || "1", 10) || 1;
+    var pad = "";
+    for (var d = 0; d < depth; d++) pad += "  ";
+    for (var i = 0; i < listEl.children.length; i++) {
+      var li = listEl.children[i];
+      if (li.tagName.toLowerCase() !== "li") continue;
+      var textParts = "";
+      var nested = [];
+      for (var k = 0; k < li.childNodes.length; k++) {
+        var kn = li.childNodes[k];
+        if (kn.nodeType === 1) {
+          var kt = kn.tagName.toLowerCase();
+          if (kt === "ul" || kt === "ol") nested.push(kn);
+          else if (MD_BLOCK[kn.tagName.toUpperCase()]) textParts += " " + blocksToMd(kn).join(" ");
+          else textParts += inlineEl(kn);
+        } else if (kn.nodeType === 3) {
+          textParts += kn.nodeValue.replace(/\s+/g, " ");
+        }
+      }
+      lines.push(pad + (ordered ? (num + ". ") : "- ") + textParts.trim());
+      for (var n2 = 0; n2 < nested.length; n2++) lines.push(listToMd(nested[n2], depth + 1));
+      num++;
+    }
+    return lines.join("\n");
+  }
+
+  function tableToMd(table) {
+    var trs = table.querySelectorAll("tr");
+    var rows = [];
+    for (var i = 0; i < trs.length; i++) {
+      var cells = trs[i].querySelectorAll("th,td");
+      if (!cells.length) continue;
+      var r = [];
+      for (var c = 0; c < cells.length; c++) {
+        r.push(mdInline(cells[c]).replace(/\|/g, "\\|").replace(/\n/g, " ").trim());
+      }
+      rows.push(r);
+    }
+    if (!rows.length) return "";
+    var cols = 0;
+    for (var a = 0; a < rows.length; a++) if (rows[a].length > cols) cols = rows[a].length;
+    function padRow(r) { var x = r.slice(); while (x.length < cols) x.push(""); return x; }
+    function line(r) { return "| " + padRow(r).join(" | ") + " |"; }
+    var sepCells = [];
+    for (var s = 0; s < cols; s++) sepCells.push("---");
+    var out = [line(rows[0]), "| " + sepCells.join(" | ") + " |"];
+    for (var r2 = 1; r2 < rows.length; r2++) out.push(line(rows[r2]));
+    return out.join("\n");
+  }
+
+  function blocksToMd(node) {
+    var out = [];
+    var inlineBuf = "";
+    function flush() {
+      var t = inlineBuf.replace(/[ \t]+\n/g, "\n").replace(/\n{3,}/g, "\n\n").trim();
+      if (t) out.push(t);
+      inlineBuf = "";
+    }
+    var ch = node.childNodes;
+    for (var i = 0; i < ch.length; i++) {
+      var n = ch[i];
+      if (n.nodeType === 3) { inlineBuf += n.nodeValue.replace(/\s+/g, " "); continue; }
+      if (n.nodeType !== 1) continue;
+      var tagU = n.tagName.toUpperCase();
+      if (!MD_BLOCK[tagU]) { inlineBuf += inlineEl(n); continue; }
+      flush();
+      var tag = tagU.toLowerCase();
+      if (/^h[1-6]$/.test(tag)) {
+        var lv = parseInt(tag.charAt(1), 10);
+        var hx = "";
+        for (var h = 0; h < lv; h++) hx += "#";
+        out.push(hx + " " + mdInline(n).trim());
+      } else if (tag === "p") {
+        out.push(mdInline(n).trim());
+      } else if (tag === "hr") {
+        out.push("---");
+      } else if (tag === "pre") {
+        var codeEl = n.querySelector("code");
+        var lang = "";
+        if (codeEl) {
+          var mm = /language-([\w+#.-]+)/.exec(codeEl.className || "");
+          if (mm) lang = mm[1];
+        }
+        var code = (codeEl ? codeEl.textContent : n.textContent).replace(/\n+$/, "");
+        out.push("```" + lang + "\n" + code + "\n```");
+      } else if (tag === "blockquote") {
+        var inner = blocksToMd(n).join("\n\n");
+        out.push(inner.split("\n").map(function (l) { return "> " + l; }).join("\n"));
+      } else if (tag === "ul" || tag === "ol") {
+        out.push(listToMd(n, 0));
+      } else if (tag === "table") {
+        out.push(tableToMd(n));
+      } else if (tag === "li") {
+        out.push("- " + mdInline(n).trim());
+      } else {
+        var sub = blocksToMd(n).join("\n\n");
+        if (sub) out.push(sub);
+      }
+    }
+    flush();
+    return out;
+  }
+
+  function htmlToMarkdown(html) {
+    if (typeof DOMParser === "undefined") return "";
+    try {
+      var doc = new DOMParser().parseFromString(String(html == null ? "" : html), "text/html");
+      var bad = doc.querySelectorAll("script,style,noscript,template,iframe,object,embed,svg,head");
+      for (var i = 0; i < bad.length; i++) {
+        if (bad[i].parentNode) bad[i].parentNode.removeChild(bad[i]);
+      }
+      var md = blocksToMd(doc.body).join("\n\n");
+      md = md.replace(/\n{3,}/g, "\n\n").replace(/[ \t]+$/gm, "").trim();
+      return md;
+    } catch (e) {
+      return "";
+    }
+  }
+
+  /* ============================================================
+     UI
+     ============================================================ */
+  function countWords(text) {
+    var m = String(text).match(/[A-Za-z0-9\u00C0-\u024F]+|[\u0900-\u097F]+|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g);
+    return m ? m.length : 0;
+  }
+
+  function buildPreviewDoc(html) {
+    return '<!DOCTYPE html><html><head><meta charset="utf-8">' +
+      '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src https: http: data:; style-src \'unsafe-inline\'">' +
+      "<style>" + PREVIEW_CSS + "</style></head><body>" + html + "</body></html>";
+  }
+
+  function refreshMd() {
+    var md = $("mdIn").value;
+    var html = mdToHtml(md);
+    $("htmlOut").value = html;
+    $("preview").srcdoc = buildPreviewDoc(html);
+    $("mdStats").textContent = T("statsMd", { chars: md.length, words: countWords(md) });
+  }
+
+  function refreshHtml() {
+    var hin = $("htmlIn").value;
+    $("mdOut").value = htmlToMarkdown(hin);
+    $("htmlStats").textContent = T("statsHtml", { chars: hin.length });
+  }
+
+  function showTab(name) {
+    currentTab = name;
+    $("panel-md2html").hidden = name !== "md2html";
+    $("panel-html2md").hidden = name !== "html2md";
+    var btns = $("tabs").querySelectorAll(".tab");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-tab") === name;
+      if (on) btns[i].classList.add("active"); else btns[i].classList.remove("active");
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function copyWithFeedback(text, btn) {
+    if (!text) return;
+    var key = btn.getAttribute("data-i18n") || "";
+    var done = function () {
+      btn.textContent = T("copied");
+      setTimeout(function () { btn.textContent = T(key); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function downloadText(name, text, mime) {
+    try {
+      var blob = new Blob([text], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = name;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 4000);
+    } catch (e) {}
+  }
+
+  function wrapHtmlDoc(fragment) {
+    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Document</title>\n</head>\n<body>\n' + fragment + "\n</body>\n</html>\n";
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    document.documentElement.lang = HTML_LANG[l] || l;
+    var d = I18N[l];
+    document.title = d.metaTitle || "Fix";
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", d.metaDesc || "");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (d[k] != null) nodes[i].textContent = d[k];
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var p = 0; p < phs.length; p++) {
+      var k2 = phs[p].getAttribute("data-i18n-ph");
+      if (d[k2] != null) phs[p].setAttribute("placeholder", d[k2]);
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) {
+      var k3 = ars[a].getAttribute("data-i18n-aria");
+      if (d[k3] != null) ars[a].setAttribute("aria-label", d[k3]);
+    }
+    var btns = document.querySelectorAll(".lang-switch button");
+    for (var j = 0; j < btns.length; j++) {
+      var b = btns[j];
+      var on = b.getAttribute("data-lang") === l;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) b.classList.add("active"); else b.classList.remove("active");
+    }
+    refreshMd();
+    refreshHtml();
+  }
+
+  function bind() {
+    $("tabs").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-tab"))) t = t.parentNode;
+      if (t && t !== this) showTab(t.getAttribute("data-tab"));
+    });
+    $("mdIn").addEventListener("input", refreshMd);
+    $("mdClear").addEventListener("click", function () { $("mdIn").value = ""; refreshMd(); });
+    $("sampleBtn").addEventListener("click", function () {
+      $("mdIn").value = T("sampleMd");
+      refreshMd();
+    });
+    $("copyHtml").addEventListener("click", function () { copyWithFeedback($("htmlOut").value, $("copyHtml")); });
+    $("dlHtml").addEventListener("click", function () {
+      downloadText("fix-document.html", wrapHtmlDoc($("htmlOut").value), "text/html;charset=utf-8");
+    });
+    $("dlMd").addEventListener("click", function () {
+      downloadText("fix-document.md", $("mdIn").value, "text/markdown;charset=utf-8");
+    });
+    $("htmlIn").addEventListener("input", refreshHtml);
+    $("h2mClear").addEventListener("click", function () { $("htmlIn").value = ""; refreshHtml(); });
+    $("copyMd").addEventListener("click", function () { copyWithFeedback($("mdOut").value, $("copyMd")); });
+    $("dlMd2").addEventListener("click", function () {
+      downloadText("fix-converted.md", $("mdOut").value, "text/markdown;charset=utf-8");
+    });
+  }
+
+  function init() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") document.documentElement.setAttribute("data-theme", s);
+    var lsw = $("langSwitch");
+    if (lsw && lsw.addEventListener) {
+      lsw.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== lsw && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+        if (t && t !== lsw) {
+          var l = t.getAttribute("data-lang");
+          if (l && I18N[l]) { lsSet(LANG_KEY, l); applyLang(l); }
+        }
+      });
+    }
+    var tb = $("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+    bind();
+    showTab("md2html");
+    lang = detectLang();
+    $("mdIn").value = "";
+    applyLang(lang);
+  }
+
+  root.FixTool = {
+    I18N: I18N,
+    escHtml: escHtml,
+    sanitizeUrl: sanitizeUrl,
+    inlineMd: inlineMd,
+    mdToHtml: mdToHtml,
+    htmlToMarkdown: htmlToMarkdown,
+    countWords: countWords,
+    setLang: function (l) { lang = l; },
+    applyLang: applyLang
+  };
+
+  if (typeof document === "undefined") return;
+
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

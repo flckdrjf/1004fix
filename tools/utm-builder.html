@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Build clean UTM tracking links for blogs, affiliate and ad campaigns. Presets for utm_source, medium, campaign, term and content. One-click copy, history kept in this browser only.">
+<meta name="robots" content="index,follow">
+<title>Campaign UTM Link Builder — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:860px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  .card h2{margin:0 0 12px;font-size:16.5px;letter-spacing:-.01em}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input[type=text],input[type=number],textarea,select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:15px;font-family:inherit}
+  textarea{resize:vertical;line-height:1.5}
+  input:focus,textarea:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .mono{font-family:var(--mono);font-size:13px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:700;font-size:14px;padding:10px 15px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;line-height:1.2;text-decoration:none}
+  .btn:hover{border-color:var(--border-strong)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+  .btn.small{padding:8px 11px;font-size:12.5px;border-radius:9px}
+  .chips{display:flex;flex-wrap:wrap;gap:6px}
+  .chipbtn{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);border-radius:999px;padding:5px 11px;font-size:12px;font-weight:600;cursor:pointer;line-height:1.3}
+  .chipbtn:hover{border-color:var(--accent);color:var(--accent)}
+  .chip{display:inline-flex;align-items:center;gap:7px;border:1px solid var(--border);background:var(--surface2);border-radius:999px;padding:8px 13px;font-size:13px;font-weight:600;cursor:pointer;user-select:none}
+  .chip input{accent-color:var(--accent);width:16px;height:16px;margin:0}
+  .chip:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+  .grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  @media (max-width:640px){.grid2{grid-template-columns:1fr}}
+  .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .err{color:var(--red);font-size:13px;margin:10px 0 0;min-height:1em}
+  .cardhead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px}
+  .cardhead h2{margin:0}
+  .hist{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+  .histitem{width:100%;text-align:left;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;cursor:pointer;color:inherit;font-family:inherit;display:block}
+  .histitem:hover{border-color:var(--accent)}
+  .histtitle{font-weight:700;font-size:13.5px;word-break:break-word}
+  .histurl{font-size:11.5px;color:var(--muted);word-break:break-all;margin-top:2px}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="../index.html" data-i18n="back">← All tools</a>
+    </div>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">ZH</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" data-i18n-aria="themeToggle">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">Campaign UTM Link Builder</h1>
+    <p class="sub" data-i18n="sub">Create consistent UTM tracking links for any campaign. Presets for common sources and media, one-click copy, and history stored only in this browser.</p>
+  </div>
+
+  <section class="card" aria-labelledby="formTitle">
+    <h2 id="formTitle" data-i18n="formTitle">Campaign details</h2>
+
+    <div class="field">
+      <label class="lbl" for="baseUrl" data-i18n="urlLabel">Website URL *</label>
+      <input type="text" id="baseUrl" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="example.com/landing" data-i18n-ph="urlPh">
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="utmSource" data-i18n="sourceLabel">Campaign source (utm_source) *</label>
+        <input type="text" id="utmSource" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="google" data-i18n-ph="sourcePh">
+        <div class="chips" id="srcChips" style="margin-top:8px"></div>
+      </div>
+      <div class="field">
+        <label class="lbl" for="utmMedium" data-i18n="mediumLabel">Campaign medium (utm_medium) *</label>
+        <input type="text" id="utmMedium" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="cpc" data-i18n-ph="mediumPh">
+        <div class="chips" id="medChips" style="margin-top:8px"></div>
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="utmCampaign" data-i18n="campaignLabel">Campaign name (utm_campaign) *</label>
+      <input type="text" id="utmCampaign" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="spring-sale-2026" data-i18n-ph="campaignPh">
+    </div>
+
+    <div class="grid2">
+      <div class="field">
+        <label class="lbl" for="utmTerm" data-i18n="termLabel">Term (utm_term)</label>
+        <input type="text" id="utmTerm" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="termPh">
+      </div>
+      <div class="field">
+        <label class="lbl" for="utmContent" data-i18n="contentLabel">Content (utm_content)</label>
+        <input type="text" id="utmContent" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="contentPh">
+      </div>
+    </div>
+
+    <div class="field">
+      <label class="lbl" for="utmId" data-i18n="idLabel">Campaign ID (utm_id)</label>
+      <input type="text" id="utmId" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="idPh">
+    </div>
+
+    <div class="row">
+      <label class="chip"><input type="checkbox" id="lowerChk" checked><span data-i18n="lowerLabel">Lowercase all values</span></label>
+      <label class="chip"><input type="checkbox" id="keepChk" checked><span data-i18n="keepLabel">Keep existing query parameters</span></label>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="resultTitle">
+    <h2 id="resultTitle" data-i18n="resultTitle">Tracking link</h2>
+    <textarea id="outUrl" class="mono" rows="3" readonly spellcheck="false" aria-label="UTM link"></textarea>
+    <p class="note" id="msg" aria-live="polite"></p>
+    <div class="row" style="margin-top:10px">
+      <button type="button" class="btn primary" id="copyBtn" data-i18n="copyBtn">Copy link</button>
+      <button type="button" class="btn" id="clearBtn" data-i18n="clearBtn">Reset form</button>
+    </div>
+    <p class="err" id="err" role="alert"></p>
+  </section>
+
+  <section class="card" aria-labelledby="histTitle">
+    <div class="cardhead">
+      <h2 id="histTitle" data-i18n="histTitle">Recent links (saved in this browser only)</h2>
+      <button type="button" class="btn small" id="histClear" data-i18n="histClear">Clear history</button>
+    </div>
+    <ul id="histList" class="hist"></ul>
+    <p class="note" id="histEmpty" data-i18n="histEmpty">Links you copy appear here. Stored only in this browser.</p>
+  </section>
+
+  <section class="card" aria-label="Tip">
+    <p class="note" style="margin:0" data-i18n="tip">UTM links are built in your browser and never sent anywhere. Keep values lowercase with hyphens for clean analytics.</p>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="disclaimer">Reference tool only. Check your analytics platform's UTM rules (e.g. GA4).</p>
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© fix_c · <span data-i18n="footNote">Fix — free online tools</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme", HIST_KEY = "fix_utm_history";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+
+  var I18N = {
+    ko: {
+      metaTitle: "UTM 링크 생성기 (캠페인 추적) — Fix 무료 도구",
+      metaDesc: "블로그·제휴·광고 캠페인용 UTM 추적 링크를 깔끔하게 만드세요. utm_source·medium·campaign·term·content 프리셋, 원클릭 복사, 최근 기록은 이 브라우저에만 저장.",
+      back: "← 전체 도구", themeToggle: "밝게 / 어둡게 테마 전환", langLabel: "언어 선택",
+      h1: "UTM 링크 생성기",
+      sub: "캠페인 추적용 UTM 링크를 일관되게 만들어 줍니다. 자주 쓰는 source·medium 프리셋, 원클릭 복사, 최근 기록은 이 브라우저에만 저장됩니다.",
+      formTitle: "캠페인 정보",
+      urlLabel: "웹사이트 주소 (필수)", urlPh: "example.com/landing",
+      sourceLabel: "캠페인 소스 (utm_source) *", sourcePh: "google",
+      mediumLabel: "캠페인 매체 (utm_medium) *", mediumPh: "cpc",
+      campaignLabel: "캠페인 이름 (utm_campaign) *", campaignPh: "spring-sale-2026",
+      termLabel: "키워드 (utm_term)", termPh: "선택 사항",
+      contentLabel: "콘텐츠/버전 (utm_content)", contentPh: "선택 사항",
+      idLabel: "캠페인 ID (utm_id)", idPh: "선택 사항",
+      lowerLabel: "모든 값 소문자로 변환", keepLabel: "기존 쿼리 파라미터 유지",
+      resultTitle: "추적 링크", copyBtn: "링크 복사", copied: "복사됨!", clearBtn: "입력 초기화",
+      errNeedUrl: "웹사이트 주소를 입력하세요.",
+      errBadUrl: "주소 형식을 확인하세요 (예: example.com/landing).",
+      errMissing: "필수 항목: {fields}",
+      f_source: "소스", f_medium: "매체", f_campaign: "캠페인",
+      readyMsg: "링크 {n}자 · 복사할 수 있습니다",
+      histTitle: "최근 링크 (이 브라우저에만 저장)", histClear: "기록 지우기",
+      histEmpty: "복사한 링크가 여기에 표시됩니다. 이 브라우저의 저장 공간에만 보관됩니다.",
+      tip: "UTM 링크는 브라우저 안에서 만들어지며 어디로도 전송되지 않습니다. 값은 소문자·하이픈으로 통일하면 분석이 깔끔해집니다.",
+      disclaimer: "참고용 도구입니다. GA4 등 분석 도구의 UTM 규칙은 직접 확인하세요.",
+      aiDisc: "이 도구는 AI의 도움을 받아 제작했으며 정확성을 검토했습니다.",
+      footNote: "Fix — 무료 온라인 도구"
+    },
+    en: {
+      metaTitle: "Campaign UTM Link Builder — Fix Free Tools",
+      metaDesc: "Build clean UTM tracking links for blogs, affiliate and ad campaigns. Presets for utm_source, medium, campaign, term and content. One-click copy, history kept in this browser only.",
+      back: "← All tools", themeToggle: "Toggle light / dark theme", langLabel: "Language",
+      h1: "Campaign UTM Link Builder",
+      sub: "Create consistent UTM tracking links for any campaign. Presets for common sources and media, one-click copy, and history stored only in this browser.",
+      formTitle: "Campaign details",
+      urlLabel: "Website URL *", urlPh: "example.com/landing",
+      sourceLabel: "Campaign source (utm_source) *", sourcePh: "google",
+      mediumLabel: "Campaign medium (utm_medium) *", mediumPh: "cpc",
+      campaignLabel: "Campaign name (utm_campaign) *", campaignPh: "spring-sale-2026",
+      termLabel: "Term (utm_term)", termPh: "optional",
+      contentLabel: "Content (utm_content)", contentPh: "optional",
+      idLabel: "Campaign ID (utm_id)", idPh: "optional",
+      lowerLabel: "Lowercase all values", keepLabel: "Keep existing query parameters",
+      resultTitle: "Tracking link", copyBtn: "Copy link", copied: "Copied!", clearBtn: "Reset form",
+      errNeedUrl: "Enter a website URL.",
+      errBadUrl: "Check the URL format (e.g. example.com/landing).",
+      errMissing: "Required: {fields}",
+      f_source: "source", f_medium: "medium", f_campaign: "campaign",
+      readyMsg: "{n} characters · ready to copy",
+      histTitle: "Recent links (saved in this browser only)", histClear: "Clear history",
+      histEmpty: "Links you copy appear here. Stored only in this browser's local storage.",
+      tip: "UTM links are built in your browser and never sent anywhere. Keep values lowercase with hyphens for clean analytics.",
+      disclaimer: "Reference tool only. Check your analytics platform's UTM rules (e.g. GA4).",
+      aiDisc: "Built with AI assistance and reviewed for accuracy.",
+      footNote: "Fix — free online tools"
+    },
+    ja: {
+      metaTitle: "UTM リンク生成ツール — Fix 無料ツール",
+      metaDesc: "ブログ・アフィリエイト・広告キャンペーン用の UTM 追跡リンクを作成。utm_source・medium・campaign・term・content のプリセット、ワンクリックコピー、履歴はこのブラウザのみに保存。",
+      back: "← ツール一覧", themeToggle: "ライト / ダークテーマ切替", langLabel: "言語",
+      h1: "キャンペーン UTM リンク生成",
+      sub: "キャンペーン用の UTM 追跡リンクを統一された形で作成します。よく使う source・medium のプリセット、ワンクリックコピー、履歴はこのブラウザにのみ保存されます。",
+      formTitle: "キャンペーン情報",
+      urlLabel: "ウェブサイト URL（必須）", urlPh: "example.com/landing",
+      sourceLabel: "キャンペーンソース (utm_source) *", sourcePh: "google",
+      mediumLabel: "キャンペーンメディア (utm_medium) *", mediumPh: "cpc",
+      campaignLabel: "キャンペーン名 (utm_campaign) *", campaignPh: "spring-sale-2026",
+      termLabel: "キーワード (utm_term)", termPh: "任意",
+      contentLabel: "コンテンツ (utm_content)", contentPh: "任意",
+      idLabel: "キャンペーン ID (utm_id)", idPh: "任意",
+      lowerLabel: "すべての値を小文字に", keepLabel: "既存のクエリパラメータを残す",
+      resultTitle: "追跡リンク", copyBtn: "リンクをコピー", copied: "コピーしました", clearBtn: "入力をリセット",
+      errNeedUrl: "ウェブサイトの URL を入力してください。",
+      errBadUrl: "URL の形式を確認してください（例: example.com/landing）。",
+      errMissing: "必須: {fields}",
+      f_source: "ソース", f_medium: "メディア", f_campaign: "キャンペーン",
+      readyMsg: "{n} 文字 · コピーできます",
+      histTitle: "最近のリンク（このブラウザのみ保存）", histClear: "履歴を消去",
+      histEmpty: "コピーしたリンクがここに表示されます。このブラウザのローカルストレージにのみ保存されます。",
+      tip: "UTM リンクはブラウザ内で作られ、どこにも送信されません。値を小文字とハイフンで統一すると分析がしやすくなります。",
+      disclaimer: "参考用ツールです。GA4 など分析ツールの UTM ルールは各自ご確認ください。",
+      aiDisc: "AIの支援を受けて制作し、正確性を確認しています。",
+      footNote: "Fix — 無料オンラインツール"
+    },
+    zh: {
+      metaTitle: "UTM 链接生成器 — Fix 免费工具",
+      metaDesc: "为博客、联盟营销与广告活动生成规范的 UTM 跟踪链接。内置 utm_source、medium、campaign、term、content 预设，一键复制，历史仅保存在本浏览器。",
+      back: "← 全部工具", themeToggle: "切换浅色 / 深色主题", langLabel: "语言",
+      h1: "营销活动 UTM 链接生成器",
+      sub: "为任意活动生成一致的 UTM 跟踪链接。常用 source、medium 预设，一键复制，历史记录只保存在本浏览器中。",
+      formTitle: "活动信息",
+      urlLabel: "网站地址（必填）", urlPh: "example.com/landing",
+      sourceLabel: "活动来源 (utm_source) *", sourcePh: "google",
+      mediumLabel: "活动媒介 (utm_medium) *", mediumPh: "cpc",
+      campaignLabel: "活动名称 (utm_campaign) *", campaignPh: "spring-sale-2026",
+      termLabel: "关键词 (utm_term)", termPh: "选填",
+      contentLabel: "内容版本 (utm_content)", contentPh: "选填",
+      idLabel: "活动 ID (utm_id)", idPh: "选填",
+      lowerLabel: "全部转为小写", keepLabel: "保留原有查询参数",
+      resultTitle: "跟踪链接", copyBtn: "复制链接", copied: "已复制！", clearBtn: "重置表单",
+      errNeedUrl: "请输入网站地址。",
+      errBadUrl: "请检查网址格式（例如 example.com/landing）。",
+      errMissing: "必填项：{fields}",
+      f_source: "来源", f_medium: "媒介", f_campaign: "活动名称",
+      readyMsg: "共 {n} 个字符 · 可以复制",
+      histTitle: "最近链接（仅保存在本浏览器）", histClear: "清空历史",
+      histEmpty: "复制过的链接会显示在这里，仅保存在本浏览器的本地存储中。",
+      tip: "UTM 链接在浏览器本地生成，不会发送到任何地方。统一使用小写和连字符能让数据分析更清晰。",
+      disclaimer: "本工具仅供参考。请核对 GA4 等分析平台的 UTM 规则。",
+      aiDisc: "本工具在 AI 协助下制作，并已进行准确性审核。",
+      footNote: "Fix — 免费在线工具"
+    },
+    hi: {
+      metaTitle: "UTM लिंक बिल्डर — Fix मुफ़्त टूल्स",
+      metaDesc: "ब्लॉग, एफ़िलिएट और विज्ञापन कैंपेन के लिए साफ़-सुथरे UTM ट्रैकिंग लिंक बनाएँ। utm_source, medium, campaign, term, content के प्रीसेट, एक क्लिक कॉपी, इतिहास सिर्फ़ इसी ब्राउज़र में।",
+      back: "← सभी टूल्स", themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा",
+      h1: "कैंपेन UTM लिंक बिल्डर",
+      sub: "किसी भी कैंपेन के लिए एक जैसे UTM ट्रैकिंग लिंक बनाएँ। आम source और medium के प्रीसेट, एक क्लिक कॉपी, और इतिहास सिर्फ़ इसी ब्राउज़र में सेव।",
+      formTitle: "कैंपेन की जानकारी",
+      urlLabel: "वेबसाइट URL *", urlPh: "example.com/landing",
+      sourceLabel: "कैंपेन स्रोत (utm_source) *", sourcePh: "google",
+      mediumLabel: "कैंपेन मीडियम (utm_medium) *", mediumPh: "cpc",
+      campaignLabel: "कैंपेन नाम (utm_campaign) *", campaignPh: "spring-sale-2026",
+      termLabel: "कीवर्ड (utm_term)", termPh: "वैकल्पिक",
+      contentLabel: "कंटेंट (utm_content)", contentPh: "वैकल्पिक",
+      idLabel: "कैंपेन ID (utm_id)", idPh: "वैकल्पिक",
+      lowerLabel: "सभी मान छोटे अक्षरों में", keepLabel: "मौजूदा क्वेरी पैरामीटर रखें",
+      resultTitle: "ट्रैकिंग लिंक", copyBtn: "लिंक कॉपी करें", copied: "कॉपी हो गया!", clearBtn: "फ़ॉर्म रीसेट करें",
+      errNeedUrl: "वेबसाइट URL डालें।",
+      errBadUrl: "URL का फ़ॉर्मैट जाँचें (जैसे example.com/landing)।",
+      errMissing: "ज़रूरी: {fields}",
+      f_source: "स्रोत", f_medium: "मीडियम", f_campaign: "कैंपेन",
+      readyMsg: "{n} अक्षर · कॉपी के लिए तैयार",
+      histTitle: "हाल के लिंक (सिर्फ़ इसी ब्राउज़र में सेव)", histClear: "इतिहास साफ़ करें",
+      histEmpty: "कॉपी किए गए लिंक यहाँ दिखेंगे। ये सिर्फ़ इसी ब्राउज़र के लोकल स्टोरेज में सेव रहते हैं।",
+      tip: "UTM लिंक आपके ब्राउज़र में बनते हैं और कहीं नहीं भेजे जाते। मानों को छोटे अक्षरों और हाइफ़न में रखें ताकि विश्लेषण साफ़ रहे।",
+      disclaimer: "केवल संदर्भ के लिए टूल। GA4 जैसे एनालिटिक्स टूल के UTM नियम खुद जाँचें।",
+      aiDisc: "इस टूल को AI की मदद से बनाया गया है और सटीकता के लिए जाँचा गया है।",
+      footNote: "Fix — मुफ़्त ऑनलाइन टूल्स"
+    }
+  };
+
+  var lang = "en";
+  var currentUrl = "";
+  var currentFields = null;
+  var currentMissing = [];
+
+  var SRC_PRESETS = ["google", "facebook", "instagram", "naver", "kakao", "youtube", "x", "tiktok", "linkedin", "email"];
+  var MED_PRESETS = ["cpc", "social", "email", "organic", "referral", "banner", "affiliate", "influencer", "video", "qr"];
+
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (Object.prototype.hasOwnProperty.call(I18N.en, k) ? I18N.en[k] : k);
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, g) { return (vars[g] !== undefined && vars[g] !== null) ? String(vars[g]) : m; });
+    }
+    return s;
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+  function systemDark() {
+    try { return !!(window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches); } catch (e) { return false; }
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    return systemDark() ? "dark" : "light";
+  }
+  function toggleTheme() {
+    var t = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet(THEME_KEY, t);
+  }
+
+  /* ---------- Core logic (pure, exposed for self-test) ---------- */
+  var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_term", "utm_content", "utm_id"];
+
+  function buildUtm(input) {
+    input = input || {};
+    var raw = String(input.url == null ? "" : input.url).trim();
+    if (!raw) return { error: "errNeedUrl" };
+    var withScheme = /^[a-z][a-z0-9+.-]*:\/\//i.test(raw) ? raw : ("https:" + "//" + raw);
+    var u;
+    try { u = new URL(withScheme); } catch (e) { return { error: "errBadUrl" }; }
+    if (!/^https?:$/i.test(u.protocol)) return { error: "errBadUrl" };
+    if (!u.host) return { error: "errBadUrl" };
+
+    var lower = !!input.lowercase;
+    function clean(v) {
+      v = String(v == null ? "" : v).trim();
+      return lower ? v.toLowerCase() : v;
+    }
+    var vals = [
+      clean(input.source), clean(input.medium), clean(input.campaign),
+      clean(input.term), clean(input.content), clean(input.id)
+    ];
+    var missing = [];
+    if (!vals[0]) missing.push("source");
+    if (!vals[1]) missing.push("medium");
+    if (!vals[2]) missing.push("campaign");
+
+    var existing = [];
+    u.searchParams.forEach(function (v, k) { existing.push([k, v]); });
+    var pairs = [];
+    if (input.keepExisting !== false) {
+      for (var i = 0; i < existing.length; i++) {
+        if (UTM_KEYS.indexOf(existing[i][0]) < 0) pairs.push(existing[i]);
+      }
+    }
+    for (var j = 0; j < UTM_KEYS.length; j++) {
+      if (vals[j]) pairs.push([UTM_KEYS[j], vals[j]]);
+    }
+    var qs = "";
+    for (var p = 0; p < pairs.length; p++) {
+      if (p) qs += "&";
+      qs += encodeURIComponent(pairs[p][0]) + "=" + encodeURIComponent(pairs[p][1]);
+    }
+    var base = u.protocol + "//" + u.host + u.pathname;
+    var result = base + (qs ? "?" + qs : "") + (u.hash || "");
+    return { url: result, missing: missing };
+  }
+
+  /* ---------- History (localStorage only) ---------- */
+  function loadHist() {
+    try {
+      var a = JSON.parse(lsGet(HIST_KEY) || "[]");
+      return Array.isArray(a) ? a : [];
+    } catch (e) { return []; }
+  }
+  function saveHist(fields) {
+    var item = {
+      url: currentUrl,
+      url0: fields.url, source: fields.source, medium: fields.medium, campaign: fields.campaign,
+      term: fields.term, content: fields.content, id: fields.id,
+      lowercase: !!fields.lowercase, keepExisting: fields.keepExisting !== false,
+      ts: Date.now()
+    };
+    var a = loadHist().filter(function (x) { return x && x.url !== item.url; });
+    a.unshift(item);
+    if (a.length > 8) a = a.slice(0, 8);
+    lsSet(HIST_KEY, JSON.stringify(a));
+    renderHist();
+  }
+
+  function renderHist() {
+    var list = $("histList");
+    var a = loadHist();
+    list.innerHTML = "";
+    $("histEmpty").hidden = a.length > 0;
+    for (var i = 0; i < a.length; i++) {
+      (function (it) {
+        var li = document.createElement("li");
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "histitem";
+        var t = document.createElement("div");
+        t.className = "histtitle";
+        t.textContent = it.campaign || it.url;
+        var s = document.createElement("div");
+        s.className = "histurl mono";
+        s.textContent = it.url;
+        btn.appendChild(t);
+        btn.appendChild(s);
+        btn.addEventListener("click", function () { fillForm(it); });
+        li.appendChild(btn);
+        list.appendChild(li);
+      })(a[i]);
+    }
+  }
+
+  function fillForm(it) {
+    $("baseUrl").value = it.url0 || "";
+    $("utmSource").value = it.source || "";
+    $("utmMedium").value = it.medium || "";
+    $("utmCampaign").value = it.campaign || "";
+    $("utmTerm").value = it.term || "";
+    $("utmContent").value = it.content || "";
+    $("utmId").value = it.id || "";
+    $("lowerChk").checked = !!it.lowercase;
+    $("keepChk").checked = it.keepExisting !== false;
+    update();
+  }
+
+  /* ---------- UI ---------- */
+  function readFields() {
+    return {
+      url: $("baseUrl").value,
+      source: $("utmSource").value,
+      medium: $("utmMedium").value,
+      campaign: $("utmCampaign").value,
+      term: $("utmTerm").value,
+      content: $("utmContent").value,
+      id: $("utmId").value,
+      lowercase: $("lowerChk").checked,
+      keepExisting: $("keepChk").checked
+    };
+  }
+
+  function update() {
+    var f = readFields();
+    currentFields = f;
+    var res = buildUtm(f);
+    var errEl = $("err"), out = $("outUrl"), msg = $("msg");
+    if (res.error) {
+      currentUrl = ""; currentMissing = [];
+      out.value = "";
+      msg.textContent = "";
+      errEl.textContent = f.url.trim() ? T("errBadUrl") : "";
+      return;
+    }
+    currentUrl = res.url;
+    currentMissing = res.missing;
+    out.value = res.url;
+    if (res.missing.length) {
+      var names = [];
+      for (var i = 0; i < res.missing.length; i++) names.push(T("f_" + res.missing[i]));
+      errEl.textContent = T("errMissing", { fields: names.join(", ") });
+      msg.textContent = "";
+    } else {
+      errEl.textContent = "";
+      msg.textContent = T("readyMsg", { n: res.url.length });
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function copyWithFeedback(text, btn) {
+    var done = function () {
+      btn.textContent = T("copied");
+      window.setTimeout(function () { btn.textContent = T("copyBtn"); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function makeChip(value, targetId) {
+    var b = document.createElement("button");
+    b.type = "button";
+    b.className = "chipbtn";
+    b.textContent = value;
+    b.addEventListener("click", function () {
+      $(targetId).value = value;
+      update();
+    });
+    return b;
+  }
+  function buildChips() {
+    var sc = $("srcChips"), mc = $("medChips");
+    for (var i = 0; i < SRC_PRESETS.length; i++) sc.appendChild(makeChip(SRC_PRESETS[i], "utmSource"));
+    for (var j = 0; j < MED_PRESETS.length; j++) mc.appendChild(makeChip(MED_PRESETS[j], "utmMedium"));
+  }
+
+  function refresh() {
+    update();
+    var cb = $("copyBtn");
+    if (cb) cb.textContent = T("copyBtn");
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    document.documentElement.lang = HTML_LANG[l] || l;
+    var d = I18N[l];
+    document.title = d.metaTitle || "Fix";
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", d.metaDesc || "");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var el = nodes[i];
+      var k = el.getAttribute("data-i18n");
+      if (d[k] != null) el.textContent = d[k];
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var p = 0; p < phs.length; p++) {
+      var k2 = phs[p].getAttribute("data-i18n-ph");
+      if (d[k2] != null) phs[p].setAttribute("placeholder", d[k2]);
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) {
+      var k3 = ars[a].getAttribute("data-i18n-aria");
+      if (d[k3] != null) ars[a].setAttribute("aria-label", d[k3]);
+    }
+    var btns = document.querySelectorAll(".lang-switch button");
+    for (var j = 0; j < btns.length; j++) {
+      var b = btns[j];
+      var on = b.getAttribute("data-lang") === l;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) b.classList.add("active"); else b.classList.remove("active");
+    }
+    refresh();
+  }
+
+  function bind() {
+    ["baseUrl", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent", "utmId"].forEach(function (id) {
+      $(id).addEventListener("input", update);
+    });
+    $("lowerChk").addEventListener("change", update);
+    $("keepChk").addEventListener("change", update);
+    $("copyBtn").addEventListener("click", function () {
+      if (!currentUrl) return;
+      copyWithFeedback(currentUrl, $("copyBtn"));
+      if (currentFields && currentMissing.length === 0) saveHist(currentFields);
+    });
+    $("clearBtn").addEventListener("click", function () {
+      ["baseUrl", "utmSource", "utmMedium", "utmCampaign", "utmTerm", "utmContent", "utmId"].forEach(function (id) { $(id).value = ""; });
+      $("lowerChk").checked = true;
+      $("keepChk").checked = true;
+      update();
+    });
+    $("histClear").addEventListener("click", function () {
+      lsSet(HIST_KEY, "[]");
+      renderHist();
+    });
+  }
+
+  function init() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") document.documentElement.setAttribute("data-theme", s);
+    var lsw = $("langSwitch");
+    if (lsw && lsw.addEventListener) {
+      lsw.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== lsw && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+        if (t && t !== lsw) {
+          var l = t.getAttribute("data-lang");
+          if (l && I18N[l]) { lsSet(LANG_KEY, l); applyLang(l); }
+        }
+      });
+    }
+    var tb = $("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+    buildChips();
+    bind();
+    renderHist();
+    applyLang(detectLang());
+  }
+
+  window.FixTool = {
+    I18N: I18N,
+    buildUtm: buildUtm,
+    setLang: function (l) { lang = l; },
+    applyLang: applyLang
+  };
+
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,844 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Encode and decode URLs (encodeURIComponent / encodeURI) and break query strings into an editable parameter table. UTF-8 safe for Korean, Chinese, Japanese and Hindi — 100% in your browser.">
+<meta name="robots" content="index,follow">
+<title>URL Encoder &amp; Decoder + Query String Parser — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:900px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  textarea,input[type=text]{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:14px;font-family:inherit;line-height:1.5}
+  textarea{resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .mono{font-family:var(--mono);font-size:13px}
+  .tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap;margin:14px 0 0}
+  .tab{flex:1 1 150px;appearance:none;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;padding:9px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .tab.active{background:var(--accent);color:var(--accent-ink)}
+  .panel[hidden]{display:none}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .seg button{appearance:none;flex:1 1 140px;min-height:42px;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;line-height:1.3}
+  .seg button:hover{border-color:var(--accent)}
+  .seg button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+  .pane-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media (min-width:720px){.pane-grid{grid-template-columns:1fr 1fr}}
+  .pane{min-width:0}
+  .stats{margin:6px 0 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:18px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;line-height:1.2}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .btn.small{padding:6px 10px;font-size:12.5px;min-height:34px;border-radius:8px}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;user-select:none;min-height:38px}
+  .switch input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+  .switch[hidden]{display:none}
+  .msgbox{margin:10px 0 0;padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+  .msgbox[hidden]{display:none}
+  .note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .notes{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.65}
+  .notes li{margin-bottom:6px}
+  .notes li:last-child{margin-bottom:0}
+
+  /* Query table */
+  .tbl-wrap{margin-top:10px;border:1px solid var(--border);border-radius:var(--radius-sm);overflow-x:auto}
+  .qtable{width:100%;border-collapse:collapse;font-size:13px}
+  .qtable th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border-strong);white-space:nowrap;background:var(--surface2)}
+  .qtable td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .qtable tbody tr:last-child td{border-bottom:0}
+  .qtable td.cell-edit{width:42%}
+  .qtable td.cell-del{width:1%;white-space:nowrap;text-align:right}
+  .cell-in{padding:8px 10px !important;font-size:13.5px !important;background:var(--surface) !important;font-family:var(--mono) !important}
+  .qempty{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .qempty[hidden]{display:none}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="../index.html" data-i18n="back">← All tools</a>
+    </div>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+        <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+        <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+        <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+        <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">ZH</button>
+        <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" data-i18n-aria="themeToggle">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">URL Encoder &amp; Decoder + Query String Parser</h1>
+    <p class="sub" data-i18n="sub">Safely encode or decode URLs in UTF-8, split query parameters into an editable table, and rebuild the URL.</p>
+  </div>
+
+  <div class="tabs" id="tabs" role="tablist">
+    <button type="button" class="tab active" data-tab="codec" id="tabCodec" role="tab" aria-selected="true" data-i18n="tabCodec">Text convert</button>
+    <button type="button" class="tab" data-tab="query" id="tabQuery" role="tab" aria-selected="false" data-i18n="tabQuery">Query string</button>
+  </div>
+
+  <!-- Codec panel -->
+  <section class="card panel" id="panel-codec" role="tabpanel" aria-labelledby="tabCodec">
+    <div class="seg" id="dirSeg" role="group">
+      <button type="button" data-dir="encode" aria-pressed="true" data-i18n="dirEncode">Encode</button>
+      <button type="button" data-dir="decode" aria-pressed="false" data-i18n="dirDecode">Decode</button>
+    </div>
+    <div class="seg" id="modeSeg" role="group">
+      <button type="button" data-mode="component" aria-pressed="true" data-i18n="modeComp">Component (encodeURIComponent)</button>
+      <button type="button" data-mode="uri" aria-pressed="false" data-i18n="modeUri">Full URI (encodeURI)</button>
+    </div>
+    <div class="pane-grid">
+      <div class="pane">
+        <label class="lbl" for="codecIn" id="codecInLbl">Input</label>
+        <textarea id="codecIn" rows="6" spellcheck="false" autocomplete="off"></textarea>
+        <p class="stats" id="inStats"></p>
+      </div>
+      <div class="pane">
+        <label class="lbl" for="codecOut" data-i18n="outLabel">Output</label>
+        <textarea id="codecOut" class="mono" rows="6" readonly spellcheck="false"></textarea>
+        <p class="stats" id="outStats"></p>
+      </div>
+    </div>
+    <div class="row">
+      <button type="button" class="btn primary" id="copyBtn" data-i18n="copyBtn">Copy</button>
+      <button type="button" class="btn" id="swapBtn" data-i18n="swapBtn">Use output as input</button>
+      <button type="button" class="btn" id="clearBtn" data-i18n="clearBtn">Clear</button>
+      <label class="switch" id="plusRow" hidden><input type="checkbox" id="plusSpace"><span data-i18n="plusSpace">Treat + as space (form encoding)</span></label>
+    </div>
+    <div class="msgbox" id="codecMsg" role="status" aria-live="polite" hidden></div>
+    <p class="note" data-i18n="note2"></p>
+  </section>
+
+  <!-- Query panel -->
+  <section class="card panel" id="panel-query" role="tabpanel" aria-labelledby="tabQuery" hidden>
+    <label class="lbl" for="qIn" data-i18n="queryLabel">URL or query string (?a=1&amp;b=2)</label>
+    <textarea id="qIn" rows="3" spellcheck="false" autocomplete="off" data-i18n-ph="queryPh"></textarea>
+    <div class="tbl-wrap">
+      <table class="qtable">
+        <thead>
+          <tr>
+            <th data-i18n="keyCol">Key</th>
+            <th data-i18n="valCol">Value</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="qBody"></tbody>
+      </table>
+    </div>
+    <p class="qempty" id="qEmpty" data-i18n="noParams">No query parameters. Paste a URL above or add one below.</p>
+    <div class="row">
+      <button type="button" class="btn" id="addParam" data-i18n="addParam">＋ Add parameter</button>
+      <label class="switch"><input type="checkbox" id="plusEncode"><span data-i18n="plusEncode">Encode spaces as + (form)</span></label>
+    </div>
+    <label class="lbl" for="qOut" style="margin-top:14px" data-i18n="rebuiltLabel">Rebuilt URL</label>
+    <textarea id="qOut" class="mono" rows="3" readonly spellcheck="false"></textarea>
+    <div class="row">
+      <button type="button" class="btn primary" id="qCopy" data-i18n="copyBtn">Copy</button>
+    </div>
+    <p class="stats" id="qStats"></p>
+  </section>
+
+  <section class="card">
+    <ul class="notes">
+      <li data-i18n="note1"></li>
+      <li data-i18n="note3"></li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="disclaimer">Reference tool only. Always double-check the converted result.</p>
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© fix_c · <span data-i18n="footNote">Fix — free online tools</span></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = typeof window !== "undefined" ? window : globalThis;
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+
+  var I18N = {
+    ko: {
+      metaTitle: "URL 인코더 · 디코더 & 쿼리 문자열 파서 — Fix 무료 도구",
+      metaDesc: "URL 인코딩·디코딩(encodeURIComponent / encodeURI)과 쿼리 문자열 분석을 한 페이지에서. 한국어·중국어·일본어·힌디어 UTF-8 안전, 100% 브라우저 로컬.",
+      back: "← 전체 도구",
+      h1: "URL 인코더 · 디코더 & 쿼리 문자열 파서",
+      sub: "URL을 UTF-8로 안전하게 인코딩·디코딩하고, 쿼리 매개변수를 표로 나눠 편집한 뒤 다시 URL로 만드세요.",
+      tabCodec: "텍스트 변환", tabQuery: "쿼리 문자열",
+      dirEncode: "인코딩", dirDecode: "디코딩",
+      modeComp: "컴포넌트 (encodeURIComponent)", modeUri: "전체 URI (encodeURI)",
+      inLabel: "입력", outLabel: "출력",
+      inPhEnc: "검색어: 가나다 ABC 123 & 안녕",
+      inPhDec: "%EA%B0%80%EB%82%98%EB%8B%A4%20ABC%20123%20%26%20%EC%95%88%EB%85%95",
+      plusSpace: "＋ 를 공백으로 (form 방식)",
+      copyBtn: "복사", clearBtn: "지우기", copied: "복사됨!",
+      swapBtn: "결과를 입력으로",
+      statsChars: "{n}자",
+      errDecode: "디코딩할 수 없습니다 — 잘못된 % 인코딩이 있습니다.",
+      errEncode: "인코딩할 수 없습니다 — 잘못된 문자가 있습니다.",
+      queryLabel: "URL 또는 쿼리 문자열 (?a=1&b=2)",
+      queryPh: "https://example.com/search?q=%EA%B0%80%EB%82%98&lang=ko#top",
+      keyCol: "키", valCol: "값", keyPh: "키", valPh: "값", delBtn: "삭제",
+      noParams: "쿼리 매개변수가 없습니다. 위에 URL을 붙여넣거나 아래에서 추가하세요.",
+      addParam: "＋ 매개변수 추가",
+      plusEncode: "공백을 + 로 인코딩 (form)",
+      rebuiltLabel: "다시 만든 URL",
+      paramCount: "{n}개 매개변수",
+      note1: "UTF-8 기준으로 한국어·중국어·일본어·힌디어와 이모지를 깨짐 없이 변환합니다.",
+      note2: "encodeURIComponent는 ? & = / : # 같은 예약 문자까지 인코딩해 값에 안전하고, encodeURI는 URL 전체를 그대로 둡니다.",
+      note3: "디코딩 후 다시 인코딩해 원본과 같은지 확인해 보세요.",
+      disclaimer: "참고용 도구입니다. 변환 결과가 올바른지 꼭 확인하세요.",
+      aiDisc: "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+      footNote: "Fix — 무료 온라인 도구",
+      themeToggle: "밝게 / 어둡게 테마 전환", langLabel: "언어 선택"
+    },
+    en: {
+      metaTitle: "URL Encoder & Decoder + Query String Parser — Fix",
+      metaDesc: "Encode and decode URLs (encodeURIComponent / encodeURI) and break query strings into an editable parameter table. UTF-8 safe for Korean, Chinese, Japanese and Hindi — 100% in your browser.",
+      back: "← All tools",
+      h1: "URL Encoder & Decoder + Query String Parser",
+      sub: "Safely encode or decode URLs in UTF-8, split query parameters into an editable table, and rebuild the URL.",
+      tabCodec: "Text convert", tabQuery: "Query string",
+      dirEncode: "Encode", dirDecode: "Decode",
+      modeComp: "Component (encodeURIComponent)", modeUri: "Full URI (encodeURI)",
+      inLabel: "Input", outLabel: "Output",
+      inPhEnc: "Search: 가나다 ABC 123 & hello",
+      inPhDec: "%EA%B0%80%EB%82%98%EB%8B%A4%20ABC%20123%20%26%20hello",
+      plusSpace: "Treat + as space (form encoding)",
+      copyBtn: "Copy", clearBtn: "Clear", copied: "Copied!",
+      swapBtn: "Use output as input",
+      statsChars: "{n} chars",
+      errDecode: "Cannot decode — the % encoding is malformed.",
+      errEncode: "Cannot encode — the text contains an invalid character.",
+      queryLabel: "URL or query string (?a=1&b=2)",
+      queryPh: "https://example.com/search?q=%EA%B0%80%EB%82%98&lang=en#top",
+      keyCol: "Key", valCol: "Value", keyPh: "key", valPh: "value", delBtn: "Delete",
+      noParams: "No query parameters. Paste a URL above or add one below.",
+      addParam: "＋ Add parameter",
+      plusEncode: "Encode spaces as + (form)",
+      rebuiltLabel: "Rebuilt URL",
+      paramCount: "{n} parameter(s)",
+      note1: "Converts Korean, Chinese, Japanese, Hindi and emoji in UTF-8 without corruption.",
+      note2: "encodeURIComponent also encodes reserved characters like ? & = / : #, so it is safe for values; encodeURI leaves the structure of a full URL intact.",
+      note3: "After decoding, encode the result again to check it matches the original.",
+      disclaimer: "Reference tool only. Always double-check the converted result.",
+      aiDisc: "Built with AI assistance and reviewed for accuracy.",
+      footNote: "Fix — free online tools",
+      themeToggle: "Toggle light / dark theme", langLabel: "Language"
+    },
+    ja: {
+      metaTitle: "URL エンコーダー・デコーダー＆クエリ文字列パーサー — Fix 無料ツール",
+      metaDesc: "URL のエンコード・デコード（encodeURIComponent / encodeURI）とクエリ文字列の解析を1ページで。韓国語・中国語・日本語・ヒンディー語の UTF-8 対応、100%ブラウザ内処理。",
+      back: "← すべてのツール",
+      h1: "URL エンコーダー・デコーダー＆クエリパーサー",
+      sub: "URL を UTF-8 で安全に変換し、クエリパラメーターを表で編集して URL を作り直せます。",
+      tabCodec: "テキスト変換", tabQuery: "クエリ文字列",
+      dirEncode: "エンコード", dirDecode: "デコード",
+      modeComp: "コンポーネント (encodeURIComponent)", modeUri: "URI 全体 (encodeURI)",
+      inLabel: "入力", outLabel: "出力",
+      inPhEnc: "検索語: かな ABC 123 & こんにちは",
+      inPhDec: "%EA%B0%80%EB%82%98%EB%8B%A4%20ABC%20123%20%26%20hello",
+      plusSpace: "＋ を空白として扱う（form 方式）",
+      copyBtn: "コピー", clearBtn: "クリア", copied: "コピーしました!",
+      swapBtn: "出力を入力に",
+      statsChars: "{n} 文字",
+      errDecode: "デコードできません — % エンコーディングが不正です。",
+      errEncode: "エンコードできません — 無効な文字が含まれています。",
+      queryLabel: "URL またはクエリ文字列（?a=1&b=2）",
+      queryPh: "https://example.com/search?q=%EA%B0%80%EB%82%98&lang=ja#top",
+      keyCol: "キー", valCol: "値", keyPh: "キー", valPh: "値", delBtn: "削除",
+      noParams: "クエリパラメーターがありません。上に URL を貼り付けるか、下から追加してください。",
+      addParam: "＋ パラメーターを追加",
+      plusEncode: "空白を + でエンコード（form）",
+      rebuiltLabel: "再構築した URL",
+      paramCount: "{n} 個のパラメーター",
+      note1: "韓国語・中国語・日本語・ヒンディー語と絵文字を UTF-8 で崩さず変換します。",
+      note2: "encodeURIComponent は ? & = / : # などの予約文字もエンコードするため値に安全です。encodeURI は URL 全体の構造を残します。",
+      note3: "デコード後に再エンコードして元と同じか確認してみましょう。",
+      disclaimer: "参考用ツールです。変換結果が正しいか必ず確認してください。",
+      aiDisc: "AIの支援を受けて制作し、正確性を確認しています。",
+      footNote: "Fix — 無料オンラインツール",
+      themeToggle: "ライト / ダークテーマ切替", langLabel: "言語"
+    },
+    zh: {
+      metaTitle: "URL 编码器 · 解码器 & 查询字符串解析 — Fix 免费工具",
+      metaDesc: "在一页内完成 URL 编码/解码（encodeURIComponent / encodeURI）和查询字符串解析为可编辑的表格。UTF-8 安全支持中韩日印地文，100% 浏览器本地。",
+      back: "← 全部工具",
+      h1: "URL 编码器 · 解码器 & 查询字符串解析",
+      sub: "用 UTF-8 安全地编解码 URL，把查询参数拆成表格编辑后再拼回 URL。",
+      tabCodec: "文本转换", tabQuery: "查询字符串",
+      dirEncode: "编码", dirDecode: "解码",
+      modeComp: "组件 (encodeURIComponent)", modeUri: "整个 URI (encodeURI)",
+      inLabel: "输入", outLabel: "输出",
+      inPhEnc: "搜索词: 가나다 ABC 123 & 你好",
+      inPhDec: "%EA%B0%80%EB%82%98%EB%8B%A4%20ABC%20123%20%26%20hello",
+      plusSpace: "把 + 当作空格（表单方式）",
+      copyBtn: "复制", clearBtn: "清空", copied: "已复制！",
+      swapBtn: "输出作为输入",
+      statsChars: "{n} 字符",
+      errDecode: "无法解码 — % 编码无效。",
+      errEncode: "无法编码 — 含有无效字符。",
+      queryLabel: "URL 或查询字符串（?a=1&b=2）",
+      queryPh: "https://example.com/search?q=%EA%B0%80%EB%82%98&lang=zh#top",
+      keyCol: "键", valCol: "值", keyPh: "键", valPh: "值", delBtn: "删除",
+      noParams: "没有查询参数。请在上方粘贴 URL，或在下方添加。",
+      addParam: "＋ 添加参数",
+      plusEncode: "空格编码为 +（表单）",
+      rebuiltLabel: "重新生成的 URL",
+      paramCount: "{n} 个参数",
+      note1: "以 UTF-8 无损转换韩文、中文、日文、印地文和表情符号。",
+      note2: "encodeURIComponent 会编码 ? & = / : # 等保留字符，适合参数值；encodeURI 保留整个 URL 的结构。",
+      note3: "解码后重新编码，检查是否与原文一致。",
+      disclaimer: "仅供参考的工具。请务必核对转换结果。",
+      aiDisc: "本工具在 AI 协助下制作，并已审核准确性。",
+      footNote: "Fix — 免费在线工具",
+      themeToggle: "切换浅色 / 深色主题", langLabel: "选择语言"
+    },
+    hi: {
+      metaTitle: "URL एनकोडर और डिकोडर + क्वेरी स्ट्रिंग पार्सर — Fix मुफ़्त टूल",
+      metaDesc: "एक ही पेज पर URL एनकोड/डिकोड (encodeURIComponent / encodeURI) और क्वेरी स्ट्रिंग को संपादन योग्य तालिका में बदलें। कोरियन, चीनी, जापानी, हिंदी UTF-8 सुरक्षित — 100% ब्राउज़र में।",
+      back: "← सभी टूल",
+      h1: "URL एनकोडर · डिकोडर और क्वेरी स्ट्रिंग पार्सर",
+      sub: "URL को UTF-8 में सुरक्षित रूप से एनकोड/डिकोड करें, क्वेरी पैरामीटर को तालिका में संपादित करें और URL फिर से बनाएँ।",
+      tabCodec: "टेक्स्ट बदलें", tabQuery: "क्वेरी स्ट्रिंग",
+      dirEncode: "एनकोड", dirDecode: "डिकोड",
+      modeComp: "कंपोनेंट (encodeURIComponent)", modeUri: "पूरा URI (encodeURI)",
+      inLabel: "इनपुट", outLabel: "आउटपुट",
+      inPhEnc: "खोज शब्द: 가나다 ABC 123 & नमस्ते",
+      inPhDec: "%EA%B0%80%EB%82%98%EB%8B%A4%20ABC%20123%20%26%20hello",
+      plusSpace: "+ को स्पेस मानें (फ़ॉर्म तरीका)",
+      copyBtn: "कॉपी", clearBtn: "साफ़ करें", copied: "कॉपी हो गया!",
+      swapBtn: "आउटपुट को इनपुट बनाएँ",
+      statsChars: "{n} अक्षर",
+      errDecode: "डिकोड नहीं हो सका — % एनकोडिंग गलत है।",
+      errEncode: "एनकोड नहीं हो सका — अमान्य अक्षर है।",
+      queryLabel: "URL या क्वेरी स्ट्रिंग (?a=1&b=2)",
+      queryPh: "https://example.com/search?q=%EA%B0%80%EB%82%98&lang=hi#top",
+      keyCol: "की", valCol: "मान", keyPh: "की", valPh: "मान", delBtn: "हटाएँ",
+      noParams: "कोई क्वेरी पैरामीटर नहीं। ऊपर URL चिपकाएँ या नीचे जोड़ें।",
+      addParam: "＋ पैरामीटर जोड़ें",
+      plusEncode: "स्पेस को + के रूप में एनकोड करें (फ़ॉर्म)",
+      rebuiltLabel: "फिर से बना URL",
+      paramCount: "{n} पैरामीटर",
+      note1: "कोरियन, चीनी, जापानी, हिंदी और इमोजी को UTF-8 में बिना बिगाड़े बदलता है।",
+      note2: "encodeURIComponent ? & = / : # जैसे आरक्षित अक्षरों को भी एनकोड करता है, इसलिए मान के लिए सुरक्षित है; encodeURI पूरे URL की संरचना बनाए रखता है।",
+      note3: "डिकोड के बाद दोबारा एनकोड करके जाँचें कि मूल से मेल खाता है।",
+      disclaimer: "केवल संदर्भ टूल। बदले गए परिणाम को ज़रूर जाँचें।",
+      aiDisc: "AI की सहायता से बनाया गया और सटीकता के लिए जाँचा गया।",
+      footNote: "Fix — मुफ़्त ऑनलाइन टूल",
+      themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा"
+    }
+  };
+
+  var lang = "en";
+  var dir = "encode";
+  var mode = "component";
+  var qBase = "", qHash = "";
+  var qParams = [];
+
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (Object.prototype.hasOwnProperty.call(I18N.en, k) ? I18N.en[k] : k);
+    if (vars) {
+      s = s.replace(/\{(\w+)\}/g, function (m, g) { return (vars[g] !== undefined && vars[g] !== null) ? String(vars[g]) : m; });
+    }
+    return s;
+  }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var e = document.createElement(tag);
+    if (cls) e.className = cls;
+    if (text !== undefined && text !== null) e.textContent = text;
+    return e;
+  }
+
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function toggleTheme() {
+    var t = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet(THEME_KEY, t);
+  }
+
+  /* ---------- Core (pure, exposed for self-test) ---------- */
+  function encodeText(text, m) {
+    return m === "uri" ? encodeURI(String(text)) : encodeURIComponent(String(text));
+  }
+  function decodeText(text, m, plusSpace) {
+    var s = String(text);
+    if (plusSpace) s = s.replace(/\+/g, " ");
+    return m === "uri" ? decodeURI(s) : decodeURIComponent(s);
+  }
+  function safeDecodePart(t) {
+    var s = String(t).replace(/\+/g, " ");
+    try { return decodeURIComponent(s); } catch (e) { return s; }
+  }
+  function parseQuery(input) {
+    var s = String(input == null ? "" : input).trim();
+    var hash = "";
+    var hi = s.indexOf("#");
+    if (hi >= 0) { hash = s.slice(hi); s = s.slice(0, hi); }
+    var base = s, query = "";
+    var qi = s.indexOf("?");
+    if (qi >= 0) { base = s.slice(0, qi); query = s.slice(qi + 1); }
+    else if (s.indexOf("=") >= 0) { base = ""; query = s; }
+    var params = [];
+    if (query) {
+      var segs = query.split("&");
+      for (var i = 0; i < segs.length; i++) {
+        var seg = segs[i];
+        if (seg === "") continue;
+        var eq = seg.indexOf("=");
+        if (eq >= 0) params.push({ k: safeDecodePart(seg.slice(0, eq)), v: safeDecodePart(seg.slice(eq + 1)), noEq: false });
+        else params.push({ k: safeDecodePart(seg), v: "", noEq: true });
+      }
+    }
+    return { base: base, params: params, hash: hash };
+  }
+  function encPart(t, plus) {
+    var e = encodeURIComponent(String(t));
+    if (plus) e = e.replace(/%20/g, "+");
+    return e;
+  }
+  function buildQuery(base, params, hash, plus) {
+    var parts = [];
+    for (var i = 0; i < params.length; i++) {
+      var p = params[i];
+      var k = encPart(p.k, plus);
+      if (p.noEq && p.v === "") parts.push(k);
+      else parts.push(k + "=" + encPart(p.v, plus));
+    }
+    var qs = parts.join("&");
+    return String(base || "") + (qs ? "?" + qs : "") + String(hash || "");
+  }
+
+  /* ---------- Codec UI ---------- */
+  function setPressed(container, attr, value) {
+    var btns = container.querySelectorAll("button");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute(attr) === value;
+      btns[i].setAttribute("aria-pressed", on ? "true" : "false");
+    }
+  }
+
+  function refreshCodec() {
+    var v = $("codecIn").value;
+    var msg = $("codecMsg");
+    msg.hidden = true;
+    msg.textContent = "";
+    var out = "";
+    if (v !== "") {
+      try {
+        out = dir === "encode" ? encodeText(v, mode) : decodeText(v, mode, $("plusSpace").checked);
+      } catch (e) {
+        msg.textContent = dir === "encode" ? T("errEncode") : T("errDecode");
+        msg.hidden = false;
+        out = "";
+      }
+    }
+    $("codecOut").value = out;
+    $("inStats").textContent = T("statsChars", { n: v.length });
+    $("outStats").textContent = T("statsChars", { n: out.length });
+    $("plusRow").hidden = dir !== "decode";
+    $("codecIn").setAttribute("placeholder", T(dir === "encode" ? "inPhEnc" : "inPhDec"));
+    $("codecInLbl").textContent = T("inLabel") + " · " + T(dir === "encode" ? "dirEncode" : "dirDecode");
+    setPressed($("dirSeg"), "data-dir", dir);
+    setPressed($("modeSeg"), "data-mode", mode);
+  }
+
+  /* ---------- Query UI ---------- */
+  function renderParams() {
+    var tb = $("qBody");
+    tb.innerHTML = "";
+    for (var i = 0; i < qParams.length; i++) {
+      (function (idx) {
+        var p = qParams[idx];
+        var tr = document.createElement("tr");
+
+        var tdK = el("td", "cell-edit");
+        var inK = document.createElement("input");
+        inK.type = "text";
+        inK.className = "cell-in";
+        inK.value = p.k;
+        inK.placeholder = T("keyPh");
+        inK.setAttribute("aria-label", T("keyCol"));
+        inK.addEventListener("input", function () { qParams[idx].k = inK.value; rebuild(); });
+        tdK.appendChild(inK);
+
+        var tdV = el("td", "cell-edit");
+        var inV = document.createElement("input");
+        inV.type = "text";
+        inV.className = "cell-in";
+        inV.value = p.v;
+        inV.placeholder = T("valPh");
+        inV.setAttribute("aria-label", T("valCol"));
+        inV.addEventListener("input", function () { qParams[idx].v = inV.value; qParams[idx].noEq = false; rebuild(); });
+        tdV.appendChild(inV);
+
+        var tdX = el("td", "cell-del");
+        var del = el("button", "btn small", "✕");
+        del.type = "button";
+        del.title = T("delBtn");
+        del.setAttribute("aria-label", T("delBtn"));
+        del.addEventListener("click", function () {
+          qParams.splice(idx, 1);
+          renderParams();
+          rebuild();
+        });
+        tdX.appendChild(del);
+
+        tr.appendChild(tdK);
+        tr.appendChild(tdV);
+        tr.appendChild(tdX);
+        tb.appendChild(tr);
+      })(i);
+    }
+    $("qEmpty").hidden = qParams.length > 0;
+  }
+
+  function rebuild() {
+    $("qOut").value = buildQuery(qBase, qParams, qHash, $("plusEncode").checked);
+    $("qStats").textContent = T("paramCount", { n: qParams.length });
+  }
+
+  function refreshQueryFromInput() {
+    var parsed = parseQuery($("qIn").value);
+    qBase = parsed.base;
+    qParams = parsed.params;
+    qHash = parsed.hash;
+    renderParams();
+    rebuild();
+  }
+
+  /* ---------- Tabs / Lang ---------- */
+  function showTab(name) {
+    $("panel-codec").hidden = name !== "codec";
+    $("panel-query").hidden = name !== "query";
+    var btns = $("tabs").querySelectorAll(".tab");
+    for (var i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute("data-tab") === name;
+      if (on) btns[i].classList.add("active"); else btns[i].classList.remove("active");
+      btns[i].setAttribute("aria-selected", on ? "true" : "false");
+    }
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+    } catch (e) {}
+  }
+  function copyWithFeedback(text, btn) {
+    if (!text) return;
+    var key = btn.getAttribute("data-i18n") || "";
+    var done = function () {
+      btn.textContent = T("copied");
+      setTimeout(function () { btn.textContent = T(key); }, 1400);
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, function () { fallbackCopy(text); done(); });
+    } else { fallbackCopy(text); done(); }
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    document.documentElement.lang = HTML_LANG[l] || l;
+    var d = I18N[l];
+    document.title = d.metaTitle || "Fix";
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", d.metaDesc || "");
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (d[k] != null) nodes[i].textContent = d[k];
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var p = 0; p < phs.length; p++) {
+      var k2 = phs[p].getAttribute("data-i18n-ph");
+      if (d[k2] != null) phs[p].setAttribute("placeholder", d[k2]);
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) {
+      var k3 = ars[a].getAttribute("data-i18n-aria");
+      if (d[k3] != null) ars[a].setAttribute("aria-label", d[k3]);
+    }
+    var btns = document.querySelectorAll(".lang-switch button");
+    for (var j = 0; j < btns.length; j++) {
+      var b = btns[j];
+      var on = b.getAttribute("data-lang") === l;
+      b.setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) b.classList.add("active"); else b.classList.remove("active");
+    }
+    refreshCodec();
+    renderParams();
+    rebuild();
+  }
+
+  function bind() {
+    $("tabs").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-tab"))) t = t.parentNode;
+      if (t && t !== this) showTab(t.getAttribute("data-tab"));
+    });
+    $("dirSeg").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-dir"))) t = t.parentNode;
+      if (!t || t === this) return;
+      dir = t.getAttribute("data-dir");
+      refreshCodec();
+    });
+    $("modeSeg").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-mode"))) t = t.parentNode;
+      if (!t || t === this) return;
+      mode = t.getAttribute("data-mode");
+      refreshCodec();
+    });
+    $("codecIn").addEventListener("input", refreshCodec);
+    $("plusSpace").addEventListener("change", refreshCodec);
+    $("clearBtn").addEventListener("click", function () { $("codecIn").value = ""; refreshCodec(); });
+    $("swapBtn").addEventListener("click", function () {
+      var out = $("codecOut").value;
+      if (!out) return;
+      $("codecIn").value = out;
+      dir = dir === "encode" ? "decode" : "encode";
+      refreshCodec();
+    });
+    $("copyBtn").addEventListener("click", function () { copyWithFeedback($("codecOut").value, $("copyBtn")); });
+
+    $("qIn").addEventListener("input", refreshQueryFromInput);
+    $("plusEncode").addEventListener("change", rebuild);
+    $("addParam").addEventListener("click", function () {
+      qParams.push({ k: "", v: "", noEq: false });
+      renderParams();
+      rebuild();
+    });
+    $("qCopy").addEventListener("click", function () { copyWithFeedback($("qOut").value, $("qCopy")); });
+  }
+
+  function init() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") document.documentElement.setAttribute("data-theme", s);
+    var lsw = $("langSwitch");
+    if (lsw && lsw.addEventListener) {
+      lsw.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== lsw && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+        if (t && t !== lsw) {
+          var l = t.getAttribute("data-lang");
+          if (l && I18N[l]) { lsSet(LANG_KEY, l); applyLang(l); }
+        }
+      });
+    }
+    var tb = $("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+    bind();
+    showTab("codec");
+    lang = detectLang();
+    applyLang(lang);
+  }
+
+  root.FixTool = {
+    I18N: I18N,
+    encodeText: encodeText,
+    decodeText: decodeText,
+    parseQuery: parseQuery,
+    buildQuery: buildQuery,
+    safeDecodePart: safeDecodePart,
+    setLang: function (l) { lang = l; },
+    applyLang: applyLang
+  };
+
+  if (typeof document === "undefined") return;
+
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+</body>
+</html>

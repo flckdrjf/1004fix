@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
+<title>겨울 난방비·전기요금 10초 절약 계산기 / Winter Heating & Electricity Savings Calculator</title>
+<style>
+  :root{
+    --bg:#0f1b2d;
+    --bg-card:#162844;
+    --bg-card2:#1d3454;
+    --accent:#4fc3f7;
+    --accent2:#ffb74d;
+    --text:#eef3f9;
+    --text-muted:#9fb0c3;
+    --border:rgba(255,255,255,0.08);
+    --good:#66d9a0;
+    --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,var(--bg) 0%,#0a1420 100%);
+    color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo",Arial,sans-serif;
+    min-height:100vh;
+    padding:16px;
+    line-height:1.5;
+  }
+  .wrap{max-width:480px;margin:0 auto;}
+  header{display:flex;justify-content:space-between;align-items:flex-start;gap:8px;margin-bottom:14px;}
+  h1{font-size:19px;margin:0 0 4px 0;font-weight:700;letter-spacing:-0.2px;}
+  .sub{font-size:12.5px;color:var(--text-muted);margin:0;}
+  .lang-btn{
+    flex-shrink:0;
+    background:var(--bg-card2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:8px 12px;
+    border-radius:var(--radius);
+    font-size:13px;
+    font-weight:600;
+    cursor:pointer;
+  }
+  .lang-btn:active{transform:scale(0.97);}
+  .card{
+    background:var(--bg-card);
+    border:1px solid var(--border);
+    border-radius:var(--radius);
+    padding:18px;
+    margin-bottom:14px;
+  }
+  .card h2{font-size:14px;margin:0 0 12px 0;color:var(--accent);font-weight:700;}
+  label{display:block;font-size:13px;margin-bottom:6px;color:var(--text-muted);}
+  .input-row{margin-bottom:14px;}
+  .input-row:last-child{margin-bottom:0;}
+  input[type="number"]{
+    width:100%;
+    background:var(--bg-card2);
+    border:1px solid var(--border);
+    color:var(--text);
+    padding:12px 14px;
+    border-radius:10px;
+    font-size:16px;
+    font-weight:600;
+    -moz-appearance:textfield;
+  }
+  input[type="number"]::-webkit-outer-spin-button,
+  input[type="number"]::-webkit-inner-spin-button{-webkit-appearance:none;margin:0;}
+  input[type="number"]:focus{outline:2px solid var(--accent);}
+  .hint{font-size:11.5px;color:var(--text-muted);margin-top:4px;}
+  .checks{display:flex;flex-direction:column;gap:10px;}
+  .chk{
+    display:flex;
+    align-items:flex-start;
+    gap:10px;
+    background:var(--bg-card2);
+    border:1px solid var(--border);
+    border-radius:10px;
+    padding:10px 12px;
+    cursor:pointer;
+  }
+  .chk input{width:18px;height:18px;margin-top:2px;flex-shrink:0;accent-color:var(--accent);}
+  .chk .chk-label{font-size:13px;}
+  .chk .chk-label .example{color:var(--accent2);font-size:11.5px;display:block;margin-top:2px;}
+  .result-card{
+    background:linear-gradient(135deg,#1d3454 0%,#162844 100%);
+    border:1px solid var(--accent);
+  }
+  .result-main{text-align:center;padding:6px 0 14px 0;}
+  .result-main .range{font-size:26px;font-weight:800;color:var(--good);letter-spacing:-0.5px;}
+  .result-main .range small{font-size:14px;font-weight:600;color:var(--text-muted);}
+  .result-main .rlabel{font-size:12.5px;color:var(--text-muted);margin-top:4px;}
+  .result-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px;}
+  .result-box{
+    background:var(--bg-card2);
+    border-radius:10px;
+    padding:12px;
+    text-align:center;
+  }
+  .result-box .v{font-size:17px;font-weight:700;color:var(--accent);}
+  .result-box .l{font-size:11.5px;color:var(--text-muted);margin-top:2px;}
+  .disclaimer{
+    font-size:11px;
+    color:var(--text-muted);
+    background:rgba(255,183,77,0.08);
+    border:1px solid rgba(255,183,77,0.25);
+    border-radius:10px;
+    padding:10px 12px;
+    margin-top:14px;
+  }
+  .disclaimer b{color:var(--accent2);}
+  footer{text-align:center;font-size:11px;color:var(--text-muted);margin-top:18px;padding-bottom:10px;}
+  .ad-slot{margin:14px 0;min-height:1px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1 id="title">🔥 겨울 난방비·전기요금 10초 절약 계산기</h1>
+    <p class="sub" id="subtitle">숫자만 입력하면 예상 절감 범위를 바로 확인하세요</p>
+  </div>
+  <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+</header>
+
+<div class="card">
+  <h2 id="inputTitle">① 월 요금 입력</h2>
+  <div class="input-row">
+    <label id="heatLabel">월 난방비 (원)</label>
+    <input type="number" id="heatCost" placeholder="(예시) 150000" inputmode="numeric" min="0">
+  </div>
+  <div class="input-row">
+    <label id="elecLabel">월 전기요금 (원)</label>
+    <input type="number" id="elecCost" placeholder="(예시) 80000" inputmode="numeric" min="0">
+  </div>
+</div>
+
+<div class="card">
+  <h2 id="checkTitle">② 단열·절약 습관 체크</h2>
+  <div class="checks" id="checksContainer">
+    <!-- JS가 채움 -->
+  </div>
+</div>
+
+<div class="ad-slot"><!-- ADSENSE_SLOT --></div>
+
+<div class="card result-card">
+  <h2 id="resultTitle">③ 예상 절감 결과</h2>
+  <div class="result-main">
+    <div class="range" id="monthlyRange">0 ~ 0<small> 원/월</small></div>
+    <div class="rlabel" id="monthlyLabel">예상 월 절감액 범위</div>
+  </div>
+  <div class="result-grid">
+    <div class="result-box">
+      <div class="v" id="winterRange">0 ~ 0</div>
+      <div class="l" id="winterLabel">겨울철(4개월) 절감 범위(원)</div>
+    </div>
+    <div class="result-box">
+      <div class="v" id="percentRange">0 ~ 0%</div>
+      <div class="l" id="percentLabel">절감률 범위</div>
+    </div>
+  </div>
+  <div class="disclaimer" id="disclaimer">
+    <b>⚠ 안내</b> : 본 계산 결과는 입력값과 체크한 습관을 바탕으로 한 참고용 추정치이며, 실제 요금은 사용량·거주 환경·계약 요금제·에너지 단가 변동 등에 따라 달라질 수 있습니다. 정확한 금액은 실제 고지서를 확인하세요.
+  </div>
+</div>
+
+<div class="ad-slot"><!-- ADSENSE_SLOT --></div>
+
+<footer id="footerText">본 도구는 참고용이며 어떠한 수치도 보장하지 않습니다. · 오프라인 실행 가능 · v1</footer>
+
+</div>
+
+<script>
+/* ===== 다국어 텍스트 ===== */
+const I18N = {
+  ko: {
+    pageTitle: "겨울 난방비·전기요금 10초 절약 계산기",
+    title: "🔥 겨울 난방비·전기요금 10초 절약 계산기",
+    subtitle: "숫자만 입력하면 예상 절감 범위를 바로 확인하세요",
+    langBtn: "EN",
+    inputTitle: "① 월 요금 입력",
+    heatLabel: "월 난방비 (원)",
+    heatPlaceholder: "(예시) 150000",
+    elecLabel: "월 전기요금 (원)",
+    elecPlaceholder: "(예시) 80000",
+    checkTitle: "② 단열·절약 습관 체크",
+    resultTitle: "③ 예상 절감 결과",
+    monthlyLabel: "예상 월 절감액 범위",
+    monthlyUnit: " 원/월",
+    winterLabel: "겨울철(4개월) 절감 범위(원)",
+    percentLabel: "절감률 범위",
+    disclaimerHtml: "<b>⚠ 안내</b> : 본 계산 결과는 입력값과 체크한 습관을 바탕으로 한 참고용 추정치이며, 실제 요금은 사용량·거주 환경·계약 요금제·에너지 단가 변동 등에 따라 달라질 수 있습니다. 정확한 금액은 실제 고지서를 확인하세요.",
+    footerText: "본 도구는 참고용이며 어떠한 수치도 보장하지 않습니다. · 오프라인 실행 가능 · v1",
+    checks: [
+      { id:"weatherstrip", label:"(예시) 창문·문 틈새 바람막이(단열 테이프) 부착", pct:3 },
+      { id:"curtain", label:"(예시) 두꺼운 커튼/블라인드로 야간 보온", pct:2 },
+      { id:"thermostat", label:"(예시) 난방 온도 1~2도 낮추기(적정 온도 유지)", pct:5 },
+      { id:"standby", label:"(예시) 대기전력 차단(멀티탭 스위치 끄기)", pct:2 },
+      { id:"led", label:"(예시) LED 조명으로 교체", pct:1.5 },
+      { id:"humidifier", label:"(예시) 가습기로 체감온도 보완(난방 의존도 감소)", pct:1.5 }
+    ]
+  },
+  en: {
+    pageTitle: "Winter Heating & Electricity 10-Second Savings Calculator",
+    title: "🔥 Winter Heating & Electricity Savings Calculator",
+    subtitle: "Enter your bills and get an estimated savings range instantly",
+    langBtn: "KR",
+    inputTitle: "① Enter Monthly Bills",
+    heatLabel: "Monthly Heating Cost",
+    heatPlaceholder: "(e.g.) 150000",
+    elecLabel: "Monthly Electricity Cost",
+    elecPlaceholder: "(e.g.) 80000",
+    checkTitle: "② Insulation & Saving Habits",
+    resultTitle: "③ Estimated Savings",
+    monthlyLabel: "Estimated monthly savings range",
+    monthlyUnit: " /month",
+    winterLabel: "Winter (4-month) savings range",
+    percentLabel: "Savings rate range",
+    disclaimerHtml: "<b>⚠ Disclaimer</b>: This result is only a reference estimate based on your inputs and selected habits. Actual bills vary depending on usage, living conditions, rate plan, and energy price changes. Please check your actual bill for exact figures.",
+    footerText: "For reference only — no figures are guaranteed. · Works fully offline · v1",
+    checks: [
+      { id:"weatherstrip", label:"(e.g.) Apply weatherstripping on windows/doors", pct:3 },
+      { id:"curtain", label:"(e.g.) Use thick curtains/blinds at night for insulation", pct:2 },
+      { id:"thermostat", label:"(e.g.) Lower thermostat by 1–2°C (keep optimal temp)", pct:5 },
+      { id:"standby", label:"(e.g.) Cut standby power (turn off power strips)", pct:2 },
+      { id:"led", label:"(e.g.) Switch to LED lighting", pct:1.5 },
+      { id:"humidifier", label:"(e.g.) Use a humidifier to reduce heating reliance", pct:1.5 }
+    ]
+  }
+};
+
+let currentLang = "ko";
+
+function renderChecks(){
+  const container = document.getElementById("checksContainer");
+  container.innerHTML = "";
+  const data = I18N[currentLang];
+  data.checks.forEach((item, idx) => {
+    const wrapper = document.createElement("label");
+    wrapper.className = "chk";
+    wrapper.innerHTML = `
+      <input type="checkbox" data-pct="${item.pct}" id="chk_${idx}">
+      <span class="chk-label">${item.label}</span>
+    `;
+    container.appendChild(wrapper);
+  });
+  // re-attach change listeners
+  container.querySelectorAll('input[type="checkbox"]').forEach(cb=>{
+    cb.addEventListener('change', calculate);
+  });
+}
+
+function applyLang(){
+  const t = I18N[currentLang];
+  document.title = t.pageTitle;
+  document.documentElement.lang = currentLang === "ko" ? "ko" : "en";
+  document.getElementById("title").textContent = t.title;
+  document.getElementById("subtitle").textContent = t.subtitle;
+  document.getElementById("langBtn").textContent = t.langBtn;
+  document.getElementById("inputTitle").textContent = t.inputTitle;
+  document.getElementById("heatLabel").textContent = t.heatLabel;
+  document.getElementById("elecLabel").textContent = t.elecLabel;
+  document.getElementById("heatCost").placeholder = t.heatPlaceholder;
+  document.getElementById("elecCost").placeholder = t.elecPlaceholder;
+  document.getElementById("checkTitle").textContent = t.checkTitle;
+  document.getElementById("resultTitle").textContent = t.resultTitle;
+  document.getElementById("monthlyLabel").textContent = t.monthlyLabel;
+  document.getElementById("winterLabel").textContent = t.winterLabel;
+  document.getElementById("percentLabel").textContent = t.percentLabel;
+  document.getElementById("disclaimer").innerHTML = t.disclaimerHtml;
+  document.getElementById("footerText").textContent = t.footerText;
+  renderChecks();
+  calculate();
+}
+
+function toggleLang(){
+  currentLang = currentLang === "ko" ? "en" : "ko";
+  applyLang();
+}
+
+function formatNum(n){
+  return Math.round(n).toLocaleString(currentLang === "ko" ? "ko-KR" : "en-US");
+}
+
+function calculate(){
+  const heat = parseFloat(document.getElementById("heatCost").value) || 0;
+  const elec = parseFloat(document.getElementById("elecCost").value) || 0;
+  const total = heat + elec;
+
+  // 체크된 항목들의 절감률 합산 (중복 체크 시 단순 합산, 상한 25%로 캡)
+  let pctSum = 0;
+  document.querySelectorAll('#checksContainer input[type="checkbox"]:checked').forEach(cb=>{
+    pctSum += parseFloat(cb.dataset.pct) || 0;
+  });
+  // 각 습관은 효과가 완전히 독립적이지 않으므로 범위(최소~최대)로 제시
+  const pctMin = pctSum * 0.6; // 보수적 추정
+  const pctMax = Math.min(pctSum * 1.1, 25); // 낙관적 추정, 상한 25%
+
+  const monthlyMin = total * (pctMin / 100);
+  const monthlyMax = total * (pctMax / 100);
+  const winterMin = monthlyMin * 4;
+  const winterMax = monthlyMax * 4;
+
+  const t = I18N[currentLang];
+  document.getElementById("monthlyRange").innerHTML =
+    `${formatNum(monthlyMin)} ~ ${formatNum(monthlyMax)}<small>${t.monthlyUnit}</small>`;
+  document.getElementById("winterRange").textContent =
+    `${formatNum(winterMin)} ~ ${formatNum(winterMax)}`;
+  document.getElementById("percentRange").textContent =
+    `${pctMin.toFixed(1)} ~ ${pctMax.toFixed(1)}%`;
+}
+
+// 입력 이벤트 연결
+document.getElementById("heatCost").addEventListener("input", calculate);
+document.getElementById("elecCost").addEventListener("input", calculate);
+
+// 초기 렌더
+applyLang();
+</script>
+</body>
+</html>

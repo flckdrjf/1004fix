@@ -1,0 +1,959 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Estimate monthly and annual take-home pay from gross salary. 2026 Korea employee insurance rates are pre-filled and fully editable, with monthly/annual toggle. 100% in-browser.">
+<meta name="robots" content="index,follow">
+<title>Net Salary / Take-Home Pay Estimator (2026 KR rates, editable) · Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b91c1c;
+    --red-soft:#fee2e2;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#f87171;
+    --red-soft:#3a1414;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#f87171;
+      --red-soft:#3a1414;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:980px;margin:0 auto;padding:0 18px}
+
+  /* Header (same design tokens as index.html) */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:0 0 34px}
+  .brand-text{display:flex;flex-direction:column;min-width:0}
+  .brand-name{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}
+  .brand-tag{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .lang-switch button:focus-visible,.icon-btn:focus-visible,.btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:540px){
+    .brand-tag{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+
+  /* Page */
+  .crumbs{padding:18px 0 0;font-size:13px}
+  .crumbs a{text-decoration:none;font-weight:600}
+  .crumbs a:hover{text-decoration:underline}
+  .page-head{padding:12px 0 18px}
+  .eyebrow{margin:0 0 6px;font-size:11.5px;font-weight:800;letter-spacing:.12em;color:var(--accent);text-transform:uppercase}
+  .page-head h1{margin:0 0 8px;font-size:clamp(25px,4.4vw,36px);letter-spacing:-.02em;line-height:1.15}
+  .lede{margin:0;color:var(--muted);max-width:700px;font-size:15.5px}
+  .workspace{display:grid;grid-template-columns:1fr;gap:16px;align-items:start}
+  @media (min-width:860px){.workspace{grid-template-columns:1fr 1fr;gap:18px}}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow)}
+  .card h2{margin:0 0 14px;font-size:15px;letter-spacing:-.01em;color:var(--accent)}
+  .subhead{margin:18px 0 10px;padding-top:14px;border-top:1px solid var(--border);font-size:12.5px;font-weight:700;color:var(--muted);letter-spacing:.02em}
+  .field{margin-bottom:14px}
+  .field:last-child{margin-bottom:0}
+  .field>label,.lbl{display:block;font-size:12.5px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input[type="text"],input[type="number"],select{width:100%;height:46px;padding:0 12px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font:inherit;font-size:16px;font-weight:600;min-width:0}
+  input:focus,select:focus,button:focus-visible{outline:2px solid var(--accent);outline-offset:1px}
+  .affix{display:flex;align-items:stretch;border:1px solid var(--border-strong);border-radius:var(--radius-sm);background:var(--surface2);overflow:hidden}
+  .affix:focus-within{outline:2px solid var(--accent);outline-offset:1px}
+  .affix .pre{padding:0 10px;display:flex;align-items:center;font-weight:700;color:var(--muted);border-right:1px solid var(--border);font-size:15px;background:var(--surface);white-space:nowrap}
+  .affix input{flex:1;border:0;background:transparent;border-radius:0;outline:none;min-width:0;height:44px}
+  .affix input:focus{outline:none}
+  .affix .suf{padding:0 10px;display:flex;align-items:center;font-weight:700;color:var(--muted);border-left:1px solid var(--border);font-size:13px;background:var(--surface);white-space:nowrap}
+  .seg{display:flex;gap:6px;flex-wrap:wrap}
+  .seg button{flex:1 1 140px;min-height:44px;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font-weight:600;font-size:13.5px;cursor:pointer;line-height:1.3}
+  .seg button[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .hint{font-size:12px;color:var(--muted);margin:6px 0 0;line-height:1.55}
+  .two-col{display:grid;grid-template-columns:1fr;gap:10px 12px;margin-bottom:14px}
+  @media (min-width:420px){.two-col{grid-template-columns:1fr 1fr}}
+  .three-col{display:grid;grid-template-columns:1fr;gap:10px 12px;margin-bottom:14px}
+  @media (min-width:560px){.three-col{grid-template-columns:repeat(3,1fr)}}
+  .two-col.tight{grid-template-columns:1fr 1fr;gap:8px;margin-bottom:0}
+  .two-col .field,.three-col .field{margin-bottom:0}
+  .btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;padding:8px 14px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font-weight:700;font-size:13.5px;cursor:pointer}
+  .btn:hover{border-color:var(--accent)}
+  .result-card{border-color:var(--accent)}
+  .result-main{background:var(--accent-soft);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  .result-main .l{font-size:12.5px;color:var(--muted);font-weight:600}
+  .result-main .v{font-size:clamp(23px,4.2vw,31px);font-weight:800;letter-spacing:-.02em;color:var(--accent);word-break:break-word;line-height:1.2}
+  .result-main .sub{font-size:12.5px;color:var(--muted);margin-top:3px}
+  .result-grid{display:grid;grid-template-columns:1fr;gap:8px}
+  .result-grid.two{grid-template-columns:1fr 1fr}
+  .result-grid .box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px;min-width:0}
+  .box .l{font-size:12px;color:var(--muted);font-weight:600}
+  .box .v{font-size:16.5px;font-weight:700;word-break:break-word;font-variant-numeric:tabular-nums}
+  .kv{display:flex;justify-content:space-between;align-items:baseline;gap:12px;padding:10px 12px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);margin-top:8px}
+  .kv .l{font-size:12.5px;color:var(--muted);font-weight:600}
+  .kv .v{font-size:16.5px;font-weight:700;text-align:right;word-break:break-word;font-variant-numeric:tabular-nums}
+  .kv.strong{border-color:var(--accent);background:var(--accent-soft)}
+  .kv.strong .v{color:var(--accent)}
+  .v.good{color:var(--green)}
+  .v.bad{color:var(--red)}
+  .note{margin:12px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
+  .tbl-wrap{overflow-x:auto}
+  .tbl{width:100%;border-collapse:collapse;font-size:13px}
+  .tbl th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:6px 4px;border-bottom:1px solid var(--border-strong);white-space:nowrap}
+  .tbl td{padding:7px 4px;border-bottom:1px solid var(--border);font-variant-numeric:tabular-nums}
+  .tbl th:not(:first-child),.tbl td:not(:first-child){text-align:right}
+  .tbl tbody tr:last-child td{border-bottom:0}
+  .tbl tr.sel td{background:var(--accent-soft);font-weight:700}
+  .tbl tr.total td{font-weight:800;border-top:1px solid var(--border-strong)}
+  .schedule{max-height:360px;overflow:auto;border:1px solid var(--border);border-radius:var(--radius-sm);margin-top:10px;background:var(--surface)}
+  .schedule .tbl td,.schedule .tbl th{padding:6px 8px}
+  .schedule .tbl thead th{position:sticky;top:0;background:var(--surface);z-index:1}
+  .rows{display:flex;flex-direction:column;gap:10px}
+  .hrow{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px}
+  .hrow .field{margin:0}
+  .hrow .affix,.hrow input{background:var(--surface)}
+  .hrow .del{width:42px;height:46px;padding:0;font-size:14px;line-height:1}
+  .extra{margin-top:16px}
+  .extra h2{margin:0 0 8px;font-size:14.5px;color:var(--accent)}
+  .extra p{margin:0 0 8px;font-size:13px;color:var(--muted);line-height:1.6}
+  .extra ul{margin:4px 0 0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.6}
+  .extra li{margin-bottom:5px}
+  .disclaimer{margin:18px 0 0;background:var(--amber-soft);border:1px solid var(--border);border-radius:var(--radius);padding:13px 15px;font-size:12.5px;color:var(--text);line-height:1.55}
+  .ad-slot{margin:26px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .site-footer{border-top:1px solid var(--border);margin-top:34px;padding:18px 0 28px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .privacy-block{display:inline-flex;align-items:flex-start;gap:10px;text-align:left;background:var(--accent-soft);border:1px solid var(--border);border-radius:var(--radius);padding:12px 14px;margin:0 auto 12px;max-width:640px}
+  .privacy-block svg{width:20px;height:20px;color:var(--accent);flex:0 0 20px;margin-top:2px}
+  .privacy-block .promise{margin:0;font-weight:700;font-size:13.5px;line-height:1.45}
+  .fine{margin:6px auto;max-width:700px;font-size:11.5px;color:var(--muted);line-height:1.55}
+  .copy{margin:12px 0 0;font-size:12px;color:var(--muted)}
+  [hidden]{display:none !important}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="../index.html" aria-label="Fix">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span class="brand-text">
+        <span class="brand-name">Fix</span>
+        <span class="brand-tag" data-i18n="brandTagline">Free web tools · no signup</span>
+      </span>
+    </a>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button>
+        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+        <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
+        <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">ZH</button>
+        <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      </div>
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <div class="container">
+    <nav class="crumbs"><a href="../index.html" data-i18n="backAll">← All tools</a></nav>
+    <section class="page-head">
+      <p class="eyebrow" data-i18n="eyebrow">Payroll · Tax</p>
+      <h1 data-i18n="h1">Net Salary / Take-Home Pay Estimator</h1>
+      <p class="lede" data-i18n="lede">Enter your gross monthly salary (or annual salary) to see estimated take-home pay after insurance and income tax. Every deduction rate is editable.</p>
+    </section>
+
+    <div class="workspace">
+      <section class="card" aria-labelledby="inTitle">
+        <h2 id="inTitle" data-i18n="inputTitle">1. Salary and deduction rates</h2>
+
+        <div class="field">
+          <span class="lbl" data-i18n="periodLabel">Salary basis</span>
+          <div class="seg" id="periodSeg" role="group" aria-label="Salary basis">
+            <button type="button" data-period="monthly" aria-pressed="true" data-i18n="periodMonthly">Monthly</button>
+            <button type="button" data-period="annual" aria-pressed="false" data-i18n="periodAnnual">Annual</button>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="salary" id="salaryLabel">Gross monthly salary</label>
+          <div class="affix">
+            <span class="pre cur-sym">₩</span>
+            <input type="text" id="salary" inputmode="decimal" autocomplete="off" placeholder="3,000,000" data-i18n-ph="salaryPh">
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="curSel" data-i18n="currencyLabel">Currency</label>
+          <select id="curSel">
+            <option value="KRW">₩ KRW</option>
+        <option value="USD">$ USD</option>
+        <option value="EUR">€ EUR</option>
+        <option value="JPY">¥ JPY</option>
+        <option value="CNY">¥ CNY</option>
+        <option value="INR">₹ INR</option>
+          </select>
+        </div>
+
+        <h3 class="subhead" data-i18n="rateBlockTitle">Deduction rates — 2026 Korea employee defaults (editable)</h3>
+
+        <div class="two-col">
+          <div class="field">
+            <label for="rPension" data-i18n="rPension">National pension (employee)</label>
+            <div class="affix"><input type="text" id="rPension" inputmode="decimal" autocomplete="off" value="4.75"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label for="rHealth" data-i18n="rHealth">Health insurance (employee)</label>
+            <div class="affix"><input type="text" id="rHealth" inputmode="decimal" autocomplete="off" value="3.595"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label for="rLtc" data-i18n="rLtc">Long-term care (% of health premium)</label>
+            <div class="affix"><input type="text" id="rLtc" inputmode="decimal" autocomplete="off" value="13.14"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label for="rEmp" data-i18n="rEmp">Employment insurance (employee)</label>
+            <div class="affix"><input type="text" id="rEmp" inputmode="decimal" autocomplete="off" value="0.9"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label for="rIncome" data-i18n="rIncome">Income tax (estimated effective %)</label>
+            <div class="affix"><input type="text" id="rIncome" inputmode="decimal" autocomplete="off" value="3"><span class="suf">%</span></div>
+          </div>
+          <div class="field">
+            <label for="rLocal" data-i18n="rLocal">Local income tax (% of income tax)</label>
+            <div class="affix"><input type="text" id="rLocal" inputmode="decimal" autocomplete="off" value="10"><span class="suf">%</span></div>
+          </div>
+        </div>
+        <p class="hint" data-i18n="ltcHint">Long-term care premium = health premium × 13.14% (employee half).</p>
+        <p class="hint" data-i18n="rateWarn">The income tax rate is a rough estimate.</p>
+        <div class="btn-row">
+          <button type="button" class="btn" id="resetBtn" data-i18n="resetBtn">Reset to 2026 KR defaults</button>
+        </div>
+      </section>
+
+      <section class="card result-card" aria-labelledby="outTitle">
+        <h2 id="outTitle" data-i18n="resultTitle">2. Estimated take-home pay</h2>
+        <div class="result-main">
+          <div class="l" data-i18n="resMainLabel">Monthly take-home (estimate)</div>
+          <div class="v" id="mainValue">—</div>
+          <div class="sub" id="mainSub"></div>
+        </div>
+        <div class="result-grid two">
+          <div class="box"><div class="l" data-i18n="resMonthlyGross">Monthly gross</div><div class="v" id="vMonthlyGross">—</div></div>
+          <div class="box"><div class="l" data-i18n="resDeduction">Monthly deductions</div><div class="v" id="vDeduction">—</div></div>
+          <div class="box"><div class="l" data-i18n="resAnnualGross">Annual gross</div><div class="v" id="vAnnualGross">—</div></div>
+          <div class="box"><div class="l" data-i18n="resAnnualNet">Annual take-home</div><div class="v" id="vAnnualNet">—</div></div>
+          <div class="box"><div class="l" data-i18n="resEffRate">Effective deduction rate</div><div class="v" id="vEffRate">—</div></div>
+        </div>
+        <h3 class="subhead" data-i18n="breakdownTitle">Monthly deduction breakdown</h3>
+        <div class="tbl-wrap">
+          <table class="tbl">
+            <thead>
+              <tr>
+                <th data-i18n="colItem">Item</th>
+                <th data-i18n="colRate">Rate</th>
+                <th data-i18n="colMonthly">Monthly amount</th>
+              </tr>
+            </thead>
+            <tbody id="breakdownBody"></tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <section class="card extra" aria-labelledby="howTitle">
+      <h2 id="howTitle" data-i18n="howTitle">How it is calculated</h2>
+      <p data-i18n="howText">Each deduction = gross monthly salary × rate. Long-term care = health premium × rate; local income tax = income tax × rate. Take-home = gross − total deductions.</p>
+      <ul>
+        <li data-i18n="note1">2026 Korea employee rates (defaults): national pension 4.75%, health insurance 3.595%, long-term care 13.14% of the health premium, employment insurance 0.9% (source: 2026 NPS / NHIS published rates). Rates can change — edit them freely.</li>
+        <li data-i18n="note2">Assumes the whole salary is taxable, no dependents, no tax-free allowances, and a flat income-tax estimate. Real withholding uses the progressive table, personal deductions, tax credits and non-taxable pay.</li>
+      </ul>
+    </section>
+
+    <div class="disclaimer" role="note" data-i18n="disclaimer">Reference estimate only — check your payslip, payroll team, or official NTS / social-insurance guidance for exact figures. This tool runs entirely in your browser.</div>
+
+    <!-- AD_SLOT_TOOL_BOTTOM -->
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"></div>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <div class="privacy-block">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>
+      <div>
+        <p class="promise" data-i18n="privacyPromise">100% processed locally in your browser — no file leaves your device</p>
+      </div>
+    </div>
+    <p class="fine" data-i18n="aiDisclosure">Tools on this site were built with AI assistance and reviewed for accuracy.</p>
+    <p class="fine" data-i18n="unofficialDisclaimer">Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned. Results are estimates for reference only.</p>
+    <p class="copy" data-i18n="footerCopy">© 2026 Fix · Free online tools</p>
+  </div>
+</footer>
+
+<script id="core">
+(function (root) {
+  "use strict";
+  /* Pure calculation core — no DOM, no network. All rates are percentages. */
+  function salaryNet(grossMonthly, rates) {
+    rates = rates || {};
+    var g = (isFinite(grossMonthly) && grossMonthly > 0) ? grossMonthly : 0;
+    var pension = g * (rates.pension || 0) / 100;
+    var health = g * (rates.health || 0) / 100;
+    var ltc = health * (rates.ltc || 0) / 100;
+    var employment = g * (rates.employment || 0) / 100;
+    var incomeTax = g * (rates.incomeTax || 0) / 100;
+    var localTax = incomeTax * (rates.localTax || 0) / 100;
+    var totalDeduction = pension + health + ltc + employment + incomeTax + localTax;
+    var net = g - totalDeduction;
+    return {
+      gross: g, pension: pension, health: health, ltc: ltc, employment: employment,
+      incomeTax: incomeTax, localTax: localTax,
+      totalDeduction: totalDeduction, net: net,
+      annualGross: g * 12, annualNet: net * 12
+    };
+  }
+  root.FixCore = { salaryNet: salaryNet };
+})(typeof window !== "undefined" ? window : globalThis);
+</script>
+<script>
+(function () {
+  "use strict";
+  var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var I18N = {
+  "ko": {
+    "brandTagline": "무료 웹 도구 · 가입 없음",
+    "backAll": "← 모든 도구",
+    "themeToggle": "밝게 / 어둡게 테마 전환",
+    "langLabel": "언어 선택",
+    "currencyLabel": "통화",
+    "privacyPromise": "모든 계산은 내 브라우저에서만 처리되며, 입력한 값은 기기를 벗어나지 않습니다.",
+    "aiDisclosure": "이 사이트의 도구는 AI의 도움을 받아 제작했으며 정확성을 검토했습니다.",
+    "unofficialDisclaimer": "비공식 도구 · 언급된 어떤 플랫폼·브랜드와도 제휴하거나 보증받지 않았습니다. 결과는 참고용 추정치입니다.",
+    "footerCopy": "© 2026 Fix · 무료 온라인 도구",
+    "metaTitle": "급여 실수령액 계산기 (2026 4대보험 요율 · 수정 가능) · Fix",
+    "metaDesc": "월급·연봉의 예상 실수령액을 계산합니다. 2026 한국 직장인 4대보험 요율을 기본값으로 넣고 요율을 직접 수정할 수 있으며, 월/연 전환이 가능합니다. 100% 브라우저 계산.",
+    "eyebrow": "급여 · 세금",
+    "h1": "급여 실수령액 계산기",
+    "lede": "세전 월급(또는 연봉)을 입력하면 4대보험·소득세 추정액을 빼고 예상 실수령액을 보여 줍니다. 공제 요율은 모두 수정할 수 있습니다.",
+    "inputTitle": "1. 급여와 공제 요율",
+    "periodLabel": "급여 기준",
+    "periodMonthly": "월급 (월)",
+    "periodAnnual": "연봉 (년)",
+    "salaryLabelMonthly": "세전 월급",
+    "salaryLabelAnnual": "세전 연봉",
+    "salaryPh": "예: 3,000,000",
+    "rateBlockTitle": "공제 요율 — 2026 한국 직장인 기본값 (수정 가능)",
+    "rPension": "국민연금 (근로자 부담)",
+    "rHealth": "건강보험 (근로자 부담)",
+    "rLtc": "장기요양보험 (건강보험의 %)",
+    "rEmp": "고용보험 (근로자 부담)",
+    "rIncome": "소득세 (예상 실효세율)",
+    "rLocal": "지방소득세 (소득세의 %)",
+    "resetBtn": "2026 한국 기본값 복원",
+    "ltcHint": "장기요양보험료 = 건강보험료 × 13.14% (근로자 절반 부담 기준).",
+    "rateWarn": "소득세율은 참고용 추정값입니다. 실제 원천징수는 부양가족·세액공제·소득세 누진표에 따라 달라집니다 — 급여명세서의 실효세율로 바꿔 보세요.",
+    "resultTitle": "2. 예상 실수령액",
+    "resMainLabel": "월 실수령액 (예상)",
+    "resMainSub": "연 실수령액 {v}",
+    "resMonthlyGross": "월 세전 급여",
+    "resDeduction": "월 공제 합계",
+    "resAnnualGross": "연 세전 급여",
+    "resAnnualNet": "연 실수령액",
+    "resEffRate": "실효 공제율",
+    "breakdownTitle": "월 공제 내역",
+    "colItem": "항목",
+    "colRate": "요율",
+    "colMonthly": "월 공제액",
+    "rowPension": "국민연금",
+    "rowHealth": "건강보험",
+    "rowLtc": "장기요양보험",
+    "rowEmp": "고용보험",
+    "rowIncome": "소득세 (추정)",
+    "rowLocal": "지방소득세",
+    "rowTotal": "공제 합계",
+    "rateTextPct": "{v}%",
+    "rateTextOfHealth": "건강보험의 {v}%",
+    "rateTextOfIncome": "소득세의 {v}%",
+    "howTitle": "계산 방식과 가정",
+    "howText": "각 공제 = 세전 월급 × 요율. 장기요양보험은 건강보험료 × 요율, 지방소득세는 소득세 × 요율로 계산합니다. 실수령액 = 세전 급여 − 공제 합계.",
+    "note1": "2026년 한국 직장가입자 요율(기본값): 국민연금 4.75%, 건강보험 3.595%, 장기요양 13.14%(건강보험료 기준), 고용보험 0.9%. 근거: 2026년 국민연금공단·건강보험공단(NHIS) 공시 요율. 요율은 바뀔 수 있으므로 직접 수정하세요.",
+    "note2": "전액 과세·부양가족 없음·비과세 수당 없음·단순 정률 소득세를 가정합니다. 실제 원천징수는 누진세율·인적공제·세액공제·비과세 급여에 따라 달라집니다.",
+    "disclaimer": "참고용 추정치입니다. 정확한 금액은 급여명세서, 회사 급여 담당자, 국세청·4대보험 공단 안내를 확인하세요. 이 도구는 100% 브라우저에서 동작합니다."
+  },
+  "en": {
+    "brandTagline": "Free web tools · no signup",
+    "backAll": "← All tools",
+    "themeToggle": "Toggle light / dark theme",
+    "langLabel": "Language",
+    "currencyLabel": "Currency",
+    "privacyPromise": "100% processed locally in your browser — no file leaves your device",
+    "aiDisclosure": "Tools on this site were built with AI assistance and reviewed for accuracy.",
+    "unofficialDisclaimer": "Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned. Results are estimates for reference only.",
+    "footerCopy": "© 2026 Fix · Free online tools",
+    "metaTitle": "Net Salary / Take-Home Pay Estimator (2026 KR rates, editable) · Fix",
+    "metaDesc": "Estimate monthly and annual take-home pay from gross salary. 2026 Korea employee insurance rates are pre-filled and fully editable, with monthly/annual toggle. 100% in-browser.",
+    "eyebrow": "Payroll · Tax",
+    "h1": "Net Salary / Take-Home Pay Estimator",
+    "lede": "Enter your gross monthly salary (or annual salary) to see estimated take-home pay after insurance and income tax. Every deduction rate is editable.",
+    "inputTitle": "1. Salary and deduction rates",
+    "periodLabel": "Salary basis",
+    "periodMonthly": "Monthly",
+    "periodAnnual": "Annual",
+    "salaryLabelMonthly": "Gross monthly salary",
+    "salaryLabelAnnual": "Gross annual salary",
+    "salaryPh": "e.g. 3,000,000",
+    "rateBlockTitle": "Deduction rates — 2026 Korea employee defaults (editable)",
+    "rPension": "National pension (employee)",
+    "rHealth": "Health insurance (employee)",
+    "rLtc": "Long-term care (% of health premium)",
+    "rEmp": "Employment insurance (employee)",
+    "rIncome": "Income tax (estimated effective %)",
+    "rLocal": "Local income tax (% of income tax)",
+    "resetBtn": "Reset to 2026 KR defaults",
+    "ltcHint": "Long-term care premium = health premium × 13.14% (employee half).",
+    "rateWarn": "The income tax rate is a rough estimate. Actual withholding depends on dependents, tax credits and the statutory progressive table — replace it with the effective rate on your payslip.",
+    "resultTitle": "2. Estimated take-home pay",
+    "resMainLabel": "Monthly take-home (estimate)",
+    "resMainSub": "Annual take-home {v}",
+    "resMonthlyGross": "Monthly gross",
+    "resDeduction": "Monthly deductions",
+    "resAnnualGross": "Annual gross",
+    "resAnnualNet": "Annual take-home",
+    "resEffRate": "Effective deduction rate",
+    "breakdownTitle": "Monthly deduction breakdown",
+    "colItem": "Item",
+    "colRate": "Rate",
+    "colMonthly": "Monthly amount",
+    "rowPension": "National pension",
+    "rowHealth": "Health insurance",
+    "rowLtc": "Long-term care",
+    "rowEmp": "Employment insurance",
+    "rowIncome": "Income tax (estimate)",
+    "rowLocal": "Local income tax",
+    "rowTotal": "Total deductions",
+    "rateTextPct": "{v}%",
+    "rateTextOfHealth": "{v}% of health",
+    "rateTextOfIncome": "{v}% of income tax",
+    "howTitle": "How it is calculated",
+    "howText": "Each deduction = gross monthly salary × rate. Long-term care = health premium × rate; local income tax = income tax × rate. Take-home = gross − total deductions.",
+    "note1": "2026 Korea employee rates (defaults): national pension 4.75%, health insurance 3.595%, long-term care 13.14% of the health premium, employment insurance 0.9% (source: 2026 NPS / NHIS published rates). Rates can change — edit them freely.",
+    "note2": "Assumes the whole salary is taxable, no dependents, no tax-free allowances, and a flat income-tax estimate. Real withholding uses the progressive table, personal deductions, tax credits and non-taxable pay.",
+    "disclaimer": "Reference estimate only — check your payslip, payroll team, or official NTS / social-insurance guidance for exact figures. This tool runs entirely in your browser."
+  },
+  "ja": {
+    "brandTagline": "無料ウェブツール · 登録不要",
+    "backAll": "← すべてのツール",
+    "themeToggle": "ライト / ダークテーマの切り替え",
+    "langLabel": "言語",
+    "currencyLabel": "通貨",
+    "privacyPromise": "すべての計算はブラウザ内で完結し、入力した値が端末の外に出ることはありません。",
+    "aiDisclosure": "このサイトのツールはAIの支援を受けて制作し、正確性を確認しています。",
+    "unofficialDisclaimer": "非公式ツール · 記載されたいかなるプラットフォーム・ブランドとも提携・推奨関係はありません。結果は参考値です。",
+    "footerCopy": "© 2026 Fix · 無料オンラインツール",
+    "metaTitle": "手取り給与 計算ツール（2026年 韓国 社会保険料率・編集可）· Fix",
+    "metaDesc": "額面給与から予想手取り額を計算。2026年の韓国勤労者向け保険料率を初期値にし、料率は自由に編集可能。月給・年俸の切替にも対応。100%ブラウザ内で計算。",
+    "eyebrow": "給与 · 税金",
+    "h1": "手取り給与 計算ツール",
+    "lede": "額面の月給（または年俸）を入れると、社会保険料と所得税の推定額を差し引いた手取り額を表示します。控除率はすべて編集できます。",
+    "inputTitle": "1. 給与と控除率",
+    "periodLabel": "給与の基準",
+    "periodMonthly": "月給",
+    "periodAnnual": "年俸",
+    "salaryLabelMonthly": "額面月給",
+    "salaryLabelAnnual": "額面年俸",
+    "salaryPh": "例: 3,000,000",
+    "rateBlockTitle": "控除率 — 2026年 韓国勤労者の初期値（編集可）",
+    "rPension": "国民年金（本人負担）",
+    "rHealth": "健康保険（本人負担）",
+    "rLtc": "介護保険（健康保険料の％）",
+    "rEmp": "雇用保険（本人負担）",
+    "rIncome": "所得税（推定実効税率）",
+    "rLocal": "地方所得税（所得税の％）",
+    "resetBtn": "2026年 韓国の初期値に戻す",
+    "ltcHint": "介護保険料 = 健康保険料 × 13.14%（本人負担分）。",
+    "rateWarn": "所得税率はおおよその推定値です。実際の源泉徴収は扶養家族・税額控除・累進税率表により異なります。給与明細の実効税率に置き換えてください。",
+    "resultTitle": "2. 予想手取り額",
+    "resMainLabel": "月の手取り額（予想）",
+    "resMainSub": "年間の手取り {v}",
+    "resMonthlyGross": "月の額面給与",
+    "resDeduction": "月の控除合計",
+    "resAnnualGross": "年間の額面給与",
+    "resAnnualNet": "年間の手取り",
+    "resEffRate": "実効控除率",
+    "breakdownTitle": "月の控除内訳",
+    "colItem": "項目",
+    "colRate": "料率",
+    "colMonthly": "月の控除額",
+    "rowPension": "国民年金",
+    "rowHealth": "健康保険",
+    "rowLtc": "介護保険",
+    "rowEmp": "雇用保険",
+    "rowIncome": "所得税（推定）",
+    "rowLocal": "地方所得税",
+    "rowTotal": "控除合計",
+    "rateTextPct": "{v}%",
+    "rateTextOfHealth": "健康保険の {v}%",
+    "rateTextOfIncome": "所得税の {v}%",
+    "howTitle": "計算方法と前提",
+    "howText": "各控除 = 額面月給 × 料率。介護保険は健康保険料 × 料率、地方所得税は所得税 × 料率で計算します。手取り = 額面給与 − 控除合計。",
+    "note1": "2026年の韓国勤労者料率（初期値）: 国民年金 4.75%、健康保険 3.595%、介護保険 13.14%（健康保険料基準）、雇用保険 0.9%。（出典: 2026年 国民年金公団・健康保険公団の公表料率）料率は変更される場合があるので自由に編集してください。",
+    "note2": "全額課税・扶養家族なし・非課税手当なし・定率の所得税推定を前提にしています。実際の源泉徴収は累進税率・人的控除・税額控除・非課税給与で変わります。",
+    "disclaimer": "参考値です。正確な金額は給与明細・会社の給与担当・国税庁や社会保険公団の案内でご確認ください。このツールはブラウザ内だけで動作します。"
+  },
+  "zh": {
+    "brandTagline": "免费网页工具 · 无需注册",
+    "backAll": "← 全部工具",
+    "themeToggle": "切换浅色 / 深色主题",
+    "langLabel": "语言",
+    "currencyLabel": "货币",
+    "privacyPromise": "所有计算都在你的浏览器本地完成，输入的数据不会离开你的设备。",
+    "aiDisclosure": "本网站的工具在 AI 的协助下制作，并已进行准确性审核。",
+    "unofficialDisclaimer": "非官方工具 · 与文中提到的任何平台或品牌均无关联，也未获其认可。结果仅为估算，仅供参考。",
+    "footerCopy": "© 2026 Fix · 免费在线工具",
+    "metaTitle": "税后工资计算器（2026 韩国社保费率 · 可修改）· Fix",
+    "metaDesc": "根据税前月薪或年薪估算税后到手工资。预填 2026 韩国职工社保费率并可自由修改，支持月薪/年薪切换。100% 浏览器本地计算。",
+    "eyebrow": "薪资 · 税务",
+    "h1": "税后工资计算器",
+    "lede": "输入税前月薪（或年薪），扣除社保和所得税估算后显示预计到手金额。所有扣缴比例都可修改。",
+    "inputTitle": "1. 薪资与扣缴比例",
+    "periodLabel": "薪资口径",
+    "periodMonthly": "月薪",
+    "periodAnnual": "年薪",
+    "salaryLabelMonthly": "税前月薪",
+    "salaryLabelAnnual": "税前年薪",
+    "salaryPh": "例如：3,000,000",
+    "rateBlockTitle": "扣缴比例 — 2026 韩国职工默认值（可修改）",
+    "rPension": "国民年金（个人负担）",
+    "rHealth": "健康保险（个人负担）",
+    "rLtc": "长期护理保险（健康保险的 %）",
+    "rEmp": "雇佣保险（个人负担）",
+    "rIncome": "所得税（预估实际税率）",
+    "rLocal": "地方所得税（所得税的 %）",
+    "resetBtn": "恢复 2026 韩国默认值",
+    "ltcHint": "长期护理保险费 = 健康保险费 × 13.14%（个人负担部分）。",
+    "rateWarn": "所得税率为粗略估算。实际预扣取决于扶养家属、税额抵扣和累进税率表——请改用工资单上的实际税率。",
+    "resultTitle": "2. 预计到手工资",
+    "resMainLabel": "月到手工资（预估）",
+    "resMainSub": "年到手 {v}",
+    "resMonthlyGross": "月税前工资",
+    "resDeduction": "月扣缴合计",
+    "resAnnualGross": "年税前工资",
+    "resAnnualNet": "年到手工资",
+    "resEffRate": "实际扣缴率",
+    "breakdownTitle": "月扣缴明细",
+    "colItem": "项目",
+    "colRate": "比例",
+    "colMonthly": "月扣缴额",
+    "rowPension": "国民年金",
+    "rowHealth": "健康保险",
+    "rowLtc": "长期护理保险",
+    "rowEmp": "雇佣保险",
+    "rowIncome": "所得税（预估）",
+    "rowLocal": "地方所得税",
+    "rowTotal": "扣缴合计",
+    "rateTextPct": "{v}%",
+    "rateTextOfHealth": "健康保险的 {v}%",
+    "rateTextOfIncome": "所得税的 {v}%",
+    "howTitle": "计算方式与假设",
+    "howText": "各项扣缴 = 税前月薪 × 比例。长期护理保险 = 健康保险费 × 比例；地方所得税 = 所得税 × 比例。到手 = 税前工资 − 扣缴合计。",
+    "note1": "2026 韩国职工费率（默认值）：国民年金 4.75%、健康保险 3.595%、长期护理保险 13.14%（按健康保险费）、雇佣保险 0.9%。（来源：2026 年国民年金公团、健康保险公团公布费率）费率可能调整，请自行修改。",
+    "note2": "假设全部薪资应税、无扶养家属、无非税津贴、所得税按固定比例估算。实际预扣采用累进税率、个人扣除、税额抵扣和免税津贴。",
+    "disclaimer": "仅供参考的估算。准确金额请以工资单、公司薪资部门或国税厅/社保机构公告为准。本工具完全在浏览器本地运行。"
+  },
+  "hi": {
+    "brandTagline": "मुफ़्त वेब टूल्स · साइनअप नहीं",
+    "backAll": "← सभी टूल्स",
+    "themeToggle": "लाइट / डार्क थीम बदलें",
+    "langLabel": "भाषा",
+    "currencyLabel": "मुद्रा",
+    "privacyPromise": "सारी गणना आपके ब्राउज़र में ही होती है — डाली गई जानकारी डिवाइस से बाहर नहीं जाती।",
+    "aiDisclosure": "इस साइट के टूल्स AI की मदद से बनाए गए हैं और सटीकता के लिए जाँचे गए हैं।",
+    "unofficialDisclaimer": "अनौपचारिक टूल्स — ऊपर उल्लिखित किसी भी प्लेटफ़ॉर्म या ब्रांड से कोई संबंध या समर्थन नहीं। परिणाम केवल अनुमान हैं।",
+    "footerCopy": "© 2026 Fix · मुफ़्त ऑनलाइन टूल्स",
+    "metaTitle": "नेट सैलरी / टेक-होम पे एस्टिमेटर (2026 कोरिया दरें, संपादन योग्य) · Fix",
+    "metaDesc": "ग्रॉस सैलरी से मासिक और वार्षिक टेक-होम का अनुमान लगाएँ। 2026 कोरिया कर्मचारी बीमा दरें पहले से भरी हैं और पूरी तरह संपादन योग्य हैं। 100% ब्राउज़र में।",
+    "eyebrow": "पेरोल · कर",
+    "h1": "नेट सैलरी / टेक-होम एस्टिमेटर",
+    "lede": "ग्रॉस मासिक सैलरी (या वार्षिक सैलरी) डालें और बीमा व आयकर के बाद अनुमानित टेक-होम देखें। हर कटौती दर संपादन योग्य है।",
+    "inputTitle": "1. सैलरी और कटौती दरें",
+    "periodLabel": "सैलरी आधार",
+    "periodMonthly": "मासिक",
+    "periodAnnual": "वार्षिक",
+    "salaryLabelMonthly": "ग्रॉस मासिक सैलरी",
+    "salaryLabelAnnual": "ग्रॉस वार्षिक सैलरी",
+    "salaryPh": "उदा. 3,000,000",
+    "rateBlockTitle": "कटौती दरें — 2026 कोरिया कर्मचारी डिफ़ॉल्ट (संपादन योग्य)",
+    "rPension": "राष्ट्रीय पेंशन (कर्मचारी)",
+    "rHealth": "स्वास्थ्य बीमा (कर्मचारी)",
+    "rLtc": "दीर्घकालिक देखभाल (स्वास्थ्य प्रीमियम का %)",
+    "rEmp": "रोज़गार बीमा (कर्मचारी)",
+    "rIncome": "आयकर (अनुमानित प्रभावी %)",
+    "rLocal": "स्थानीय आयकर (आयकर का %)",
+    "resetBtn": "2026 कोरिया डिफ़ॉल्ट पर रीसेट करें",
+    "ltcHint": "दीर्घकालिक देखभाल प्रीमियम = स्वास्थ्य प्रीमियम × 13.14% (कर्मचारी हिस्सा)।",
+    "rateWarn": "आयकर दर मोटा अनुमान है। वास्तविक विदहोल्डिंग आश्रितों, टैक्स क्रेडिट और सांविधिक प्रगतिशील तालिका पर निर्भर करती है — इसे अपनी सैलरी स्लिप की प्रभावी दर से बदलें।",
+    "resultTitle": "2. अनुमानित टेक-होम",
+    "resMainLabel": "मासिक टेक-होम (अनुमान)",
+    "resMainSub": "वार्षिक टेक-होम {v}",
+    "resMonthlyGross": "मासिक ग्रॉस",
+    "resDeduction": "मासिक कटौतियाँ",
+    "resAnnualGross": "वार्षिक ग्रॉस",
+    "resAnnualNet": "वार्षिक टेक-होम",
+    "resEffRate": "प्रभावी कटौती दर",
+    "breakdownTitle": "मासिक कटौती विवरण",
+    "colItem": "मद",
+    "colRate": "दर",
+    "colMonthly": "मासिक राशि",
+    "rowPension": "राष्ट्रीय पेंशन",
+    "rowHealth": "स्वास्थ्य बीमा",
+    "rowLtc": "दीर्घकालिक देखभाल",
+    "rowEmp": "रोज़गार बीमा",
+    "rowIncome": "आयकर (अनुमान)",
+    "rowLocal": "स्थानीय आयकर",
+    "rowTotal": "कुल कटौतियाँ",
+    "rateTextPct": "{v}%",
+    "rateTextOfHealth": "स्वास्थ्य का {v}%",
+    "rateTextOfIncome": "आयकर का {v}%",
+    "howTitle": "गणना और मान्यताएँ",
+    "howText": "हर कटौती = ग्रॉस मासिक सैलरी × दर। दीर्घकालिक देखभाल = स्वास्थ्य प्रीमियम × दर; स्थानीय आयकर = आयकर × दर। टेक-होम = ग्रॉस − कुल कटौतियाँ।",
+    "note1": "2026 कोरिया कर्मचारी दरें (डिफ़ॉल्ट): राष्ट्रीय पेंशन 4.75%, स्वास्थ्य बीमा 3.595%, दीर्घकालिक देखभाल 13.14% (स्वास्थ्य प्रीमियम का), रोज़गार बीमा 0.9% (स्रोत: 2026 NPS / NHIS प्रकाशित दरें)। दरें बदल सकती हैं — इन्हें स्वतंत्र रूप से संपादित करें।",
+    "note2": "पूरी सैलरी कर योग्य, कोई आश्रित नहीं, कोई कर-मुक्त भत्ता नहीं, और सपाट आयकर अनुमान मानकर गणना। वास्तविक विदहोल्डिंग प्रगतिशील तालिका, व्यक्तिगत कटौती, टैक्स क्रेडिट और कर-मुक्त भुगतान पर निर्भर करती है।",
+    "disclaimer": "केवल संदर्भ के लिए अनुमान — सटीक आँकड़ों के लिए सैलरी स्लिप, पेरोल विभाग या आधिकारिक NTS/सामाजिक बीमा जानकारी देखें। यह टूल पूरी तरह ब्राउज़र में चलता है।"
+  }
+};
+  var currentLang = "en";
+  var onLangApplied = null;
+  var curTouched = false;
+  var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
+  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var ZERO_DEC = { KRW: true, JPY: true };
+  var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
+
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+
+  function detectLang() {
+    var saved = storeGet(STORE_LANG);
+    if (saved && I18N[saved]) return saved;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    return "en";
+  }
+
+  function parseNum(s) {
+    if (typeof s === "number") return s;
+    s = String(s == null ? "" : s).replace(/[,\s₩$€¥₹]/g, "");
+    if (s === "") return NaN;
+    var n = Number(s);
+    return isFinite(n) ? n : NaN;
+  }
+  function rnd(n, d) {
+    var f = Math.pow(10, d || 0);
+    var sign = n < 0 ? -1 : 1;
+    return sign * Math.round(Math.abs(n) * f + 1e-9) / f;
+  }
+  function decFor(cur) { return ZERO_DEC[cur] ? 0 : 2; }
+  function fmt(n, cur, d) {
+    if (typeof n !== "number" || !isFinite(n)) return "—";
+    cur = cur || "USD";
+    var dec = (typeof d === "number") ? d : decFor(cur);
+    var v = rnd(n, dec);
+    var loc = CUR_LOCALE[cur] || "en-US";
+    try {
+      return (SYM[cur] || "") + " " + new Intl.NumberFormat(loc, { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(v);
+    } catch (e) {
+      return (SYM[cur] || "") + " " + v.toFixed(dec);
+    }
+  }
+  function currentCur() {
+    var s = document.getElementById("curSel");
+    return s ? s.value : "USD";
+  }
+  function syncCurrencyUI() {
+    var s = document.getElementById("curSel");
+    if (!s) return;
+    if (!curTouched) s.value = DEFAULT_CUR[currentLang] || "USD";
+    var cur = s.value;
+    var syms = document.querySelectorAll(".cur-sym");
+    for (var i = 0; i < syms.length; i++) syms[i].textContent = SYM[cur] || cur;
+  }
+
+  function applyStatic(t) {
+    document.documentElement.lang = HTML_LANG[currentLang] || currentLang;
+    document.title = t.metaTitle;
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", t.metaDesc);
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(t, k)) nodes[i].textContent = t[k];
+    }
+    var phs = document.querySelectorAll("[data-i18n-ph]");
+    for (var j = 0; j < phs.length; j++) {
+      var kp = phs[j].getAttribute("data-i18n-ph");
+      if (Object.prototype.hasOwnProperty.call(t, kp)) phs[j].setAttribute("placeholder", t[kp]);
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) {
+      var ka = ars[a].getAttribute("data-i18n-aria");
+      if (Object.prototype.hasOwnProperty.call(t, ka)) ars[a].setAttribute("aria-label", t[ka]);
+    }
+    var buttons = document.querySelectorAll(".lang-switch button");
+    for (var b = 0; b < buttons.length; b++) {
+      var on = buttons[b].getAttribute("data-lang") === currentLang;
+      buttons[b].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) buttons[b].classList.add("active"); else buttons[b].classList.remove("active");
+    }
+    var tb = document.getElementById("themeBtn");
+    if (tb) tb.setAttribute("aria-label", t.themeToggle);
+    var ls = document.getElementById("langSwitch");
+    if (ls) ls.setAttribute("aria-label", t.langLabel);
+  }
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "en";
+    currentLang = lang;
+    var t = I18N[lang];
+    applyStatic(t);
+    syncCurrencyUI();
+    if (typeof onLangApplied === "function") onLangApplied();
+  }
+  function savedTheme() { var s = storeGet(STORE_THEME); return (s === "dark" || s === "light") ? s : null; }
+  function systemTheme() {
+    try { if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) return "dark"; } catch (e) {}
+    return "light";
+  }
+  function currentTheme() { return savedTheme() || systemTheme(); }
+  function setTheme(t) { document.documentElement.setAttribute("data-theme", t); storeSet(STORE_THEME, t); }
+  function toggleTheme() { setTheme(currentTheme() === "dark" ? "light" : "dark"); }
+
+  var period = "monthly";
+  var DEFAULTS = { rPension: "4.75", rHealth: "3.595", rLtc: "13.14", rEmp: "0.9", rIncome: "3", rLocal: "10" };
+  var RATE_IDS = { pension: "rPension", health: "rHealth", ltc: "rLtc", employment: "rEmp", incomeTax: "rIncome", localTax: "rLocal" };
+
+  function readRates() {
+    var out = {};
+    for (var k in RATE_IDS) {
+      if (Object.prototype.hasOwnProperty.call(RATE_IDS, k)) {
+        var v = parseNum(document.getElementById(RATE_IDS[k]).value);
+        out[k] = (isFinite(v) && v >= 0) ? v : 0;
+      }
+    }
+    return out;
+  }
+
+  function setBlank() {
+    document.getElementById("mainValue").textContent = "—";
+    document.getElementById("mainSub").textContent = "";
+    document.getElementById("vMonthlyGross").textContent = "—";
+    document.getElementById("vDeduction").textContent = "—";
+    document.getElementById("vAnnualGross").textContent = "—";
+    document.getElementById("vAnnualNet").textContent = "—";
+    document.getElementById("vEffRate").textContent = "—";
+    document.getElementById("breakdownBody").innerHTML = "";
+  }
+
+  function calc() {
+    var t = I18N[currentLang];
+    var cur = currentCur();
+    var dc = decFor(cur);
+    var amt = parseNum(document.getElementById("salary").value);
+    document.getElementById("salaryLabel").textContent = (period === "annual") ? t.salaryLabelAnnual : t.salaryLabelMonthly;
+
+    if (!isFinite(amt) || amt <= 0) { setBlank(); return; }
+    var monthly = (period === "annual") ? amt / 12 : amt;
+    var rates = readRates();
+    var res = FixCore.salaryNet(monthly, rates);
+
+    document.getElementById("mainValue").textContent = fmt(res.net, cur);
+    document.getElementById("mainSub").textContent = t.resMainSub.replace("{v}", fmt(res.annualNet, cur));
+    document.getElementById("vMonthlyGross").textContent = fmt(res.gross, cur);
+    document.getElementById("vDeduction").textContent = fmt(res.totalDeduction, cur);
+    document.getElementById("vAnnualGross").textContent = fmt(res.annualGross, cur);
+    document.getElementById("vAnnualNet").textContent = fmt(res.annualNet, cur);
+    var eff = res.gross > 0 ? (res.totalDeduction / res.gross * 100) : 0;
+    document.getElementById("vEffRate").textContent = rnd(eff, 2).toFixed(2) + "%";
+
+    var rows = [
+      [t.rowPension, t.rateTextPct.replace("{v}", String(rnd(rates.pension, 4))), res.pension],
+      [t.rowHealth, t.rateTextPct.replace("{v}", String(rnd(rates.health, 4))), res.health],
+      [t.rowLtc, t.rateTextOfHealth.replace("{v}", String(rnd(rates.ltc, 4))), res.ltc],
+      [t.rowEmp, t.rateTextPct.replace("{v}", String(rnd(rates.employment, 4))), res.employment],
+      [t.rowIncome, t.rateTextPct.replace("{v}", String(rnd(rates.incomeTax, 4))), res.incomeTax],
+      [t.rowLocal, t.rateTextOfIncome.replace("{v}", String(rnd(rates.localTax, 4))), res.localTax]
+    ];
+    var html = "";
+    for (var i = 0; i < rows.length; i++) {
+      html += "<tr><td>" + rows[i][0] + "</td><td>" + rows[i][1] + "</td><td>" + fmt(rows[i][2], cur) + "</td></tr>";
+    }
+    html += '<tr class="total"><td>' + t.rowTotal + "</td><td>—</td><td>" + fmt(res.totalDeduction, cur) + "</td></tr>";
+    document.getElementById("breakdownBody").innerHTML = html;
+  }
+
+  function initPage() {
+    var seg = document.getElementById("periodSeg");
+    var salaryInput = document.getElementById("salary");
+    seg.addEventListener("click", function (ev) {
+      var b = ev.target;
+      while (b && b !== seg && !(b.getAttribute && b.getAttribute("data-period"))) b = b.parentNode;
+      if (!b || b === seg) return;
+      var np = b.getAttribute("data-period");
+      if (np === period) return;
+      var v = parseNum(salaryInput.value);
+      if (isFinite(v)) {
+        if (np === "annual") salaryInput.value = String(rnd(v * 12, 2));
+        else salaryInput.value = String(rnd(v / 12, 2));
+      }
+      period = np;
+      var btns = seg.querySelectorAll("button");
+      for (var i = 0; i < btns.length; i++) btns[i].setAttribute("aria-pressed", btns[i] === b ? "true" : "false");
+      calc();
+    });
+    salaryInput.addEventListener("input", calc);
+    for (var k in RATE_IDS) {
+      if (Object.prototype.hasOwnProperty.call(RATE_IDS, k)) document.getElementById(RATE_IDS[k]).addEventListener("input", calc);
+    }
+    document.getElementById("resetBtn").addEventListener("click", function () {
+      for (var key in DEFAULTS) {
+        if (Object.prototype.hasOwnProperty.call(DEFAULTS, key)) document.getElementById(key).value = DEFAULTS[key];
+      }
+      calc();
+    });
+    calc();
+  }
+  onLangApplied = calc;
+
+  function boot() {
+    var st = savedTheme();
+    if (st) document.documentElement.setAttribute("data-theme", st);
+    var ls = document.getElementById("langSwitch");
+    if (ls && ls.addEventListener) {
+      ls.addEventListener("click", function (ev) {
+        var target = ev.target;
+        while (target && target !== ls && !(target.getAttribute && target.getAttribute("data-lang"))) target = target.parentNode;
+        if (target && target !== ls) {
+          var lang = target.getAttribute("data-lang");
+          if (lang && I18N[lang]) { storeSet(STORE_LANG, lang); applyLang(lang); }
+        }
+      });
+    }
+    var tb = document.getElementById("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+    var cs = document.getElementById("curSel");
+    if (cs && cs.addEventListener) cs.addEventListener("change", function () {
+      curTouched = true;
+      syncCurrencyUI();
+      if (typeof onLangApplied === "function") onLangApplied();
+    });
+    if (typeof initPage === "function") initPage();
+    applyLang(detectLang());
+  }
+  if (typeof document !== "undefined") {
+    if (document.readyState === "loading" && document.addEventListener) document.addEventListener("DOMContentLoaded", boot);
+    else boot();
+  }
+  var G = (typeof window !== "undefined") ? window : globalThis;
+  G.FixI18N = I18N;
+  G.FixRuntime = { applyLang: applyLang, detectLang: detectLang };
+
+})();
+</script>
+</body>
+</html>

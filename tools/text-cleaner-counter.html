@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free online text counter and formatter — character/word/byte/UTF-8 count, remove duplicate lines, clean whitespace, case converter, JSON pretty-print/minify. 100% in your browser.">
+<meta name="robots" content="index,follow">
+<title>Text Counter &amp; Formatter — Fix Tools</title>
+<style>
+  :root{
+    --bg:#0f1b2d; --bg-card:#162844; --bg-card2:#1d3454; --accent:#4fc3f7; --accent2:#ffb74d;
+    --text:#eef3f9; --text-muted:#9fb0c3; --border:rgba(255,255,255,0.08); --good:#66d9a0; --bad:#ff8a8a; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,var(--bg) 0%,#0a1420 100%); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans Devanagari",Arial,sans-serif;
+    min-height:100vh; padding:14px; line-height:1.5;
+  }
+  .wrap{max-width:640px;margin:0 auto;}
+  a{color:var(--accent);}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .home{font-size:12.5px;text-decoration:none;color:var(--text-muted);border:1px solid var(--border);padding:6px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+  .home:hover{color:var(--text);}
+  .lang-sel{background:var(--bg-card2);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:10px;font-size:13px;font-weight:600;max-width:150px;}
+  h1{font-size:19px;margin:0 0 4px;font-weight:700;letter-spacing:-0.2px;}
+  .sub{font-size:12.5px;color:var(--text-muted);margin:0 0 12px;}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+  .card h2{font-size:14px;margin:0 0 10px;color:var(--accent);font-weight:700;}
+  textarea{
+    width:100%;min-height:190px;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);
+    padding:12px;border-radius:10px;font-size:14.5px;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Malgun Gothic",monospace;
+    resize:vertical;line-height:1.5;
+  }
+  textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px;}
+  .stat{background:var(--bg-card2);border-radius:10px;padding:10px 6px;text-align:center;}
+  .stat .v{font-size:18px;font-weight:800;color:var(--accent);word-break:break-all;}
+  .stat .l{font-size:11px;color:var(--text-muted);margin-top:2px;}
+  .btn-row{display:flex;gap:8px;margin-top:12px;}
+  .btn{background:var(--accent);color:#06263a;border:0;border-radius:10px;padding:11px 14px;font-size:14px;font-weight:700;cursor:pointer;font-family:inherit;flex:1;}
+  .btn:active{transform:scale(.98);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn.ghost{background:var(--bg-card2);color:var(--text);border:1px solid var(--border);font-weight:600;}
+  .tools{display:flex;flex-wrap:wrap;gap:7px;}
+  .tool{background:var(--bg-card2);border:1px solid var(--border);color:var(--text);border-radius:9px;padding:8px 11px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+  .tool:hover{border-color:var(--accent);}
+  .tool:active{transform:scale(.97);}
+  .tool.acc{border-color:rgba(79,195,247,.5);color:var(--accent);}
+  .group-label{font-size:11.5px;color:var(--text-muted);margin:12px 0 6px;}
+  .group-label:first-child{margin-top:0;}
+  .msg{font-size:12.5px;margin-top:10px;min-height:18px;color:var(--good);}
+  .msg.err{color:var(--bad);}
+  .hint{font-size:11.5px;color:var(--text-muted);margin-top:5px;}
+  .ad-slot{margin:12px 0;min-height:1px;}
+  footer{text-align:center;font-size:11px;color:var(--text-muted);margin-top:14px;padding-bottom:10px;}
+  @media (max-width:460px){.stats{grid-template-columns:1fr 1fr;} }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="home" href="../index.html" id="t-home">← Fix Tools</a>
+    <select class="lang-sel" id="langSel" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+
+  <h1 id="t-title">📝 텍스트 세기 &amp; 정리</h1>
+  <p class="sub" id="t-sub">글자·단어·바이트 세기, 중복 줄 제거, 공백 정리, 대소문자, JSON 정리 — 브라우저에서 바로</p>
+
+  <div class="card">
+    <h2 id="t-inputTitle">① 텍스트 입력</h2>
+    <textarea id="textIn" spellcheck="false" placeholder="여기에 텍스트를 붙여넣거나 입력하세요"></textarea>
+    <div class="hint" id="t-liveHint">입력하는 즉시 아래 숫자가 실시간으로 갱신됩니다</div>
+    <div class="stats">
+      <div class="stat"><div class="v" id="stChars">0</div><div class="l" id="t-stChars">글자 (공백 포함)</div></div>
+      <div class="stat"><div class="v" id="stNoSpace">0</div><div class="l" id="t-stNoSpace">글자 (공백 제외)</div></div>
+      <div class="stat"><div class="v" id="stWords">0</div><div class="l" id="t-stWords">단어</div></div>
+      <div class="stat"><div class="v" id="stLines">0</div><div class="l" id="t-stLines">줄</div></div>
+      <div class="stat"><div class="v" id="stBytes">0</div><div class="l" id="t-stBytes">바이트 (UTF-8)</div></div>
+      <div class="stat"><div class="v" id="stRead">0</div><div class="l" id="t-stRead">읽는 시간 (분)</div></div>
+    </div>
+    <div class="btn-row">
+      <button class="btn" id="copyBtn" type="button">복사</button>
+      <button class="btn ghost" id="dlBtn" type="button">.txt 저장</button>
+      <button class="btn ghost" id="clearBtn" type="button">지우기</button>
+    </div>
+    <div class="msg" id="msgLine"></div>
+  </div>
+
+  <div class="card">
+    <h2 id="t-toolsTitle">② 텍스트 정리 도구</h2>
+    <div class="group-label" id="t-gLines">줄 정리</div>
+    <div class="tools">
+      <button class="tool acc" type="button" data-act="dedupe" id="t-actDedupe">중복 줄 제거</button>
+      <button class="tool" type="button" data-act="noblank" id="t-actNoBlank">빈 줄 제거</button>
+      <button class="tool" type="button" data-act="collapse" id="t-actCollapse">연속 빈 줄 정리</button>
+      <button class="tool" type="button" data-act="sort" id="t-actSort">줄 정렬 (A→Z)</button>
+      <button class="tool" type="button" data-act="shuffle" id="t-actShuffle">줄 순서 섞기</button>
+    </div>
+    <div class="group-label" id="t-gSpace">공백·대소문자</div>
+    <div class="tools">
+      <button class="tool" type="button" data-act="cleanspace" id="t-actCleanSpace">여분 공백 정리</button>
+      <button class="tool" type="button" data-act="upper" id="t-actUpper">대문자</button>
+      <button class="tool" type="button" data-act="lower" id="t-actLower">소문자</button>
+      <button class="tool" type="button" data-act="title" id="t-actTitle">Title Case</button>
+    </div>
+    <div class="group-label" id="t-gJson">JSON</div>
+    <div class="tools">
+      <button class="tool" type="button" data-act="jsonpretty" id="t-actJsonPretty">JSON 예쁘게</button>
+      <button class="tool" type="button" data-act="jsonmin" id="t-actJsonMin">JSON 압축</button>
+    </div>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+
+  <footer id="t-footer">100% 브라우저 로컬 처리 — 입력한 텍스트가 기기 밖으로 나가지 않습니다 · Fix Tools</footer>
+</div>
+
+<script>
+/* ============================================================
+   I18N — KO / EN / JA / ZH / HI
+   ============================================================ */
+const I18N = {
+  ko: {
+    pageTitle: "텍스트 세기 & 정리 — Fix Tools",
+    home: "← Fix Tools",
+    title: "📝 텍스트 세기 & 정리",
+    sub: "글자·단어·바이트 세기, 중복 줄 제거, 공백 정리, 대소문자, JSON 정리 — 브라우저에서 바로",
+    inputTitle: "① 텍스트 입력",
+    placeholder: "여기에 텍스트를 붙여넣거나 입력하세요",
+    liveHint: "입력하는 즉시 아래 숫자가 실시간으로 갱신됩니다",
+    stChars: "글자 (공백 포함)",
+    stNoSpace: "글자 (공백 제외)",
+    stWords: "단어",
+    stLines: "줄",
+    stBytes: "바이트 (UTF-8)",
+    stRead: "읽는 시간 (분)",
+    copy: "복사", dl: ".txt 저장", clear: "지우기",
+    toolsTitle: "② 텍스트 정리 도구",
+    gLines: "줄 정리", gSpace: "공백·대소문자", gJson: "JSON",
+    actDedupe: "중복 줄 제거", actNoBlank: "빈 줄 제거", actCollapse: "연속 빈 줄 정리",
+    actSort: "줄 정렬 (A→Z)", actShuffle: "줄 순서 섞기",
+    actCleanSpace: "여분 공백 정리", actUpper: "대문자", actLower: "소문자", actTitle: "Title Case",
+    actJsonPretty: "JSON 예쁘게", actJsonMin: "JSON 압축",
+    msgDeduped: "중복 줄 {n}개를 제거했습니다",
+    msgNoBlank: "빈 줄 {n}개를 제거했습니다",
+    msgCollapsed: "연속된 빈 줄을 1줄로 정리했습니다",
+    msgSorted: "줄을 오름차순으로 정렬했습니다",
+    msgShuffled: "줄 순서를 섞었습니다",
+    msgCleaned: "여분의 공백을 정리했습니다",
+    msgUpper: "대문자로 변환했습니다",
+    msgLower: "소문자로 변환했습니다",
+    msgTitle: "Title Case로 변환했습니다",
+    msgPretty: "JSON을 보기 좋게 정리했습니다",
+    msgMin: "JSON을 한 줄로 압축했습니다",
+    msgJsonErr: "유효한 JSON이 아닙니다 — 형식을 확인하세요",
+    msgCopied: "복사했습니다",
+    msgCopyFail: "복사에 실패했습니다 — 직접 선택해 복사하세요",
+    msgSaved: "텍스트 파일로 저장했습니다",
+    msgEmpty: "먼저 텍스트를 입력하세요",
+    msgNothing: "바꿀 내용이 없습니다",
+    footer: "100% 브라우저 로컬 처리 — 입력한 텍스트가 기기 밖으로 나가지 않습니다 · Fix Tools"
+  },
+  en: {
+    pageTitle: "Text Counter & Formatter — Fix Tools",
+    home: "← Fix Tools",
+    title: "📝 Text Counter & Formatter",
+    sub: "Count characters, words, bytes; remove duplicate lines; clean whitespace; change case; format JSON — right in your browser",
+    inputTitle: "① Enter text",
+    placeholder: "Paste or type your text here",
+    liveHint: "Stats below update live as you type",
+    stChars: "Characters (with spaces)",
+    stNoSpace: "Characters (no spaces)",
+    stWords: "Words",
+    stLines: "Lines",
+    stBytes: "Bytes (UTF-8)",
+    stRead: "Reading time (min)",
+    copy: "Copy", dl: "Save .txt", clear: "Clear",
+    toolsTitle: "② Clean-up tools",
+    gLines: "Lines", gSpace: "Whitespace & case", gJson: "JSON",
+    actDedupe: "Remove duplicate lines", actNoBlank: "Remove blank lines", actCollapse: "Collapse blank lines",
+    actSort: "Sort lines (A→Z)", actShuffle: "Shuffle lines",
+    actCleanSpace: "Clean extra spaces", actUpper: "UPPERCASE", actLower: "lowercase", actTitle: "Title Case",
+    actJsonPretty: "Pretty-print JSON", actJsonMin: "Minify JSON",
+    msgDeduped: "Removed {n} duplicate line(s)",
+    msgNoBlank: "Removed {n} blank line(s)",
+    msgCollapsed: "Collapsed consecutive blank lines into one",
+    msgSorted: "Sorted lines A→Z",
+    msgShuffled: "Shuffled line order",
+    msgCleaned: "Cleaned extra whitespace",
+    msgUpper: "Converted to UPPERCASE",
+    msgLower: "Converted to lowercase",
+    msgTitle: "Converted to Title Case",
+    msgPretty: "Formatted JSON",
+    msgMin: "Minified JSON into one line",
+    msgJsonErr: "Not valid JSON — check the format",
+    msgCopied: "Copied to clipboard",
+    msgCopyFail: "Copy failed — select the text and copy manually",
+    msgSaved: "Saved as a text file",
+    msgEmpty: "Please enter some text first",
+    msgNothing: "Nothing to change",
+    footer: "100% processed locally in your browser — your text never leaves your device · Fix Tools"
+  },
+  ja: {
+    pageTitle: "テキスト文字数カウント＆整形 — Fix Tools",
+    home: "← Fix Tools",
+    title: "📝 テキスト文字数カウント＆整形",
+    sub: "文字・単語・バイト数のカウント、重複行の削除、空白整理、大文字小文字変換、JSON整形をブラウザで",
+    inputTitle: "① テキスト入力",
+    placeholder: "ここにテキストを貼り付けるか入力してください",
+    liveHint: "入力すると下の数値がリアルタイムに更新されます",
+    stChars: "文字数（空白含む）",
+    stNoSpace: "文字数（空白除く）",
+    stWords: "単語数",
+    stLines: "行数",
+    stBytes: "バイト数 (UTF-8)",
+    stRead: "読了時間（分）",
+    copy: "コピー", dl: ".txt 保存", clear: "クリア",
+    toolsTitle: "② テキスト整形ツール",
+    gLines: "行の整理", gSpace: "空白・大文字小文字", gJson: "JSON",
+    actDedupe: "重複行を削除", actNoBlank: "空行を削除", actCollapse: "連続空行を整理",
+    actSort: "行を並べ替え (A→Z)", actShuffle: "行をシャッフル",
+    actCleanSpace: "余分な空白を整理", actUpper: "大文字", actLower: "小文字", actTitle: "Title Case",
+    actJsonPretty: "JSON整形", actJsonMin: "JSON圧縮",
+    msgDeduped: "重複行を {n} 行削除しました",
+    msgNoBlank: "空行を {n} 行削除しました",
+    msgCollapsed: "連続する空行を1行にまとめました",
+    msgSorted: "行を昇順に並べ替えました",
+    msgShuffled: "行の順序をシャッフルしました",
+    msgCleaned: "余分な空白を整理しました",
+    msgUpper: "大文字に変換しました",
+    msgLower: "小文字に変換しました",
+    msgTitle: "Title Case に変換しました",
+    msgPretty: "JSONを見やすく整形しました",
+    msgMin: "JSONを1行に圧縮しました",
+    msgJsonErr: "有効なJSONではありません — 形式を確認してください",
+    msgCopied: "コピーしました",
+    msgCopyFail: "コピーに失敗しました — 手動で選択してコピーしてください",
+    msgSaved: "テキストファイルとして保存しました",
+    msgEmpty: "先にテキストを入力してください",
+    msgNothing: "変更する内容がありません",
+    footer: "100%ブラウザ内で処理 — 入力したテキストは端末の外に出ません · Fix Tools"
+  },
+  zh: {
+    pageTitle: "文本字数统计与清理 — Fix Tools",
+    home: "← Fix Tools",
+    title: "📝 文本字数统计与清理",
+    sub: "字符、单词、字节统计，去重行、清理空白、大小写转换、JSON 格式化 — 全在浏览器完成",
+    inputTitle: "① 输入文本",
+    placeholder: "在此粘贴或输入文本",
+    liveHint: "输入时下方数字会实时更新",
+    stChars: "字符数（含空格）",
+    stNoSpace: "字符数（不含空格）",
+    stWords: "单词数",
+    stLines: "行数",
+    stBytes: "字节数 (UTF-8)",
+    stRead: "阅读时间（分钟）",
+    copy: "复制", dl: "保存 .txt", clear: "清空",
+    toolsTitle: "② 文本清理工具",
+    gLines: "行处理", gSpace: "空白与大小写", gJson: "JSON",
+    actDedupe: "删除重复行", actNoBlank: "删除空行", actCollapse: "合并连续空行",
+    actSort: "行排序 (A→Z)", actShuffle: "打乱行顺序",
+    actCleanSpace: "清理多余空格", actUpper: "大写", actLower: "小写", actTitle: "Title Case",
+    actJsonPretty: "JSON 美化", actJsonMin: "JSON 压缩",
+    msgDeduped: "已删除 {n} 行重复内容",
+    msgNoBlank: "已删除 {n} 个空行",
+    msgCollapsed: "已将连续空行合并为一行",
+    msgSorted: "已按升序排序",
+    msgShuffled: "已打乱行顺序",
+    msgCleaned: "已清理多余空格",
+    msgUpper: "已转换为大写",
+    msgLower: "已转换为小写",
+    msgTitle: "已转换为 Title Case",
+    msgPretty: "JSON 已格式化",
+    msgMin: "JSON 已压缩为一行",
+    msgJsonErr: "不是有效的 JSON — 请检查格式",
+    msgCopied: "已复制",
+    msgCopyFail: "复制失败 — 请手动选择并复制",
+    msgSaved: "已保存为文本文件",
+    msgEmpty: "请先输入文本",
+    msgNothing: "没有可更改的内容",
+    footer: "100% 浏览器本地处理 — 输入文本不会离开你的设备 · Fix Tools"
+  },
+  hi: {
+    pageTitle: "टेक्स्ट काउंटर और फ़ॉर्मैटर — Fix Tools",
+    home: "← Fix Tools",
+    title: "📝 टेक्स्ट काउंटर और फ़ॉर्मैटर",
+    sub: "अक्षर, शब्द, बाइट गिनें; डुप्लिकेट पंक्तियाँ हटाएँ; स्पेस साफ़ करें; केस बदलें; JSON सुधारें — सब ब्राउज़र में",
+    inputTitle: "① टेक्स्ट लिखें",
+    placeholder: "यहाँ टेक्स्ट पेस्ट करें या लिखें",
+    liveHint: "टाइप करते ही नीचे के आँकड़े तुरंत बदलते हैं",
+    stChars: "अक्षर (स्पेस सहित)",
+    stNoSpace: "अक्षर (स्पेस रहित)",
+    stWords: "शब्द",
+    stLines: "पंक्तियाँ",
+    stBytes: "बाइट (UTF-8)",
+    stRead: "पढ़ने का समय (मिनट)",
+    copy: "कॉपी", dl: ".txt सेव", clear: "साफ़ करें",
+    toolsTitle: "② टेक्स्ट सफ़ाई टूल",
+    gLines: "पंक्तियाँ", gSpace: "स्पेस और केस", gJson: "JSON",
+    actDedupe: "डुप्लिकेट पंक्तियाँ हटाएँ", actNoBlank: "खाली पंक्तियाँ हटाएँ", actCollapse: "लगातार खाली पंक्तियाँ मिलाएँ",
+    actSort: "पंक्तियाँ क्रम में (A→Z)", actShuffle: "पंक्तियाँ शफ़ल करें",
+    actCleanSpace: "अतिरिक्त स्पेस साफ़ करें", actUpper: "बड़े अक्षर", actLower: "छोटे अक्षर", actTitle: "Title Case",
+    actJsonPretty: "JSON सुंदर करें", actJsonMin: "JSON छोटा करें",
+    msgDeduped: "{n} डुप्लिकेट पंक्तियाँ हटाई गईं",
+    msgNoBlank: "{n} खाली पंक्तियाँ हटाई गईं",
+    msgCollapsed: "लगातार खाली पंक्तियाँ एक में मिला दी गईं",
+    msgSorted: "पंक्तियाँ A→Z क्रम में लगाई गईं",
+    msgShuffled: "पंक्तियों का क्रम शफ़ल किया गया",
+    msgCleaned: "अतिरिक्त स्पेस साफ़ किए गए",
+    msgUpper: "बड़े अक्षरों में बदला गया",
+    msgLower: "छोटे अक्षरों में बदला गया",
+    msgTitle: "Title Case में बदला गया",
+    msgPretty: "JSON सुंदर रूप में बनाया गया",
+    msgMin: "JSON एक पंक्ति में छोटा किया गया",
+    msgJsonErr: "यह मान्य JSON नहीं है — फ़ॉर्मैट जाँचें",
+    msgCopied: "कॉपी हो गया",
+    msgCopyFail: "कॉपी विफल — टेक्स्ट चुनकर मैन्युअल रूप से कॉपी करें",
+    msgSaved: "टेक्स्ट फ़ाइल के रूप में सेव हो गया",
+    msgEmpty: "पहले कुछ टेक्स्ट लिखें",
+    msgNothing: "बदलने के लिए कुछ नहीं है",
+    footer: "100% ब्राउज़र में लोकल प्रोसेसिंग — आपका टेक्स्ट डिवाइस से बाहर नहीं जाता · Fix Tools"
+  }
+};
+
+let LANG = "ko";
+function T(key, vars){
+  const dict = I18N[LANG] || I18N.en;
+  let s = dict[key];
+  if (s === undefined) s = I18N.en[key];
+  if (s === undefined) s = key;
+  if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+  return s;
+}
+function detectLang(){
+  try {
+    const saved = localStorage.getItem("fix_lang");
+    if (saved && I18N[saved]) return saved;
+  } catch(e){}
+  const nav = ((navigator.language || navigator.userLanguage || "en") + "").toLowerCase();
+  if (nav.indexOf("ko") === 0) return "ko";
+  if (nav.indexOf("ja") === 0) return "ja";
+  if (nav.indexOf("zh") === 0) return "zh";
+  if (nav.indexOf("hi") === 0) return "hi";
+  return "en";
+}
+
+/* ============================================================
+   PURE HELPERS
+   ============================================================ */
+function utf8ByteLength(str){
+  if (typeof TextEncoder !== "undefined") return new TextEncoder().encode(str).length;
+  let bytes = 0;
+  for (let i = 0; i < str.length; i++){
+    const c = str.charCodeAt(i);
+    if (c < 0x80) bytes += 1;
+    else if (c < 0x800) bytes += 2;
+    else if (c >= 0xD800 && c <= 0xDBFF) { bytes += 4; i++; }
+    else bytes += 3;
+  }
+  return bytes;
+}
+function textStats(text){
+  const chars = text.length;
+  const noSpace = text.replace(/\s/g, "").length;
+  const trimmed = text.trim();
+  const words = trimmed ? trimmed.split(/\s+/).length : 0;
+  const lines = text.length ? text.split(/\r\n|\r|\n/).length : 0;
+  const bytes = utf8ByteLength(text);
+  const readMin = Math.round((words / 200) * 10) / 10; // ~200 wpm
+  return { chars: chars, noSpace: noSpace, words: words, lines: lines, bytes: bytes, readMin: readMin };
+}
+function opDedupe(text){
+  const lines = text.split(/\r\n|\r|\n/);
+  const seen = {};
+  const out = [];
+  let removed = 0;
+  for (let i = 0; i < lines.length; i++){
+    const key = lines[i].trim();
+    if (key !== "" && seen[key]){ removed++; continue; }
+    if (key !== "") seen[key] = true;
+    out.push(lines[i]);
+  }
+  return { text: out.join("\n"), removed: removed };
+}
+function opNoBlank(text){
+  const lines = text.split(/\r\n|\r|\n/);
+  const out = lines.filter(function(l){ return l.trim() !== ""; });
+  return { text: out.join("\n"), removed: lines.length - out.length };
+}
+function opCollapse(text){
+  return text.replace(/\r\n|\r/g, "\n").replace(/\n{2,}/g, "\n");
+}
+function opCleanSpace(text){
+  return text.replace(/\r\n|\r/g, "\n").split("\n").map(function(l){ return l.replace(/[ \t\u00A0]+/g, " ").trim(); }).join("\n").replace(/^\n+|\n+$/g, "");
+}
+function opSort(text){
+  return text.split(/\r\n|\r|\n/).sort(function(a, b){ return a.localeCompare(b); }).join("\n");
+}
+function opShuffle(text){
+  const lines = text.split(/\r\n|\r|\n/);
+  for (let i = lines.length - 1; i > 0; i--){
+    const j = Math.floor(Math.random() * (i + 1));
+    const tmp = lines[i]; lines[i] = lines[j]; lines[j] = tmp;
+  }
+  return lines.join("\n");
+}
+function opTitleCase(text){
+  return text.toLowerCase().replace(/(^|[\s\-_/([{"'])(\S)/g, function(m, a, b){ return a + b.toUpperCase(); });
+}
+function opJson(text, prettify){
+  const obj = JSON.parse(text);
+  return prettify ? JSON.stringify(obj, null, 2) : JSON.stringify(obj);
+}
+
+/* ============================================================
+   DOM APP
+   ============================================================ */
+const ta = document.getElementById("textIn");
+const msgEl = document.getElementById("msgLine");
+
+function showMsg(text, isErr){
+  msgEl.textContent = text;
+  msgEl.className = isErr ? "msg err" : "msg";
+}
+
+function updateStats(){
+  const s = textStats(ta.value);
+  document.getElementById("stChars").textContent = s.chars.toLocaleString("en-US");
+  document.getElementById("stNoSpace").textContent = s.noSpace.toLocaleString("en-US");
+  document.getElementById("stWords").textContent = s.words.toLocaleString("en-US");
+  document.getElementById("stLines").textContent = s.lines.toLocaleString("en-US");
+  document.getElementById("stBytes").textContent = s.bytes.toLocaleString("en-US");
+  document.getElementById("stRead").textContent = (Math.round(s.readMin * 10) / 10).toLocaleString("en-US");
+}
+
+function runAction(act){
+  const text = ta.value;
+  if (!text && act !== "dedupe" && act !== "noblank"){ showMsg(T("msgEmpty"), true); return; }
+  let res = text, msg = "", isErr = false;
+  try {
+    if (act === "dedupe"){
+      const r = opDedupe(text); res = r.text;
+      msg = r.removed > 0 ? T("msgDeduped", { n: r.removed }) : T("msgNothing");
+    } else if (act === "noblank"){
+      const r = opNoBlank(text); res = r.text;
+      msg = r.removed > 0 ? T("msgNoBlank", { n: r.removed }) : T("msgNothing");
+    } else if (act === "collapse"){ res = opCollapse(text); msg = res === text ? T("msgNothing") : T("msgCollapsed"); }
+    else if (act === "sort"){ res = opSort(text); msg = T("msgSorted"); }
+    else if (act === "shuffle"){ res = opShuffle(text); msg = T("msgShuffled"); }
+    else if (act === "cleanspace"){ res = opCleanSpace(text); msg = res === text ? T("msgNothing") : T("msgCleaned"); }
+    else if (act === "upper"){ res = text.toUpperCase(); msg = res === text ? T("msgNothing") : T("msgUpper"); }
+    else if (act === "lower"){ res = text.toLowerCase(); msg = res === text ? T("msgNothing") : T("msgLower"); }
+    else if (act === "title"){ res = opTitleCase(text); msg = res === text ? T("msgNothing") : T("msgTitle"); }
+    else if (act === "jsonpretty"){ res = opJson(text, true); msg = T("msgPretty"); }
+    else if (act === "jsonmin"){ res = opJson(text, false); msg = T("msgMin"); }
+  } catch(e){
+    if (act === "jsonpretty" || act === "jsonmin"){
+      showMsg(T("msgJsonErr"), true);
+      return;
+    }
+    showMsg(T("msgNothing"), true);
+    return;
+  }
+  ta.value = res;
+  updateStats();
+  showMsg(msg, isErr);
+}
+
+function copyText(){
+  if (!ta.value){ showMsg(T("msgEmpty"), true); return; }
+  function fallback(){
+    ta.focus(); ta.select();
+    let ok = false;
+    try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+    showMsg(ok ? T("msgCopied") : T("msgCopyFail"), !ok);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(ta.value).then(function(){ showMsg(T("msgCopied"), false); }, fallback);
+  } else fallback();
+}
+
+function saveTxt(){
+  if (!ta.value){ showMsg(T("msgEmpty"), true); return; }
+  const blob = new Blob([ta.value], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(blob);
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = "fix-text-" + new Date().toISOString().slice(0, 10) + ".txt";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+  showMsg(T("msgSaved"), false);
+}
+
+ta.addEventListener("input", function(){ updateStats(); msgEl.textContent = ""; });
+document.querySelectorAll(".tool").forEach(function(btn){
+  btn.addEventListener("click", function(){ runAction(btn.dataset.act); });
+});
+document.getElementById("copyBtn").addEventListener("click", copyText);
+document.getElementById("dlBtn").addEventListener("click", saveTxt);
+document.getElementById("clearBtn").addEventListener("click", function(){
+  ta.value = ""; updateStats(); msgEl.textContent = ""; ta.focus();
+});
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.title = T("pageTitle");
+  document.getElementById("t-home").textContent = T("home");
+  document.getElementById("t-title").textContent = T("title");
+  document.getElementById("t-sub").textContent = T("sub");
+  document.getElementById("t-inputTitle").textContent = T("inputTitle");
+  ta.placeholder = T("placeholder");
+  document.getElementById("t-liveHint").textContent = T("liveHint");
+  document.getElementById("t-stChars").textContent = T("stChars");
+  document.getElementById("t-stNoSpace").textContent = T("stNoSpace");
+  document.getElementById("t-stWords").textContent = T("stWords");
+  document.getElementById("t-stLines").textContent = T("stLines");
+  document.getElementById("t-stBytes").textContent = T("stBytes");
+  document.getElementById("t-stRead").textContent = T("stRead");
+  document.getElementById("copyBtn").textContent = T("copy");
+  document.getElementById("dlBtn").textContent = T("dl");
+  document.getElementById("clearBtn").textContent = T("clear");
+  document.getElementById("t-toolsTitle").textContent = T("toolsTitle");
+  document.getElementById("t-gLines").textContent = T("gLines");
+  document.getElementById("t-gSpace").textContent = T("gSpace");
+  document.getElementById("t-gJson").textContent = T("gJson");
+  document.getElementById("t-actDedupe").textContent = T("actDedupe");
+  document.getElementById("t-actNoBlank").textContent = T("actNoBlank");
+  document.getElementById("t-actCollapse").textContent = T("actCollapse");
+  document.getElementById("t-actSort").textContent = T("actSort");
+  document.getElementById("t-actShuffle").textContent = T("actShuffle");
+  document.getElementById("t-actCleanSpace").textContent = T("actCleanSpace");
+  document.getElementById("t-actUpper").textContent = T("actUpper");
+  document.getElementById("t-actLower").textContent = T("actLower");
+  document.getElementById("t-actTitle").textContent = T("actTitle");
+  document.getElementById("t-actJsonPretty").textContent = T("actJsonPretty");
+  document.getElementById("t-actJsonMin").textContent = T("actJsonMin");
+  document.getElementById("t-footer").textContent = T("footer");
+}
+
+document.getElementById("langSel").addEventListener("change", function(e){
+  LANG = e.target.value;
+  try { localStorage.setItem("fix_lang", LANG); } catch(err){}
+  applyLang();
+});
+
+/* ---- init ---- */
+LANG = detectLang();
+document.getElementById("langSel").value = LANG;
+applyLang();
+updateStats();
+</script>
+</body>
+</html>

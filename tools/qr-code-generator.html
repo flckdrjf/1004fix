@@ -1,0 +1,917 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Free offline QR code generator — URL, text, Wi-Fi, email. Custom colors, PNG download, no signup, no upload, 100% in your browser.">
+<meta name="robots" content="index,follow">
+<title>QR Code Generator — Fix Tools</title>
+<style>
+  :root{
+    --bg:#0f1b2d; --bg-card:#162844; --bg-card2:#1d3454; --accent:#4fc3f7; --accent2:#ffb74d;
+    --text:#eef3f9; --text-muted:#9fb0c3; --border:rgba(255,255,255,0.08); --good:#66d9a0; --bad:#ff8a8a; --radius:14px;
+  }
+  *{box-sizing:border-box;}
+  html,body{margin:0;padding:0;}
+  body{
+    background:linear-gradient(180deg,var(--bg) 0%,#0a1420 100%); color:var(--text);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Malgun Gothic","Apple SD Gothic Neo","Noto Sans Devanagari",Arial,sans-serif;
+    min-height:100vh; padding:14px; line-height:1.5;
+  }
+  .wrap{max-width:580px;margin:0 auto;}
+  a{color:var(--accent);}
+  .topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;}
+  .home{font-size:12.5px;text-decoration:none;color:var(--text-muted);border:1px solid var(--border);padding:6px 10px;border-radius:10px;white-space:nowrap;flex-shrink:0;}
+  .home:hover{color:var(--text);}
+  .lang-sel{background:var(--bg-card2);border:1px solid var(--border);color:var(--text);padding:7px 10px;border-radius:10px;font-size:13px;font-weight:600;max-width:150px;}
+  h1{font-size:19px;margin:0 0 4px;font-weight:700;letter-spacing:-0.2px;}
+  .sub{font-size:12.5px;color:var(--text-muted);margin:0 0 12px;}
+  .card{background:var(--bg-card);border:1px solid var(--border);border-radius:var(--radius);padding:16px;margin-bottom:12px;}
+  .card h2{font-size:14px;margin:0 0 10px;color:var(--accent);font-weight:700;}
+  label.f{display:block;font-size:12.5px;margin-bottom:5px;color:var(--text-muted);}
+  input[type=text],input[type=url],input[type=email],input[type=password],select,textarea{
+    width:100%;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);
+    padding:11px 12px;border-radius:10px;font-size:15px;font-family:inherit;
+  }
+  textarea{min-height:96px;resize:vertical;}
+  input:focus,select:focus,textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;}
+  .btn{background:var(--accent);color:#06263a;border:0;border-radius:10px;padding:13px 14px;font-size:15px;font-weight:700;cursor:pointer;width:100%;font-family:inherit;}
+  .btn:active{transform:scale(.98);}
+  .btn:disabled{opacity:.45;cursor:default;}
+  .btn.ghost{background:var(--bg-card2);color:var(--text);border:1px solid var(--border);font-weight:600;}
+  .tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px;}
+  .tab{flex:1;min-width:64px;background:var(--bg-card2);border:1px solid var(--border);color:var(--text);border-radius:10px;padding:9px 6px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit;}
+  .tab.on{background:var(--accent);color:#06263a;border-color:transparent;font-weight:700;}
+  .field{margin-bottom:11px;}
+  .field:last-child{margin-bottom:0;}
+  .hint{font-size:11.5px;color:var(--text-muted);margin-top:5px;}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;}
+  .chip{background:var(--bg-card2);border:1px solid var(--border);color:var(--text);border-radius:999px;padding:6px 12px;font-size:12.5px;cursor:pointer;font-family:inherit;}
+  .chip.on{background:var(--accent);color:#06263a;border-color:transparent;font-weight:700;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px;}
+  .color-row{display:flex;gap:10px;align-items:center;}
+  input[type=color]{width:46px;height:38px;border:1px solid var(--border);border-radius:9px;background:var(--bg-card2);padding:2px;cursor:pointer;}
+  .color-lab{font-size:12px;color:var(--text-muted);}
+  .check{display:flex;gap:9px;align-items:center;font-size:13px;cursor:pointer;}
+  .check input{width:17px;height:17px;accent-color:var(--accent);}
+  .preview-card{text-align:center;}
+  .preview-box{display:flex;align-items:center;justify-content:center;min-height:220px;background:#0b1626;border:1px solid var(--border);border-radius:12px;padding:12px;}
+  #qrCanvas{width:min(300px,100%);height:auto;image-rendering:pixelated;border-radius:6px;display:none;}
+  .placeholder{font-size:13px;color:var(--text-muted);padding:30px 10px;}
+  .meta{font-size:12px;color:var(--text-muted);margin-top:9px;}
+  .warn{font-size:12px;color:var(--accent2);background:rgba(255,183,77,0.1);border:1px solid rgba(255,183,77,0.3);border-radius:9px;padding:8px 10px;margin-top:9px;display:none;text-align:left;}
+  .err{font-size:12.5px;color:var(--bad);background:rgba(255,138,138,0.1);border:1px solid rgba(255,138,138,0.3);border-radius:9px;padding:8px 10px;margin-top:9px;display:none;text-align:left;}
+  .priv{font-size:11.5px;color:var(--good);margin-top:9px;}
+  .ad-slot{margin:12px 0;min-height:1px;}
+  footer{text-align:center;font-size:11px;color:var(--text-muted);margin-top:14px;padding-bottom:10px;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="topbar">
+    <a class="home" href="../index.html" id="t-home">← Fix Tools</a>
+    <select class="lang-sel" id="langSel" aria-label="Language">
+      <option value="ko">한국어</option>
+      <option value="en">English</option>
+      <option value="ja">日本語</option>
+      <option value="zh">中文</option>
+      <option value="hi">हिन्दी</option>
+    </select>
+  </div>
+
+  <h1 id="t-title">📱 QR 코드 생성기</h1>
+  <p class="sub" id="t-sub">URL·문자·Wi-Fi·이메일을 QR로 — 서버 호출 없이 브라우저에서 바로 생성</p>
+
+  <div class="card">
+    <div class="tabs" id="typeTabs" role="tablist">
+      <button type="button" class="tab on" data-type="url" id="t-tabUrl">URL</button>
+      <button type="button" class="tab" data-type="text" id="t-tabText">Text</button>
+      <button type="button" class="tab" data-type="wifi" id="t-tabWifi">Wi-Fi</button>
+      <button type="button" class="tab" data-type="email" id="t-tabEmail">Email</button>
+    </div>
+
+    <div class="panel" id="panel-url">
+      <div class="field">
+        <label class="f" for="urlInput" id="t-urlLabel">웹 주소 (URL)</label>
+        <input type="url" id="urlInput" inputmode="url" autocomplete="off" spellcheck="false" placeholder="https://example.com">
+      </div>
+    </div>
+
+    <div class="panel" id="panel-text" style="display:none;">
+      <div class="field">
+        <label class="f" for="textInput" id="t-textLabel">텍스트</label>
+        <textarea id="textInput" placeholder="QR 코드에 담을 텍스트를 입력하세요"></textarea>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-wifi" style="display:none;">
+      <div class="field">
+        <label class="f" for="wifiSsid" id="t-wifiSsid">네트워크 이름 (SSID)</label>
+        <input type="text" id="wifiSsid" autocomplete="off" spellcheck="false" placeholder="MyWiFi">
+      </div>
+      <div class="field">
+        <label class="f" for="wifiPass" id="t-wifiPass">비밀번호</label>
+        <input type="password" id="wifiPass" autocomplete="off" spellcheck="false" placeholder="••••••••">
+      </div>
+      <div class="row2">
+        <div class="field">
+          <label class="f" for="wifiEnc" id="t-wifiEnc">보안 방식</label>
+          <select id="wifiEnc">
+            <option value="WPA" id="t-encWpa">WPA / WPA2 / WPA3</option>
+            <option value="WEP" id="t-encWep">WEP</option>
+            <option value="nopass" id="t-encNone">없음 (개방)</option>
+          </select>
+        </div>
+        <div class="field" style="display:flex;align-items:flex-end;padding-bottom:10px;">
+          <label class="check"><input type="checkbox" id="wifiHidden"><span id="t-wifiHidden">숨김 네트워크</span></label>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="panel-email" style="display:none;">
+      <div class="field">
+        <label class="f" for="emailTo" id="t-emailTo">받는 사람</label>
+        <input type="email" id="emailTo" autocomplete="off" spellcheck="false" placeholder="hello@example.com">
+      </div>
+      <div class="field">
+        <label class="f" for="emailSubj" id="t-emailSubj">제목 (선택)</label>
+        <input type="text" id="emailSubj" autocomplete="off" placeholder="">
+      </div>
+      <div class="field">
+        <label class="f" for="emailBody" id="t-emailBody">본문 (선택)</label>
+        <textarea id="emailBody" placeholder=""></textarea>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2 id="t-optTitle">② 디자인·크기</h2>
+    <div class="field">
+      <label class="f" id="t-size">이미지 크기 (px)</label>
+      <div class="chips" id="sizeChips">
+        <button type="button" class="chip" data-size="256">256</button>
+        <button type="button" class="chip on" data-size="512">512</button>
+        <button type="button" class="chip" data-size="1024">1024</button>
+      </div>
+    </div>
+    <div class="field">
+      <label class="f" for="ecSel" id="t-ec">오류 정정 수준</label>
+      <select id="ecSel">
+        <option value="L" id="t-ecL">L — 7% (적은 데이터)</option>
+        <option value="M" id="t-ecM" selected>M — 15% (표준)</option>
+        <option value="Q" id="t-ecQ">Q — 25% (높음)</option>
+        <option value="H" id="t-ecH">H — 30% (최고)</option>
+      </select>
+    </div>
+    <div class="row2">
+      <div class="field">
+        <label class="f" id="t-fg">전경색</label>
+        <div class="color-row"><input type="color" id="fgColor" value="#000000"><span class="color-lab" id="fgHex">#000000</span></div>
+      </div>
+      <div class="field">
+        <label class="f" id="t-bg">배경색</label>
+        <div class="color-row"><input type="color" id="bgColor" value="#ffffff"><span class="color-lab" id="bgHex">#ffffff</span></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card preview-card">
+    <h2 id="t-preview" style="text-align:left;">③ 미리보기 &amp; 다운로드</h2>
+    <div class="preview-box">
+      <canvas id="qrCanvas"></canvas>
+      <div class="placeholder" id="placeholder">내용을 입력하면 QR 코드가 바로 생성됩니다</div>
+    </div>
+    <div class="meta" id="metaLine"></div>
+    <div class="warn" id="warnLine"></div>
+    <div class="err" id="errLine"></div>
+    <button class="btn" id="dlBtn" type="button" style="margin-top:12px;" disabled>PNG 다운로드</button>
+    <div class="priv" id="t-priv">100% 브라우저에서 생성 — 입력한 내용은 기기 밖으로 나가지 않습니다</div>
+  </div>
+
+  <div class="ad-slot" aria-hidden="true"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+
+  <footer id="t-footer">100% 브라우저 로컬 처리 — 어떤 데이터도 서버로 전송되지 않습니다 · Fix Tools</footer>
+</div>
+
+<script>
+var QR = (function(){
+  var RS = [[1,26,19],[1,26,16],[1,26,13],[1,26,9],[1,44,34],[1,44,28],[1,44,22],[1,44,16],[1,70,55],[1,70,44],[2,35,17],[2,35,13],[1,100,80],[2,50,32],[2,50,24],[4,25,9],[1,134,108],[2,67,43],[2,33,15,2,34,16],[2,33,11,2,34,12],[2,86,68],[4,43,27],[4,43,19],[4,43,15],[2,98,78],[4,49,31],[2,32,14,4,33,15],[4,39,13,1,40,14],[2,121,97],[2,60,38,2,61,39],[4,40,18,2,41,19],[4,40,14,2,41,15],[2,146,116],[3,58,36,2,59,37],[4,36,16,4,37,17],[4,36,12,4,37,13],[2,86,68,2,87,69],[4,69,43,1,70,44],[6,43,19,2,44,20],[6,43,15,2,44,16],[4,101,81],[1,80,50,4,81,51],[4,50,22,4,51,23],[3,36,12,8,37,13],[2,116,92,2,117,93],[6,58,36,2,59,37],[4,46,20,6,47,21],[7,42,14,4,43,15],[4,133,107],[8,59,37,1,60,38],[8,44,20,4,45,21],[12,33,11,4,34,12],[3,145,115,1,146,116],[4,64,40,5,65,41],[11,36,16,5,37,17],[11,36,12,5,37,13],[5,109,87,1,110,88],[5,65,41,5,66,42],[5,54,24,7,55,25],[11,36,12,7,37,13],[5,122,98,1,123,99],[7,73,45,3,74,46],[15,43,19,2,44,20],[3,45,15,13,46,16],[1,135,107,5,136,108],[10,74,46,1,75,47],[1,50,22,15,51,23],[2,42,14,17,43,15],[5,150,120,1,151,121],[9,69,43,4,70,44],[17,50,22,1,51,23],[2,42,14,19,43,15],[3,141,113,4,142,114],[3,70,44,11,71,45],[17,47,21,4,48,22],[9,39,13,16,40,14],[3,135,107,5,136,108],[3,67,41,13,68,42],[15,54,24,5,55,25],[15,43,15,10,44,16],[4,144,116,4,145,117],[17,68,42],[17,50,22,6,51,23],[19,46,16,6,47,17],[2,139,111,7,140,112],[17,74,46],[7,54,24,16,55,25],[34,37,13],[4,151,121,5,152,122],[4,75,47,14,76,48],[11,54,24,14,55,25],[16,45,15,14,46,16],[6,147,117,4,148,118],[6,73,45,14,74,46],[11,54,24,16,55,25],[30,46,16,2,47,17],[8,132,106,4,133,107],[8,75,47,13,76,48],[7,54,24,22,55,25],[22,45,15,13,46,16],[10,142,114,2,143,115],[19,74,46,4,75,47],[28,50,22,6,51,23],[33,46,16,4,47,17],[8,152,122,4,153,123],[22,73,45,3,74,46],[8,53,23,26,54,24],[12,45,15,28,46,16],[3,147,117,10,148,118],[3,73,45,23,74,46],[4,54,24,31,55,25],[11,45,15,31,46,16],[7,146,116,7,147,117],[21,73,45,7,74,46],[1,53,23,37,54,24],[19,45,15,26,46,16],[5,145,115,10,146,116],[19,75,47,10,76,48],[15,54,24,25,55,25],[23,45,15,25,46,16],[13,145,115,3,146,116],[2,74,46,29,75,47],[42,54,24,1,55,25],[23,45,15,28,46,16],[17,145,115],[10,74,46,23,75,47],[10,54,24,35,55,25],[19,45,15,35,46,16],[17,145,115,1,146,116],[14,74,46,21,75,47],[29,54,24,19,55,25],[11,45,15,46,46,16],[13,145,115,6,146,116],[14,74,46,23,75,47],[44,54,24,7,55,25],[59,46,16,1,47,17],[12,151,121,7,152,122],[12,75,47,26,76,48],[39,54,24,14,55,25],[22,45,15,41,46,16],[6,151,121,14,152,122],[6,75,47,34,76,48],[46,54,24,10,55,25],[2,45,15,64,46,16],[17,152,122,4,153,123],[29,74,46,14,75,47],[49,54,24,10,55,25],[24,45,15,46,46,16],[4,152,122,18,153,123],[13,74,46,32,75,47],[48,54,24,14,55,25],[42,45,15,32,46,16],[20,147,117,4,148,118],[40,75,47,7,76,48],[43,54,24,22,55,25],[10,45,15,67,46,16],[19,148,118,6,149,119],[18,75,47,31,76,48],[34,54,24,34,55,25],[20,45,15,61,46,16]];
+  var PAT = [[],[6,18],[6,22],[6,26],[6,30],[6,34],[6,22,38],[6,24,42],[6,26,46],[6,28,50],[6,30,54],[6,32,58],[6,34,62],[6,26,46,66],[6,26,48,70],[6,26,50,74],[6,30,54,78],[6,30,56,82],[6,30,58,86],[6,34,62,90],[6,28,50,72,94],[6,26,50,74,98],[6,30,54,78,102],[6,28,54,80,106],[6,32,58,84,110],[6,30,58,86,114],[6,34,62,90,118],[6,26,50,74,98,122],[6,30,54,78,102,126],[6,26,52,78,104,130],[6,30,56,82,108,134],[6,34,60,86,112,138],[6,30,58,86,114,142],[6,34,62,90,118,146],[6,30,54,78,102,126,150],[6,24,50,76,102,128,154],[6,28,54,80,106,132,158],[6,32,58,84,110,136,162],[6,26,54,82,110,138,166],[6,30,58,86,114,142,170]];
+  var EXP = new Array(256), LOG = new Array(256);
+  (function(){ var x = 1; for (var i = 0; i < 255; i++){ EXP[i] = x; LOG[x] = i; x <<= 1; if (x & 0x100) x ^= 0x11D; } EXP[255] = 1; })();
+  function gmul(a, b){ if (a === 0 || b === 0) return 0; return EXP[(LOG[a] + LOG[b]) % 255]; }
+  var ECL_INDEX = { L: 0, M: 1, Q: 2, H: 3 };
+  var ECL_BITS = { L: 1, M: 0, Q: 3, H: 2 };
+
+  function rsBlocks(version, ecl){
+    var row = RS[(version - 1) * 4 + ECL_INDEX[ecl]];
+    var list = [];
+    for (var i = 0; i < row.length; i += 3){
+      for (var j = 0; j < row[i]; j++) list.push({ total: row[i + 1], data: row[i + 2] });
+    }
+    return list;
+  }
+  function dataCapacity(version, ecl){
+    var b = rsBlocks(version, ecl), s = 0;
+    for (var i = 0; i < b.length; i++) s += b[i].data;
+    return s;
+  }
+  function maxBytes(ecl){
+    var cap = dataCapacity(40, ecl);
+    return cap - 3;
+  }
+
+  function BitBuf(){ this.bytes = []; this.len = 0; }
+  BitBuf.prototype.put = function(val, n){ for (var i = n - 1; i >= 0; i--) this.bit((val >>> i) & 1); };
+  BitBuf.prototype.bit = function(b){
+    if (this.len % 8 === 0) this.bytes.push(0);
+    if (b) this.bytes[this.bytes.length - 1] |= 0x80 >>> (this.len % 8);
+    this.len++;
+  };
+
+  function rsPoly(ecLen){
+    var g = [1];
+    for (var i = 0; i < ecLen; i++){
+      var ng = [];
+      for (var j = 0; j < g.length + 1; j++) ng.push(0);
+      for (var j = 0; j < g.length; j++){ ng[j] ^= g[j]; ng[j + 1] ^= gmul(g[j], EXP[i]); }
+      g = ng;
+    }
+    return g;
+  }
+  function rsEncode(data, ecLen){
+    var g = rsPoly(ecLen);
+    var res = data.slice();
+    for (var i = 0; i < ecLen; i++) res.push(0);
+    for (var i = 0; i < data.length; i++){
+      var f = res[i];
+      if (f !== 0){ for (var j = 0; j < g.length; j++) res[i + j] ^= gmul(g[j], f); }
+    }
+    return res.slice(data.length);
+  }
+
+  var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | 1;
+  var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | 1;
+  var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+  function bitLen(x){ var d = 0; while (x !== 0){ d++; x >>>= 1; } return d; }
+  function bchInfo(data){
+    var d = data << 10;
+    while (bitLen(d) - bitLen(G15) >= 0) d ^= G15 << (bitLen(d) - bitLen(G15));
+    return ((data << 10) | d) ^ G15_MASK;
+  }
+  function bchVersion(v){
+    var d = v << 12;
+    while (bitLen(d) - bitLen(G18) >= 0) d ^= G18 << (bitLen(d) - bitLen(G18));
+    return (v << 12) | d;
+  }
+
+  var MASKS = [
+    function(i, j){ return (i + j) % 2 === 0; },
+    function(i, j){ return i % 2 === 0; },
+    function(i, j){ return j % 3 === 0; },
+    function(i, j){ return (i + j) % 3 === 0; },
+    function(i, j){ return (Math.floor(i / 2) + Math.floor(j / 3)) % 2 === 0; },
+    function(i, j){ return ((i * j) % 2) + ((i * j) % 3) === 0; },
+    function(i, j){ return (((i * j) % 2) + ((i * j) % 3)) % 2 === 0; },
+    function(i, j){ return (((i + j) % 2) + ((i * j) % 3)) % 2 === 0; }
+  ];
+
+  function buildMatrix(version, ecl, codewords, mask){
+    var n = version * 4 + 17;
+    var m = [];
+    for (var r = 0; r < n; r++){ var rowArr = []; for (var c = 0; c < n; c++) rowArr.push(null); m.push(rowArr); }
+
+    function probe(row, col){
+      for (var r = -1; r <= 7; r++){
+        if (row + r < 0 || row + r >= n) continue;
+        for (var c = -1; c <= 7; c++){
+          if (col + c < 0 || col + c >= n) continue;
+          var dark = ((r >= 0 && r <= 6) && (c === 0 || c === 6)) ||
+                     ((c >= 0 && c <= 6) && (r === 0 || r === 6)) ||
+                     (r >= 2 && r <= 4 && c >= 2 && c <= 4);
+          m[row + r][col + c] = dark;
+        }
+      }
+    }
+    probe(0, 0); probe(n - 7, 0); probe(0, n - 7);
+
+    var pos = PAT[version - 1];
+    for (var i = 0; i < pos.length; i++){
+      for (var j = 0; j < pos.length; j++){
+        var ar = pos[i], ac = pos[j];
+        if (m[ar][ac] !== null) continue;
+        for (var dr = -2; dr <= 2; dr++){
+          for (var dc = -2; dc <= 2; dc++){
+            m[ar + dr][ac + dc] = (dr === -2 || dr === 2 || dc === -2 || dc === 2 || (dr === 0 && dc === 0));
+          }
+        }
+      }
+    }
+
+    for (var tr = 8; tr < n - 8; tr++){ if (m[tr][6] === null) m[tr][6] = (tr % 2 === 0); }
+    for (var tc = 8; tc < n - 8; tc++){ if (m[6][tc] === null) m[6][tc] = (tc % 2 === 0); }
+
+    var fmt = bchInfo((ECL_BITS[ecl] << 3) | mask);
+    var ii, mod;
+    for (ii = 0; ii < 15; ii++){
+      mod = ((fmt >> ii) & 1) === 1;
+      if (ii < 6) m[ii][8] = mod;
+      else if (ii < 8) m[ii + 1][8] = mod;
+      else m[n - 15 + ii][8] = mod;
+    }
+    for (ii = 0; ii < 15; ii++){
+      mod = ((fmt >> ii) & 1) === 1;
+      if (ii < 8) m[8][n - ii - 1] = mod;
+      else if (ii < 9) m[8][15 - ii] = mod;
+      else m[8][15 - ii - 1] = mod;
+    }
+    m[n - 8][8] = true;
+
+    if (version >= 7){
+      var vb = bchVersion(version);
+      for (ii = 0; ii < 18; ii++){
+        mod = ((vb >> ii) & 1) === 1;
+        m[Math.floor(ii / 3)][ii % 3 + n - 11] = mod;
+        m[ii % 3 + n - 11][Math.floor(ii / 3)] = mod;
+      }
+    }
+
+    var maskFn = MASKS[mask];
+    var inc = -1, row = n - 1, bitIndex = 7, byteIndex = 0;
+    for (var col = n - 1; col > 0; col -= 2){
+      if (col === 6) col -= 1;
+      while (true){
+        for (var cc = 0; cc < 2; cc++){
+          if (m[row][col - cc] === null){
+            var dark = false;
+            if (byteIndex < codewords.length) dark = ((codewords[byteIndex] >>> bitIndex) & 1) === 1;
+            if (maskFn(row, col - cc)) dark = !dark;
+            m[row][col - cc] = dark;
+            bitIndex--;
+            if (bitIndex === -1){ byteIndex++; bitIndex = 7; }
+          }
+        }
+        row += inc;
+        if (row < 0 || row >= n){ row -= inc; inc = -inc; break; }
+      }
+    }
+    return m;
+  }
+
+  var P1 = [true, false, true, true, true, false, true, false, false, false, false];
+  var P2 = [false, false, false, false, true, false, true, true, true, false, true];
+  function penalty(m){
+    var n = m.length, score = 0, r, c, k;
+    for (r = 0; r < n; r++){
+      var run = 1;
+      for (c = 1; c < n; c++){
+        if (m[r][c] === m[r][c - 1]) run++;
+        else { if (run >= 5) score += 3 + (run - 5); run = 1; }
+      }
+      if (run >= 5) score += 3 + (run - 5);
+    }
+    for (c = 0; c < n; c++){
+      var runC = 1;
+      for (r = 1; r < n; r++){
+        if (m[r][c] === m[r - 1][c]) runC++;
+        else { if (runC >= 5) score += 3 + (runC - 5); runC = 1; }
+      }
+      if (runC >= 5) score += 3 + (runC - 5);
+    }
+    for (r = 0; r < n - 1; r++){
+      for (c = 0; c < n - 1; c++){
+        var v = m[r][c];
+        if (v === m[r][c + 1] && v === m[r + 1][c] && v === m[r + 1][c + 1]) score += 3;
+      }
+    }
+    for (r = 0; r < n; r++){
+      for (c = 0; c <= n - 11; c++){
+        var o1 = true, o2 = true;
+        for (k = 0; k < 11; k++){
+          if (m[r][c + k] !== P1[k]) o1 = false;
+          if (m[r][c + k] !== P2[k]) o2 = false;
+        }
+        if (o1 || o2) score += 40;
+      }
+    }
+    for (c = 0; c < n; c++){
+      for (r = 0; r <= n - 11; r++){
+        var o3 = true, o4 = true;
+        for (k = 0; k < 11; k++){
+          if (m[r + k][c] !== P1[k]) o3 = false;
+          if (m[r + k][c] !== P2[k]) o4 = false;
+        }
+        if (o3 || o4) score += 40;
+      }
+    }
+    var darkCount = 0;
+    for (r = 0; r < n; r++) for (c = 0; c < n; c++) if (m[r][c]) darkCount++;
+    var pct = darkCount * 100 / (n * n);
+    score += Math.floor(Math.abs(pct - 50) / 5) * 10;
+    return score;
+  }
+
+  function utf8Encode(str){
+    var out = [];
+    for (var i = 0; i < str.length; i++){
+      var ch = str.charCodeAt(i);
+      if (ch < 0x80) out.push(ch);
+      else if (ch < 0x800) out.push(0xC0 | (ch >> 6), 0x80 | (ch & 63));
+      else if (ch >= 0xD800 && ch <= 0xDBFF && i + 1 < str.length){
+        var ch2 = str.charCodeAt(++i);
+        var cp = 0x10000 + ((ch - 0xD800) << 10) + (ch2 - 0xDC00);
+        out.push(0xF0 | (cp >> 18), 0x80 | ((cp >> 12) & 63), 0x80 | ((cp >> 6) & 63), 0x80 | (cp & 63));
+      } else out.push(0xE0 | (ch >> 12), 0x80 | ((ch >> 6) & 63), 0x80 | (ch & 63));
+    }
+    return out;
+  }
+
+  function toBytes(text){
+    if (typeof TextEncoder !== "undefined") return Array.prototype.slice.call(new TextEncoder().encode(text));
+    return utf8Encode(text);
+  }
+
+  function encode(text, ecl){
+    if (!ECL_INDEX.hasOwnProperty(ecl)) ecl = "M";
+    var bytes = toBytes(text);
+
+    var version = 0;
+    for (var v = 1; v <= 40; v++){
+      var cap = dataCapacity(v, ecl);
+      var hdr = 4 + (v < 10 ? 8 : 16);
+      if (hdr + bytes.length * 8 <= cap * 8){ version = v; break; }
+    }
+    if (!version) throw new Error("TOO_LONG");
+
+    var blocks = rsBlocks(version, ecl);
+    var totalData = 0;
+    for (var bi = 0; bi < blocks.length; bi++) totalData += blocks[bi].data;
+
+    var bb = new BitBuf();
+    bb.put(4, 4);
+    bb.put(bytes.length, version < 10 ? 8 : 16);
+    for (var i = 0; i < bytes.length; i++) bb.put(bytes[i], 8);
+    if (bb.len + 4 <= totalData * 8) bb.put(0, 4);
+    while (bb.len % 8 !== 0) bb.bit(0);
+    var padBytes = [0xEC, 0x11], pi = 0;
+    while (bb.len < totalData * 8){ bb.put(padBytes[pi % 2], 8); pi++; }
+
+    var dc = [], ec = [], maxDc = 0, maxEc = 0, off = 0;
+    for (var bj = 0; bj < blocks.length; bj++){
+      var d = bb.bytes.slice(off, off + blocks[bj].data);
+      off += blocks[bj].data;
+      var ecLen = blocks[bj].total - blocks[bj].data;
+      var e = rsEncode(d, ecLen);
+      dc.push(d); ec.push(e);
+      if (d.length > maxDc) maxDc = d.length;
+      if (ecLen > maxEc) maxEc = ecLen;
+    }
+    var cw = [];
+    for (var ci = 0; ci < maxDc; ci++) for (var r1 = 0; r1 < dc.length; r1++) if (ci < dc[r1].length) cw.push(dc[r1][ci]);
+    for (var cj = 0; cj < maxEc; cj++) for (var r2 = 0; r2 < ec.length; r2++) if (cj < ec[r2].length) cw.push(ec[r2][cj]);
+
+    var bestMask = 0, bestScore = Infinity, bestMatrix = null;
+    for (var mk = 0; mk < 8; mk++){
+      var matrix = buildMatrix(version, ecl, cw, mk);
+      var sc = penalty(matrix);
+      if (sc < bestScore){ bestScore = sc; bestMask = mk; bestMatrix = matrix; }
+    }
+    return { version: version, size: bestMatrix.length, mask: bestMask, modules: bestMatrix, bytes: bytes.length };
+  }
+
+  return { encode: encode, maxBytes: maxBytes };
+})();
+
+
+/* ============================================================
+   I18N — KO / EN / JA / ZH / HI
+   ============================================================ */
+const I18N = {
+  ko: {
+    pageTitle: "QR 코드 생성기 — Fix Tools",
+    home: "← Fix Tools",
+    title: "📱 QR 코드 생성기",
+    sub: "URL·문자·Wi-Fi·이메일을 QR로 — 서버 호출 없이 브라우저에서 바로 생성",
+    tabUrl: "URL", tabText: "텍스트", tabWifi: "Wi-Fi", tabEmail: "이메일",
+    urlLabel: "웹 주소 (URL)", urlPh: "https://example.com",
+    textLabel: "텍스트", textPh: "QR 코드에 담을 텍스트를 입력하세요",
+    wifiSsid: "네트워크 이름 (SSID)", wifiSsidPh: "MyWiFi",
+    wifiPass: "비밀번호", wifiPassPh: "••••••••",
+    wifiEnc: "보안 방식", encWpa: "WPA / WPA2 / WPA3", encWep: "WEP", encNone: "없음 (개방)",
+    wifiHidden: "숨김 네트워크",
+    emailTo: "받는 사람", emailToPh: "hello@example.com",
+    emailSubj: "제목 (선택)", emailBody: "본문 (선택)",
+    optTitle: "② 디자인·크기",
+    size: "이미지 크기 (px)",
+    ec: "오류 정정 수준",
+    ecL: "L — 7% (적은 데이터)", ecM: "M — 15% (표준)", ecQ: "Q — 25% (높음)", ecH: "H — 30% (최고)",
+    fg: "전경색", bg: "배경색",
+    preview: "③ 미리보기 & 다운로드",
+    placeholder: "내용을 입력하면 QR 코드가 바로 생성됩니다",
+    download: "PNG 다운로드",
+    priv: "100% 브라우저에서 생성 — 입력한 내용은 기기 밖으로 나가지 않습니다",
+    meta: "버전 {v} · {m}×{m} 모듈 · {b}바이트 · {px}×{px}px",
+    tooLong: "내용이 너무 깁니다 — {e} 수준 최대 {n}바이트",
+    lowContrast: "색 대비가 낮습니다 — 일부 스캐너가 읽지 못할 수 있습니다",
+    inverted: "밝은 전경색 + 어두운 배경은 일부 앱에서 인식되지 않을 수 있습니다",
+    footer: "100% 브라우저 로컬 처리 — 어떤 데이터도 서버로 전송되지 않습니다 · Fix Tools"
+  },
+  en: {
+    pageTitle: "QR Code Generator — Fix Tools",
+    home: "← Fix Tools",
+    title: "📱 QR Code Generator",
+    sub: "URL, text, Wi-Fi or email → QR code, generated right in your browser with zero API calls",
+    tabUrl: "URL", tabText: "Text", tabWifi: "Wi-Fi", tabEmail: "Email",
+    urlLabel: "Website URL", urlPh: "https://example.com",
+    textLabel: "Text", textPh: "Type the text you want in the QR code",
+    wifiSsid: "Network name (SSID)", wifiSsidPh: "MyWiFi",
+    wifiPass: "Password", wifiPassPh: "••••••••",
+    wifiEnc: "Security", encWpa: "WPA / WPA2 / WPA3", encWep: "WEP", encNone: "None (open)",
+    wifiHidden: "Hidden network",
+    emailTo: "Recipient", emailToPh: "hello@example.com",
+    emailSubj: "Subject (optional)", emailBody: "Body (optional)",
+    optTitle: "② Design & size",
+    size: "Image size (px)",
+    ec: "Error correction level",
+    ecL: "L — 7% (least data)", ecM: "M — 15% (standard)", ecQ: "Q — 25% (high)", ecH: "H — 30% (max)",
+    fg: "Foreground", bg: "Background",
+    preview: "③ Preview & download",
+    placeholder: "Enter content and your QR code appears here instantly",
+    download: "Download PNG",
+    priv: "Generated 100% in your browser — nothing you type leaves your device",
+    meta: "Version {v} · {m}×{m} modules · {b} bytes · {px}×{px}px",
+    tooLong: "Content is too long — max {n} bytes at level {e}",
+    lowContrast: "Low contrast — some scanners may fail to read this code",
+    inverted: "Light foreground on dark background may not scan in some apps",
+    footer: "100% processed locally in your browser — no data is sent anywhere · Fix Tools"
+  },
+  ja: {
+    pageTitle: "QRコード作成ツール — Fix Tools",
+    home: "← Fix Tools",
+    title: "📱 QRコード作成ツール",
+    sub: "URL・テキスト・Wi-Fi・メールをQRに — サーバー通信なしでブラウザ内で生成",
+    tabUrl: "URL", tabText: "テキスト", tabWifi: "Wi-Fi", tabEmail: "メール",
+    urlLabel: "ウェブアドレス (URL)", urlPh: "https://example.com",
+    textLabel: "テキスト", textPh: "QRコードに入れるテキストを入力",
+    wifiSsid: "ネットワーク名 (SSID)", wifiSsidPh: "MyWiFi",
+    wifiPass: "パスワード", wifiPassPh: "••••••••",
+    wifiEnc: "セキュリティ", encWpa: "WPA / WPA2 / WPA3", encWep: "WEP", encNone: "なし (オープン)",
+    wifiHidden: "ステルスネットワーク",
+    emailTo: "宛先", emailToPh: "hello@example.com",
+    emailSubj: "件名 (任意)", emailBody: "本文 (任意)",
+    optTitle: "② デザイン・サイズ",
+    size: "画像サイズ (px)",
+    ec: "誤り訂正レベル",
+    ecL: "L — 7% (データ多め)", ecM: "M — 15% (標準)", ecQ: "Q — 25% (高)", ecH: "H — 30% (最高)",
+    fg: "前景色", bg: "背景色",
+    preview: "③ プレビュー & ダウンロード",
+    placeholder: "内容を入力するとQRコードがすぐに表示されます",
+    download: "PNGをダウンロード",
+    priv: "100%ブラウザ内で生成 — 入力内容は端末の外に出ません",
+    meta: "バージョン {v} · {m}×{m} モジュール · {b}バイト · {px}×{px}px",
+    tooLong: "内容が長すぎます — レベル{e}の最大 {n} バイト",
+    lowContrast: "コントラストが低いため、一部のスキャナーで読めない場合があります",
+    inverted: "明るい前景色と暗い背景色の組み合わせは、一部アプリで読み取れない場合があります",
+    footer: "100%ブラウザ内で処理 — データはどこにも送信されません · Fix Tools"
+  },
+  zh: {
+    pageTitle: "二维码生成器 — Fix Tools",
+    home: "← Fix Tools",
+    title: "📱 二维码生成器",
+    sub: "网址、文本、Wi-Fi、邮件 → 二维码，全程在浏览器内生成，零服务器调用",
+    tabUrl: "网址", tabText: "文本", tabWifi: "Wi-Fi", tabEmail: "邮件",
+    urlLabel: "网址 (URL)", urlPh: "https://example.com",
+    textLabel: "文本", textPh: "输入要写入二维码的文本",
+    wifiSsid: "网络名称 (SSID)", wifiSsidPh: "MyWiFi",
+    wifiPass: "密码", wifiPassPh: "••••••••",
+    wifiEnc: "加密方式", encWpa: "WPA / WPA2 / WPA3", encWep: "WEP", encNone: "无（开放）",
+    wifiHidden: "隐藏网络",
+    emailTo: "收件人", emailToPh: "hello@example.com",
+    emailSubj: "主题（可选）", emailBody: "正文（可选）",
+    optTitle: "② 样式与尺寸",
+    size: "图片尺寸 (px)",
+    ec: "纠错级别",
+    ecL: "L — 7%（数据最多）", ecM: "M — 15%（标准）", ecQ: "Q — 25%（较高）", ecH: "H — 30%（最高）",
+    fg: "前景色", bg: "背景色",
+    preview: "③ 预览与下载",
+    placeholder: "输入内容后立即生成二维码",
+    download: "下载 PNG",
+    priv: "100% 在浏览器内生成 — 输入内容不会离开你的设备",
+    meta: "版本 {v} · {m}×{m} 模块 · {b} 字节 · {px}×{px}px",
+    tooLong: "内容过长 — 级别 {e} 最多 {n} 字节",
+    lowContrast: "对比度较低 — 部分扫码器可能无法识别",
+    inverted: "浅色前景配深色背景，部分应用可能无法扫描",
+    footer: "100% 浏览器本地处理 — 数据不会发送到任何地方 · Fix Tools"
+  },
+  hi: {
+    pageTitle: "QR कोड जनरेटर — Fix Tools",
+    home: "← Fix Tools",
+    title: "📱 QR कोड जनरेटर",
+    sub: "URL, टेक्स्ट, Wi-Fi या ईमेल → QR कोड, सीधे ब्राउज़र में, बिना किसी सर्वर कॉल के",
+    tabUrl: "URL", tabText: "टेक्स्ट", tabWifi: "Wi-Fi", tabEmail: "ईमेल",
+    urlLabel: "वेबसाइट URL", urlPh: "https://example.com",
+    textLabel: "टेक्स्ट", textPh: "QR कोड में डालने के लिए टेक्स्ट लिखें",
+    wifiSsid: "नेटवर्क नाम (SSID)", wifiSsidPh: "MyWiFi",
+    wifiPass: "पासवर्ड", wifiPassPh: "••••••••",
+    wifiEnc: "सुरक्षा", encWpa: "WPA / WPA2 / WPA3", encWep: "WEP", encNone: "कोई नहीं (खुला)",
+    wifiHidden: "छिपा नेटवर्क",
+    emailTo: "प्राप्तकर्ता", emailToPh: "hello@example.com",
+    emailSubj: "विषय (वैकल्पिक)", emailBody: "मुख्य भाग (वैकल्पिक)",
+    optTitle: "② डिज़ाइन और आकार",
+    size: "इमेज आकार (px)",
+    ec: "त्रुटि सुधार स्तर",
+    ecL: "L — 7% (कम डेटा)", ecM: "M — 15% (मानक)", ecQ: "Q — 25% (उच्च)", ecH: "H — 30% (अधिकतम)",
+    fg: "फ़ोरग्राउंड रंग", bg: "बैकग्राउंड रंग",
+    preview: "③ पूर्वावलोकन और डाउनलोड",
+    placeholder: "सामग्री लिखते ही QR कोड यहाँ बन जाएगा",
+    download: "PNG डाउनलोड करें",
+    priv: "100% ब्राउज़र में बनता है — आपका लिखा डेटा डिवाइस से बाहर नहीं जाता",
+    meta: "वर्शन {v} · {m}×{m} मॉड्यूल · {b} बाइट · {px}×{px}px",
+    tooLong: "सामग्री बहुत लंबी है — स्तर {e} पर अधिकतम {n} बाइट",
+    lowContrast: "कम कंट्रास्ट — कुछ स्कैनर इसे नहीं पढ़ पा सकते",
+    inverted: "हल्का फ़ोरग्राउंड और गहरा बैकग्राउंड कुछ ऐप में स्कैन नहीं हो सकता",
+    footer: "100% ब्राउज़र में लोकल प्रोसेसिंग — कोई डेटा कहीं नहीं भेजा जाता · Fix Tools"
+  }
+};
+
+let LANG = "ko";
+function T(key, vars){
+  const dict = I18N[LANG] || I18N.en;
+  let s = dict[key];
+  if (s === undefined) s = I18N.en[key];
+  if (s === undefined) s = key;
+  if (vars) for (const k in vars) s = s.split("{" + k + "}").join(vars[k]);
+  return s;
+}
+function detectLang(){
+  try {
+    const saved = localStorage.getItem("fix_lang");
+    if (saved && I18N[saved]) return saved;
+  } catch(e){}
+  const nav = ((navigator.language || navigator.userLanguage || "en") + "").toLowerCase();
+  if (nav.indexOf("ko") === 0) return "ko";
+  if (nav.indexOf("ja") === 0) return "ja";
+  if (nav.indexOf("zh") === 0) return "zh";
+  if (nav.indexOf("hi") === 0) return "hi";
+  return "en";
+}
+
+/* ============================================================
+   PURE HELPERS
+   ============================================================ */
+function escapeWifi(s){
+  return String(s).replace(/\\/g, "\\\\").replace(/;/g, "\\;").replace(/,/g, "\\,").replace(/:/g, "\\:").replace(/"/g, '\\"');
+}
+function buildWifiPayload(ssid, pass, enc, hidden){
+  let out = "WIFI:T:" + enc + ";S:" + escapeWifi(ssid) + ";";
+  if (enc !== "nopass" && pass) out += "P:" + escapeWifi(pass) + ";";
+  if (hidden) out += "H:true;";
+  return out + ";";
+}
+function buildEmailPayload(to, subject, body){
+  let out = "mailto:" + encodeURIComponent(to);
+  const qs = [];
+  if (subject) qs.push("subject=" + encodeURIComponent(subject));
+  if (body) qs.push("body=" + encodeURIComponent(body));
+  if (qs.length) out += "?" + qs.join("&");
+  return out;
+}
+function hexToRgb(hex){
+  const h = String(hex).replace("#", "");
+  const v = parseInt(h.length === 3 ? h.split("").map(function(c){ return c + c; }).join("") : h, 16);
+  return { r: (v >> 16) & 255, g: (v >> 8) & 255, b: v & 255 };
+}
+function luminance(rgb){
+  function ch(c){ const s = c / 255; return s <= 0.03928 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4); }
+  return 0.2126 * ch(rgb.r) + 0.7152 * ch(rgb.g) + 0.0722 * ch(rgb.b);
+}
+function contrastRatio(hex1, hex2){
+  const l1 = luminance(hexToRgb(hex1)), l2 = luminance(hexToRgb(hex2));
+  const hi = Math.max(l1, l2), lo = Math.min(l1, l2);
+  return (hi + 0.05) / (lo + 0.05);
+}
+
+/* ============================================================
+   DOM APP
+   ============================================================ */
+let contentType = "url";
+let currentQR = null;   // {version,size,modules,mask,bytes}
+let currentPx = 0;
+
+const els = {
+  canvas: document.getElementById("qrCanvas"),
+  placeholder: document.getElementById("placeholder"),
+  meta: document.getElementById("metaLine"),
+  warn: document.getElementById("warnLine"),
+  err: document.getElementById("errLine"),
+  dl: document.getElementById("dlBtn"),
+  fg: document.getElementById("fgColor"),
+  bg: document.getElementById("bgColor"),
+  fgHex: document.getElementById("fgHex"),
+  bgHex: document.getElementById("bgHex"),
+  ec: document.getElementById("ecSel"),
+  sizeChips: document.getElementById("sizeChips"),
+  tabs: document.getElementById("typeTabs")
+};
+
+function selectedSize(){
+  const on = els.sizeChips.querySelector(".chip.on");
+  return on ? parseInt(on.dataset.size, 10) : 512;
+}
+
+function getPayload(){
+  if (contentType === "url"){
+    return document.getElementById("urlInput").value.trim();
+  }
+  if (contentType === "text"){
+    return document.getElementById("textInput").value;
+  }
+  if (contentType === "wifi"){
+    const ssid = document.getElementById("wifiSsid").value;
+    if (!ssid) return "";
+    const pass = document.getElementById("wifiPass").value;
+    const enc = document.getElementById("wifiEnc").value;
+    const hidden = document.getElementById("wifiHidden").checked;
+    return buildWifiPayload(ssid, pass, enc, hidden);
+  }
+  if (contentType === "email"){
+    const to = document.getElementById("emailTo").value.trim();
+    if (!to) return "";
+    return buildEmailPayload(to, document.getElementById("emailSubj").value, document.getElementById("emailBody").value);
+  }
+  return "";
+}
+
+function showError(msg){
+  els.err.textContent = msg;
+  els.err.style.display = "block";
+  els.warn.style.display = "none";
+  els.canvas.style.display = "none";
+  els.placeholder.style.display = "block";
+  els.meta.textContent = "";
+  els.dl.disabled = true;
+  currentQR = null;
+}
+
+function renderQR(){
+  const payload = getPayload();
+  els.warn.style.display = "none";
+  els.err.style.display = "none";
+  if (!payload){
+    els.canvas.style.display = "none";
+    els.placeholder.style.display = "block";
+    els.placeholder.textContent = T("placeholder");
+    els.meta.textContent = "";
+    els.dl.disabled = true;
+    currentQR = null;
+    return;
+  }
+  const ecl = els.ec.value;
+  let res;
+  try {
+    res = QR.encode(payload, ecl);
+  } catch(e){
+    if (e && e.message === "TOO_LONG"){
+      showError(T("tooLong", { n: QR.maxBytes(ecl), e: ecl }));
+    } else {
+      showError(T("tooLong", { n: QR.maxBytes(ecl), e: ecl }));
+    }
+    return;
+  }
+  currentQR = res;
+  const fg = els.fg.value, bg = els.bg.value;
+  const total = res.size + 8; // 4-module quiet zone each side
+  const target = selectedSize();
+  const px = Math.max(1, Math.floor(target / total));
+  const canvasPx = px * total;
+  currentPx = canvasPx;
+  const canvas = els.canvas;
+  canvas.width = canvasPx;
+  canvas.height = canvasPx;
+  const ctx = canvas.getContext("2d");
+  ctx.fillStyle = bg;
+  ctx.fillRect(0, 0, canvasPx, canvasPx);
+  ctx.fillStyle = fg;
+  for (let r = 0; r < res.size; r++){
+    for (let c = 0; c < res.size; c++){
+      if (res.modules[r][c]) ctx.fillRect((c + 4) * px, (r + 4) * px, px, px);
+    }
+  }
+  canvas.style.display = "block";
+  els.placeholder.style.display = "none";
+  els.meta.textContent = T("meta", { v: res.version, m: res.size, b: res.bytes, px: canvasPx });
+  els.dl.disabled = false;
+
+  const ratio = contrastRatio(fg, bg);
+  const lf = luminance(hexToRgb(fg)), lb = luminance(hexToRgb(bg));
+  const warns = [];
+  if (ratio < 3) warns.push(T("lowContrast"));
+  if (lf > lb) warns.push(T("inverted"));
+  if (warns.length){ els.warn.textContent = warns.join(" · "); els.warn.style.display = "block"; }
+}
+
+function applyLang(){
+  document.documentElement.lang = LANG;
+  document.title = T("pageTitle");
+  document.getElementById("t-home").textContent = T("home");
+  document.getElementById("t-title").textContent = T("title");
+  document.getElementById("t-sub").textContent = T("sub");
+  document.getElementById("t-tabUrl").textContent = T("tabUrl");
+  document.getElementById("t-tabText").textContent = T("tabText");
+  document.getElementById("t-tabWifi").textContent = T("tabWifi");
+  document.getElementById("t-tabEmail").textContent = T("tabEmail");
+  document.getElementById("t-urlLabel").textContent = T("urlLabel");
+  document.getElementById("urlInput").placeholder = T("urlPh");
+  document.getElementById("t-textLabel").textContent = T("textLabel");
+  document.getElementById("textInput").placeholder = T("textPh");
+  document.getElementById("t-wifiSsid").textContent = T("wifiSsid");
+  document.getElementById("wifiSsid").placeholder = T("wifiSsidPh");
+  document.getElementById("t-wifiPass").textContent = T("wifiPass");
+  document.getElementById("wifiPass").placeholder = T("wifiPassPh");
+  document.getElementById("t-wifiEnc").textContent = T("wifiEnc");
+  document.getElementById("t-encWpa").textContent = T("encWpa");
+  document.getElementById("t-encWep").textContent = T("encWep");
+  document.getElementById("t-encNone").textContent = T("encNone");
+  document.getElementById("t-wifiHidden").textContent = T("wifiHidden");
+  document.getElementById("t-emailTo").textContent = T("emailTo");
+  document.getElementById("emailTo").placeholder = T("emailToPh");
+  document.getElementById("t-emailSubj").textContent = T("emailSubj");
+  document.getElementById("t-emailBody").textContent = T("emailBody");
+  document.getElementById("t-optTitle").textContent = T("optTitle");
+  document.getElementById("t-size").textContent = T("size");
+  document.getElementById("t-ec").textContent = T("ec");
+  document.getElementById("t-ecL").textContent = T("ecL");
+  document.getElementById("t-ecM").textContent = T("ecM");
+  document.getElementById("t-ecQ").textContent = T("ecQ");
+  document.getElementById("t-ecH").textContent = T("ecH");
+  document.getElementById("t-fg").textContent = T("fg");
+  document.getElementById("t-bg").textContent = T("bg");
+  document.getElementById("t-preview").textContent = T("preview");
+  els.dl.textContent = T("download");
+  document.getElementById("t-priv").textContent = T("priv");
+  document.getElementById("t-footer").textContent = T("footer");
+  if (!currentQR) els.placeholder.textContent = T("placeholder");
+  renderQR();
+}
+
+/* ---- events ---- */
+els.tabs.addEventListener("click", function(e){
+  const btn = e.target.closest(".tab");
+  if (!btn) return;
+  contentType = btn.dataset.type;
+  els.tabs.querySelectorAll(".tab").forEach(function(b){ b.classList.toggle("on", b === btn); });
+  ["url", "text", "wifi", "email"].forEach(function(tp){
+    document.getElementById("panel-" + tp).style.display = (tp === contentType) ? "block" : "none";
+  });
+  renderQR();
+});
+
+els.sizeChips.addEventListener("click", function(e){
+  const b = e.target.closest(".chip");
+  if (!b) return;
+  els.sizeChips.querySelectorAll(".chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+  renderQR();
+});
+
+["urlInput", "textInput", "wifiSsid", "wifiPass", "wifiEnc", "wifiHidden", "emailTo", "emailSubj", "emailBody"].forEach(function(id){
+  const el = document.getElementById(id);
+  el.addEventListener("input", renderQR);
+  el.addEventListener("change", renderQR);
+});
+els.ec.addEventListener("change", renderQR);
+els.fg.addEventListener("input", function(){ els.fgHex.textContent = els.fg.value; renderQR(); });
+els.bg.addEventListener("input", function(){ els.bgHex.textContent = els.bg.value; renderQR(); });
+
+els.dl.addEventListener("click", function(){
+  if (!currentQR) return;
+  const name = "fix-qr-" + contentType + ".png";
+  function save(blob){
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url; a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function(){ URL.revokeObjectURL(url); }, 10000);
+  }
+  if (els.canvas.toBlob){
+    els.canvas.toBlob(function(blob){ if (blob) save(blob); }, "image/png");
+  } else {
+    const a = document.createElement("a");
+    a.href = els.canvas.toDataURL("image/png"); a.download = name;
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+});
+
+document.getElementById("langSel").addEventListener("change", function(e){
+  LANG = e.target.value;
+  try { localStorage.setItem("fix_lang", LANG); } catch(err){}
+  applyLang();
+});
+
+/* ---- init ---- */
+LANG = detectLang();
+document.getElementById("langSel").value = LANG;
+applyLang();
+</script>
+</body>
+</html>
