@@ -10,12 +10,12 @@
  */
 (function () {
   var TEXT = {
-    ko: { pill: "☕ 커피값 후원 · PayPal", pillShort: "☕ 후원", tag: "무료 웹 도구 · 가입 없음", tools: "🧰 툴 (26)", games: "🎮 게임 (3)", picks: "🛒 추천 템 (5)", nav: "주요 메뉴", theme: "밝게 / 어둡게 테마 전환", zoomOut: "화면 축소", zoomIn: "화면 확대", zoomGroup: "화면 크기 조절", tip: "실측 기준: {since} 시작 · 같은 IP(해시) 1시간 내 1회 집계 (원문 IP 저장 없음)" },
-    en: { pill: "☕ Buy Me a Coffee · PayPal", pillShort: "☕ Tip", tag: "Free web tools · no signup", tools: "🧰 Tools (26)", games: "🎮 Games (3)", picks: "🛒 Picks (5)", nav: "Main sections", theme: "Toggle light / dark theme", zoomOut: "Zoom out", zoomIn: "Zoom in", zoomGroup: "Zoom controls", tip: "Measured since {since} · 1 visit per IP hash per hour (no raw IP stored)" },
-    es: { pill: "☕ Apoya con un café · PayPal", pillShort: "☕ Apoyo", tag: "Herramientas web gratis · sin registro", tools: "🧰 Útiles (26)", games: "🎮 Juegos (3)", picks: "🛒 Elegidos (5)", nav: "Secciones principales", theme: "Cambiar tema claro / oscuro", zoomOut: "Reducir zoom", zoomIn: "Ampliar zoom", zoomGroup: "Control de zoom", tip: "Medido desde {since} · 1 visita por hash de IP por hora (sin guardar la IP original)" },
-    ja: { pill: "☕ コーヒー代を応援 · PayPal", pillShort: "☕ 応援", tag: "無料ウェブツール · 登録不要", tools: "🧰 ツール (26)", games: "🎮 ゲーム (3)", picks: "🛒 おすすめ (5)", nav: "メインメニュー", theme: "ライト / ダークテーマの切り替え", zoomOut: "縮小", zoomIn: "拡大", zoomGroup: "表示サイズ調整", tip: "実測基準：{since} 開始 · 同じIPハッシュは1時間に1回のみ集計（元のIPは保存しません）" },
-    zh: { pill: "☕ 请喝杯咖啡 · PayPal", pillShort: "☕ 赞助", tag: "免费网页工具 · 无需注册", tools: "🧰 工具 (26)", games: "🎮 游戏 (3)", picks: "🛒 精选 (5)", nav: "主要栏目", theme: "切换浅色 / 深色主题", zoomOut: "缩小", zoomIn: "放大", zoomGroup: "缩放控制", tip: "实测基准：{since} 起 · 同一 IP 哈希每小时仅计 1 次（不保存原始 IP）" },
-    hi: { pill: "☕ कॉफ़ी सपोर्ट · PayPal", pillShort: "☕ टिप", tag: "मुफ़्त वेब टूल्स · साइनअप नहीं", tools: "🧰 टूल्स (26)", games: "🎮 गेम्स (3)", picks: "🛒 चुने हुए (5)", nav: "मुख्य सेक्शन", theme: "लाइट / डार्क थीम बदलें", zoomOut: "ज़ूम आउट", zoomIn: "ज़ूम इन", zoomGroup: "ज़ूम नियंत्रण", tip: "मापन {since} से · एक ही IP हैश की गिनती प्रति घंटे 1 बार (मूल IP संग्रहीत नहीं)" }
+    ko: { pill: "☕ 커피값 후원 · PayPal", pillShort: "☕ 후원", tag: "무료 웹 도구 · 가입 없음", tools: "🧰 툴 (26)", games: "🎮 게임 (3)", picks: "🛒 추천 템 (5)", nav: "주요 메뉴", theme: "밝게 / 어둡게 테마 전환", zoomOut: "화면 축소", zoomIn: "화면 확대", zoomReset: "화면 크기를 100%로 되돌리기", zoomGroup: "화면 크기 조절", tip: "실측 기준: {since} 시작 · 같은 IP(해시) 1시간 내 1회 집계 (원문 IP 저장 없음)" },
+    en: { pill: "☕ Buy Me a Coffee · PayPal", pillShort: "☕ Tip", tag: "Free web tools · no signup", tools: "🧰 Tools (26)", games: "🎮 Games (3)", picks: "🛒 Picks (5)", nav: "Main sections", theme: "Toggle light / dark theme", zoomOut: "Zoom out", zoomIn: "Zoom in", zoomReset: "Reset zoom to 100%", zoomGroup: "Zoom controls", tip: "Measured since {since} · 1 visit per IP hash per hour (no raw IP stored)" },
+    es: { pill: "☕ Apoya con un café · PayPal", pillShort: "☕ Apoyo", tag: "Herramientas web gratis · sin registro", tools: "🧰 Útiles (26)", games: "🎮 Juegos (3)", picks: "🛒 Elegidos (5)", nav: "Secciones principales", theme: "Cambiar tema claro / oscuro", zoomOut: "Reducir zoom", zoomIn: "Ampliar zoom", zoomReset: "Restablecer zoom al 100%", zoomGroup: "Control de zoom", tip: "Medido desde {since} · 1 visita por hash de IP por hora (sin guardar la IP original)" },
+    ja: { pill: "☕ コーヒー代を応援 · PayPal", pillShort: "☕ 応援", tag: "無料ウェブツール · 登録不要", tools: "🧰 ツール (26)", games: "🎮 ゲーム (3)", picks: "🛒 おすすめ (5)", nav: "メインメニュー", theme: "ライト / ダークテーマの切り替え", zoomOut: "縮小", zoomIn: "拡大", zoomReset: "表示サイズを100%に戻す", zoomGroup: "表示サイズ調整", tip: "実測基準：{since} 開始 · 同じIPハッシュは1時間に1回のみ集計（元のIPは保存しません）" },
+    zh: { pill: "☕ 请喝杯咖啡 · PayPal", pillShort: "☕ 赞助", tag: "免费网页工具 · 无需注册", tools: "🧰 工具 (26)", games: "🎮 游戏 (3)", picks: "🛒 精选 (5)", nav: "主要栏目", theme: "切换浅色 / 深色主题", zoomOut: "缩小", zoomIn: "放大", zoomReset: "重置缩放为 100%", zoomGroup: "缩放控制", tip: "实测基准：{since} 起 · 同一 IP 哈希每小时仅计 1 次（不保存原始 IP）" },
+    hi: { pill: "☕ कॉफ़ी सपोर्ट · PayPal", pillShort: "☕ टिप", tag: "मुफ़्त वेब टूल्स · साइनअप नहीं", tools: "🧰 टूल्स (26)", games: "🎮 गेम्स (3)", picks: "🛒 चुने हुए (5)", nav: "मुख्य सेक्शन", theme: "लाइट / डार्क थीम बदलें", zoomOut: "ज़ूम आउट", zoomIn: "ज़ूम इन", zoomReset: "ज़ूम 100% पर रीसेट करें", zoomGroup: "ज़ूम नियंत्रण", tip: "मापन {since} से · एक ही IP हैश की गिनती प्रति घंटे 1 बार (मूल IP संग्रहीत नहीं)" }
   };
   function norm(l) {
     l = String(l || "").toLowerCase();
@@ -30,7 +30,7 @@
   function applyHeaderLang() {
     var d = TEXT[norm(document.documentElement.getAttribute("lang"))] || TEXT.en;
     var small = false;
-    try { small = !!(window.matchMedia && window.matchMedia("(max-width:375px)").matches); } catch (e) {}
+    try { small = !!(window.matchMedia && window.matchMedia("(max-width:390px)").matches); } catch (e) {}
     var pill = document.getElementById("fxCoffeeBtn");
     if (pill) { setText(pill, small && d.pillShort ? d.pillShort : d.pill); pill.setAttribute("aria-label", d.pill); }
     var tags = document.querySelectorAll("[data-fx-tag]");
@@ -273,10 +273,13 @@
     fxResizeTimer = setTimeout(function () { fxResizeTimer = 0; applyHeaderLang(); }, 120);
   });
 
-  /* ---- Page zoom control (− / +) beside the 🌙 theme button (localStorage.fix_zoom_pct) ----
-   * 85% ~ 130%, 10% steps, clamped at both ends. Uses CSS zoom on <html>; browsers without
-   * CSS zoom support (older Firefox) fall back to root font-size %. On ≤380px (Galaxy Fold
-   * cover 344px) the pair moves into the 2nd-row tab strip so the header never overflows.
+  /* ---- Page zoom control [ −  100%  + ] beside the 🌙 theme button ----
+   * 85% ~ 130%, 10% steps, clamped at both ends. localStorage.fix_zoom_pct.
+   * Big, bold, high-contrast control (low-vision friendly): 40px buttons, 22px / 900
+   * glyphs, 2px borders, clear light & dark colours. The middle % button resets to 100%
+   * in one tap (localStorage.fix_zoom_pct = "100").
+   * On narrow screens (<= 940px) the whole control moves to its own centred row below
+   * the tab strip, keeping a 40px touch target and never overflowing (docSW == 344 on Fold).
    */
   var ZOOM_KEY = "fix_zoom_pct";
   var ZOOM_MIN = 85, ZOOM_MAX = 130, ZOOM_STEP = 10, ZOOM_BASE = 100;
@@ -297,16 +300,29 @@
   }
   function zoomLabels() {
     var d = TEXT[norm(document.documentElement.getAttribute("lang"))] || TEXT.en;
-    return { out: d.zoomOut || "Zoom out", inn: d.zoomIn || "Zoom in", grp: d.zoomGroup || "Zoom controls", pct: readZoom() };
+    return {
+      out: d.zoomOut || "Zoom out",
+      inn: d.zoomIn || "Zoom in",
+      grp: d.zoomGroup || "Zoom controls",
+      rst: d.zoomReset || "Reset zoom to 100%",
+      pct: readZoom()
+    };
   }
   function updateZoomUI() {
     var z = document.getElementById("fxZoom");
     if (!z) return;
     var l = zoomLabels();
     var zo = document.getElementById("fxZoomOut"), zi = document.getElementById("fxZoomIn");
+    var zp = document.getElementById("fxZoomPct");
     if (zo) { zo.setAttribute("aria-label", l.out + " (" + l.pct + "%)"); zo.title = l.out + " (" + l.pct + "%)"; }
     if (zi) { zi.setAttribute("aria-label", l.inn + " (" + l.pct + "%)"); zi.title = l.inn + " (" + l.pct + "%)"; }
-    z.setAttribute("aria-label", l.grp);
+    if (zp) {
+      var ptxt = l.pct + "%";
+      if (zp.textContent !== ptxt) zp.textContent = ptxt;
+      zp.setAttribute("aria-label", l.rst + " · " + ptxt);
+      zp.title = l.rst;
+    }
+    z.setAttribute("aria-label", l.grp + " · " + l.pct + "%");
     z.setAttribute("data-pct", String(l.pct));
   }
   function applyZoom(pct) {
@@ -330,17 +346,26 @@
     try { localStorage.setItem(ZOOM_KEY, String(pct)); } catch (e) {}
     return applyZoom(pct);
   }
+  function zoomNarrow() {
+    try { return !!(window.matchMedia && window.matchMedia("(max-width: 940px)").matches); } catch (e) { return false; }
+  }
   function injectZoomStyle() {
     if (document.getElementById("fx-zoom-style")) return;
     var css =
-      "header.fx-uh .fx-zoom{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto}" +
-      "header.fx-uh .fx-zoom .icon-btn{font-size:17px;font-weight:800;line-height:1;padding:0 0 2px}" +
-      "@media (max-width:380px){" +
-      "header.fx-uh .fx-tabs{display:flex;gap:4px;align-items:center}" +
-      "header.fx-uh .fx-tabs .fx-tab{flex:1 1 0;min-width:0;padding:4px 2px;font-size:11px;line-height:1.15}" +
-      "header.fx-uh .fx-tabs .fx-zoom{gap:3px;margin-left:1px}" +
-      "header.fx-uh .fx-tabs .fx-zoom .icon-btn{width:26px;height:26px;flex:0 0 26px;font-size:14px;padding:0 0 1px}" +
-      "}";
+      /* palette (light / dark) */
+      ":root{--fxz-bg:#ffffff;--fxz-border:#1d4ed8;--fxz-btn-bg:#ffffff;--fxz-btn-fg:#1e3a8a;--fxz-btn-hover:#dbeafe;--fxz-pct-bg:#1d4ed8;--fxz-pct-fg:#ffffff;--fxz-pct-hover:#1e40af;--fxz-ring:#f59e0b}" +
+      ":root[data-theme=\"dark\"]{--fxz-bg:#0b1220;--fxz-border:#93c5fd;--fxz-btn-bg:#1e293b;--fxz-btn-fg:#ffffff;--fxz-btn-hover:#334155;--fxz-pct-bg:#93c5fd;--fxz-pct-fg:#0b1220;--fxz-pct-hover:#bfdbfe}" +
+      "@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]){--fxz-bg:#0b1220;--fxz-border:#93c5fd;--fxz-btn-bg:#1e293b;--fxz-btn-fg:#ffffff;--fxz-btn-hover:#334155;--fxz-pct-bg:#93c5fd;--fxz-pct-fg:#0b1220;--fxz-pct-hover:#bfdbfe}}" +
+      /* [ −  100%  + ] */
+      "header.fx-uh .fx-zoom{display:inline-flex;align-items:center;gap:4px;flex:0 0 auto;padding:2px;border-radius:999px;background:var(--fxz-bg,#fff);border:2px solid var(--fxz-border,#1d4ed8);box-shadow:0 2px 8px rgba(29,78,216,.2)}" +
+      "header.fx-uh .fx-zoom .icon-btn{width:40px;height:40px;min-width:40px;flex:0 0 40px;padding:0 0 2px;border:2px solid var(--fxz-border,#1d4ed8);border-radius:999px;background:var(--fxz-btn-bg,#fff);color:var(--fxz-btn-fg,#1e3a8a);font-size:22px;font-weight:900;line-height:1}" +
+      "header.fx-uh .fx-zoom .icon-btn:hover{background:var(--fxz-btn-hover,#dbeafe);color:var(--fxz-btn-fg,#1e3a8a)}" +
+      "header.fx-uh .fx-zoom .fx-zoom-pct{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;justify-content:center;min-width:68px;height:40px;padding:0 10px;margin:0;border-radius:999px;border:2px solid var(--fxz-border,#1d4ed8);background:var(--fxz-pct-bg,#1d4ed8);color:var(--fxz-pct-fg,#fff);font-family:inherit;font-size:16px;font-weight:900;line-height:1;letter-spacing:-.01em;cursor:pointer;white-space:nowrap}" +
+      "header.fx-uh .fx-zoom .fx-zoom-pct:hover{background:var(--fxz-pct-hover,#1e40af);border-color:var(--fxz-pct-hover,#1e40af)}" +
+      "header.fx-uh .fx-zoom .icon-btn:focus-visible,header.fx-uh .fx-zoom .fx-zoom-pct:focus-visible{outline:3px solid var(--fxz-ring,#f59e0b);outline-offset:2px}" +
+      /* narrow screens: own centred row below the tab strip */
+      "header.fx-uh .fx-zoom.fx-zoom-below{align-self:center;display:inline-flex;margin:0 auto 8px}" +
+      "@media (max-width:400px){header.fx-uh .fx-zoom.fx-zoom-below{margin-bottom:6px}}";
     var st = document.createElement("style");
     st.id = "fx-zoom-style";
     st.textContent = css;
@@ -349,34 +374,47 @@
   function positionZoom() {
     var z = document.getElementById("fxZoom");
     if (!z) return;
-    var narrow = false;
-    try { narrow = !!(window.matchMedia && window.matchMedia("(max-width:380px)").matches); } catch (e) {}
+    var narrow = zoomNarrow();
+    var hdr = document.querySelector("header.fx-uh .header-in");
     var tabs = document.querySelector("header.fx-uh .fx-tabs") || document.querySelector(".fx-tabs");
     var tb = document.getElementById("themeBtn");
     var row1 = tb ? tb.parentNode : null;
-    if (narrow && tabs) {
-      if (z.parentNode !== tabs) tabs.appendChild(z);
+    if (narrow && hdr && tabs) {
+      z.classList.add("fx-zoom-below");
+      if (z.parentNode !== hdr || z.previousElementSibling !== tabs) hdr.insertBefore(z, tabs.nextSibling);
     } else if (row1 && tb) {
+      z.classList.remove("fx-zoom-below");
       if (tb.nextSibling !== z) row1.insertBefore(z, tb.nextSibling);
+    } else if (hdr) {
+      z.classList.add("fx-zoom-below");
+      if (z.parentNode !== hdr) hdr.appendChild(z);
     }
   }
   function initZoom() {
     injectZoomStyle();
     var tb = document.getElementById("themeBtn");
-    if (tb && tb.parentNode) {
+    var hdr = document.querySelector("header.fx-uh .header-in");
+    var host = (tb && tb.parentNode) ? tb.parentNode : hdr;
+    if (host) {
       var wrap = document.createElement("span");
       wrap.id = "fxZoom"; wrap.className = "fx-zoom";
       wrap.setAttribute("role", "group");
       var zo = document.createElement("button");
       zo.type = "button"; zo.id = "fxZoomOut"; zo.className = "icon-btn fx-zoom-out";
       zo.setAttribute("data-zoom", "-"); zo.textContent = "\u2212";
+      var zp = document.createElement("button");
+      zp.type = "button"; zp.id = "fxZoomPct"; zp.className = "fx-zoom-pct";
+      zp.setAttribute("data-zoom", "reset"); zp.textContent = ZOOM_BASE + "%";
       var zi = document.createElement("button");
       zi.type = "button"; zi.id = "fxZoomIn"; zi.className = "icon-btn fx-zoom-in";
       zi.setAttribute("data-zoom", "+"); zi.textContent = "+";
       zo.addEventListener("click", function () { setZoom(readZoom() - ZOOM_STEP); });
+      zp.addEventListener("click", function () { setZoom(ZOOM_BASE); });
       zi.addEventListener("click", function () { setZoom(readZoom() + ZOOM_STEP); });
-      wrap.appendChild(zo); wrap.appendChild(zi);
-      tb.parentNode.insertBefore(wrap, tb.nextSibling);
+      wrap.appendChild(zo); wrap.appendChild(zp); wrap.appendChild(zi);
+      if (tb && tb.parentNode) tb.parentNode.insertBefore(wrap, tb.nextSibling);
+      else host.appendChild(wrap);
+      positionZoom();
     }
     applyZoom(readZoom());
     positionZoom();

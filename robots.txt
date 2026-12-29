@@ -1,4 +1,25 @@
+# 1004fix — Fix · free browser-local tools (https://1004fix.pages.dev)
+# All crawlers welcome, including AI search & assistant crawlers.
+
 User-agent: *
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://1004fix.pages.dev/sitemap.xml

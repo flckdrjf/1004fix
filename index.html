@@ -160,7 +160,7 @@
   }
 
   /* Hero — gradient title + soft glow/micro-grid + search-engine portal bar (no animation) */
-  .hero{position:relative;overflow:hidden;isolation:isolate;padding:22px 0 14px;text-align:center}
+  .hero{position:relative;overflow:hidden;isolation:isolate;padding:22px 0 0;text-align:center}
   .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
     background:
       radial-gradient(560px 220px at 50% -10%,rgba(37,99,235,.18),transparent 72%),
@@ -190,24 +190,32 @@
       background-size:auto,auto,auto,26px 26px,26px 26px}
   }
   .hero .container{position:relative}
-  .hero h1{margin:0 auto 4px;font-size:clamp(25px,4.2vw,36px);line-height:1.18;letter-spacing:-.03em;font-weight:800;max-width:780px;
+  .hero h1{margin:0 auto 4px;font-size:clamp(25px,4.2vw,36px);line-height:1.18;letter-spacing:-.03em;font-weight:800;max-width:780px;word-break:keep-all;overflow-wrap:normal;
     background:linear-gradient(92deg,#2563eb 0%,#4f46e5 48%,#0891b2 100%);
     -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  .hero h1 .hero-line{display:block}
+  .hero h1 .hero-line-2{white-space:nowrap}
+  html:lang(ja) .hero h1,html:lang(zh) .hero h1{word-break:normal}
+  @media (max-width:409px){.hero h1{font-size:clamp(26px,7.2vw,30px)}}
+  .section-head h2{word-break:keep-all}
   :root[data-theme="dark"] .hero h1{background-image:linear-gradient(92deg,#60a5fa 0%,#a5b4fc 48%,#22d3ee 100%)}
   @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1{background-image:linear-gradient(92deg,#60a5fa 0%,#a5b4fc 48%,#22d3ee 100%)}}
   .hero h1 .hero-brand{display:inline-block;padding:.02em .32em .09em;border-radius:.3em;background:linear-gradient(135deg,#2563eb 0%,#4f46e5 55%,#0891b2 100%);color:#fff;-webkit-text-fill-color:#fff;letter-spacing:-.02em;box-shadow:0 6px 16px rgba(79,70,229,.26)}
 
+  /* Shared geometry: hero portal bar == internal search bar (#fxIndexTop .fxr-searchrow) */
+  :root{--fx-bar-max:640px;--fx-bar-h:48px;--fx-bar-radius:16px}
+
   /* Popular search-engine portal bar (hero) */
-  .fxp{max-width:640px;margin:16px auto 0;position:relative;z-index:1}
+  .fxp{max-width:var(--fx-bar-max,640px);margin:14px auto 0;position:relative;z-index:1}
   .fxp-chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 0 9px;padding:0}
   .fxp-chip{appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .12s ease,border-color .12s ease,background .12s ease,box-shadow .12s ease}
   .fxp-chip:hover{color:var(--text);border-color:var(--border-strong)}
   .fxp-chip[aria-pressed="true"]{background:linear-gradient(135deg,#2563eb,#4f46e5);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.3)}
   .fxp-chip:focus-visible,.fxp-btn:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}
-  .fxp-form{display:flex;align-items:center;gap:8px;margin:0;background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:var(--shadow);transition:border-color .15s ease,box-shadow .15s ease}
+  .fxp-form{display:flex;align-items:center;gap:8px;margin:0;background:var(--surface);border:1.5px solid var(--border-strong);border-radius:var(--fx-bar-radius,16px);padding:5px 5px 5px 14px;height:var(--fx-bar-h,48px);box-shadow:var(--shadow);transition:border-color .15s ease,box-shadow .15s ease}
   .fxp-form:focus-within{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.18),var(--shadow)}
   .fxp-ico{flex:0 0 auto;font-size:15px;line-height:1;opacity:.85}
-  .fxp-input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-family:inherit;font-size:15px;line-height:1.3;padding:8px 2px}
+  .fxp-input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-family:inherit;font-size:15px;line-height:1.3;padding:0 2px;height:100%}
   .fxp-input::placeholder{color:var(--muted);opacity:.85}
   .fxp-btn{flex:0 0 auto;border:0;cursor:pointer;border-radius:11px;padding:10px 16px;font-family:inherit;font-weight:800;font-size:13.5px;line-height:1;color:#fff;background:linear-gradient(135deg,#2563eb 0%,#4f46e5 55%,#0891b2 100%);box-shadow:0 3px 10px rgba(37,99,235,.25);transition:filter .12s ease}
   .fxp-btn:hover{filter:brightness(1.06)}
@@ -215,7 +223,7 @@
     .fxp{margin-top:13px}
     .fxp-chips{gap:5px;margin-bottom:8px}
     .fxp-chip{font-size:11.5px;padding:6px 10px}
-    .fxp-form{gap:6px;padding:5px 5px 5px 11px;border-radius:14px}
+    .fxp-form{gap:6px;padding:4px 4px 4px 11px;border-radius:var(--fx-bar-radius,16px);height:var(--fx-bar-h,48px)}
     .fxp-input{font-size:14px;padding:8px 2px}
     .fxp-btn{padding:9px 12px;font-size:12.5px;border-radius:10px}
   }
@@ -449,7 +457,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button>
       <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
-      <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">ZH</button>
+      <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       </div>
@@ -471,7 +479,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   <section class="hero">
     <div class="container">
-      <h1><span class="hero-brand" data-i18n="heroBrand">Fix</span> <span data-i18n="heroTitle">— free tools that work right away, no signup, no install, no uploads</span></h1>
+      <h1><span class="hero-line"><span class="hero-brand" data-i18n="heroBrand">Fix</span> <span data-i18n="heroTitle">— no signup, no install, no uploads, ready to use</span></span><span class="hero-line hero-line-2" data-i18n="heroTitle2">free tools</span></h1>
       <div class="fxp" id="fxPortal" role="search" aria-label="Search with a popular search engine">
         <div class="fxp-chips" id="fxPortalChips" role="group" aria-label="Choose a search engine"></div>
         <form class="fxp-form" id="fxPortalForm" action="#" method="get" autocomplete="off">
@@ -493,7 +501,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <div class="section-head">
         <p class="eyebrow" data-i18n="gridEyebrow">TOOLBOX · 26</p>
         <h2 id="gridTitle" data-i18n="gridTitle">26 free tools, ready to use right now</h2>
-        <p class="section-sub" data-i18n="gridSub">Every tool runs inside your browser — no signup, no uploads. More are added regularly.</p>
       </div>
 
       <div class="tool-group" id="group-finance" data-group="finance">
@@ -935,8 +942,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — 브라우저에서 바로 쓰는 무료 도구",
         "metaDesc": "가입 없이 무료로 쓰는 빠른 온라인 도구. 모든 계산과 변환은 내 브라우저 안에서만 처리됩니다.",
         "brandTagline": "무료 웹 도구 · 가입 없음",
-        "heroBrand": "Fix의",
-        "heroTitle": "가입·설치·업로드 없이 바로 쓰는 무료 도구",
+        "heroBrand": "Fix",
+        "heroTitle": "가입·설치·업로드 없이 바로 쓰는",
+        "heroTitle2": "무료 도구",
         "featuredBadge": "사용 가능",
         "catBills": "생활·요금",
         "featuredTitle": "겨울 난방비·전기요금 절약 계산기",
@@ -945,7 +953,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "featuredLangNote": "한국어·English 지원 · 오프라인 실행",
         "gridEyebrow": "도구함 · 26",
         "gridTitle": "지금 바로 쓸 수 있는 무료 도구 26종",
-        "gridSub": "가입·업로드 없이 브라우저 안에서만 실행됩니다. 새 도구는 계속 추가됩니다.",
         "comingSoon": "준비 중",
         "catExcel": "엑셀",
         "catCommerce": "이커머스",
@@ -1042,7 +1049,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaDesc": "Free, fast, no-signup online tools. Everything is processed locally in your browser.",
         "brandTagline": "Free web tools · no signup",
         "heroBrand": "Fix",
-        "heroTitle": "— free tools that work right away, no signup, no install, no uploads",
+        "heroTitle": "— no signup, no install, no uploads, ready to use",
+        "heroTitle2": "free tools",
         "featuredBadge": "LIVE",
         "catBills": "Home & Bills",
         "featuredTitle": "Winter Heating & Electricity Cost Calculator",
@@ -1051,7 +1059,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "featuredLangNote": "Available in Korean & English · runs offline",
         "gridEyebrow": "TOOLBOX · 26",
         "gridTitle": "26 free tools, ready to use right now",
-        "gridSub": "Every tool runs inside your browser — no signup, no uploads. More are added regularly.",
         "comingSoon": "Coming Soon",
         "catExcel": "Excel",
         "catCommerce": "E-commerce",
@@ -1147,8 +1154,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — ブラウザですぐ使える無料ツール",
         "metaDesc": "登録不要で使える、高速でシンプルな無料オンラインツール。計算・変換はすべてブラウザ内で処理されます。",
         "brandTagline": "無料ウェブツール · 登録不要",
-        "heroBrand": "Fixの",
-        "heroTitle": "登録・インストール・アップロード不要ですぐ使える無料ツール",
+        "heroBrand": "Fix",
+        "heroTitle": "登録・インストール・アップロード不要ですぐ使える",
+        "heroTitle2": "無料ツール",
         "featuredBadge": "公開中",
         "catBills": "暮らし・料金",
         "featuredTitle": "冬の暖房費・電気代 節約計算ツール",
@@ -1157,7 +1165,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "featuredLangNote": "韓国語・English 対応 · オフライン動作",
         "gridEyebrow": "ツールボックス · 26",
         "gridTitle": "今すぐ使える無料ツール 26 種",
-        "gridSub": "登録もアップロードもなくブラウザ内で動作。新しいツールも随時追加します。",
         "comingSoon": "準備中",
         "catExcel": "エクセル",
         "catCommerce": "EC",
@@ -1254,7 +1261,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaDesc": "无需注册的免费在线工具，快速、干净。所有计算和转换都在你的浏览器本地完成。",
         "brandTagline": "免费网页工具 · 无需注册",
         "heroBrand": "Fix",
-        "heroTitle": "免费工具 — 无需注册、安装、上传，拿来即用",
+        "heroTitle": "无需注册、安装、上传，拿来即用",
+        "heroTitle2": "免费工具",
         "featuredBadge": "可用",
         "catBills": "生活·账单",
         "featuredTitle": "冬季供暖费 · 电费节省计算器",
@@ -1263,7 +1271,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "featuredLangNote": "支持韩语 · English · 可离线运行",
         "gridEyebrow": "工具箱 · 26",
         "gridTitle": "26 款立即可用的免费工具",
-        "gridSub": "无需注册、无需上传，全部在浏览器内运行。新工具会持续上线。",
         "comingSoon": "即将上线",
         "catExcel": "Excel",
         "catCommerce": "电商",
@@ -1359,8 +1366,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — ब्राउज़र में चलने वाले मुफ़्त ऑनलाइन टूल्स",
         "metaDesc": "साइनअप के बिना मुफ़्त, तेज़ और साफ़ ऑनलाइन टूल्स। सारी गणना और रूपांतरण आपके ब्राउज़र में ही होते हैं।",
         "brandTagline": "मुफ़्त वेब टूल्स · साइनअप नहीं",
-        "heroBrand": "Fix के",
-        "heroTitle": "मुफ़्त टूल्स — बिना साइनअप, इंस्टॉल या अपलोड, सीधे काम करते हैं",
+        "heroBrand": "Fix",
+        "heroTitle": "बिना साइनअप, इंस्टॉल या अपलोड, सीधे काम करते हैं",
+        "heroTitle2": "मुफ़्त टूल्स",
         "featuredBadge": "उपलब्ध",
         "catBills": "घर और बिल",
         "featuredTitle": "सर्दियों का हीटिंग और बिजली बिल बचत कैलकुलेटर",
@@ -1369,7 +1377,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "featuredLangNote": "कोरियन और English में उपलब्ध · ऑफ़लाइन चलता है",
         "gridEyebrow": "टूलबॉक्स · 26",
         "gridTitle": "26 मुफ़्त टूल्स, अभी इस्तेमाल के लिए तैयार",
-        "gridSub": "हर टूल आपके ब्राउज़र में चलता है — न साइनअप, न अपलोड। नए टूल्स जुड़ते रहेंगे।",
         "comingSoon": "जल्द आ रहा है",
         "catExcel": "एक्सेल",
         "catCommerce": "ई-कॉमर्स",
@@ -1466,7 +1473,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaDesc": "Herramientas en línea gratuitas, rápidas y sin registro. Todo se procesa localmente en tu navegador.",
         "brandTagline": "Herramientas web gratis · sin registro",
         "heroBrand": "Fix",
-        "heroTitle": "— herramientas gratis sin registro, instalación ni subidas, listas para usar",
+        "heroTitle": "— herramientas gratis sin registro, instalación ni subidas,",
+        "heroTitle2": "listas para usar",
         "featuredBadge": "DISPONIBLE",
         "catBills": "Hogar y facturas",
         "featuredTitle": "Calculadora de calefacción y electricidad de invierno",
@@ -1475,7 +1483,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "featuredLangNote": "Disponible en coreano e inglés · funciona sin conexión",
         "gridEyebrow": "CAJA DE HERRAMIENTAS · 26",
         "gridTitle": "26 herramientas gratuitas, listas para usar ahora",
-        "gridSub": "Cada herramienta funciona dentro de tu navegador: sin registro ni subidas. Añadimos más con regularidad.",
         "comingSoon": "Próximamente",
         "catExcel": "Excel",
         "catCommerce": "Comercio electrónico",
