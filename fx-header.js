@@ -8,12 +8,12 @@
  */
 (function () {
   var TEXT = {
-    ko: { pill: "☕ 커피값 후원 · PayPal", tag: "무료 웹 도구 · 가입 없음", tools: "🧰 툴 (26)", games: "🎮 게임 (3)", picks: "🛒 추천 템 (5)" },
-    en: { pill: "☕ Buy Me a Coffee · PayPal", tag: "Free web tools · no signup", tools: "🧰 Tools (26)", games: "🎮 Games (3)", picks: "🛒 Picks (5)" },
-    es: { pill: "☕ Apoya con un café · PayPal", tag: "Herramientas web gratis · sin registro", tools: "🧰 Útiles (26)", games: "🎮 Juegos (3)", picks: "🛒 Elegidos (5)" },
-    ja: { pill: "☕ コーヒー代を応援 · PayPal", tag: "無料ウェブツール · 登録不要", tools: "🧰 ツール (26)", games: "🎮 ゲーム (3)", picks: "🛒 おすすめ (5)" },
-    zh: { pill: "☕ 请喝杯咖啡 · PayPal", tag: "免费网页工具 · 无需注册", tools: "🧰 工具 (26)", games: "🎮 游戏 (3)", picks: "🛒 精选 (5)" },
-    hi: { pill: "☕ कॉफ़ी सपोर्ट · PayPal", tag: "मुफ़्त वेब टूल्स · साइनअप नहीं", tools: "🧰 टूल्स (26)", games: "🎮 गेम्स (3)", picks: "🛒 चुने हुए (5)" }
+    ko: { pill: "☕ 커피값 후원 · PayPal", tag: "무료 웹 도구 · 가입 없음", tools: "🧰 툴 (26)", games: "🎮 게임 (3)", picks: "🛒 추천 템 (5)", nav: "주요 메뉴", theme: "밝게 / 어둡게 테마 전환" },
+    en: { pill: "☕ Buy Me a Coffee · PayPal", tag: "Free web tools · no signup", tools: "🧰 Tools (26)", games: "🎮 Games (3)", picks: "🛒 Picks (5)", nav: "Main sections", theme: "Toggle light / dark theme" },
+    es: { pill: "☕ Apoya con un café · PayPal", tag: "Herramientas web gratis · sin registro", tools: "🧰 Útiles (26)", games: "🎮 Juegos (3)", picks: "🛒 Elegidos (5)", nav: "Secciones principales", theme: "Cambiar tema claro / oscuro" },
+    ja: { pill: "☕ コーヒー代を応援 · PayPal", tag: "無料ウェブツール · 登録不要", tools: "🧰 ツール (26)", games: "🎮 ゲーム (3)", picks: "🛒 おすすめ (5)", nav: "メインメニュー", theme: "ライト / ダークテーマの切り替え" },
+    zh: { pill: "☕ 请喝杯咖啡 · PayPal", tag: "免费网页工具 · 无需注册", tools: "🧰 工具 (26)", games: "🎮 游戏 (3)", picks: "🛒 精选 (5)", nav: "主要栏目", theme: "切换浅色 / 深色主题" },
+    hi: { pill: "☕ कॉफ़ी सपोर्ट · PayPal", tag: "मुफ़्त वेब टूल्स · साइनअप नहीं", tools: "🧰 टूल्स (26)", games: "🎮 गेम्स (3)", picks: "🛒 चुने हुए (5)", nav: "मुख्य सेक्शन", theme: "लाइट / डार्क थीम बदलें" }
   };
   function norm(l) {
     l = String(l || "").toLowerCase();
@@ -36,6 +36,10 @@
       var k = tabs[j].getAttribute("data-fx-tab");
       if (d[k]) setText(tabs[j], d[k]);
     }
+    var nav = document.querySelector(".fx-tabs");
+    if (nav) nav.setAttribute("aria-label", d.nav);
+    var tb = document.getElementById("themeBtn");
+    if (tb) tb.setAttribute("aria-label", d.theme);
   }
   applyHeaderLang();
   try {
