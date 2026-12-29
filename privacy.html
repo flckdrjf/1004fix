@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" content="1004fix privacy policy (한국어 · English · Español): all tools run only in your browser, no uploads to a server, third-party ad cookies (Monetag / Google AdSense) and how to opt out.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://1004fix.pages.dev/privacy">
+<title>개인정보처리방침 · Privacy Policy · Política de Privacidad — 1004fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:15px;line-height:1.65;color:var(--text);background-color:var(--bg);background-image:var(--bg-grad);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .container{width:100%;max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
+  .hleft{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:0 0 34px}
+  .brand-name{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .back:hover{color:var(--accent)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  .icon-btn:focus-visible,.btn:focus-visible,.linkcard:focus-visible,.footer-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Page head */
+  .page-head{padding:38px 0 4px}
+  .eyebrow{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:0;font-size:clamp(26px,4.6vw,34px);line-height:1.18;letter-spacing:-.02em;font-weight:800}
+  .hsub{display:block;font-size:.56em;line-height:1.38;color:var(--muted);font-weight:700;letter-spacing:0;margin-top:3px}
+  .updated{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  /* Cards */
+  .card{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .card.lead .tri p{font-size:15.5px}
+  .card h2{margin:0 0 12px;font-size:18.5px;line-height:1.32;letter-spacing:-.01em;font-weight:800}
+  .card h2 .hsub{font-size:.74em;margin-top:4px;font-weight:600}
+  .tri p{margin:0;position:relative;padding-left:34px;overflow-wrap:anywhere}
+  .tri p+p{margin-top:8px}
+  .tri p::before{content:"";position:absolute;left:0;top:3px;font-size:10px;font-weight:800;letter-spacing:.04em;line-height:1.75;padding:0 5px;border-radius:5px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+  .tri .ko::before{content:"KO"}
+  .tri .en::before{content:"EN"}
+  .tri .es::before{content:"ES"}
+
+  .tlist{list-style:none;margin:0;padding:0}
+  .tlist>li{padding:11px 0;border-top:1px dashed var(--border)}
+  .tlist>li:first-child{border-top:0;padding-top:0}
+  .tlist>li:last-child{padding-bottom:0}
+
+  .notice{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--border)}
+  .notice .tri p::before{background:var(--surface);}
+
+  /* Facts */
+  .facts{margin:0;display:grid;gap:2px}
+  .facts>div{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:9px 0;border-top:1px dashed var(--border)}
+  .facts>div:first-child{border-top:0;padding-top:0}
+  .facts>div:last-child{padding-bottom:0}
+  .facts dt{font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.55}
+  .facts dd{margin:0;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+  @media (max-width:560px){.facts>div{grid-template-columns:1fr;gap:1px}}
+
+  /* Link cards */
+  .links{display:grid;gap:12px}
+  .linkcard{display:block;padding:15px 17px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+  .linkcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .lk-title{display:block;font-weight:800;font-size:15.5px;color:var(--text)}
+  .lk-url{display:block;font-size:12.5px;color:var(--accent);word-break:break-all;margin-top:1px}
+  .lk-desc{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5}
+  .lk-desc span{display:block}
+  .lk-desc span+span{margin-top:2px}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(37,99,235,.22)}
+  .btn:hover{filter:brightness(1.06)}
+  .cta-row{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+
+  /* Footer */
+  .site-footer{margin-top:40px;border-top:1px solid var(--border);background:var(--surface);padding:22px 0 30px}
+  .footer-in{text-align:center}
+  .footer-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 2px;font-size:13px;font-weight:700}
+  .footer-nav a{color:var(--accent);text-decoration:none;padding:4px 8px;border-radius:6px}
+  .footer-nav a:hover{text-decoration:underline}
+  .footer-nav a[aria-current="page"]{color:var(--text);background:var(--surface2)}
+  .sep{color:var(--muted);padding:0 2px}
+  .copy{margin:12px 0 0;font-size:12px;color:var(--muted)}
+  .pp-foot{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding:6px 14px;border-radius:999px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:12px;line-height:1.2;text-decoration:none;box-shadow:0 2px 6px rgba(29,78,216,.22)}
+  .pp-foot:hover{background:#1e40af}
+  :root[data-theme="dark"] .pp-foot{background:#3b82f6}
+  :root[data-theme="light"] .pp-foot{background:#1d4ed8}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .pp-foot{background:#3b82f6}
+  }
+  @media (max-width:540px){
+    .card{padding:17px 16px}
+    .tri p{padding-left:30px}
+  }
+</style>
+<script>(function(){try{var s=localStorage.getItem("fix_theme");if(s==="dark"||s==="light"){document.documentElement.setAttribute("data-theme",s);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}else{document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="index.html" aria-label="1004fix home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="index.html">← All tools</a>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <p class="eyebrow">PRIVACY POLICY · 개인정보처리방침 · POLÍTICA DE PRIVACIDAD</p>
+    <h1>개인정보처리방침<span class="hsub" lang="en">Privacy Policy</span><span class="hsub" lang="es">Política de Privacidad</span></h1>
+    <p class="updated"><span lang="ko">시행일: 2026년 12월 29일</span> · <span lang="en">Effective: December 29, 2026</span> · <span lang="es">Vigente desde: 29 de diciembre de 2026</span></p>
+  </div>
+<section class="card lead">
+<h2>핵심 요약<span class="hsub" lang="en">Summary</span><span class="hsub" lang="es">Resumen</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">1004fix는 회원가입이 없고, 이름·이메일·전화번호 같은 개인정보를 요구하지 않습니다. 도구에 입력한 값과 파일은 서버로 전송·저장되지 않으며, 내 브라우저 안에서만 처리됩니다.</p>
+<p class="en" lang="en">1004fix has no sign-up and never asks for personal information such as your name, email or phone number. What you enter or open in a tool is not uploaded or stored on a server — it is processed only inside your browser.</p>
+<p class="es" lang="es">1004fix no tiene registro y nunca pide datos personales como nombre, correo o teléfono. Lo que introduces o abres en una herramienta no se sube ni se guarda en un servidor: se procesa solo dentro de tu navegador.</p>
+</div>
+</section>
+<section class="card">
+<h2>1. 브라우저에서만 처리<span class="hsub" lang="en">1. Runs only in your browser</span><span class="hsub" lang="es">1. Solo en tu navegador</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">모든 도구는 클라이언트 측 JavaScript로 동작합니다. 입력값, 문서, 이미지 파일은 기기의 브라우저 메모리 안에서 계산·변환되며 서버로 업로드되지 않습니다. 탭을 닫으면 입력한 내용은 남지 않습니다.</p>
+<p class="en" lang="en">Every tool runs as client-side JavaScript. Numbers, text, documents and image files are calculated or converted in your browser's memory and are never uploaded to a server. Closing the tab clears what you entered.</p>
+<p class="es" lang="es">Todas las herramientas funcionan con JavaScript del lado del cliente. Los números, textos, documentos e imágenes se calculan o convierten en la memoria de tu navegador y nunca se suben a un servidor. Al cerrar la pestaña, lo introducido desaparece.</p>
+</div>
+</section>
+<section class="card">
+<h2>2. 기기에 남는 최소 설정<span class="hsub" lang="en">2. Minimal settings on your device</span><span class="hsub" lang="es">2. Ajustes mínimos en tu dispositivo</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">사이트는 언어 선택(<code>fix_lang</code>)과 밝게/어둡게 테마(<code>fix_theme</code>)만 브라우저 localStorage에 저장합니다. 이 값은 내 기기에만 남고 서버로 보내지 않으며, 브라우저 설정에서 언제든 지울 수 있습니다.</p>
+<p class="en" lang="en">The site stores only your language choice (<code>fix_lang</code>) and light/dark theme (<code>fix_theme</code>) in your browser's localStorage. They stay on your device, are never sent to us, and can be cleared at any time in your browser settings.</p>
+<p class="es" lang="es">El sitio guarda solo tu idioma (<code>fix_lang</code>) y el tema claro/oscuro (<code>fix_theme</code>) en el localStorage de tu navegador. Se quedan en tu dispositivo, nunca se nos envían y puedes borrarlos cuando quieras desde los ajustes del navegador.</p>
+</div>
+</section>
+<section class="card">
+<h2>3. 호스팅 및 기술 로그<span class="hsub" lang="en">3. Hosting and technical logs</span><span class="hsub" lang="es">3. Alojamiento y registros técnicos</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">이 사이트는 Cloudflare Pages에서 제공됩니다. 호스팅 사업자는 페이지 전송과 보안을 위해 IP 주소, 브라우저 종류, 요청한 페이지, 접속 시각 같은 표준 기술 정보를 자체 정책에 따라 자동 기록할 수 있습니다. 1004fix 운영자는 이 기록으로 개인을 식별하지 않습니다.</p>
+<p class="en" lang="en">This site is hosted on Cloudflare Pages. The hosting provider may automatically process standard technical information — such as IP address, browser type, requested page and time of access — under its own policy for delivery and security. The 1004fix operator does not use these logs to identify individuals.</p>
+<p class="es" lang="es">Este sitio está alojado en Cloudflare Pages. El proveedor de alojamiento puede procesar automáticamente información técnica estándar —como dirección IP, tipo de navegador, página solicitada y hora de acceso— según su propia política, para la entrega y la seguridad. El operador de 1004fix no usa estos registros para identificar a personas.</p>
+</div>
+</section>
+<section class="card">
+<h2>4. 제3자 광고와 쿠키<span class="hsub" lang="en">4. Third-party ads and cookies</span><span class="hsub" lang="es">4. Anuncios de terceros y cookies</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">1004fix는 운영 비용을 위해 제3자 광고 네트워크(현재 Monetag, 향후 Google AdSense 도입 가능)를 사용합니다. 이러한 제3자 공급업체는 이전 방문 기록을 바탕으로 광고를 표시하기 위해 쿠키를 사용할 수 있습니다. Google이 광고 쿠키를 사용하면 Google과 파트너는 이 사이트 및 다른 사이트 방문 기록을 바탕으로 광고를 게재할 수 있습니다. 광고 쿠키는 도구에 입력한 파일·텍스트가 아니라 이 사이트 방문 자체에 대한 정보만 사용합니다.</p>
+<p class="en" lang="en">1004fix uses third-party advertising networks to cover operating costs — currently Monetag, and possibly Google AdSense in the future. These third-party vendors may use cookies to serve ads based on your previous visits to this site. Google's use of advertising cookies enables it and its partners to serve ads based on your visits to this and/or other sites. Ad cookies relate only to your visit to this site, never to the files or text you enter in a tool.</p>
+<p class="es" lang="es">1004fix usa redes publicitarias de terceros para cubrir los costes de funcionamiento: actualmente Monetag y, posiblemente en el futuro, Google AdSense. Estos proveedores externos pueden usar cookies para mostrar anuncios basados en tus visitas anteriores a este sitio. El uso de cookies publicitarias por parte de Google permite a Google y sus socios mostrar anuncios basados en tus visitas a este sitio y/o a otros sitios. Las cookies publicitarias solo se refieren a tu visita a este sitio, nunca a los archivos o textos que introduzcas en una herramienta.</p>
+</div>
+</section>
+<section class="card">
+<h2>5. 쿠키 거부 · 광고 개인화 해제<span class="hsub" lang="en">5. Declining cookies and opting out</span><span class="hsub" lang="es">5. Rechazar cookies y desactivar la personalización</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">브라우저 설정에서 쿠키를 차단하거나 삭제할 수 있습니다. Google 광고 개인화를 끄려면 <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google 광고 설정</a>을, 제3자 광고 쿠키 거부는 <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>를 이용하세요. 쿠키를 막아도 모든 도구는 그대로 사용할 수 있습니다.</p>
+<p class="en" lang="en">You can block or delete cookies in your browser settings. To turn off personalized Google ads, visit <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Google Ads Settings</a>; to opt out of third-party advertising cookies, visit <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>. Every tool keeps working even if you block cookies.</p>
+<p class="es" lang="es">Puedes bloquear o eliminar cookies desde los ajustes de tu navegador. Para desactivar los anuncios personalizados de Google, entra en <a href="https://www.google.com/settings/ads" target="_blank" rel="noopener noreferrer">Configuración de anuncios de Google</a>; para rechazar las cookies publicitarias de terceros, visita <a href="https://www.aboutads.info/choices/" target="_blank" rel="noopener noreferrer">aboutads.info/choices</a>. Todas las herramientas siguen funcionando aunque bloquees las cookies.</p>
+</div>
+</section>
+<section class="card">
+<h2>6. 외부 링크와 후원<span class="hsub" lang="en">6. External links and donations</span><span class="hsub" lang="es">6. Enlaces externos y donaciones</span></h2>
+<div class="tri">
+<p class="ko" lang="ko"><a href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">PayPal 후원 링크</a>, GitHub Issues, 블로그 등 외부 사이트로 이동하면 그 사이트의 자체 개인정보 정책이 적용됩니다. PayPal을 통한 결제 정보는 PayPal이 직접 처리하며, 1004fix는 카드 번호 등 결제 정보를 받거나 저장하지 않습니다.</p>
+<p class="en" lang="en">When you follow an external link — <a href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">PayPal support</a>, GitHub Issues, our blog — the destination site's own privacy policy applies. Payment details made through PayPal are handled solely by PayPal; 1004fix never receives or stores card details.</p>
+<p class="es" lang="es">Si sigues un enlace externo —<a href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">apoyo por PayPal</a>, GitHub Issues o nuestro blog— se aplica la política de privacidad del sitio de destino. Los datos de pago realizados a través de PayPal los gestiona únicamente PayPal; 1004fix nunca recibe ni guarda datos de tarjeta.</p>
+</div>
+</section>
+<section class="card">
+<h2>7. 아동의 개인정보<span class="hsub" lang="en">7. Children's privacy</span><span class="hsub" lang="es">7. Privacidad de menores</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">이 사이트는 만 13세 미만 아동을 대상으로 하지 않으며, 아동의 개인정보를 의도적으로 수집하지 않습니다.</p>
+<p class="en" lang="en">This site is not directed to children under 13, and we do not knowingly collect personal information from children.</p>
+<p class="es" lang="es">Este sitio no está dirigido a menores de 13 años y no recopilamos a sabiendas información personal de menores.</p>
+</div>
+</section>
+<section class="card">
+<h2>8. 방침 변경<span class="hsub" lang="en">8. Changes to this policy</span><span class="hsub" lang="es">8. Cambios en esta política</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">이 방침은 사정에 따라 변경될 수 있으며, 변경 시 이 페이지에 새 시행일과 함께 게시합니다.</p>
+<p class="en" lang="en">This policy may be updated from time to time; revisions are posted on this page with a new effective date.</p>
+<p class="es" lang="es">Esta política puede actualizarse ocasionalmente; las revisiones se publican en esta página con una nueva fecha de vigencia.</p>
+</div>
+</section>
+<section class="card">
+<h2>9. 문의<span class="hsub" lang="en">9. Contact</span><span class="hsub" lang="es">9. Contacto</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">이 방침에 관한 문의는 <a href="contact.html">문의 페이지</a> 또는 <a href="https://github.com/flckdrjf/1004fix/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>로 보내 주세요.</p>
+<p class="en" lang="en">Questions about this policy: use our <a href="contact.html">Contact page</a> or <a href="https://github.com/flckdrjf/1004fix/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+<p class="es" lang="es">Para preguntas sobre esta política, usa nuestra <a href="contact.html">página de Contacto</a> o <a href="https://github.com/flckdrjf/1004fix/issues" target="_blank" rel="noopener noreferrer">GitHub Issues</a>.</p>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <nav class="footer-nav" aria-label="Site pages"><a href="index.html">Home</a><span class="sep">·</span><a href="about.html">About</a><span class="sep">·</span><a href="privacy.html" aria-current="page">Privacy</a><span class="sep">·</span><a href="contact.html">Contact</a></nav>
+    <p class="copy">© 2026 Fix · Free online tools · © fix_c</p>
+    <a class="pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal</a>
+  </div>
+</footer>
+
+<script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var nxt=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nxt);try{localStorage.setItem("fix_theme",nxt);}catch(e){}});})();</script>
+</body>
+</html>

@@ -5,7 +5,7 @@
 A zero-build static site with **25 free online tools**. Every tool runs 100% inside your browser — no signup, no uploads, no external fonts, CDNs, or trackers.
 
 - **Live site:** https://1004fix.pages.dev
-- **Languages:** 한국어 · English · 日本語 · 中文 · हिन्दी (auto-detected, switchable)
+- **Languages:** 한국어 · English · 日本語 · 中文 · हिन्दी (tools, auto-detected, switchable); Español added to the portal and info pages (`about.html`, `privacy.html`, `contact.html`)
 - **Theme:** light / dark
 - **Privacy:** all input and files stay on your device
 

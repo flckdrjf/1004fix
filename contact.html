@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Contact 1004fix: bug reports, corrections and tool suggestions via GitHub Issues or the CrossFix Daily blog. No phone or email support; never share passwords or personal data.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://1004fix.pages.dev/contact">
+<title>문의 · Contact · Contacto — 1004fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  body{margin:0;min-height:100vh;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:15px;line-height:1.65;color:var(--text);background-color:var(--bg);background-image:var(--bg-grad);background-repeat:no-repeat;-webkit-font-smoothing:antialiased}
+  a{color:var(--accent)}
+  .container{width:100%;max-width:880px;margin:0 auto;padding:0 18px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
+  .hleft{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:0 0 34px}
+  .brand-name{font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .back{text-decoration:none;font-size:13px;font-weight:700;color:var(--muted);white-space:nowrap}
+  .back:hover{color:var(--accent)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  .icon-btn:focus-visible,.btn:focus-visible,.linkcard:focus-visible,.footer-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Page head */
+  .page-head{padding:38px 0 4px}
+  .eyebrow{margin:0 0 8px;font-size:12px;font-weight:800;letter-spacing:.09em;text-transform:uppercase;color:var(--accent)}
+  h1{margin:0;font-size:clamp(26px,4.6vw,34px);line-height:1.18;letter-spacing:-.02em;font-weight:800}
+  .hsub{display:block;font-size:.56em;line-height:1.38;color:var(--muted);font-weight:700;letter-spacing:0;margin-top:3px}
+  .updated{margin:12px 0 0;font-size:12.5px;color:var(--muted);line-height:1.6}
+
+  /* Cards */
+  .card{margin-top:16px;background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:20px 22px;box-shadow:var(--shadow)}
+  .card.lead .tri p{font-size:15.5px}
+  .card h2{margin:0 0 12px;font-size:18.5px;line-height:1.32;letter-spacing:-.01em;font-weight:800}
+  .card h2 .hsub{font-size:.74em;margin-top:4px;font-weight:600}
+  .tri p{margin:0;position:relative;padding-left:34px;overflow-wrap:anywhere}
+  .tri p+p{margin-top:8px}
+  .tri p::before{content:"";position:absolute;left:0;top:3px;font-size:10px;font-weight:800;letter-spacing:.04em;line-height:1.75;padding:0 5px;border-radius:5px;background:var(--surface2);color:var(--muted);border:1px solid var(--border)}
+  .tri .ko::before{content:"KO"}
+  .tri .en::before{content:"EN"}
+  .tri .es::before{content:"ES"}
+
+  .tlist{list-style:none;margin:0;padding:0}
+  .tlist>li{padding:11px 0;border-top:1px dashed var(--border)}
+  .tlist>li:first-child{border-top:0;padding-top:0}
+  .tlist>li:last-child{padding-bottom:0}
+
+  .notice{margin-top:14px;padding:13px 15px;border-radius:12px;background:var(--accent-soft);border:1px solid var(--border)}
+  .notice .tri p::before{background:var(--surface);}
+
+  /* Facts */
+  .facts{margin:0;display:grid;gap:2px}
+  .facts>div{display:grid;grid-template-columns:190px 1fr;gap:12px;padding:9px 0;border-top:1px dashed var(--border)}
+  .facts>div:first-child{border-top:0;padding-top:0}
+  .facts>div:last-child{padding-bottom:0}
+  .facts dt{font-size:12.5px;font-weight:800;color:var(--muted);line-height:1.55}
+  .facts dd{margin:0;font-size:13.5px;line-height:1.55;overflow-wrap:anywhere}
+  @media (max-width:560px){.facts>div{grid-template-columns:1fr;gap:1px}}
+
+  /* Link cards */
+  .links{display:grid;gap:12px}
+  .linkcard{display:block;padding:15px 17px;border:1px solid var(--border);border-radius:14px;background:var(--surface);text-decoration:none;color:inherit;transition:border-color .15s ease,transform .15s ease}
+  .linkcard:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .lk-title{display:block;font-weight:800;font-size:15.5px;color:var(--text)}
+  .lk-url{display:block;font-size:12.5px;color:var(--accent);word-break:break-all;margin-top:1px}
+  .lk-desc{display:block;margin-top:8px;font-size:13px;color:var(--muted);line-height:1.5}
+  .lk-desc span{display:block}
+  .lk-desc span+span{margin-top:2px}
+
+  .btn{display:inline-flex;align-items:center;gap:6px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:999px;text-decoration:none;box-shadow:0 4px 12px rgba(37,99,235,.22)}
+  .btn:hover{filter:brightness(1.06)}
+  .cta-row{margin:18px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+
+  /* Footer */
+  .site-footer{margin-top:40px;border-top:1px solid var(--border);background:var(--surface);padding:22px 0 30px}
+  .footer-in{text-align:center}
+  .footer-nav{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:2px 2px;font-size:13px;font-weight:700}
+  .footer-nav a{color:var(--accent);text-decoration:none;padding:4px 8px;border-radius:6px}
+  .footer-nav a:hover{text-decoration:underline}
+  .footer-nav a[aria-current="page"]{color:var(--text);background:var(--surface2)}
+  .sep{color:var(--muted);padding:0 2px}
+  .copy{margin:12px 0 0;font-size:12px;color:var(--muted)}
+  .pp-foot{display:inline-flex;align-items:center;gap:4px;margin-top:12px;padding:6px 14px;border-radius:999px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:12px;line-height:1.2;text-decoration:none;box-shadow:0 2px 6px rgba(29,78,216,.22)}
+  .pp-foot:hover{background:#1e40af}
+  :root[data-theme="dark"] .pp-foot{background:#3b82f6}
+  :root[data-theme="light"] .pp-foot{background:#1d4ed8}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .pp-foot{background:#3b82f6}
+  }
+  @media (max-width:540px){
+    .card{padding:17px 16px}
+    .tri p{padding-left:30px}
+  }
+</style>
+<script>(function(){try{var s=localStorage.getItem("fix_theme");if(s==="dark"||s==="light"){document.documentElement.setAttribute("data-theme",s);}else if(window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches){document.documentElement.setAttribute("data-theme","dark");}else{document.documentElement.setAttribute("data-theme","light");}}catch(e){}})();</script>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="index.html" aria-label="1004fix home">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="index.html">← All tools</a>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <div class="page-head">
+    <p class="eyebrow">CONTACT · 문의 · CONTACTO</p>
+    <h1>문의하기<span class="hsub" lang="en">Contact</span><span class="hsub" lang="es">Contacto</span></h1>
+    <p class="updated"><span lang="ko">GitHub Issues · CrossFix Daily 댓글 · PayPal 후원</span> · <span lang="en">Public channels only</span> · <span lang="es">Solo canales públicos</span></p>
+  </div>
+<section class="card lead">
+<h2>연락 방법<span class="hsub" lang="en">How to reach us</span><span class="hsub" lang="es">Cómo contactarnos</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">도구 오류 제보, 결과 정정, 새 도구 제안, 제휴·저작권 관련 요청은 아래 공개 채널로 보내 주세요.</p>
+<p class="en" lang="en">For bug reports, corrections, new tool ideas, or partnership and copyright requests, please use one of the public channels below.</p>
+<p class="es" lang="es">Para informar de errores, correcciones, ideas de nuevas herramientas o solicitudes de colaboración y derechos de autor, usa uno de los canales públicos de abajo.</p>
+</div>
+</section>
+<section class="card">
+<h2>공개 문의 채널<span class="hsub" lang="en">Public channels</span><span class="hsub" lang="es">Canales públicos</span></h2>
+<div class="links">
+<a class="linkcard" href="https://github.com/flckdrjf/1004fix/issues" target="_blank" rel="noopener noreferrer"><span class="lk-title">GitHub Issues</span><span class="lk-url">github.com/flckdrjf/1004fix/issues</span><span class="lk-desc"><span lang="ko">버그·오류 제보, 결과 정정, 새 도구 제안 — 가장 빠른 경로</span><span lang="en">Bug reports, result corrections, new tool ideas — the fastest route</span><span lang="es">Errores, correcciones de resultados, ideas de herramientas: la vía más rápida</span></span></a>
+<a class="linkcard" href="https://crossfixdaily.blogspot.com/" target="_blank" rel="noopener noreferrer"><span class="lk-title">CrossFix Daily</span><span class="lk-url">crossfixdaily.blogspot.com</span><span class="lk-desc"><span lang="ko">블로그 글의 댓글로 문의·의견 남기기</span><span lang="en">Leave a question or comment on a blog post</span><span lang="es">Deja una pregunta o comentario en una entrada del blog</span></span></a>
+<a class="linkcard" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer"><span class="lk-title">PayPal</span><span class="lk-url">paypal.me/CHANGJIELI</span><span class="lk-desc"><span lang="ko">자발적 후원용입니다. 문의 접수 창구가 아닙니다.</span><span lang="en">For voluntary support only — not an inquiry channel.</span><span lang="es">Solo para apoyo voluntario; no es un canal de consultas.</span></span></a>
+</div>
+</section>
+<section class="card">
+<h2>접수 가능한 내용<span class="hsub" lang="en">What we can help with</span><span class="hsub" lang="es">En qué podemos ayudar</span></h2>
+<ul class="tlist">
+  <li><div class="tri">
+<p class="ko" lang="ko">도구의 계산·변환 결과가 틀린 경우 (예시와 화면 설명을 함께 적어 주세요)</p>
+<p class="en" lang="en">A tool gives a wrong calculation or conversion (please include an example and what you see)</p>
+<p class="es" lang="es">Una herramienta da un cálculo o conversión incorrecto (incluye un ejemplo y lo que ves)</p>
+</div></li>
+  <li><div class="tri">
+<p class="ko" lang="ko">페이지 오류, 표시 깨짐, 브라우저 호환 문제</p>
+<p class="en" lang="en">Page errors, layout glitches or browser compatibility problems</p>
+<p class="es" lang="es">Errores de página, fallos de visualización o problemas de compatibilidad con el navegador</p>
+</div></li>
+  <li><div class="tri">
+<p class="ko" lang="ko">새로 만들었으면 하는 도구 제안</p>
+<p class="en" lang="en">Ideas for a new tool you would like to see</p>
+<p class="es" lang="es">Ideas para una nueva herramienta que te gustaría ver</p>
+</div></li>
+  <li><div class="tri">
+<p class="ko" lang="ko">문구·번역·저작권 관련 정정 요청</p>
+<p class="en" lang="en">Corrections to wording, translations or copyright-related requests</p>
+<p class="es" lang="es">Correcciones de texto, traducciones o solicitudes relacionadas con derechos de autor</p>
+</div></li>
+</ul>
+</section>
+<section class="card">
+<h2>응답 안내<span class="hsub" lang="en">Response times</span><span class="hsub" lang="es">Tiempos de respuesta</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">접수된 내용은 주기적으로 확인하며, 개별 답변 시기를 보장하지는 않습니다. 전화·이메일 상담은 제공하지 않습니다.</p>
+<p class="en" lang="en">Messages are reviewed periodically; we cannot guarantee an individual reply or response time. Phone and email support are not provided.</p>
+<p class="es" lang="es">Los mensajes se revisan periódicamente; no podemos garantizar una respuesta individual ni un plazo concreto. No ofrecemos atención por teléfono ni por correo electrónico.</p>
+</div>
+</section>
+<section class="card">
+<h2>개인정보 보호 안내<span class="hsub" lang="en">Please keep it safe</span><span class="hsub" lang="es">Protege tu información</span></h2>
+<div class="tri">
+<p class="ko" lang="ko">GitHub Issues와 블로그 댓글은 공개 페이지입니다. 비밀번호, 주민등록번호, 카드·계좌 정보, 전화번호, 주소 등 개인정보를 적지 마세요. 1004fix는 어떤 채널로도 비밀번호나 결제 정보를 요구하지 않습니다.</p>
+<p class="en" lang="en">GitHub Issues and blog comments are public. Never post passwords, national ID numbers, card or bank details, phone numbers or home addresses. 1004fix never asks for your password or payment details through any channel.</p>
+<p class="es" lang="es">GitHub Issues y los comentarios del blog son públicos. Nunca publiques contraseñas, números de identificación, datos de tarjeta o banco, teléfonos ni direcciones. 1004fix nunca pide tu contraseña ni datos de pago por ningún canal.</p>
+</div>
+</section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <nav class="footer-nav" aria-label="Site pages"><a href="index.html">Home</a><span class="sep">·</span><a href="about.html">About</a><span class="sep">·</span><a href="privacy.html">Privacy</a><span class="sep">·</span><a href="contact.html" aria-current="page">Contact</a></nav>
+    <p class="copy">© 2026 Fix · Free online tools · © fix_c</p>
+    <a class="pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal</a>
+  </div>
+</footer>
+
+<script>(function(){var b=document.getElementById("themeBtn");if(!b)return;b.addEventListener("click",function(){var cur=document.documentElement.getAttribute("data-theme")==="dark"?"dark":"light";var nxt=cur==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",nxt);try{localStorage.setItem("fix_theme",nxt);}catch(e){}});})();</script>
+</body>
+</html>

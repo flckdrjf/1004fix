@@ -123,6 +123,10 @@
     .brand-tag{display:none}
     .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
   }
+  @media (max-width:400px){
+    .lang-switch{gap:1px;padding:2px}
+    .lang-switch button{padding:5px 4px;min-width:25px;font-size:10.5px}
+  }
 
   /* Hero */
   .hero{padding:46px 0 26px;text-align:center}
@@ -199,6 +203,10 @@
   .privacy-block .promise-en{margin:4px 0 0;font-size:12.5px;color:var(--muted)}
   .fine{margin:6px auto;max-width:700px;font-size:12px;color:var(--muted);line-height:1.55}
   .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+  .footer-links{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .footer-links a{color:var(--accent);font-weight:700;text-decoration:none;padding:3px 4px;border-radius:5px}
+  .footer-links a:hover{text-decoration:underline}
+  .footer-links a:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 
   /* 3-pillar pill nav */
   .pill-nav{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin:0 auto 26px;padding:0}
@@ -254,7 +262,7 @@
 </head>
 <body>
 
-<div id="fxPayPalBanner" role="complementary" aria-label="PayPal 후원"><span class="fx-pp-text">☕ 무료 도구가 도움 되셨나요? 커피 한 잔으로 응원해 주세요 →</span><a class="fx-pp-pill" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">PayPal 후원</a></div>
+<div id="fxPayPalBanner" role="complementary" aria-label="PayPal 후원"><span class="fx-pp-text" data-i18n="ppBannerText">☕ 무료 도구가 도움 되셨나요? 커피 한 잔으로 응원해 주세요 →</span><a class="fx-pp-pill" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" data-i18n="ppBannerCta">PayPal 후원</a></div>
 <header class="site-header">
   <div class="container header-in">
     <a class="brand" href="./" aria-label="Fix">
@@ -271,6 +279,7 @@
         <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
         <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">ZH</button>
         <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+        <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       </div>
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
         <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
@@ -816,7 +825,8 @@
     <p class="fine" data-i18n="aiDisclosure">Tools on this site were built with AI assistance and reviewed for accuracy.</p>
     <p class="fine" data-i18n="unofficialDisclaimer">Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned. Results are estimates for reference only.</p>
     <p class="copy" data-i18n="footerCopy">© 2026 Fix · Free online tools · © fix_c</p>
-    <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
+    <p class="footer-links"><a href="about.html" data-i18n="fAbout">About</a> · <a href="privacy.html" data-i18n="fPrivacy">Privacy</a> · <a href="contact.html" data-i18n="fContact">Contact</a></p>
+    <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" data-i18n="ppFooter">☕ PayPal 후원</a></p>
 
   </div>
 </footer>
@@ -828,7 +838,7 @@
 
   var STORE_LANG = "fix_lang";
   var STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
 
   var I18N = {
     "ko": {
@@ -932,7 +942,13 @@
         "ti_unix_timestamp_converter": "유닉스 타임스탬프 변환기",
         "td_unix_timestamp_converter": "타임스탬프(초·밀리초)를 UTC·로컬 날짜로, 날짜를 타임스탬프로 변환.",
         "ti_color_converter": "색상 변환기 (HEX · RGB · HSL)",
-        "td_color_converter": "HEX·RGB·HSL 색상 코드를 변환 — 색상 선택기, 미리보기, 대비비 표시."
+        "td_color_converter": "HEX·RGB·HSL 색상 코드를 변환 — 색상 선택기, 미리보기, 대비비 표시.",
+        "ppBannerText": "☕ 무료 도구가 도움 되셨나요? 커피 한 잔으로 응원해 주세요 →",
+        "ppBannerCta": "PayPal 후원",
+        "ppFooter": "☕ PayPal 후원",
+        "fAbout": "소개",
+        "fPrivacy": "개인정보처리방침",
+        "fContact": "문의"
     },
     "en": {
         "metaTitle": "Fix — Free Online Tools That Run in Your Browser",
@@ -1035,7 +1051,13 @@
         "ti_unix_timestamp_converter": "Unix Timestamp Converter",
         "td_unix_timestamp_converter": "Convert Unix timestamps (seconds or milliseconds) to UTC and local dates and back.",
         "ti_color_converter": "Color Converter (HEX · RGB · HSL)",
-        "td_color_converter": "Convert HEX, RGB and HSL color codes with a live picker, preview and contrast ratio."
+        "td_color_converter": "Convert HEX, RGB and HSL color codes with a live picker, preview and contrast ratio.",
+        "ppBannerText": "☕ Found these free tools helpful? Buy us a coffee →",
+        "ppBannerCta": "Donate via PayPal",
+        "ppFooter": "☕ Support via PayPal",
+        "fAbout": "About",
+        "fPrivacy": "Privacy",
+        "fContact": "Contact"
     },
     "ja": {
         "metaTitle": "Fix — ブラウザですぐ使える無料ツール",
@@ -1138,7 +1160,13 @@
         "ti_unix_timestamp_converter": "UNIXタイムスタンプ変換",
         "td_unix_timestamp_converter": "タイムスタンプ（秒/ミリ秒）をUTC・ローカル日時に、日時をタイムスタンプに変換。",
         "ti_color_converter": "カラー変換（HEX・RGB・HSL）",
-        "td_color_converter": "HEX・RGB・HSLを相互変換 — カラーピッカー、プレビュー、コントラスト比表示。"
+        "td_color_converter": "HEX・RGB・HSLを相互変換 — カラーピッカー、プレビュー、コントラスト比表示。",
+        "ppBannerText": "☕ 無料ツールはお役に立ちましたか？一杯のコーヒーで応援してください →",
+        "ppBannerCta": "PayPal で支援",
+        "ppFooter": "☕ PayPal で支援",
+        "fAbout": "概要",
+        "fPrivacy": "プライバシー",
+        "fContact": "お問い合わせ"
     },
     "zh": {
         "metaTitle": "Fix — 在浏览器里直接使用的免费工具",
@@ -1241,7 +1269,13 @@
         "ti_unix_timestamp_converter": "Unix 时间戳转换器",
         "td_unix_timestamp_converter": "时间戳（秒/毫秒）与 UTC/本地日期互转。",
         "ti_color_converter": "颜色转换器（HEX · RGB · HSL）",
-        "td_color_converter": "HEX、RGB、HSL 互转 — 取色器、预览与对比度显示。"
+        "td_color_converter": "HEX、RGB、HSL 互转 — 取色器、预览与对比度显示。",
+        "ppBannerText": "☕ 免费工具对您有帮助吗？请我们喝杯咖啡支持一下吧 →",
+        "ppBannerCta": "PayPal 赞助",
+        "ppFooter": "☕ PayPal 赞助",
+        "fAbout": "关于",
+        "fPrivacy": "隐私政策",
+        "fContact": "联系我们"
     },
     "hi": {
         "metaTitle": "Fix — ब्राउज़र में चलने वाले मुफ़्त ऑनलाइन टूल्स",
@@ -1344,7 +1378,122 @@
         "ti_unix_timestamp_converter": "यूनिक्स टाइमस्टैम्प कन्वर्टर",
         "td_unix_timestamp_converter": "टाइमस्टैम्प (सेकंड/मिलीसेकंड) को UTC और स्थानीय तारीख में और वापस बदलें।",
         "ti_color_converter": "कलर कन्वर्टर (HEX · RGB · HSL)",
-        "td_color_converter": "HEX, RGB और HSL कोड बदलें — कलर पिकर, प्रीव्यू और कंट्रास्ट अनुपात।"
+        "td_color_converter": "HEX, RGB और HSL कोड बदलें — कलर पिकर, प्रीव्यू और कंट्रास्ट अनुपात।",
+        "ppBannerText": "☕ क्या मुफ़्त टूल्स उपयोगी रहे? एक कॉफ़ी से सहयोग करें →",
+        "ppBannerCta": "PayPal से सहयोग",
+        "ppFooter": "☕ PayPal से सहयोग",
+        "fAbout": "परिचय",
+        "fPrivacy": "गोपनीयता",
+        "fContact": "संपर्क"
+    },
+    "es": {
+        "metaTitle": "Fix — Herramientas gratuitas que funcionan en tu navegador",
+        "metaDesc": "Herramientas en línea gratuitas, rápidas y sin registro. Todo se procesa localmente en tu navegador.",
+        "brandTagline": "Herramientas web gratis · sin registro",
+        "heroTitle": "Herramientas gratuitas que simplemente funcionan.",
+        "heroSub": "Rápidas, limpias, sin registro ni subidas. Todas las herramientas funcionan 100 % dentro de tu navegador.",
+        "chip1": "100 % gratis",
+        "chip2": "Sin registro",
+        "chip3": "Funciona sin conexión tras guardarla",
+        "featuredBadge": "DISPONIBLE",
+        "catBills": "Hogar y facturas",
+        "featuredTitle": "Calculadora de calefacción y electricidad de invierno",
+        "featuredDesc": "Introduce tus facturas mensuales de calefacción y electricidad, marca los hábitos que ya sigues y mira en segundos el rango de ahorro estimado.",
+        "featuredCta": "Abrir calculadora",
+        "featuredLangNote": "Disponible en coreano e inglés · funciona sin conexión",
+        "gridEyebrow": "CAJA DE HERRAMIENTAS · 25",
+        "gridTitle": "25 herramientas gratuitas, listas para usar ahora",
+        "gridSub": "Cada herramienta funciona dentro de tu navegador: sin registro ni subidas. Añadimos más con regularidad.",
+        "comingSoon": "Próximamente",
+        "catExcel": "Excel",
+        "catCommerce": "Comercio electrónico",
+        "catDocs": "Documentos",
+        "tool_excel_sheet_merger_name": "Unir hojas de Excel",
+        "tool_excel_sheet_merger_desc": "Combina varios archivos .xlsx / .csv en una sola hoja y añade automáticamente columnas de archivo y hoja de origen.",
+        "tool_order_code_mapper_name": "Mapeador de códigos de pedido",
+        "tool_order_code_mapper_desc": "Cruza códigos de artículo con códigos de pedido de Smartstore / Coupang y exporta la hoja mapeada.",
+        "tool_excel_to_doc_fill_name": "Rellenar documentos desde Excel",
+        "tool_excel_to_doc_fill_desc": "Rellena una plantilla de documento con cada fila de una hoja de Excel y exporta a HTML / PDF / TXT.",
+        "tool_margin_fee_calc_name": "Calculadora de margen para vendedores (3 en 1)",
+        "tool_margin_fee_calc_desc": "Compara el margen neto en tres canales de venta, incluidas comisiones, cupones y envío.",
+        "aboutTitle": "Simple y privado por diseño",
+        "about1Title": "Funciona en tu navegador",
+        "about1Desc": "Los archivos y números se quedan en tu dispositivo. Nada se sube a un servidor.",
+        "about2Title": "Sin registro ni coste",
+        "about2Desc": "Abre una herramienta y úsala. Sin cuenta, sin correo y sin muro de pago.",
+        "about3Title": "Estimaciones honestas",
+        "about3Desc": "Los resultados son solo de referencia. Consulta siempre documentos oficiales o a un profesional antes de decidir.",
+        "privacyPromise": "100 % procesado localmente en tu navegador: ningún archivo sale de tu dispositivo",
+        "aiDisclosure": "Las herramientas de este sitio se crearon con ayuda de IA y se revisaron para comprobar su precisión.",
+        "unofficialDisclaimer": "Herramientas no oficiales: no estamos afiliados ni respaldados por ninguna plataforma o marca mencionada. Los resultados son estimaciones solo de referencia.",
+        "footerCopy": "© 2026 Fix · Herramientas en línea gratuitas · © fix_c",
+        "themeToggle": "Cambiar tema claro / oscuro",
+        "langLabel": "Idioma",
+        "pillNavLabel": "Secciones principales",
+        "pillTools": "Herramientas (25)",
+        "pillBooks": "Libros (novela en 5 idiomas · próximamente)",
+        "pillGuides": "Guías (Top 15 · próximamente)",
+        "catFin": "Finanzas e impuestos",
+        "catWeb": "Texto, código y web",
+        "catImg": "Imagen y QR",
+        "catEvery": "Vida diaria y hogar",
+        "catSoon": "Próximamente · Excel y vendedores (4)",
+        "ti_loan_calculator": "Calculadora de préstamos y cuotas",
+        "td_loan_calculator": "Calcula la cuota mensual y el interés total, y compara sistemas de cuota constante y amortización constante.",
+        "ti_compound_interest_calc": "Calculadora de interés compuesto",
+        "td_compound_interest_calc": "Proyecta el valor futuro con capital inicial, aportes mensuales y tasa, con ajuste por inflación y gráfico de crecimiento.",
+        "ti_net_salary_calc": "Calculadora de salario neto",
+        "td_net_salary_calc": "Estima el salario neto con las tasas de seguro de Corea de 2026 precargadas y editables.",
+        "ti_severance_pay": "Indemnización por despido y sueldo por hora ↔ mes",
+        "td_severance_pay": "Estima la indemnización por despido con los últimos 3 meses de salario y convierte entre pago por hora, mes y año.",
+        "ti_withholding_3_3": "Calculadora de retención del 3,3 %",
+        "td_withholding_3_3": "Retención del 3,3 % (3 % de impuesto + 0,3 % local) en ambos sentidos.",
+        "ti_vat_calculator": "Calculadora de IVA",
+        "td_vat_calculator": "Añade el IVA a un importe o extráelo de un total con IVA incluido: tasas predefinidas o personalizadas.",
+        "ti_stock_avg_profit": "Calculadora de precio medio y ganancias de acciones",
+        "td_stock_avg_profit": "Precio medio, rentabilidad y punto de equilibrio de compras en varios lotes, con comisiones.",
+        "ti_base64_codec": "Codificador y decodificador Base64",
+        "td_base64_codec": "Codifica y decodifica texto (UTF-8), imágenes y archivos en Base64, 100 % en tu navegador.",
+        "ti_json_formatter": "Formateador, validador y minificador JSON",
+        "td_json_formatter": "Formatea, minifica y valida JSON con línea y columna exactas del error, orden de claves y descarga.",
+        "ti_markdown_html_converter": "Conversor Markdown ↔ HTML",
+        "td_markdown_html_converter": "Convierte Markdown a HTML seguro con vista previa en vivo, o HTML de vuelta a Markdown.",
+        "ti_password_generator": "Generador de contraseñas y comprobador de fortaleza",
+        "td_password_generator": "Genera contraseñas aleatorias seguras y prueba su fortaleza: nada se guarda ni se envía.",
+        "ti_text_cleaner_counter": "Contador y formateador de texto",
+        "td_text_cleaner_counter": "Cuenta caracteres, palabras y bytes; elimina líneas duplicadas; limpia espacios; cambia mayúsculas; ordena JSON.",
+        "ti_url_encoder_decoder": "Codificador y decodificador de URL + analizador de consultas",
+        "td_url_encoder_decoder": "Codifica o decodifica URL en UTF-8 y edita los parámetros en una tabla para reconstruir la URL.",
+        "ti_utm_builder": "Creador de enlaces UTM",
+        "td_utm_builder": "Crea enlaces UTM coherentes con preajustes de source/medium, copia en un clic e historial local.",
+        "ti_id_photo_maker": "Ajustador de fotos de pasaporte y carné",
+        "td_id_photo_maker": "Recorta a estándares de pasaporte/ID (EE. UU., UE, Corea, Japón, China), cambia el color de fondo y guarda JPG a 300 DPI.",
+        "ti_image_compress_resize": "Redimensionar y comprimir imágenes por lotes",
+        "td_image_compress_resize": "Redimensiona y comprime lotes de JPG, PNG y WebP en tu navegador: nada se sube.",
+        "ti_qr_code_generator": "Generador de códigos QR",
+        "td_qr_code_generator": "Convierte URL, texto, Wi-Fi o correo en un código QR, generado en tu navegador sin llamadas a API.",
+        "ti_heating_cost_calc": "Calculadora de ahorro en calefacción y electricidad de invierno",
+        "td_heating_cost_calc": "Introduce tus facturas mensuales de calefacción y electricidad y marca hábitos para ver en segundos un rango de ahorro estimado.",
+        "ti_percent_unit_date_calc": "Calculadora todo en uno",
+        "td_percent_unit_date_calc": "Descuento, margen, cambio porcentual, conversión de unidades (m² ↔ pyeong), D-Day y días laborables en una sola página.",
+        "ti_world_time_converter": "Conversor de husos horarios y planificador de reuniones",
+        "td_world_time_converter": "Convierte horas entre 10 ciudades principales y encuentra horas de reunión dentro del horario laboral de todos, con horario de verano.",
+        "ti_tip_bill_split_calculator": "Calculadora de propina y división de cuenta",
+        "td_tip_bill_split_calculator": "Añade propina y divide la cuenta entre comensales: importe por persona con opción de redondear.",
+        "ti_travel_budget_calculator": "Calculadora de presupuesto de viaje",
+        "td_travel_budget_calculator": "Vuelos, alojamiento, comida, transporte y actividades en cualquier moneda: total, por persona, por día y margen.",
+        "ti_bmi_calculator": "Calculadora de IMC",
+        "td_bmi_calculator": "Índice de masa corporal desde altura y peso con categorías de la OMS: métrico o imperial, privado en tu dispositivo.",
+        "ti_unix_timestamp_converter": "Conversor de marca de tiempo Unix",
+        "td_unix_timestamp_converter": "Convierte marcas de tiempo Unix (segundos o milisegundos) a fechas UTC y locales, y viceversa.",
+        "ti_color_converter": "Conversor de color (HEX · RGB · HSL)",
+        "td_color_converter": "Convierte códigos HEX, RGB y HSL con selector en vivo, vista previa y ratio de contraste.",
+        "ppBannerText": "☕ ¿Te resultaron útiles estas herramientas gratuitas? Invítanos a un café →",
+        "ppBannerCta": "Apoyar con PayPal",
+        "ppFooter": "☕ Apoyar con PayPal",
+        "fAbout": "Acerca de",
+        "fPrivacy": "Privacidad",
+        "fContact": "Contacto"
     }
 };
 
@@ -1366,6 +1515,7 @@
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     return "en";
   }
 
