@@ -94,14 +94,25 @@
   button{font-family:inherit}
 
   /* Header */
-  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
-  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
-  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+  .site-header{position:sticky;top:0;z-index:100;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;gap:8px;min-height:62px}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0;margin-right:auto;flex-shrink:1}
   .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:0 0 34px}
   .brand-text{display:flex;flex-direction:column;min-width:0}
   .brand-name{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}
   .brand-tag{font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
-  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .fx-visitors{display:inline-flex;align-items:center;line-height:0;flex-shrink:0;text-decoration:none}
+  .fx-visitors img{display:block;height:20px;width:auto;border-radius:3px}
+  .fx-pp-head{display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff !important;font-weight:800;font-size:12.5px;line-height:1;padding:8px 12px;border-radius:999px;text-decoration:none !important;white-space:nowrap;box-shadow:0 2px 6px rgba(29,78,216,.28);transition:background .15s ease,transform .15s ease;flex-shrink:0}
+  .fx-pp-head:hover{background:#1e40af;transform:translateY(-1px)}
+  .fx-pp-head:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  :root[data-theme="dark"] .fx-pp-head{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+  :root[data-theme="dark"] .fx-pp-head:hover{background:#60a5fa}
+  :root[data-theme="light"] .fx-pp-head{background:#1d4ed8}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .fx-pp-head{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+    :root:not([data-theme="light"]) .fx-pp-head:hover{background:#60a5fa}
+  }
   .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
   .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
   .lang-switch button:hover{color:var(--text)}
@@ -119,13 +130,27 @@
     :root:not([data-theme="light"]) .icon-btn .sun{display:block}
     :root:not([data-theme="light"]) .icon-btn .moon{display:none}
   }
+  @media (max-width:760px){
+    .header-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"brand visitors pay theme" "lang lang lang lang";align-items:center;row-gap:6px;column-gap:5px;min-height:0;padding-top:6px;padding-bottom:6px}
+    .brand{grid-area:brand;margin-right:0;gap:7px}
+    .fx-visitors{grid-area:visitors}
+    .fx-visitors img{height:18px}
+    .fx-pp-head{grid-area:pay}
+    .lang-switch{grid-area:lang;justify-self:center}
+    .icon-btn{grid-area:theme}
+  }
   @media (max-width:540px){
     .brand-tag{display:none}
     .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
   }
   @media (max-width:400px){
+    .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
+    .brand-name{font-size:17px}
+    .fx-pp-head{font-size:10.5px;padding:6px 8px}
+    .icon-btn{width:30px;height:30px}
+    .icon-btn svg{width:16px;height:16px}
     .lang-switch{gap:1px;padding:2px}
-    .lang-switch button{padding:5px 4px;min-width:25px;font-size:10.5px}
+    .lang-switch button{padding:5px 2px;min-width:22px;font-size:10px}
   }
 
   /* Hero */
@@ -269,7 +294,6 @@
 </head>
 <body>
 
-<div id="fxPayPalBanner" role="complementary" aria-label="PayPal 후원"><span class="fx-pp-text" data-i18n="ppBannerText">☕ 무료 도구가 도움 되셨나요? 커피 한 잔으로 응원해 주세요 →</span><a class="fx-pp-pill" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" data-i18n="ppBannerCta">PayPal 후원</a></div>
 <header class="site-header">
   <div class="container header-in">
     <a class="brand" href="./" aria-label="Fix">
@@ -279,20 +303,20 @@
         <span class="brand-tag" data-i18n="brandTagline">Free web tools · no signup</span>
       </span>
     </a>
-    <div class="header-tools">
-      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
-        <button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button>
-        <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
-        <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
-        <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">ZH</button>
-        <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
-        <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
-      </div>
-      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
-        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
-        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-      </button>
+    <span class="fx-visitors" aria-label="Visitors"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VISITORS&amp;color=2563eb" alt="Visitors" height="20"></span>
+    <a class="fx-pp-head" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" aria-label="PayPal 후원">☕ PayPal</a>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+      <button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button>
+      <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
+      <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">ZH</button>
+      <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
     </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
   </div>
 </header>
 
@@ -301,7 +325,7 @@
   <section class="hero">
     <div class="container">
       <nav class="pill-nav" id="pillNav" aria-label="Main sections">
-        <a class="pill active" href="#tools" aria-current="true" data-i18n="pillTools">Tools (25)</a>
+        <a class="pill active" href="#tools" aria-current="true" data-i18n="pillTools">Tools (26)</a>
         <a class="pill" href="/games">🎮 미니게임 / Games</a>
         <span class="pill pill-soon" aria-disabled="true" data-i18n="pillBooks">Books (5-language fiction · soon)</span>
         <span class="pill pill-soon" aria-disabled="true" data-i18n="pillGuides">Guides (Top 15 · soon)</span>
@@ -345,8 +369,8 @@
 
     <section class="tools-section" id="tools" aria-labelledby="gridTitle">
       <div class="section-head">
-        <p class="eyebrow" data-i18n="gridEyebrow">TOOLBOX · 25</p>
-        <h2 id="gridTitle" data-i18n="gridTitle">25 free tools, ready to use right now</h2>
+        <p class="eyebrow" data-i18n="gridEyebrow">TOOLBOX · 26</p>
+        <h2 id="gridTitle" data-i18n="gridTitle">26 free tools, ready to use right now</h2>
         <p class="section-sub" data-i18n="gridSub">Every tool runs inside your browser — no signup, no uploads. More are added regularly.</p>
       </div>
 
@@ -453,7 +477,7 @@
       <div class="tool-group" id="group-web" data-group="web">
         <div class="group-head">
           <h3 class="group-title" data-i18n="catWeb">Text, Code &amp; Web</h3>
-          <span class="group-count">9</span>
+          <span class="group-count">10</span>
         </div>
         <div class="grid">
 
@@ -571,6 +595,19 @@
             </div>
             <h4 data-i18n="ti_color_converter">Color Converter (HEX · RGB · HSL)</h4>
             <p data-i18n="td_color_converter">Convert HEX, RGB and HSL color codes with a live picker, preview and contrast ratio.</p>
+          </div>
+        </a>
+
+        <a class="tool-card" href="tools/translator.html" data-tool="translator">
+          <div class="tool-icon" aria-hidden="true">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c2.5 2.6 3.8 5.6 3.8 9S14.5 18.4 12 21c-2.5-2.6-3.8-5.6-3.8-9S9.5 5.6 12 3z"/></svg>
+          </div>
+          <div class="tool-body">
+            <div class="tool-meta">
+              <span class="cat" data-i18n="catWeb">Text, Code &amp; Web</span>
+            </div>
+            <h4 data-i18n="ti_translator">Multilingual Translator Hub</h4>
+            <p data-i18n="td_translator">Type in 10 languages and open Google Translate, DeepL or Papago in one click with your text pre-filled — plus 20 offline phrases and voice playback.</p>
           </div>
         </a>
 
@@ -835,7 +872,6 @@
     <p class="copy" data-i18n="footerCopy">© 2026 Fix · Free online tools · © fix_c</p>
     <p class="footer-links"><a href="about.html" data-i18n="fAbout">About</a> · <a href="privacy.html" data-i18n="fPrivacy">Privacy</a> · <a href="contact.html" data-i18n="fContact">Contact</a></p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" data-i18n="ppFooter">☕ PayPal 후원</a></p>
-    <p class="visitor-badge"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VISITORS&amp;color=2563eb" alt="Visitors" height="20"></p>
 
   </div>
 </footer>
@@ -865,8 +901,8 @@
         "featuredDesc": "월 난방비와 전기요금을 넣고 실천 중인 절약 습관을 체크하면 예상 절감 범위를 바로 보여 줍니다.",
         "featuredCta": "계산기 열기",
         "featuredLangNote": "한국어·English 지원 · 오프라인 실행",
-        "gridEyebrow": "도구함 · 25",
-        "gridTitle": "지금 바로 쓸 수 있는 무료 도구 25종",
+        "gridEyebrow": "도구함 · 26",
+        "gridTitle": "지금 바로 쓸 수 있는 무료 도구 26종",
         "gridSub": "가입·업로드 없이 브라우저 안에서만 실행됩니다. 새 도구는 계속 추가됩니다.",
         "comingSoon": "준비 중",
         "catExcel": "엑셀",
@@ -894,7 +930,7 @@
         "themeToggle": "밝게 / 어둡게 테마 전환",
         "langLabel": "언어 선택",
         "pillNavLabel": "주요 메뉴",
-        "pillTools": "툴 (25)",
+        "pillTools": "툴 (26)",
         "pillBooks": "책 (5개 언어 소설 · 곧 공개)",
         "pillGuides": "가이드 (TOP 15 · 곧 공개)",
         "catFin": "금융·세금",
@@ -952,6 +988,8 @@
         "td_unix_timestamp_converter": "타임스탬프(초·밀리초)를 UTC·로컬 날짜로, 날짜를 타임스탬프로 변환.",
         "ti_color_converter": "색상 변환기 (HEX · RGB · HSL)",
         "td_color_converter": "HEX·RGB·HSL 색상 코드를 변환 — 색상 선택기, 미리보기, 대비비 표시.",
+        "ti_translator": "다국어 번역 허브",
+        "td_translator": "한국어·영어·중국어·일본어 등 10개 언어로 입력하고 Google 번역·DeepL·Papago를 원클릭으로 열어 바로 번역 — 오프라인 회화 20문장, 음성 읽기 포함.",
         "ppBannerText": "☕ 무료 도구가 도움 되셨나요? 커피 한 잔으로 응원해 주세요 →",
         "ppBannerCta": "PayPal 후원",
         "ppFooter": "☕ PayPal 후원",
@@ -974,8 +1012,8 @@
         "featuredDesc": "Enter your monthly heating and electricity bills, tick the habits you already follow, and see an estimated savings range in seconds.",
         "featuredCta": "Open calculator",
         "featuredLangNote": "Available in Korean & English · runs offline",
-        "gridEyebrow": "TOOLBOX · 25",
-        "gridTitle": "25 free tools, ready to use right now",
+        "gridEyebrow": "TOOLBOX · 26",
+        "gridTitle": "26 free tools, ready to use right now",
         "gridSub": "Every tool runs inside your browser — no signup, no uploads. More are added regularly.",
         "comingSoon": "Coming Soon",
         "catExcel": "Excel",
@@ -1003,7 +1041,7 @@
         "themeToggle": "Toggle light / dark theme",
         "langLabel": "Language",
         "pillNavLabel": "Main sections",
-        "pillTools": "Tools (25)",
+        "pillTools": "Tools (26)",
         "pillBooks": "Books (5-language fiction · soon)",
         "pillGuides": "Guides (Top 15 · soon)",
         "catFin": "Finance & Tax",
@@ -1061,6 +1099,8 @@
         "td_unix_timestamp_converter": "Convert Unix timestamps (seconds or milliseconds) to UTC and local dates and back.",
         "ti_color_converter": "Color Converter (HEX · RGB · HSL)",
         "td_color_converter": "Convert HEX, RGB and HSL color codes with a live picker, preview and contrast ratio.",
+        "ti_translator": "Multilingual Translator Hub",
+        "td_translator": "Type in 10 languages and open Google Translate, DeepL or Papago in one click with your text pre-filled — plus 20 offline phrases and voice playback.",
         "ppBannerText": "☕ Found these free tools helpful? Buy us a coffee →",
         "ppBannerCta": "Donate via PayPal",
         "ppFooter": "☕ Support via PayPal",
@@ -1083,8 +1123,8 @@
         "featuredDesc": "毎月の暖房費と電気代を入力し、実践中の節約習慣にチェックを入れると、予想節約額の範囲がすぐに表示されます。",
         "featuredCta": "計算ツールを開く",
         "featuredLangNote": "韓国語・English 対応 · オフライン動作",
-        "gridEyebrow": "ツールボックス · 25",
-        "gridTitle": "今すぐ使える無料ツール 25 種",
+        "gridEyebrow": "ツールボックス · 26",
+        "gridTitle": "今すぐ使える無料ツール 26 種",
         "gridSub": "登録もアップロードもなくブラウザ内で動作。新しいツールも随時追加します。",
         "comingSoon": "準備中",
         "catExcel": "エクセル",
@@ -1112,7 +1152,7 @@
         "themeToggle": "ライト / ダークテーマの切り替え",
         "langLabel": "言語",
         "pillNavLabel": "メインメニュー",
-        "pillTools": "ツール (25)",
+        "pillTools": "ツール (26)",
         "pillBooks": "本 (5言語の小説 · 近日公開)",
         "pillGuides": "ガイド (TOP 15 · 近日公開)",
         "catFin": "金融・税金",
@@ -1170,6 +1210,8 @@
         "td_unix_timestamp_converter": "タイムスタンプ（秒/ミリ秒）をUTC・ローカル日時に、日時をタイムスタンプに変換。",
         "ti_color_converter": "カラー変換（HEX・RGB・HSL）",
         "td_color_converter": "HEX・RGB・HSLを相互変換 — カラーピッカー、プレビュー、コントラスト比表示。",
+        "ti_translator": "多言語翻訳ハブ",
+        "td_translator": "10言語で入力し、Google 翻訳・DeepL・Papago をワンクリックで開いて自動入力。オフライン会話 20 文と音声読み上げ付き。",
         "ppBannerText": "☕ 無料ツールはお役に立ちましたか？一杯のコーヒーで応援してください →",
         "ppBannerCta": "PayPal で支援",
         "ppFooter": "☕ PayPal で支援",
@@ -1192,8 +1234,8 @@
         "featuredDesc": "输入每月供暖费和电费，勾选你已在执行的节能习惯，立即查看预计节省范围。",
         "featuredCta": "打开计算器",
         "featuredLangNote": "支持韩语 · English · 可离线运行",
-        "gridEyebrow": "工具箱 · 25",
-        "gridTitle": "25 款立即可用的免费工具",
+        "gridEyebrow": "工具箱 · 26",
+        "gridTitle": "26 款立即可用的免费工具",
         "gridSub": "无需注册、无需上传，全部在浏览器内运行。新工具会持续上线。",
         "comingSoon": "即将上线",
         "catExcel": "Excel",
@@ -1221,7 +1263,7 @@
         "themeToggle": "切换浅色 / 深色主题",
         "langLabel": "语言",
         "pillNavLabel": "主要栏目",
-        "pillTools": "工具 (25)",
+        "pillTools": "工具 (26)",
         "pillBooks": "书籍 (5 种语言小说 · 即将上线)",
         "pillGuides": "指南 (TOP 15 · 即将上线)",
         "catFin": "金融·税务",
@@ -1279,6 +1321,8 @@
         "td_unix_timestamp_converter": "时间戳（秒/毫秒）与 UTC/本地日期互转。",
         "ti_color_converter": "颜色转换器（HEX · RGB · HSL）",
         "td_color_converter": "HEX、RGB、HSL 互转 — 取色器、预览与对比度显示。",
+        "ti_translator": "多语言翻译中心",
+        "td_translator": "支持 10 种语言输入，一键打开 Google 翻译、DeepL、Papago 并自动填入文本 — 附 20 句离线常用语和语音朗读。",
         "ppBannerText": "☕ 免费工具对您有帮助吗？请我们喝杯咖啡支持一下吧 →",
         "ppBannerCta": "PayPal 赞助",
         "ppFooter": "☕ PayPal 赞助",
@@ -1301,8 +1345,8 @@
         "featuredDesc": "मासिक हीटिंग और बिजली का बिल डालें, अपनी बचत की आदतों पर टिक लगाएँ और सेकंडों में अनुमानित बचत की रेंज देखें।",
         "featuredCta": "कैलकुलेटर खोलें",
         "featuredLangNote": "कोरियन और English में उपलब्ध · ऑफ़लाइन चलता है",
-        "gridEyebrow": "टूलबॉक्स · 25",
-        "gridTitle": "25 मुफ़्त टूल्स, अभी इस्तेमाल के लिए तैयार",
+        "gridEyebrow": "टूलबॉक्स · 26",
+        "gridTitle": "26 मुफ़्त टूल्स, अभी इस्तेमाल के लिए तैयार",
         "gridSub": "हर टूल आपके ब्राउज़र में चलता है — न साइनअप, न अपलोड। नए टूल्स जुड़ते रहेंगे।",
         "comingSoon": "जल्द आ रहा है",
         "catExcel": "एक्सेल",
@@ -1330,7 +1374,7 @@
         "themeToggle": "लाइट / डार्क थीम बदलें",
         "langLabel": "भाषा",
         "pillNavLabel": "मुख्य सेक्शन",
-        "pillTools": "टूल्स (25)",
+        "pillTools": "टूल्स (26)",
         "pillBooks": "किताबें (5 भाषाओं में कहानियाँ · जल्द)",
         "pillGuides": "गाइड (TOP 15 · जल्द)",
         "catFin": "वित्त और कर",
@@ -1388,6 +1432,8 @@
         "td_unix_timestamp_converter": "टाइमस्टैम्प (सेकंड/मिलीसेकंड) को UTC और स्थानीय तारीख में और वापस बदलें।",
         "ti_color_converter": "कलर कन्वर्टर (HEX · RGB · HSL)",
         "td_color_converter": "HEX, RGB और HSL कोड बदलें — कलर पिकर, प्रीव्यू और कंट्रास्ट अनुपात।",
+        "ti_translator": "बहुभाषी अनुवाद हब",
+        "td_translator": "10 भाषाओं में टाइप करें और एक क्लिक में Google Translate, DeepL या Papago खोलें (टेक्स्ट अपने-आप भरा) — 20 ऑफ़लाइन वाक्य और वॉइस प्लेबैक।",
         "ppBannerText": "☕ क्या मुफ़्त टूल्स उपयोगी रहे? एक कॉफ़ी से सहयोग करें →",
         "ppBannerCta": "PayPal से सहयोग",
         "ppFooter": "☕ PayPal से सहयोग",
@@ -1410,8 +1456,8 @@
         "featuredDesc": "Introduce tus facturas mensuales de calefacción y electricidad, marca los hábitos que ya sigues y mira en segundos el rango de ahorro estimado.",
         "featuredCta": "Abrir calculadora",
         "featuredLangNote": "Disponible en coreano e inglés · funciona sin conexión",
-        "gridEyebrow": "CAJA DE HERRAMIENTAS · 25",
-        "gridTitle": "25 herramientas gratuitas, listas para usar ahora",
+        "gridEyebrow": "CAJA DE HERRAMIENTAS · 26",
+        "gridTitle": "26 herramientas gratuitas, listas para usar ahora",
         "gridSub": "Cada herramienta funciona dentro de tu navegador: sin registro ni subidas. Añadimos más con regularidad.",
         "comingSoon": "Próximamente",
         "catExcel": "Excel",
@@ -1439,7 +1485,7 @@
         "themeToggle": "Cambiar tema claro / oscuro",
         "langLabel": "Idioma",
         "pillNavLabel": "Secciones principales",
-        "pillTools": "Herramientas (25)",
+        "pillTools": "Herramientas (26)",
         "pillBooks": "Libros (novela en 5 idiomas · próximamente)",
         "pillGuides": "Guías (Top 15 · próximamente)",
         "catFin": "Finanzas e impuestos",
@@ -1497,6 +1543,8 @@
         "td_unix_timestamp_converter": "Convierte marcas de tiempo Unix (segundos o milisegundos) a fechas UTC y locales, y viceversa.",
         "ti_color_converter": "Conversor de color (HEX · RGB · HSL)",
         "td_color_converter": "Convierte códigos HEX, RGB y HSL con selector en vivo, vista previa y ratio de contraste.",
+        "ti_translator": "Centro de Traducción Multilingüe",
+        "td_translator": "Escribe en 10 idiomas y abre Google Translate, DeepL o Papago con un clic y el texto ya cargado — 20 frases sin conexión y lectura en voz alta.",
         "ppBannerText": "☕ ¿Te resultaron útiles estas herramientas gratuitas? Invítanos a un café →",
         "ppBannerCta": "Apoyar con PayPal",
         "ppFooter": "☕ Apoyar con PayPal",

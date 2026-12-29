@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Type in 10 languages and open Google Translate, DeepL or Papago in one click with your text pre-filled. 20 offline phrases and voice playback. Free, no signup.">
+<meta name="robots" content="index,follow">
+<title>Multilingual Translator Hub — Free 10-Language Translator Links — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:860px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  .card-title{margin:0 0 12px;font-size:16px;font-weight:800;letter-spacing:-.01em}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  input[type=date],input[type=time],select{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:10px 12px;font-size:15px;font-family:inherit;min-height:44px;font-variant-numeric:tabular-nums}
+  input:focus,select:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  @media (max-width:640px){.grid3{grid-template-columns:1fr}}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:700;font-size:14px;padding:10px 15px;border-radius:var(--radius-sm);cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:42px;line-height:1.2}
+  .btn:hover{border-color:var(--border-strong)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+  .btn.small{padding:7px 12px;font-size:12.5px;min-height:36px;border-radius:9px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .slider-row{margin-top:14px;padding-top:14px;border-top:1px solid var(--border)}
+  .slider-label{display:flex;justify-content:space-between;align-items:baseline;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:4px;gap:10px}
+  .slider-label b{font-size:16px;color:var(--accent);font-variant-numeric:tabular-nums}
+  input[type=range]{width:100%;accent-color:var(--accent);height:32px;margin:0;display:block}
+  .note{margin:8px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+
+  /* City cards */
+  .city-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(172px,1fr));gap:10px}
+  .city-card{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px 13px;display:flex;flex-direction:column;gap:2px;min-width:0}
+  .city-card.work{border-color:var(--green)}
+  .city-card.is-base{box-shadow:0 0 0 2px var(--accent)}
+  .city-head{display:flex;align-items:center;gap:6px;flex-wrap:wrap;min-height:24px}
+  .flag{font-size:15px;line-height:1}
+  .cname{font-weight:700;font-size:14px}
+  .tag{font-size:10px;font-weight:700;padding:1px 6px;border-radius:999px;white-space:nowrap}
+  .tag.base{background:var(--accent-soft);color:var(--accent)}
+  .tag.day{background:var(--amber-soft);color:var(--amber)}
+  .ctime{font-size:28px;font-weight:800;letter-spacing:-.02em;line-height:1.15;font-variant-numeric:tabular-nums;margin-top:4px}
+  .city-card.work .ctime{color:var(--green)}
+  .cmeta{font-size:11.5px;color:var(--muted)}
+  .badge{align-self:flex-start;margin-top:6px;font-size:11px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap}
+  .badge.work{background:var(--green-soft);color:var(--green)}
+  .badge.eve{background:var(--amber-soft);color:var(--amber)}
+  .badge.night{background:var(--surface);color:var(--muted);border:1px solid var(--border)}
+
+  /* Planner */
+  .plan-summary{margin-top:10px;padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;font-weight:700;line-height:1.45}
+  .plan-summary.ok{background:var(--green-soft);color:var(--green);border:1px solid var(--green)}
+  .plan-summary.warn{background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+  .plan-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--border);border-radius:var(--radius-sm)}
+  .plan{border-collapse:collapse;font-size:12px;min-width:660px;width:100%;font-variant-numeric:tabular-nums}
+  .plan th,.plan td{padding:5px 4px;text-align:center;border-bottom:1px solid var(--border);white-space:nowrap}
+  .plan thead th{position:sticky;top:0;background:var(--surface2);color:var(--muted);font-weight:700;font-size:11px;z-index:2}
+  .plan th.pl-city{position:sticky;left:0;background:var(--surface);text-align:left;padding-left:10px;font-weight:700;z-index:3;min-width:112px;font-size:12px}
+  .plan thead th.pl-city{background:var(--surface2);z-index:4}
+  .plan tbody tr:last-child td,.plan tbody tr:last-child th{border-bottom:0}
+  .plan td.pl-work{background:var(--green-soft);color:var(--green);font-weight:700}
+  .plan td.pl-eve{background:var(--amber-soft);color:var(--amber)}
+  .plan td.pl-night{background:var(--surface);color:var(--muted)}
+  .plan .pl-best{box-shadow:inset 0 0 0 2px var(--accent)}
+  .plan thead th.pl-best{background:var(--accent);color:var(--accent-ink)}
+  .notes{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.65}
+  .notes li{margin-bottom:6px}
+  .notes li:last-child{margin-bottom:0}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+</style>
+<meta content='52cb5ee8ec141d9edcafb2f795915ee6' name='monetag'/>
+<script>(function(s){s.dataset.zone='12592622',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<style id="fx-paypal-banner-css">
+  #fxPayPalBanner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;min-height:40px;background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom:1px solid #e8dfcf;color:#3b3327;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:13px;line-height:1.4;text-align:center;letter-spacing:-.01em}
+  #fxPayPalBanner .fx-pp-text{font-weight:600}
+  #fxPayPalBanner .fx-pp-pill{display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff !important;font-weight:800;font-size:12.5px;line-height:1;padding:7px 14px;border-radius:999px;text-decoration:none !important;white-space:nowrap;box-shadow:0 2px 6px rgba(29,78,216,.28);transition:background .15s ease,transform .15s ease}
+  #fxPayPalBanner .fx-pp-pill:hover{background:#1e40af;transform:translateY(-1px)}
+  #fxPayPalBanner .fx-pp-pill:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  a.fx-pp-foot{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:999px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:12px;line-height:1.2;text-decoration:none !important;box-shadow:0 2px 6px rgba(29,78,216,.22);transition:background .15s ease}
+  a.fx-pp-foot:hover{background:#1e40af}
+  a.fx-pp-foot:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  #fxPayPalBanner.fx-pp-bleed{margin:-14px -14px 12px}
+  @media (prefers-color-scheme:dark){
+    #fxPayPalBanner{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+    #fxPayPalBanner .fx-pp-pill{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+    #fxPayPalBanner .fx-pp-pill:hover{background:#60a5fa}
+    a.fx-pp-foot{background:#3b82f6}
+    a.fx-pp-foot:hover{background:#60a5fa}
+  }
+  :root[data-theme="dark"] #fxPayPalBanner{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+  :root[data-theme="dark"] #fxPayPalBanner .fx-pp-pill{background:#3b82f6}
+  :root[data-theme="dark"] a.fx-pp-foot{background:#3b82f6}
+  :root[data-theme="light"] #fxPayPalBanner{background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom-color:#e8dfcf;color:#3b3327}
+  :root[data-theme="light"] #fxPayPalBanner .fx-pp-pill{background:#1d4ed8}
+  :root[data-theme="light"] a.fx-pp-foot{background:#1d4ed8}
+  #fxPayPalBanner.fx-pp-dark{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+  #fxPayPalBanner.fx-pp-dark .fx-pp-pill{background:#3b82f6}
+  @media (max-width:540px){
+    #fxPayPalBanner{padding:6px 10px;font-size:12.5px;gap:4px 8px}
+    #fxPayPalBanner .fx-pp-pill{padding:6px 12px;font-size:12px}
+    #fxPayPalBanner.fx-pp-bleed{margin:-14px -14px 10px}
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481725736649810" crossorigin="anonymous"></script>
+
+<style id="fx-translator-css">
+  /* Sticky unified header: Fix + VISITORS + ☕ PayPal + [lang] + [theme] */
+  .site-header{position:sticky;top:0;z-index:100}
+  .hleft{margin-right:auto}
+  .fx-visitors{display:inline-flex;align-items:center;line-height:0;flex-shrink:0;text-decoration:none}
+  .fx-visitors img{display:block;height:20px;width:auto;border-radius:3px}
+  .fx-pp-head{display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff !important;font-weight:800;font-size:12.5px;line-height:1;padding:8px 12px;border-radius:999px;text-decoration:none !important;white-space:nowrap;box-shadow:0 2px 6px rgba(29,78,216,.28);transition:background .15s ease,transform .15s ease;flex-shrink:0}
+  .fx-pp-head:hover{background:#1e40af;transform:translateY(-1px)}
+  .fx-pp-head:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  :root[data-theme="dark"] .fx-pp-head{background:#3b82f6}
+  :root[data-theme="dark"] .fx-pp-head:hover{background:#60a5fa}
+  :root[data-theme="light"] .fx-pp-head{background:#1d4ed8}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .fx-pp-head{background:#3b82f6}
+    :root:not([data-theme="light"]) .fx-pp-head:hover{background:#60a5fa}
+  }
+  @media (max-width:760px){
+    .header-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;grid-template-areas:"left visitors pay theme" "lang lang lang lang";align-items:center;row-gap:6px;column-gap:5px;min-height:0;padding-top:6px;padding-bottom:6px}
+    .hleft{grid-area:left;margin-right:0}
+    .fx-visitors{grid-area:visitors}
+    .fx-visitors img{height:18px}
+    .fx-pp-head{grid-area:pay}
+    .lang-switch{grid-area:lang;justify-self:center}
+    #themeBtn{grid-area:theme}
+  }
+  @media (max-width:400px){
+    .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
+    .brand-name{font-size:17px}
+    .fx-pp-head{font-size:10.5px;padding:6px 8px}
+    .icon-btn{width:30px;height:30px}
+    .icon-btn svg{width:16px;height:16px}
+    .lang-switch{gap:1px;padding:2px}
+    .lang-switch button{padding:5px 2px;min-width:22px;font-size:10px}
+  }
+
+  /* Translator UI */
+  .lang-row{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:8px;align-items:end}
+  .swap-btn{width:46px;height:46px;border-radius:12px;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:20px;font-weight:700;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;padding:0}
+  .swap-btn:hover{border-color:var(--accent);color:var(--accent)}
+  .swap-btn:active{transform:scale(.96)}
+  .ta-wrap{margin-top:12px}
+  textarea{width:100%;min-height:124px;resize:vertical;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:12px;font-size:15.5px;font-family:inherit;line-height:1.5;display:block}
+  textarea::placeholder{color:var(--muted);opacity:.85}
+  textarea:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .ta-foot{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:8px}
+  .count{margin-right:auto;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+  .ext-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:12px}
+  @media (max-width:640px){.ext-grid{grid-template-columns:1fr}}
+  .ext-btn{display:flex;align-items:center;justify-content:center;text-align:center;font-weight:800;font-size:14px;line-height:1.25;padding:12px 10px;border-radius:var(--radius-sm);border:1px solid var(--border);text-decoration:none;color:var(--text);background:var(--surface2);transition:transform .12s ease,border-color .12s ease;min-height:46px}
+  .ext-btn:hover{border-color:var(--accent);transform:translateY(-1px)}
+  .ext-btn.google{background:var(--accent);color:var(--accent-ink);border-color:transparent;box-shadow:0 4px 14px rgba(37,99,235,.22)}
+  .ext-btn.google:hover{filter:brightness(1.06);border-color:transparent}
+  .ext-btn.is-off{opacity:.55}
+  .chips-row{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+  .chip{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-size:12.5px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;line-height:1.2}
+  .chip:hover{border-color:var(--accent)}
+  .chip.active{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .phr-lang{display:flex;gap:4px;flex-wrap:wrap;padding:3px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;width:fit-content;max-width:100%}
+  .phr-lang button{appearance:none;border:0;background:transparent;color:var(--muted);font-weight:800;font-size:12.5px;padding:7px 11px;border-radius:999px;cursor:pointer;line-height:1;white-space:nowrap}
+  .phr-lang button.active{background:var(--accent);color:var(--accent-ink)}
+  .card-head-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .card-head-row .card-title{margin:0}
+  .phrase-group-title{margin:14px 0 6px;font-size:12.5px;font-weight:800;color:var(--accent);letter-spacing:.04em;text-transform:uppercase}
+  .phrase-group-title:first-child{margin-top:0}
+  .phrase-group-list{display:flex;flex-direction:column;gap:6px}
+  .phrase{display:flex;align-items:center;gap:10px;background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:10px 12px}
+  .phrase .pnum{font-size:11px;font-weight:800;color:var(--muted);min-width:20px;font-variant-numeric:tabular-nums;flex-shrink:0}
+  .phrase .ptext{flex:1;font-size:15px;line-height:1.45;min-width:0;word-break:break-word}
+  .copy-mini{appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--text);font-size:12px;font-weight:700;padding:7px 10px;border-radius:9px;cursor:pointer;white-space:nowrap;flex-shrink:0;line-height:1.2}
+  .copy-mini:hover{border-color:var(--accent);color:var(--accent)}
+  .toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%) translateY(16px);background:#0f172a;color:#fff;font-size:13px;font-weight:700;padding:10px 16px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.28);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;z-index:200;max-width:calc(100vw - 32px);text-align:center}
+  .toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+  :root[data-theme="dark"] .toast{background:#e9eff8;color:#0b1220}
+  @media (max-width:480px){
+    .lang-row{grid-template-columns:minmax(0,1fr) 42px minmax(0,1fr);gap:6px}
+    .swap-btn{width:42px;height:42px;font-size:18px}
+    .phr-lang button{padding:7px 9px;font-size:12px}
+  }
+</style>
+</head>
+
+<body>
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="../index.html" data-i18n="back">← All tools</a>
+    </div>
+    <span class="fx-visitors" aria-label="Visitors"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VISITORS&amp;color=2563eb" alt="Visitors" height="20"></span>
+    <a class="fx-pp-head" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" aria-label="PayPal 후원">☕ PayPal</a>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">ZH</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">ES</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme" data-i18n-aria="themeToggle">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">Multilingual Translator Hub</h1>
+    <p class="sub" data-i18n="sub">Type in 10 languages and open Google Translate, DeepL or Papago in one click — your text is carried in the link and filled in automatically.</p>
+  </div>
+
+  <section class="card" aria-labelledby="boxTitle">
+    <h2 class="card-title" id="boxTitle" data-i18n="step1">1. Text to translate</h2>
+    <div class="lang-row">
+      <div>
+        <label class="lbl" for="srcLang" data-i18n="srcLabel">Source language</label>
+        <select id="srcLang"></select>
+      </div>
+      <button type="button" class="swap-btn" id="swapBtn" aria-label="Swap source and target languages" data-i18n-aria="swapLabel" title="⇄">⇄</button>
+      <div>
+        <label class="lbl" for="tgtLang" data-i18n="tgtLabel">Target language</label>
+        <select id="tgtLang"></select>
+      </div>
+    </div>
+    <div class="ta-wrap">
+      <textarea id="srcText" maxlength="5000" placeholder="Type or paste the text you want to translate…" data-i18n-placeholder="placeholder" aria-label="Text to translate"></textarea>
+      <div class="ta-foot">
+        <span class="count" id="charCount">0</span>
+        <button type="button" class="btn small" id="speakSrcBtn">🔊 <span data-i18n="speakBtn">Listen</span></button>
+        <button type="button" class="btn small" id="stopSrcBtn">⏹ <span data-i18n="stopBtn">Stop</span></button>
+        <button type="button" class="btn small" id="copySrcBtn">📋 <span data-i18n="copyBtn">Copy</span></button>
+        <button type="button" class="btn small" id="clearSrcBtn">✕ <span data-i18n="clearBtn">Clear</span></button>
+      </div>
+    </div>
+    <div class="ext-grid">
+      <a class="ext-btn google" id="goGoogle" href="https://translate.google.com/" target="_blank" rel="noopener noreferrer">Google 번역으로 열기 ↗</a>
+      <a class="ext-btn" id="goDeepl" href="https://www.deepl.com/translator" target="_blank" rel="noopener noreferrer">DeepL로 열기 ↗</a>
+      <a class="ext-btn" id="goPapago" href="https://papago.naver.com/" target="_blank" rel="noopener noreferrer">Papago로 열기 ↗</a>
+    </div>
+    <p class="note" data-i18n="note1">This page does not run a translation engine itself. The buttons open Google Translate, DeepL or Papago in a new tab with your text filled in automatically.</p>
+  </section>
+
+  <section class="card" aria-labelledby="outTitle">
+    <h2 class="card-title" id="outTitle" data-i18n="step2">2. Paste the translation (optional)</h2>
+    <textarea id="outText" maxlength="5000" placeholder="Copy the translation from the external translator and paste it here to copy or listen to it right away." data-i18n-placeholder="outPlaceholder" aria-label="Pasted translation"></textarea>
+    <div class="ta-foot">
+      <span class="count" id="outCount">0</span>
+      <button type="button" class="btn small" id="speakOutBtn">🔊 <span data-i18n="speakBtn">Listen</span></button>
+      <button type="button" class="btn small" id="copyOutBtn">📋 <span data-i18n="copyBtn">Copy</span></button>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="phrTitle">
+    <div class="card-head-row">
+      <h2 class="card-title" id="phrTitle" data-i18n="step3">3. 20 essential phrases (offline)</h2>
+      <div class="phr-lang" id="phrLang" role="group" aria-label="Phrase language">
+        <button type="button" data-plang="ko" aria-pressed="false">한국어</button>
+        <button type="button" data-plang="en" aria-pressed="false">English</button>
+        <button type="button" data-plang="zh" aria-pressed="false">中文</button>
+        <button type="button" data-plang="ja" aria-pressed="false">日本語</button>
+        <button type="button" data-plang="es" aria-pressed="false">Español</button>
+      </div>
+    </div>
+    <div class="chips-row" id="catChips" role="group" aria-label="Phrase category">
+      <button type="button" class="chip active" data-cat="all" aria-pressed="true" data-i18n="catAll">All</button>
+      <button type="button" class="chip" data-cat="travel" aria-pressed="false" data-i18n="catTravel">Travel</button>
+      <button type="button" class="chip" data-cat="food" aria-pressed="false" data-i18n="catFood">Restaurant</button>
+      <button type="button" class="chip" data-cat="dir" aria-pressed="false" data-i18n="catDir">Directions</button>
+      <button type="button" class="chip" data-cat="biz" aria-pressed="false" data-i18n="catBiz">Business</button>
+      <button type="button" class="chip" data-cat="sos" aria-pressed="false" data-i18n="catSos">Emergency</button>
+    </div>
+    <div class="phrase-list" id="phraseList"></div>
+  </section>
+
+  <section class="card" aria-labelledby="notesTitle">
+    <h2 class="card-title" id="notesTitle" data-i18n="notesTitle">Good to know</h2>
+    <ul class="notes">
+      <li data-i18n="note2">Your text stays inside this browser until you press one of the external translator buttons.</li>
+      <li data-i18n="note3">The 20 phrases are stored in this page, so you can copy them anytime even without internet.</li>
+      <li data-i18n="disclaimer">Translation accuracy depends on the external service. For important matters, confirm with a native speaker or professional.</li>
+    </ul>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© 2026 Fix · © fix_c</p>
+    <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
+  </div>
+</footer>
+
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function () {
+  "use strict";
+
+  var root = typeof window !== "undefined" ? window : globalThis;
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+
+  var LANGS = [{"code": "ko", "name": {"ko": "한국어", "en": "Korean", "ja": "韓国語", "zh": "韩语", "hi": "कोरियाई", "es": "Coreano"}, "speak": "ko-KR", "deepl": "KO", "papago": "ko"}, {"code": "en", "name": {"ko": "영어", "en": "English", "ja": "英語", "zh": "英语", "hi": "अंग्रेज़ी", "es": "Inglés"}, "speak": "en-US", "deepl": "EN", "papago": "en"}, {"code": "zh-CN", "name": {"ko": "중국어(간체)", "en": "Chinese (Simplified)", "ja": "中国語（簡体字）", "zh": "简体中文", "hi": "चीनी (सरलीकृत)", "es": "Chino (simplificado)"}, "speak": "zh-CN", "deepl": "ZH-HANS", "papago": "zh-CN"}, {"code": "zh-TW", "name": {"ko": "중국어(번체)", "en": "Chinese (Traditional)", "ja": "中国語（繁体字）", "zh": "繁体中文", "hi": "चीनी (पारंपरिक)", "es": "Chino (tradicional)"}, "speak": "zh-TW", "deepl": "ZH-HANT", "papago": "zh-TW"}, {"code": "ja", "name": {"ko": "일본어", "en": "Japanese", "ja": "日本語", "zh": "日语", "hi": "जापानी", "es": "Japonés"}, "speak": "ja-JP", "deepl": "JA", "papago": "ja"}, {"code": "es", "name": {"ko": "스페인어", "en": "Spanish", "ja": "スペイン語", "zh": "西班牙语", "hi": "स्पेनिश", "es": "Español"}, "speak": "es-ES", "deepl": "ES", "papago": "es"}, {"code": "hi", "name": {"ko": "힌디어", "en": "Hindi", "ja": "ヒンディー語", "zh": "印地语", "hi": "हिन्दी", "es": "Hindi"}, "speak": "hi-IN", "deepl": null, "papago": "hi"}, {"code": "fr", "name": {"ko": "프랑스어", "en": "French", "ja": "フランス語", "zh": "法语", "hi": "फ़्रेंच", "es": "Francés"}, "speak": "fr-FR", "deepl": "FR", "papago": "fr"}, {"code": "de", "name": {"ko": "독일어", "en": "German", "ja": "ドイツ語", "zh": "德语", "hi": "जर्मन", "es": "Alemán"}, "speak": "de-DE", "deepl": "DE", "papago": "de"}, {"code": "vi", "name": {"ko": "베트남어", "en": "Vietnamese", "ja": "ベトナム語", "zh": "越南语", "hi": "वियतनामी", "es": "Vietnamita"}, "speak": "vi-VN", "deepl": "VI", "papago": "vi"}];
+  var PHRASES = [{"cat": "travel", "ko": "여권을 잃어버렸어요.", "en": "I lost my passport.", "zh": "我的护照丢了。", "ja": "パスポートをなくしました。", "es": "Perdí mi pasaporte."}, {"cat": "travel", "ko": "공항까지 얼마나 걸려요?", "en": "How long does it take to get to the airport?", "zh": "到机场要多长时间？", "ja": "空港までどのくらいかかりますか？", "es": "¿Cuánto se tarda en llegar al aeropuerto?"}, {"cat": "travel", "ko": "여기서 짐을 맡길 수 있나요?", "en": "Can I leave my luggage here?", "zh": "我可以把行李寄存在这里吗？", "ja": "ここに荷物を預けられますか？", "es": "¿Puedo dejar mi equipaje aquí?"}, {"cat": "travel", "ko": "이 호텔에 빈 방이 있나요?", "en": "Do you have any rooms available at this hotel?", "zh": "这家酒店有空房间吗？", "ja": "このホテルに空き部屋はありますか？", "es": "¿Tiene habitaciones disponibles en este hotel?"}, {"cat": "food", "ko": "메뉴 좀 주시겠어요?", "en": "Could I see the menu, please?", "zh": "请给我菜单。", "ja": "メニューをいただけますか？", "es": "¿Me trae el menú, por favor?"}, {"cat": "food", "ko": "이 요리는 매워요?", "en": "Is this dish spicy?", "zh": "这道菜辣吗？", "ja": "この料理は辛いですか？", "es": "¿Este plato es picante?"}, {"cat": "food", "ko": "저는 채식주의자예요.", "en": "I'm vegetarian.", "zh": "我吃素。", "ja": "私はベジタリアンです。", "es": "Soy vegetariano/a."}, {"cat": "food", "ko": "계산서 좀 주시겠어요?", "en": "Could I have the bill, please?", "zh": "请给我账单。", "ja": "お会計をお願いします。", "es": "¿Me trae la cuenta, por favor?"}, {"cat": "dir", "ko": "지하철역이 어디예요?", "en": "Where is the subway station?", "zh": "地铁站在哪里？", "ja": "地下鉄の駅はどこですか？", "es": "¿Dónde está la estación de metro?"}, {"cat": "dir", "ko": "여기서 걸어갈 수 있어요?", "en": "Can I walk there from here?", "zh": "从这里可以走路去吗？", "ja": "ここから歩いて行けますか？", "es": "¿Se puede ir caminando desde aquí?"}, {"cat": "dir", "ko": "이 주소로 가 주시겠어요?", "en": "Could you take me to this address?", "zh": "请带我去这个地址。", "ja": "この住所までお願いします。", "es": "¿Me puede llevar a esta dirección?"}, {"cat": "dir", "ko": "가장 가까운 버스 정류장은 어디예요?", "en": "Where is the nearest bus stop?", "zh": "最近的公交车站在哪里？", "ja": "一番近いバス停はどこですか？", "es": "¿Dónde está la parada de autobús más cercana?"}, {"cat": "biz", "ko": "명함 좀 주시겠어요?", "en": "May I have your business card?", "zh": "可以给我一张您的名片吗？", "ja": "名刺をいただけますか？", "es": "¿Me da su tarjeta de presentación?"}, {"cat": "biz", "ko": "회의는 몇 시에 시작해요?", "en": "What time does the meeting start?", "zh": "会议几点开始？", "ja": "会議は何時に始まりますか？", "es": "¿A qué hora empieza la reunión?"}, {"cat": "biz", "ko": "이메일로 자료를 보내 드릴게요.", "en": "I'll send you the documents by email.", "zh": "我会把资料用邮件发给您。", "ja": "資料をメールでお送りします。", "es": "Le enviaré los documentos por correo electrónico."}, {"cat": "biz", "ko": "계약서를 검토할 시간이 필요해요.", "en": "I need time to review the contract.", "zh": "我需要时间看一下合同。", "ja": "契約書を確認する時間が必要です。", "es": "Necesito tiempo para revisar el contrato."}, {"cat": "sos", "ko": "도와주세요!", "en": "Help!", "zh": "救命！", "ja": "助けてください！", "es": "¡Ayuda!"}, {"cat": "sos", "ko": "경찰을 불러 주세요.", "en": "Please call the police.", "zh": "请叫警察。", "ja": "警察を呼んでください。", "es": "Llame a la policía, por favor."}, {"cat": "sos", "ko": "아파서 병원에 가야 해요.", "en": "I'm sick and need to go to the hospital.", "zh": "我不舒服，要去医院。", "ja": "気分が悪いので病院に行きたいです。", "es": "Me siento mal y necesito ir al hospital."}, {"cat": "sos", "ko": "여권을 도난당했어요.", "en": "My passport was stolen.", "zh": "我的护照被偷了。", "ja": "パスポートを盗まれました。", "es": "Me robaron el pasaporte."}];
+  var I18N = {"ko": {"metaTitle": "다국어 번역 허브 — 10개 언어 무료 번역 · Fix", "metaDesc": "10개 언어로 입력하고 Google 번역·DeepL·Papago를 원클릭으로 열어 바로 번역. 오프라인 회화 20문장, 음성 읽기 포함. 가입 없음, 무료.", "back": "← 전체 도구", "h1": "다국어 번역 허브", "sub": "10개 언어로 입력하고 Google 번역 · DeepL · Papago를 원클릭으로 열어 바로 번역하세요. 입력한 텍스트가 주소에 담겨 자동으로 채워집니다.", "step1": "1. 번역할 텍스트", "srcLabel": "원문 언어", "tgtLabel": "번역 언어", "swapLabel": "원문·번역 언어 바꾸기", "placeholder": "여기에 번역할 텍스트를 입력하세요…", "count": "{n}자", "speakBtn": "듣기", "stopBtn": "정지", "copyBtn": "복사", "clearBtn": "지우기", "copiedToast": "복사했습니다!", "emptyToast": "먼저 번역할 텍스트를 입력하세요.", "copyEmpty": "복사할 텍스트가 없습니다.", "copyFail": "복사가 안 됐어요. 길게 눌러 직접 복사해 주세요.", "speakUnsupported": "이 브라우저는 음성 읽기를 지원하지 않습니다.", "step2": "2. 번역 결과 붙여넣기 (선택)", "outPlaceholder": "외부 번역기에서 번역된 문장을 복사해 여기에 붙여넣으면 복사·듣기를 바로 쓸 수 있습니다.", "outEmptyToast": "먼저 번역 결과를 붙여넣으세요.", "step3": "3. 오프라인 필수 회화 20문장", "catAll": "전체", "catTravel": "여행", "catFood": "식당", "catDir": "길찾기", "catBiz": "비즈니스", "catSos": "긴급", "copyAria": "문장 복사", "notesTitle": "이용 안내", "note1": "이 페이지는 자체 번역 엔진을 돌리지 않습니다. 버튼을 누르면 Google 번역·DeepL·Papago가 새 탭에서 열리고, 입력한 텍스트가 자동으로 채워집니다.", "note2": "외부 번역기 버튼을 누르기 전까지 입력한 텍스트는 이 브라우저 밖으로 전송되지 않습니다.", "note3": "회화 20문장은 이 페이지에 저장되어 있어 인터넷 없이도 언제든 복사해 쓸 수 있습니다.", "deeplNoHi": "DeepL은 힌디어를 지원하지 않습니다. Google 번역이나 Papago를 이용하세요.", "disclaimer": "번역 결과의 정확성은 외부 번역 서비스에 따라 달라지며, 중요한 내용은 원어민이나 전문가의 확인을 권장합니다.", "aiDisc": "이 도구는 AI의 도움을 받아 제작했으며 정확성을 검토했습니다.", "themeToggle": "밝게 / 어둡게 테마 전환", "langLabel": "언어 선택"}, "en": {"metaTitle": "Multilingual Translator Hub — Free 10-Language Translator Links · Fix", "metaDesc": "Type in 10 languages and open Google Translate, DeepL or Papago in one click with your text pre-filled. 20 offline phrases and voice playback. Free, no signup.", "back": "← All tools", "h1": "Multilingual Translator Hub", "sub": "Type in 10 languages and open Google Translate, DeepL or Papago in one click — your text is carried in the link and filled in automatically.", "step1": "1. Text to translate", "srcLabel": "Source language", "tgtLabel": "Target language", "swapLabel": "Swap source and target languages", "placeholder": "Type or paste the text you want to translate…", "count": "{n} chars", "speakBtn": "Listen", "stopBtn": "Stop", "copyBtn": "Copy", "clearBtn": "Clear", "copiedToast": "Copied!", "emptyToast": "Enter the text to translate first.", "copyEmpty": "There is nothing to copy.", "copyFail": "Copy failed. Press and hold to copy manually.", "speakUnsupported": "This browser doesn't support speech playback.", "step2": "2. Paste the translation (optional)", "outPlaceholder": "Copy the translation from the external translator and paste it here to copy or listen to it right away.", "outEmptyToast": "Paste the translation first.", "step3": "3. 20 essential phrases (offline)", "catAll": "All", "catTravel": "Travel", "catFood": "Restaurant", "catDir": "Directions", "catBiz": "Business", "catSos": "Emergency", "copyAria": "Copy sentence", "notesTitle": "Good to know", "note1": "This page does not run a translation engine itself. The buttons open Google Translate, DeepL or Papago in a new tab with your text filled in automatically.", "note2": "Your text stays inside this browser until you press one of the external translator buttons.", "note3": "The 20 phrases are stored in this page, so you can copy them anytime even without internet.", "deeplNoHi": "DeepL doesn't support Hindi. Please use Google Translate or Papago.", "disclaimer": "Translation accuracy depends on the external service. For important matters, confirm with a native speaker or professional.", "aiDisc": "Built with AI assistance and reviewed for accuracy.", "themeToggle": "Toggle light / dark theme", "langLabel": "Language"}, "ja": {"metaTitle": "多言語翻訳ハブ — 10言語の無料翻訳リンク · Fix", "metaDesc": "10言語で入力し、Google 翻訳・DeepL・Papago をワンクリックで開いて自動入力。オフライン会話 20 文と音声読み上げ付き。無料・登録不要。", "back": "← すべてのツール", "h1": "多言語翻訳ハブ", "sub": "10言語で入力し、Google 翻訳・DeepL・Papago をワンクリックで開いてすぐに翻訳。入力したテキストは URL に載せて自動入力されます。", "step1": "1. 翻訳するテキスト", "srcLabel": "原文の言語", "tgtLabel": "翻訳先の言語", "swapLabel": "原文と翻訳先の言語を入れ替える", "placeholder": "翻訳したいテキストをここに入力してください…", "count": "{n}文字", "speakBtn": "再生", "stopBtn": "停止", "copyBtn": "コピー", "clearBtn": "クリア", "copiedToast": "コピーしました！", "emptyToast": "先に翻訳するテキストを入力してください。", "copyEmpty": "コピーするテキストがありません。", "copyFail": "コピーできませんでした。長押しで直接コピーしてください。", "speakUnsupported": "このブラウザは音声読み上げに対応していません。", "step2": "2. 翻訳結果を貼り付け（任意）", "outPlaceholder": "外部翻訳サービスで翻訳した文をコピーしてここに貼り付けると、コピーや再生をすぐに使えます。", "outEmptyToast": "先に翻訳結果を貼り付けてください。", "step3": "3. オフライン必須会話 20 文", "catAll": "すべて", "catTravel": "旅行", "catFood": "レストラン", "catDir": "道案内", "catBiz": "ビジネス", "catSos": "緊急", "copyAria": "文をコピー", "notesTitle": "ご利用について", "note1": "このページ自体は翻訳エンジンを動かしません。ボタンを押すと Google 翻訳・DeepL・Papago が新しいタブで開き、入力したテキストが自動で入ります。", "note2": "外部翻訳ボタンを押すまで、入力したテキストはこのブラウザの外に送信されません。", "note3": "会話 20 文はこのページに保存されているため、インターネットがなくてもいつでもコピーできます。", "deeplNoHi": "DeepL はヒンディー語に対応していません。Google 翻訳か Papago をご利用ください。", "disclaimer": "翻訳の正確さは外部サービスにより異なります。重要な内容はネイティブや専門家にご確認ください。", "aiDisc": "このツールは AI の支援を受けて制作し、正確性を確認しています。", "themeToggle": "ライト / ダークテーマ切替", "langLabel": "言語"}, "zh": {"metaTitle": "多语言翻译中心 — 10 种语言免费翻译链接 · Fix", "metaDesc": "支持 10 种语言输入，一键打开 Google 翻译、DeepL、Papago 并自动填入文本。附 20 句离线常用语和语音朗读。免费、无需注册。", "back": "← 全部工具", "h1": "多语言翻译中心", "sub": "支持 10 种语言输入，一键打开 Google 翻译、DeepL、Papago 立即翻译 — 输入的文字会随链接自动填入。", "step1": "1. 要翻译的文本", "srcLabel": "原文语言", "tgtLabel": "目标语言", "swapLabel": "交换原文与目标语言", "placeholder": "在这里输入或粘贴要翻译的文本…", "count": "{n} 字符", "speakBtn": "朗读", "stopBtn": "停止", "copyBtn": "复制", "clearBtn": "清空", "copiedToast": "已复制！", "emptyToast": "请先输入要翻译的文本。", "copyEmpty": "没有可复制的文本。", "copyFail": "复制失败，请长按手动复制。", "speakUnsupported": "此浏览器不支持语音朗读。", "step2": "2. 粘贴翻译结果（可选）", "outPlaceholder": "把外部翻译工具的结果复制粘贴到这里，即可立即复制或朗读。", "outEmptyToast": "请先粘贴翻译结果。", "step3": "3. 离线必备 20 句", "catAll": "全部", "catTravel": "旅行", "catFood": "餐厅", "catDir": "问路", "catBiz": "商务", "catSos": "紧急", "copyAria": "复制句子", "notesTitle": "使用说明", "note1": "本页面本身不运行翻译引擎。点击按钮会在新标签页打开 Google 翻译、DeepL 或 Papago，并自动填入你输入的文本。", "note2": "在点击外部翻译按钮之前，你输入的文本不会离开这个浏览器。", "note3": "20 句常用语保存在本页面中，即使没有网络也可以随时复制使用。", "deeplNoHi": "DeepL 不支持印地语，请使用 Google 翻译或 Papago。", "disclaimer": "翻译的准确性取决于外部翻译服务，重要内容建议请母语者或专业人士确认。", "aiDisc": "本工具在 AI 的协助下制作，并已检查准确性。", "themeToggle": "切换浅色 / 深色主题", "langLabel": "选择语言"}, "hi": {"metaTitle": "बहुभाषी अनुवाद हब — 10 भाषाओं के मुफ़्त अनुवाद लिंक · Fix", "metaDesc": "10 भाषाओं में टाइप करें और एक क्लिक में Google Translate, DeepL या Papago खोलें (टेक्स्ट अपने-आप भरा)। 20 ऑफ़लाइन वाक्य और वॉइस प्लेबैक। मुफ़्त, साइनअप नहीं।", "back": "← सभी टूल्स", "h1": "बहुभाषी अनुवाद हब", "sub": "10 भाषाओं में टाइप करें और एक क्लिक में Google Translate, DeepL या Papago खोलें — आपका टेक्स्ट लिंक में अपने-आप भर जाता है।", "step1": "1. अनुवाद करने वाला टेक्स्ट", "srcLabel": "मूल भाषा", "tgtLabel": "लक्ष्य भाषा", "swapLabel": "मूल और लक्ष्य भाषा बदलें", "placeholder": "अनुवाद के लिए टेक्स्ट यहाँ टाइप करें…", "count": "{n} अक्षर", "speakBtn": "सुनें", "stopBtn": "रोकें", "copyBtn": "कॉपी", "clearBtn": "साफ़ करें", "copiedToast": "कॉपी हो गया!", "emptyToast": "पहले अनुवाद करने वाला टेक्स्ट लिखें।", "copyEmpty": "कॉपी करने के लिए कुछ नहीं है।", "copyFail": "कॉपी नहीं हुआ। दबाकर रखें और खुद कॉपी करें।", "speakUnsupported": "यह ब्राउज़र वॉइस प्लेबैक सपोर्ट नहीं करता।", "step2": "2. अनुवाद यहाँ पेस्ट करें (वैकल्पिक)", "outPlaceholder": "बाहरी अनुवाद टूल से अनुवाद कॉपी कर यहाँ पेस्ट करें — फिर तुरंत कॉपी या सुन सकते हैं।", "outEmptyToast": "पहले अनुवाद पेस्ट करें।", "step3": "3. ऑफ़लाइन ज़रूरी 20 वाक्य", "catAll": "सभी", "catTravel": "यात्रा", "catFood": "रेस्टोरेंट", "catDir": "रास्ता पूछना", "catBiz": "बिज़नेस", "catSos": "आपातकाल", "copyAria": "वाक्य कॉपी करें", "notesTitle": "जानने योग्य बातें", "note1": "यह पेज खुद अनुवाद इंजन नहीं चलाता। बटन दबाने पर Google Translate, DeepL या Papago नए टैब में खुलता है और आपका टेक्स्ट अपने-आप भर जाता है।", "note2": "बाहरी अनुवाद बटन दबाने तक आपका टेक्स्ट इस ब्राउज़र से बाहर नहीं जाता।", "note3": "20 वाक्य इसी पेज में सेव हैं, इसलिए इंटरनेट के बिना भी कभी भी कॉपी कर सकते हैं।", "deeplNoHi": "DeepL हिंदी सपोर्ट नहीं करता। कृपया Google Translate या Papago इस्तेमाल करें।", "disclaimer": "अनुवाद की सटीकता बाहरी सेवा पर निर्भर करती है। ज़रूरी मामलों में किसी मूल वक्ता या विशेषज्ञ से पुष्टि करें।", "aiDisc": "यह टूल AI की मदद से बनाया गया और सटीकता की जाँच की गई है।", "themeToggle": "लाइट / डार्क थीम बदलें", "langLabel": "भाषा"}, "es": {"metaTitle": "Centro de Traducción Multilingüe — Enlaces gratis a 10 idiomas · Fix", "metaDesc": "Escribe en 10 idiomas y abre Google Translate, DeepL o Papago con un clic y el texto ya cargado. 20 frases sin conexión y lectura en voz alta. Gratis, sin registro.", "back": "← Todas las herramientas", "h1": "Centro de Traducción Multilingüe", "sub": "Escribe en 10 idiomas y abre Google Translate, DeepL o Papago con un clic: tu texto viaja en el enlace y se rellena automáticamente.", "step1": "1. Texto a traducir", "srcLabel": "Idioma de origen", "tgtLabel": "Idioma de destino", "swapLabel": "Invertir idiomas de origen y destino", "placeholder": "Escribe o pega aquí el texto que quieres traducir…", "count": "{n} caracteres", "speakBtn": "Escuchar", "stopBtn": "Detener", "copyBtn": "Copiar", "clearBtn": "Borrar", "copiedToast": "¡Copiado!", "emptyToast": "Primero escribe el texto que quieres traducir.", "copyEmpty": "No hay texto para copiar.", "copyFail": "No se pudo copiar. Mantén pulsado para copiar manualmente.", "speakUnsupported": "Este navegador no admite la lectura en voz alta.", "step2": "2. Pega la traducción (opcional)", "outPlaceholder": "Copia la traducción del traductor externo y pégala aquí para copiarla o escucharla al instante.", "outEmptyToast": "Primero pega la traducción.", "step3": "3. 20 frases esenciales sin conexión", "catAll": "Todas", "catTravel": "Viaje", "catFood": "Restaurante", "catDir": "Direcciones", "catBiz": "Negocios", "catSos": "Emergencia", "copyAria": "Copiar frase", "notesTitle": "Para saber", "note1": "Esta página no ejecuta un motor de traducción. Los botones abren Google Translate, DeepL o Papago en una pestaña nueva con tu texto ya rellenado.", "note2": "Tu texto no sale de este navegador hasta que pulsas uno de los botones de traductor externo.", "note3": "Las 20 frases están guardadas en esta página, así que puedes copiarlas en cualquier momento aunque no tengas internet.", "deeplNoHi": "DeepL no admite hindi. Usa Google Translate o Papago.", "disclaimer": "La precisión depende del servicio externo. Para asuntos importantes, confirma con un hablante nativo o un profesional.", "aiDisc": "Herramienta creada con ayuda de IA y revisada para su precisión.", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma"}};
+
+  var lang = "en", plang = "en", pcat = "all";
+  var CATS = ["travel", "food", "dir", "biz", "sos"];
+  var CAT_KEY = { travel: "catTravel", food: "catFood", dir: "catDir", biz: "catBiz", sos: "catSos" };
+
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function tr(k) { var d = I18N[lang] || I18N.en; return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (I18N.en[k] || ""); }
+
+  function findLang(code) {
+    for (var i = 0; i < LANGS.length; i++) if (LANGS[i].code === code) return LANGS[i];
+    return LANGS[0];
+  }
+  function deeplCode(lg, isTarget) {
+    if (!lg || !lg.deepl) return null;
+    if (lg.code === "zh-CN") return isTarget ? "zh-hans" : "zh";
+    if (lg.code === "zh-TW") return isTarget ? "zh-hant" : "zh";
+    return lg.deepl.toLowerCase();
+  }
+
+  /* ---------- URL builders (pure) ---------- */
+  function googleUrl(slCode, tlCode, text) {
+    return "https://translate.google.com/?sl=" + encodeURIComponent(slCode) +
+      "&tl=" + encodeURIComponent(tlCode) +
+      "&text=" + encodeURIComponent(text || "") + "&op=translate";
+  }
+  function deeplUrl(slCode, tlCode, text) {
+    var s = deeplCode(findLang(slCode), false), g = deeplCode(findLang(tlCode), true);
+    if (!s || !g) return null;
+    return "https://www.deepl.com/translator#" + s + "/" + g + "/" + encodeURIComponent(text || "");
+  }
+  function papagoUrl(slCode, tlCode, text) {
+    var s = findLang(slCode), g = findLang(tlCode);
+    return "https://papago.naver.com/?sk=" + encodeURIComponent(s.papago) +
+      "&tk=" + encodeURIComponent(g.papago) +
+      "&st=" + encodeURIComponent(text || "");
+  }
+
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
+    return "en";
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    try { return (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function toggleTheme() {
+    var t = currentTheme() === "dark" ? "light" : "dark";
+    document.documentElement.setAttribute("data-theme", t);
+    lsSet(THEME_KEY, t);
+  }
+
+  var toastTimer = null;
+  function toast(msg) {
+    var t = $("toast");
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add("show");
+    if (toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { t.classList.remove("show"); }, 1900);
+  }
+
+  function refreshLinks() {
+    var a = $("srcText");
+    var text = a ? a.value : "";
+    var sl = $("srcLang").value, tl = $("tgtLang").value;
+    $("goGoogle").setAttribute("href", googleUrl(sl, tl, text));
+    var du = deeplUrl(sl, tl, text);
+    $("goDeepl").setAttribute("href", du || "https://www.deepl.com/translator");
+    if (du) $("goDeepl").classList.remove("is-off"); else $("goDeepl").classList.add("is-off");
+    $("goPapago").setAttribute("href", papagoUrl(sl, tl, text));
+  }
+
+  function updateCounts() {
+    var d = I18N[lang] || I18N.en;
+    var tpl = d.count || "{n}";
+    var c = $("srcText") ? $("srcText").value.length : 0;
+    var o = $("outText") ? $("outText").value.length : 0;
+    $("charCount").textContent = tpl.replace("{n}", String(c));
+    $("outCount").textContent = tpl.replace("{n}", String(o));
+  }
+
+  function speakText(text, langCode, emptyKey) {
+    if (!text) { toast(tr(emptyKey || "emptyToast")); return; }
+    if (typeof window === "undefined" || !("speechSynthesis" in window) || typeof SpeechSynthesisUtterance === "undefined") {
+      toast(tr("speakUnsupported")); return;
+    }
+    try {
+      window.speechSynthesis.cancel();
+      var u = new SpeechSynthesisUtterance(text);
+      var want = findLang(langCode).speak;
+      u.lang = want;
+      var voices = window.speechSynthesis.getVoices ? window.speechSynthesis.getVoices() : [];
+      var exact = null, prefix = null;
+      var wl = want.toLowerCase(), wp = wl.split("-")[0];
+      for (var i = 0; i < voices.length; i++) {
+        var vl = String(voices[i].lang || "").toLowerCase().replace("_", "-");
+        if (vl === wl) { exact = voices[i]; break; }
+        if (!prefix && vl.split("-")[0] === wp) prefix = voices[i];
+      }
+      if (exact) u.voice = exact; else if (prefix) u.voice = prefix;
+      window.speechSynthesis.speak(u);
+    } catch (e) { toast(tr("speakUnsupported")); }
+  }
+  function stopSpeak() {
+    try { if (typeof window !== "undefined" && "speechSynthesis" in window) window.speechSynthesis.cancel(); } catch (e) {}
+  }
+
+  function copyText(text, emptyKey) {
+    if (!text) { toast(tr(emptyKey || "copyEmpty")); return; }
+    function fallback() {
+      var ok = false;
+      try {
+        var ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed"; ta.style.top = "-1000px"; ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select(); ta.setSelectionRange(0, text.length);
+        ok = document.execCommand("copy");
+        document.body.removeChild(ta);
+      } catch (e) { ok = false; }
+      toast(ok ? tr("copiedToast") : tr("copyFail"));
+    }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { toast(tr("copiedToast")); }, fallback);
+    } else fallback();
+  }
+
+  function fillSelect(sel) {
+    var cur = sel.value;
+    while (sel.firstChild) sel.removeChild(sel.firstChild);
+    for (var i = 0; i < LANGS.length; i++) {
+      var o = document.createElement("option");
+      o.value = LANGS[i].code;
+      o.textContent = LANGS[i].name[lang] || LANGS[i].name.en;
+      sel.appendChild(o);
+    }
+    if (cur) sel.value = cur;
+  }
+
+  function renderPhrases() {
+    var list = $("phraseList");
+    if (!list) return;
+    var d = I18N[lang] || I18N.en;
+    while (list.firstChild) list.removeChild(list.firstChild);
+    var cats = pcat === "all" ? CATS : [pcat];
+    var n = 0;
+    for (var ci = 0; ci < cats.length; ci++) {
+      var c = cats[ci];
+      if (pcat === "all") {
+        var h = document.createElement("h3");
+        h.className = "phrase-group-title";
+        h.textContent = d[CAT_KEY[c]] || c;
+        list.appendChild(h);
+      }
+      var wrap = document.createElement("div");
+      wrap.className = "phrase-group-list";
+      for (var i = 0; i < PHRASES.length; i++) {
+        if (PHRASES[i].cat !== c) continue;
+        n++;
+        var row = document.createElement("div");
+        row.className = "phrase";
+        var num = document.createElement("span");
+        num.className = "pnum"; num.textContent = String(n);
+        var tx = document.createElement("span");
+        tx.className = "ptext";
+        tx.setAttribute("lang", plang === "zh" ? "zh-CN" : plang);
+        tx.textContent = PHRASES[i][plang];
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "copy-mini";
+        btn.setAttribute("data-copy", String(i));
+        btn.setAttribute("aria-label", d.copyAria || "Copy");
+        btn.textContent = "📋 " + (d.copyBtn || "Copy");
+        row.appendChild(num); row.appendChild(tx); row.appendChild(btn);
+        wrap.appendChild(row);
+      }
+      list.appendChild(wrap);
+    }
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    var d = I18N[l];
+    document.documentElement.lang = HTML_LANG[l] || l;
+    document.title = d.metaTitle;
+    var md = $("metaDesc");
+    if (md) md.setAttribute("content", d.metaDesc);
+
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var k = nodes[i].getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(d, k)) nodes[i].textContent = d[k];
+    }
+    var phs = document.querySelectorAll("[data-i18n-placeholder]");
+    for (i = 0; i < phs.length; i++) {
+      var pk = phs[i].getAttribute("data-i18n-placeholder");
+      if (Object.prototype.hasOwnProperty.call(d, pk)) phs[i].setAttribute("placeholder", d[pk]);
+    }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (i = 0; i < ars.length; i++) {
+      var ak = ars[i].getAttribute("data-i18n-aria");
+      if (Object.prototype.hasOwnProperty.call(d, ak)) ars[i].setAttribute("aria-label", d[ak]);
+    }
+    var bs = document.querySelectorAll(".lang-switch button");
+    for (i = 0; i < bs.length; i++) {
+      var on = bs[i].getAttribute("data-lang") === l;
+      bs[i].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) bs[i].classList.add("active"); else bs[i].classList.remove("active");
+    }
+    fillSelect($("srcLang"));
+    fillSelect($("tgtLang"));
+    updateCounts();
+    renderPhrases();
+  }
+
+  function swapLangs() {
+    var s = $("srcLang").value;
+    $("srcLang").value = $("tgtLang").value;
+    $("tgtLang").value = s;
+    var a = $("srcText"), b = $("outText");
+    if (b.value.trim()) { var tmp = a.value; a.value = b.value; b.value = tmp; }
+    updateCounts();
+    refreshLinks();
+  }
+
+  function init() {
+    var th = lsGet(THEME_KEY);
+    if (th === "dark" || th === "light") document.documentElement.setAttribute("data-theme", th);
+
+    var l = detectLang();
+    lang = l;
+    var srcSel = $("srcLang"), tgtSel = $("tgtLang");
+    fillSelect(srcSel); fillSelect(tgtSel);
+    var defSrc = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" }[l] || "en";
+    srcSel.value = defSrc;
+    tgtSel.value = defSrc === "en" ? "ko" : "en";
+    plang = ["ko", "en", "zh", "ja", "es"].indexOf(l) >= 0 ? l : "en";
+
+    var lsw = $("langSwitch");
+    if (lsw && lsw.addEventListener) {
+      lsw.addEventListener("click", function (ev) {
+        var t = ev.target;
+        while (t && t !== lsw && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+        if (t && t !== lsw) {
+          var nl = t.getAttribute("data-lang");
+          if (nl && I18N[nl]) { lsSet(LANG_KEY, nl); applyLang(nl); }
+        }
+      });
+    }
+    var tb = $("themeBtn");
+    if (tb && tb.addEventListener) tb.addEventListener("click", toggleTheme);
+
+    srcSel.addEventListener("change", refreshLinks);
+    tgtSel.addEventListener("change", refreshLinks);
+    $("srcText").addEventListener("input", function () { updateCounts(); refreshLinks(); });
+    $("outText").addEventListener("input", updateCounts);
+    $("swapBtn").addEventListener("click", swapLangs);
+
+    $("speakSrcBtn").addEventListener("click", function () {
+      speakText($("srcText").value.trim(), srcSel.value, "emptyToast");
+    });
+    $("stopSrcBtn").addEventListener("click", stopSpeak);
+    $("copySrcBtn").addEventListener("click", function () { copyText($("srcText").value, "copyEmpty"); });
+    $("clearSrcBtn").addEventListener("click", function () {
+      $("srcText").value = ""; updateCounts(); refreshLinks(); $("srcText").focus();
+    });
+    $("speakOutBtn").addEventListener("click", function () {
+      speakText($("outText").value.trim(), tgtSel.value, "outEmptyToast");
+    });
+    $("copyOutBtn").addEventListener("click", function () { copyText($("outText").value, "outEmptyToast"); });
+
+    function guardOpen(ev, kind) {
+      var text = $("srcText").value.trim();
+      if (!text) { ev.preventDefault(); toast(tr("emptyToast")); $("srcText").focus(); return; }
+      refreshLinks();
+      if (kind === "deepl") {
+        var du = deeplUrl(srcSel.value, tgtSel.value, text);
+        if (!du) { ev.preventDefault(); toast(tr("deeplNoHi")); }
+      }
+    }
+    $("goGoogle").addEventListener("click", function (ev) { guardOpen(ev, "google"); });
+    $("goDeepl").addEventListener("click", function (ev) { guardOpen(ev, "deepl"); });
+    $("goPapago").addEventListener("click", function (ev) { guardOpen(ev, "papago"); });
+
+    var pls = document.querySelectorAll("#phrLang button");
+    for (var i = 0; i < pls.length; i++) {
+      pls[i].addEventListener("click", function (ev) {
+        var nl = ev.currentTarget.getAttribute("data-plang");
+        if (!nl) return;
+        plang = nl;
+        for (var j = 0; j < pls.length; j++) {
+          var on = pls[j] === ev.currentTarget;
+          pls[j].setAttribute("aria-pressed", on ? "true" : "false");
+          if (on) pls[j].classList.add("active"); else pls[j].classList.remove("active");
+        }
+        renderPhrases();
+      });
+    }
+    var chips = document.querySelectorAll("#catChips button");
+    for (i = 0; i < chips.length; i++) {
+      chips[i].addEventListener("click", function (ev) {
+        var nc = ev.currentTarget.getAttribute("data-cat");
+        if (!nc) return;
+        pcat = nc;
+        for (var j = 0; j < chips.length; j++) {
+          var on = chips[j] === ev.currentTarget;
+          chips[j].setAttribute("aria-pressed", on ? "true" : "false");
+          if (on) chips[j].classList.add("active"); else chips[j].classList.remove("active");
+        }
+        renderPhrases();
+      });
+    }
+    $("phraseList").addEventListener("click", function (ev) {
+      var t = ev.target;
+      while (t && t !== this && !(t.getAttribute && t.getAttribute("data-copy"))) t = t.parentNode;
+      if (t && t !== this) {
+        var idx = parseInt(t.getAttribute("data-copy"), 10);
+        if (!isNaN(idx) && PHRASES[idx]) copyText(PHRASES[idx][plang], "copyEmpty");
+      }
+    });
+
+    for (i = 0; i < pls.length; i++) {
+      var onTab = pls[i].getAttribute("data-plang") === plang;
+      pls[i].setAttribute("aria-pressed", onTab ? "true" : "false");
+      if (onTab) pls[i].classList.add("active"); else pls[i].classList.remove("active");
+    }
+
+    applyLang(lang);
+    refreshLinks();
+  }
+
+  root.FixTool = {
+    LANGS: LANGS, PHRASES: PHRASES, I18N: I18N,
+    googleUrl: googleUrl, deeplUrl: deeplUrl, papagoUrl: papagoUrl,
+    deeplCode: function (code, isTarget) { return deeplCode(findLang(code), isTarget); }
+  };
+
+  if (typeof document === "undefined") return;
+  if (document.readyState === "loading" && document.addEventListener) {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
+
+</body>
+</html>
