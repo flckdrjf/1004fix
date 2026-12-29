@@ -113,6 +113,7 @@
   .card-tag{font-size:11.5px;font-weight:700;padding:4px 10px;border-radius:999px;background:var(--surface2);color:var(--muted);border:1px solid var(--border);white-space:nowrap}
   .card h2{margin:0 0 6px;font-size:20px;letter-spacing:-.02em;line-height:1.25}
   .card p{margin:0 0 18px;color:var(--muted);font-size:14px;line-height:1.55;flex:1}
+  .card p.card-how{flex:0 0 auto;margin:0 0 16px;padding:7px 10px;border-radius:10px;background:var(--surface2);border:1px solid var(--border);color:var(--text);font-size:12.5px;font-weight:600;line-height:1.5}
   .play{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--accent);color:var(--accent-ink);font-weight:800;font-size:14px;padding:11px 16px;border-radius:12px;box-shadow:0 4px 14px rgba(37,99,235,.20)}
   .play::after{content:"→";font-weight:800}
 
@@ -254,6 +255,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" title="한국어">KO</button>
       <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      <button type="button" data-lang="ja" lang="ja" title="日本語">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
+      <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
       </div>
     
@@ -292,7 +296,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
           <span class="card-tag" data-i18n="card1Tag">퍼즐</span>
         </div>
         <h2 data-i18n="card1Title">2048</h2>
-        <p data-i18n="card1Desc">숫자를 합쳐 2048 타일을 만드세요. 스와이프와 방향키로 조작.</p>
+        <p data-i18n="card1Desc">같은 숫자를 밀어 합쳐 2048을 만드는 숫자 퍼즐</p>
+        <p class="card-how" data-i18n="card1How">① 밀기 ② 같은 숫자 합치기 ③ 2048 완성</p>
         <span class="play" data-i18n="play">플레이</span>
       </a>
 
@@ -302,7 +307,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
           <span class="card-tag" data-i18n="card2Tag">순발력</span>
         </div>
         <h2 data-i18n="card2Title">반응속도 테스트</h2>
-        <p data-i18n="card2Desc">초록불이 켜지면 바로 탭! 5회 평균 반응속도를 측정하고 등급을 확인하세요.</p>
+        <p data-i18n="card2Desc">초록색으로 바뀌는 순간 딱! 클릭 속도 테스트</p>
+        <p class="card-how" data-i18n="card2How">① 탭해서 시작 ② 초록색 순간 탭! ③ 5회 평균 확인</p>
         <span class="play" data-i18n="play">플레이</span>
       </a>
 
@@ -312,7 +318,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
           <span class="card-tag" data-i18n="card3Tag">아케이드</span>
         </div>
         <h2 data-i18n="card3Title">스네이크</h2>
-        <p data-i18n="card3Desc">사과를 먹고 길어지세요. 방향키·스와이프·모바일 버튼으로 조작.</p>
+        <p data-i18n="card3Desc">먹이를 먹으며 길어지는 클래식 뱀 게임</p>
+        <p class="card-how" data-i18n="card3How">① 시작하기 ② 사과 먹고 길어지기 ③ 벽·내 몸 피하기</p>
         <span class="play" data-i18n="play">플레이</span>
       </a>
     </section>
@@ -332,7 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang";
-  var HTML_LANG = { ko: "ko", en: "en", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
   var I18N = {
     ko: {
       docTitle: "미니게임 — Fix",
@@ -342,11 +349,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       sub: "설치도 로그인도 없이, 브라우저에서 바로 즐기는 무료 게임 3종.",
       chip1: "무료", chip2: "설치 없음", chip3: "모바일 최적화",
       card1Tag: "퍼즐", card1Title: "2048",
-      card1Desc: "숫자를 합쳐 2048 타일을 만드세요. 스와이프와 방향키로 조작.",
+      card1Desc: "같은 숫자를 밀어 합쳐 2048을 만드는 숫자 퍼즐",
+      card1How: "① 밀기 ② 같은 숫자 합치기 ③ 2048 완성",
       card2Tag: "순발력", card2Title: "반응속도 테스트",
-      card2Desc: "초록불이 켜지면 바로 탭! 5회 평균 반응속도를 측정하고 등급을 확인하세요.",
+      card2Desc: "초록색으로 바뀌는 순간 딱! 클릭 속도 테스트",
+      card2How: "① 탭해서 시작 ② 초록색 순간 탭! ③ 5회 평균 확인",
       card3Tag: "아케이드", card3Title: "스네이크",
-      card3Desc: "사과를 먹고 길어지세요. 방향키·스와이프·모바일 버튼으로 조작.",
+      card3Desc: "먹이를 먹으며 길어지는 클래식 뱀 게임",
+      card3How: "① 시작하기 ② 사과 먹고 길어지기 ③ 벽·내 몸 피하기",
       play: "플레이",
       footerFine: "모든 게임은 브라우저에서만 실행됩니다. 기록은 이 기기에만 저장됩니다."
     },
@@ -358,13 +368,73 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       sub: "Three free games that run right in your browser — no installs, no signup.",
       chip1: "Free", chip2: "No install", chip3: "Mobile-friendly",
       card1Tag: "Puzzle", card1Title: "2048",
-      card1Desc: "Merge numbers to reach the 2048 tile. Swipe or use the arrow keys.",
+      card1Desc: "A number puzzle: slide and merge equal tiles to make 2048",
+      card1How: "① Slide ② Merge equal numbers ③ Make 2048",
       card2Tag: "Reflex", card2Title: "Reaction Test",
-      card2Desc: "Tap the moment the light turns green! Measure your average over 5 tries and see your rank.",
+      card2Desc: "The moment it turns green — tap! A click-speed test",
+      card2How: "① Tap to start ② Tap when it turns green! ③ See your 5-try average",
       card3Tag: "Arcade", card3Title: "Snake",
-      card3Desc: "Eat apples and grow longer. Play with arrow keys, swipe, or on-screen buttons.",
+      card3Desc: "The classic snake game: eat food and grow longer",
+      card3How: "① Press Start ② Eat apples to grow ③ Avoid walls and yourself",
       play: "Play",
       footerFine: "All games run only in your browser. High scores are stored on this device only."
+    },
+    ja: {
+      docTitle: "ミニゲーム — Fix",
+      metaDesc: "インストールもログインも不要、ブラウザですぐ遊べる無料ミニゲーム3種：2048、反応速度テスト、スネーク。",
+      back: "← ホーム",
+      title: "ちょっと一息ミニゲーム",
+      sub: "インストールもログインも不要、ブラウザですぐ遊べる無料ゲーム3種。",
+      chip1: "無料", chip2: "インストール不要", chip3: "スマホ対応",
+      card1Tag: "パズル", card1Title: "2048",
+      card1Desc: "同じ数字をスライドして合わせ、2048を作る数字パズル",
+      card1How: "① スライド ② 同じ数字を合体 ③ 2048を作る",
+      card2Tag: "瞬発力", card2Title: "反応速度テスト",
+      card2Desc: "緑に変わった瞬間にポン！クリック速度テスト",
+      card2How: "① タップで開始 ② 緑の瞬間にタップ！ ③ 5回の平均を見る",
+      card3Tag: "アーケード", card3Title: "スネーク",
+      card3Desc: "エサを食べて長くなる定番のヘビゲーム",
+      card3How: "① スタート ② リンゴを食べて伸びる ③ 壁と自分を避ける",
+      play: "プレイ",
+      footerFine: "ゲームはすべてブラウザ内だけで動きます。記録はこの端末にのみ保存されます。"
+    },
+    zh: {
+      docTitle: "小游戏 — Fix",
+      metaDesc: "不用安装、不用登录，打开浏览器就能玩的 3 款免费小游戏：2048、反应速度测试、贪吃蛇。",
+      back: "← 首页",
+      title: "歇一歇的小游戏",
+      sub: "无需安装、无需登录，在浏览器里直接玩的 3 款免费小游戏。",
+      chip1: "免费", chip2: "免安装", chip3: "手机适配",
+      card1Tag: "益智", card1Title: "2048",
+      card1Desc: "滑动合并相同数字，拼出 2048 的数字益智游戏",
+      card1How: "① 滑动 ② 合并相同数字 ③ 拼出 2048",
+      card2Tag: "反应", card2Title: "反应速度测试",
+      card2Desc: "变绿的瞬间立刻点！点击速度测试",
+      card2How: "① 点击开始 ② 变绿瞬间点击！ ③ 看 5 次平均",
+      card3Tag: "街机", card3Title: "贪吃蛇",
+      card3Desc: "吃掉食物不断变长的经典贪吃蛇游戏",
+      card3How: "① 点开始 ② 吃苹果变长 ③ 躲开墙和自己",
+      play: "开始玩",
+      footerFine: "所有游戏都只在浏览器里运行。记录只保存在这台设备上。"
+    },
+    hi: {
+      docTitle: "मिनी गेम्स — Fix",
+      metaDesc: "बिना इंस्टॉल, बिना लॉगिन — ब्राउज़र में तुरंत खेलने वाले 3 मुफ़्त मिनी गेम: 2048, रिएक्शन टेस्ट, स्नेक।",
+      back: "← होम",
+      title: "थोड़ी देर के लिए मिनी गेम्स",
+      sub: "बिना इंस्टॉल, बिना लॉगिन — ब्राउज़र में सीधे खेलने वाले 3 मुफ़्त गेम।",
+      chip1: "मुफ़्त", chip2: "इंस्टॉल नहीं", chip3: "मोबाइल पर भी",
+      card1Tag: "पहेली", card1Title: "2048",
+      card1Desc: "एक जैसे नंबर सरकाकर मिलाइए और 2048 बनाइए — नंबर पहेली",
+      card1How: "① हिलाइए ② एक जैसे नंबर मिलाइए ③ 2048 बनाइए",
+      card2Tag: "फुर्ती", card2Title: "रिएक्शन टेस्ट",
+      card2Desc: "हरा होते ही टैप! क्लिक स्पीड की परीक्षा",
+      card2How: "① टैप से शुरू ② हरे होते ही टैप! ③ 5 बार का औसत देखिए",
+      card3Tag: "आर्केड", card3Title: "स्नेक",
+      card3Desc: "खाना खाकर लंबे होते जाइए — क्लासिक साँप गेम",
+      card3How: "① शुरू करें ② सेब खाकर लंबे हों ③ दीवार और खुद से बचें",
+      play: "खेलें",
+      footerFine: "सारे गेम सिर्फ़ ब्राउज़र में चलते हैं। रिकॉर्ड इसी डिवाइस में रहते हैं।"
     },
     es: {
       docTitle: "Minijuegos — Fix",
@@ -374,11 +444,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       sub: "Tres juegos gratuitos que funcionan directo en tu navegador, sin instalar ni registrarte.",
       chip1: "Gratis", chip2: "Sin instalar", chip3: "Para móvil",
       card1Tag: "Puzle", card1Title: "2048",
-      card1Desc: "Combina números hasta llegar a la ficha 2048. Desliza o usa las flechas.",
+      card1Desc: "Puzle de números: desliza y junta fichas iguales hasta 2048",
+      card1How: "① Desliza ② Junta números iguales ③ Consigue 2048",
       card2Tag: "Reflejos", card2Title: "Test de reacción",
-      card2Desc: "¡Toca en cuanto la luz se ponga verde! Mide tu promedio en 5 intentos y mira tu nivel.",
+      card2Desc: "¡Toca en cuanto se ponga verde! Test de velocidad de clic",
+      card2How: "① Toca para empezar ② ¡Toca al ponerse verde! ③ Mira tu promedio de 5",
       card3Tag: "Arcade", card3Title: "Serpiente",
-      card3Desc: "Come manzanas y crece. Juega con flechas, deslizando o con botones en pantalla.",
+      card3Desc: "El clásico juego de la serpiente: come y crece",
+      card3How: "① Pulsa Empezar ② Come manzanas y crece ③ Evita paredes y tu cuerpo",
       play: "Jugar",
       footerFine: "Todos los juegos se ejecutan solo en tu navegador. Los récords se guardan solo en este dispositivo."
     }
@@ -393,6 +466,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     var n = "";
     try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
     if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
     return "en";
   }
