@@ -198,7 +198,7 @@
     <div class="stat"><span data-i18n="best">최고</span><b id="bestVal">—</b></div>
   </div>
 
-  <div class="stage idle" id="stage" role="button" tabindex="0" aria-label="Reaction test">
+  <div class="stage idle" id="stage" role="button" tabindex="0" aria-label="반응속도 테스트" data-i18n-aria="stageAria">
     <div class="stage-ic" id="stageIcon" aria-hidden="true">⚡</div>
     <div class="stage-title" id="stageTitle">탭해서 시작</div>
     <div class="stage-sub" id="stageSub">초록불이 켜지면 바로 탭하세요</div>
@@ -244,6 +244,7 @@
       metaDesc: "초록불이 켜지면 바로 탭! 5회 평균 반응속도를 ms로 측정하고 등급과 최고기록을 확인하세요.",
       back: "← 미니게임",
       title: "반응속도 테스트",
+      stageAria: "반응속도 테스트",
       sub: "초록불이 켜지면 바로 탭! 5회 평균으로 측정해요.",
       avg: "평균", last: "최근", best: "최고",
       idleTitle: "탭해서 시작", idleSub: "초록불이 켜지면 바로 탭하세요",
@@ -270,6 +271,7 @@
       metaDesc: "Tap the moment the light turns green! Measure your average reaction time over 5 tries with a rank and personal best.",
       back: "← Games",
       title: "Reaction Test",
+      stageAria: "Reaction test",
       sub: "Tap the moment the light turns green! Average of 5 tries.",
       avg: "Average", last: "Last", best: "Best",
       idleTitle: "Tap to start", idleSub: "Tap as soon as the light turns green",
@@ -296,6 +298,7 @@
       metaDesc: "¡Toca en cuanto la luz se ponga verde! Mide tu tiempo de reacción promedio en 5 intentos con nivel y récord personal.",
       back: "← Minijuegos",
       title: "Test de reacción",
+      stageAria: "Test de reacción",
       sub: "¡Toca en cuanto la luz se ponga verde! Promedio de 5 intentos.",
       avg: "Promedio", last: "Último", best: "Récord",
       idleTitle: "Toca para empezar", idleSub: "Toca en cuanto la luz se ponga verde",
@@ -600,6 +603,11 @@
     for (var i = 0; i < nodes.length; i++) {
       var key = nodes[i].getAttribute("data-i18n");
       if (Object.prototype.hasOwnProperty.call(I18N[lang], key)) nodes[i].textContent = I18N[lang][key];
+    }
+    var anodes = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < anodes.length; a++) {
+      var akey = anodes[a].getAttribute("data-i18n-aria");
+      if (Object.prototype.hasOwnProperty.call(I18N[lang], akey)) anodes[a].setAttribute("aria-label", I18N[lang][akey]);
     }
     var btns = document.querySelectorAll("#langSwitch button");
     for (var j = 0; j < btns.length; j++) {

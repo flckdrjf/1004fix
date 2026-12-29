@@ -322,7 +322,7 @@
   var score = 0;
   var best = parseInt(storeGet(BEST_KEY) || "0", 10) || 0;
   var state = "idle"; // idle | running | paused | over
-  var stepMs = 150;
+  var stepMs = 170;
   var acc = 0;
   var lastTime = 0;
   var raf = null;
@@ -355,11 +355,11 @@
 
   function reset() {
     var cy = Math.floor(ROWS / 2);
-    snake = [{ x: 6, y: cy }, { x: 5, y: cy }, { x: 4, y: cy }];
+    snake = [{ x: 5, y: cy }, { x: 4, y: cy }, { x: 3, y: cy }];
     dir = { x: 1, y: 0 };
     queue = [];
     score = 0;
-    stepMs = 150;
+    stepMs = 170;
     acc = 0;
     placeFood();
     updateScore();
@@ -393,7 +393,7 @@
     if (willEat) {
       score += 1;
       if (score > best) { best = score; storeSet(BEST_KEY, String(best)); }
-      stepMs = Math.max(70, 150 - score * 4);
+      stepMs = Math.max(70, 170 - score * 4);
       placeFood();
       updateScore();
       if (!food) { gameOver(); return; }
@@ -423,7 +423,7 @@
     overlay.hidden = true;
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     lastTime = 0;
-    acc = 0;
+    acc = -900; /* short grace period before the first move */
     draw();
     raf = requestAnimationFrame(loop);
   }
