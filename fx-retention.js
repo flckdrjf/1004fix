@@ -778,6 +778,7 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es"],"CATS":{"fin":["금융·
     if (pageKind() === "home") { renderHome(); }
     renderPagePin();
     renderRelated();
+    refreshStars();
     var cb = document.querySelector(".fxr-crumb-search");
     if (cb) {
       var t = ui();
