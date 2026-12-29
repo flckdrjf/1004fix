@@ -1,0 +1,586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Add a text watermark to a photo without uploading it.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://1004fix.pages.dev/tools/watermark-maker-local">
+<link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/tools/watermark-maker-local">
+<title>Watermark Maker — Fix</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --red:#b42318;
+    --red-soft:#fde8e6;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --radius:16px;
+    --radius-sm:11px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace;
+  }
+  :root[data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+    --surface:#111a2c;
+    --surface2:#182338;
+    --text:#e9eff8;
+    --muted:#94a5be;
+    --border:#1e2c45;
+    --border-strong:#2b3d5c;
+    --accent:#60a5fa;
+    --accent-ink:#08111f;
+    --accent-soft:#152a4d;
+    --green:#34d399;
+    --green-soft:#0e2f28;
+    --amber:#fbbf24;
+    --amber-soft:#3a2b0a;
+    --red:#fca5a5;
+    --red-soft:#3b1513;
+    --header-bg:rgba(11,18,32,.86);
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+  }
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]){
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --red:#fca5a5;
+      --red-soft:#3b1513;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{
+    background-color:var(--bg);
+    background-image:var(--bg-grad);
+    background-repeat:no-repeat;
+    background-size:100% 720px;
+    color:var(--text);
+    font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic","Hiragino Sans","Yu Gothic","Microsoft YaHei","PingFang SC","Noto Sans Devanagari","Nirmala UI",sans-serif;
+    line-height:1.55;
+    -webkit-font-smoothing:antialiased;
+    min-height:100vh;
+  }
+  a{color:var(--accent)}
+  button{font-family:inherit}
+  .container{width:100%;max-width:900px;margin:0 auto;padding:0 16px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:58px}
+  .hleft{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand{display:flex;align-items:center;gap:8px;text-decoration:none;color:inherit}
+  .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+  .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em}
+  .back{font-size:12.5px;font-weight:600;color:var(--muted);text-decoration:none;border:1px solid var(--border);background:var(--surface2);padding:6px 10px;border-radius:999px;white-space:nowrap}
+  .back:hover{color:var(--text);border-color:var(--border-strong)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border);background:var(--surface2);color:var(--text);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  .icon-btn svg{width:18px;height:18px}
+  .icon-btn .sun{display:none}
+  .icon-btn .moon{display:block}
+  :root[data-theme="dark"] .icon-btn .sun{display:block}
+  :root[data-theme="dark"] .icon-btn .moon{display:none}
+  :root[data-theme="light"] .icon-btn .sun{display:none}
+  :root[data-theme="light"] .icon-btn .moon{display:block}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .icon-btn .sun{display:block}
+    :root:not([data-theme="light"]) .icon-btn .moon{display:none}
+  }
+  @media (max-width:560px){
+    .back{display:none}
+    .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  }
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+
+  /* Layout */
+  .tool-head{padding:26px 0 4px}
+  h1{margin:0 0 8px;font-size:clamp(24px,4.2vw,34px);line-height:1.15;letter-spacing:-.02em;font-weight:800}
+  .sub{margin:0;color:var(--muted);font-size:15px;max-width:680px}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:clamp(16px,2.6vw,22px);box-shadow:var(--shadow);margin:14px 0}
+  label.lbl{display:block;font-size:13px;font-weight:600;color:var(--muted);margin-bottom:6px}
+  textarea,input[type=text]{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:14px;font-family:inherit;line-height:1.5}
+  textarea{resize:vertical}
+  textarea:focus,input[type=text]:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  .mono{font-family:var(--mono);font-size:13px}
+  .tabs{display:flex;gap:6px;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:4px;flex-wrap:wrap;margin:14px 0 0}
+  .tab{flex:1 1 150px;appearance:none;border:0;background:transparent;color:var(--muted);font-weight:700;font-size:13.5px;padding:9px 10px;border-radius:999px;cursor:pointer;white-space:nowrap}
+  .tab.active{background:var(--accent);color:var(--accent-ink)}
+  .panel[hidden]{display:none}
+  .seg{display:flex;gap:6px;flex-wrap:wrap;margin-top:12px}
+  .seg button{appearance:none;flex:1 1 140px;min-height:42px;padding:8px 12px;border-radius:var(--radius-sm);border:1px solid var(--border-strong);background:var(--surface2);color:var(--text);font-weight:700;font-size:13px;cursor:pointer;line-height:1.3}
+  .seg button:hover{border-color:var(--accent)}
+  .seg button[aria-pressed="true"]{background:var(--accent);border-color:transparent;color:var(--accent-ink)}
+  .pane-grid{display:grid;grid-template-columns:1fr;gap:12px;margin-top:14px}
+  @media (min-width:720px){.pane-grid{grid-template-columns:1fr 1fr}}
+  .pane{min-width:0}
+  .stats{margin:6px 0 0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;min-height:18px}
+  .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+  .btn{appearance:none;border:1px solid var(--border);background:var(--surface2);color:var(--text);font-weight:700;font-size:13.5px;padding:9px 14px;border-radius:10px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;line-height:1.2}
+  .btn:hover{border-color:var(--accent)}
+  .btn.primary{background:var(--accent);color:var(--accent-ink);border-color:transparent}
+  .btn.small{padding:6px 10px;font-size:12.5px;min-height:34px;border-radius:8px}
+  .switch{display:inline-flex;align-items:center;gap:8px;font-size:13px;font-weight:600;cursor:pointer;user-select:none;min-height:38px}
+  .switch input{width:18px;height:18px;accent-color:var(--accent);margin:0}
+  .switch[hidden]{display:none}
+  .msgbox{margin:10px 0 0;padding:10px 13px;border-radius:var(--radius-sm);font-size:13px;font-weight:600;background:var(--amber-soft);color:var(--amber);border:1px solid var(--amber)}
+  .msgbox[hidden]{display:none}
+  .note{margin:10px 0 0;font-size:12.5px;color:var(--muted);line-height:1.55}
+  .notes{margin:0;padding-left:18px;font-size:13px;color:var(--muted);line-height:1.65}
+  .notes li{margin-bottom:6px}
+  .notes li:last-child{margin-bottom:0}
+
+  /* Query table */
+  .tbl-wrap{margin-top:10px;border:1px solid var(--border);border-radius:var(--radius-sm);overflow-x:auto}
+  .qtable{width:100%;border-collapse:collapse;font-size:13px}
+  .qtable th{text-align:left;font-size:11.5px;color:var(--muted);font-weight:700;padding:8px 10px;border-bottom:1px solid var(--border-strong);white-space:nowrap;background:var(--surface2)}
+  .qtable td{padding:6px 8px;border-bottom:1px solid var(--border);vertical-align:middle}
+  .qtable tbody tr:last-child td{border-bottom:0}
+  .qtable td.cell-edit{width:42%}
+  .qtable td.cell-del{width:1%;white-space:nowrap;text-align:right}
+  .cell-in{padding:8px 10px !important;font-size:13.5px !important;background:var(--surface) !important;font-family:var(--mono) !important}
+  .qempty{margin:10px 0 0;font-size:12.5px;color:var(--muted)}
+  .qempty[hidden]{display:none}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:18px 0 30px;background:var(--surface)}
+  .footer-in{text-align:center}
+  .fine{margin:6px auto;max-width:720px;font-size:12px;color:var(--muted);line-height:1.55}
+  .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+  .ad-slot:empty{display:none}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+
+  input[type=number],input.fld,select.fld{width:100%;background:var(--surface2);border:1px solid var(--border);color:var(--text);border-radius:var(--radius-sm);padding:11px 13px;font-size:15px;font-family:inherit;min-height:44px}
+  input[type=number]:focus,input.fld:focus,select.fld:focus{outline:2px solid var(--accent);outline-offset:-1px;border-color:transparent}
+  input[type=color]{width:64px;height:44px;border:1px solid var(--border);border-radius:var(--radius-sm);background:var(--surface2);padding:3px;cursor:pointer}
+  .grid2{display:grid;grid-template-columns:1fr;gap:12px}
+  @media (min-width:600px){.grid2{grid-template-columns:1fr 1fr}}
+  .res{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-top:14px}
+  .res .box{background:var(--surface2);border:1px solid var(--border);border-radius:var(--radius-sm);padding:12px;text-align:center}
+  .res .box .v{font-size:20px;font-weight:800;color:var(--accent);font-variant-numeric:tabular-nums;word-break:break-all}
+  .res .box .l{font-size:12px;color:var(--muted);margin-top:3px}
+  .res .box.big{grid-column:1/-1}
+  .res .box.big .v{font-size:28px}
+  .swatch{height:84px;border-radius:var(--radius-sm);border:1px solid var(--border);margin-top:12px}
+  .copyrow{display:flex;gap:8px;align-items:center;margin-top:10px}
+  .copyrow input{flex:1;min-width:0}
+</style>
+<style id="fx-paypal-banner-css">
+  #fxPayPalBanner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;min-height:40px;background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom:1px solid #e8dfcf;color:#3b3327;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:13px;line-height:1.4;text-align:center;letter-spacing:-.01em}
+  #fxPayPalBanner .fx-pp-text{font-weight:600}
+  #fxPayPalBanner .fx-pp-pill{display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff !important;font-weight:800;font-size:12.5px;line-height:1;padding:7px 14px;border-radius:999px;text-decoration:none !important;white-space:nowrap;box-shadow:0 2px 6px rgba(29,78,216,.28);transition:background .15s ease,transform .15s ease}
+  #fxPayPalBanner .fx-pp-pill:hover{background:#1e40af;transform:translateY(-1px)}
+  #fxPayPalBanner .fx-pp-pill:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  a.fx-pp-foot{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:999px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:12px;line-height:1.2;text-decoration:none !important;box-shadow:0 2px 6px rgba(29,78,216,.22);transition:background .15s ease}
+  a.fx-pp-foot:hover{background:#1e40af}
+  a.fx-pp-foot:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  #fxPayPalBanner.fx-pp-bleed{margin:-14px -14px 12px}
+  @media (prefers-color-scheme:dark){
+    #fxPayPalBanner{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+    #fxPayPalBanner .fx-pp-pill{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+    #fxPayPalBanner .fx-pp-pill:hover{background:#60a5fa}
+    a.fx-pp-foot{background:#3b82f6}
+    a.fx-pp-foot:hover{background:#60a5fa}
+  }
+  :root[data-theme="dark"] #fxPayPalBanner{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+  :root[data-theme="dark"] #fxPayPalBanner .fx-pp-pill{background:#3b82f6}
+  :root[data-theme="dark"] a.fx-pp-foot{background:#3b82f6}
+  :root[data-theme="light"] #fxPayPalBanner{background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom-color:#e8dfcf;color:#3b3327}
+  :root[data-theme="light"] #fxPayPalBanner .fx-pp-pill{background:#1d4ed8}
+  :root[data-theme="light"] a.fx-pp-foot{background:#1d4ed8}
+  #fxPayPalBanner.fx-pp-dark{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+  #fxPayPalBanner.fx-pp-dark .fx-pp-pill{background:#3b82f6}
+  @media (max-width:540px){
+    #fxPayPalBanner{padding:6px 10px;font-size:12.5px;gap:4px 8px}
+    #fxPayPalBanner .fx-pp-pill{padding:6px 12px;font-size:12px}
+    #fxPayPalBanner.fx-pp-bleed{margin:-14px -14px 10px}
+  }
+</style>
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481725736649810" crossorigin="anonymous"></script>
+<style id="fx-uh-css">
+/* ===== FX unified sticky 2-row toolbar header (all pages) ===== */
+header.fx-uh{display:block;position:sticky;top:0;z-index:100;background:var(--header-bg,rgba(255,255,255,.86));backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border,#e1e8f0);color:var(--text,#0f172a);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;line-height:1.4}
+header.fx-uh .header-in{display:flex;flex-direction:column;align-items:stretch;width:100%;margin:0 auto;padding:0 18px;box-sizing:border-box;min-height:0}
+header.fx-uh .fx-row1{display:flex;align-items:center;gap:8px;min-height:54px}
+header.fx-uh .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0;margin-right:auto;flex-shrink:1}
+header.fx-uh .brand-mark{width:32px;height:32px;border-radius:9px;background:var(--accent,#2563eb);color:var(--accent-ink,#fff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:18px;letter-spacing:-.02em;flex:0 0 32px}
+header.fx-uh .brand-text{display:flex;flex-direction:column;min-width:0}
+header.fx-uh .brand-name{font-weight:800;font-size:19px;letter-spacing:-.02em;line-height:1.1;color:inherit}
+header.fx-uh .brand-tag{font-size:11px;color:var(--muted,#586a82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+header.fx-uh .fx-pp-head{display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff !important;font-weight:800;font-size:12.5px;line-height:1;padding:8px 12px;border-radius:999px;text-decoration:none !important;white-space:nowrap;box-shadow:0 2px 6px rgba(29,78,216,.28);transition:background .15s ease,transform .15s ease;flex-shrink:0}
+header.fx-uh .fx-pp-head:hover{background:#1e40af;transform:translateY(-1px)}
+header.fx-uh .fx-pp-head:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+:root[data-theme="dark"] header.fx-uh .fx-pp-head{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+:root[data-theme="dark"] header.fx-uh .fx-pp-head:hover{background:#60a5fa}
+:root[data-theme="light"] header.fx-uh .fx-pp-head{background:#1d4ed8}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) header.fx-uh .fx-pp-head{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+  :root:not([data-theme="light"]) header.fx-uh .fx-pp-head:hover{background:#60a5fa}
+}
+header.fx-uh .fx-visitors{display:inline-flex;align-items:center;line-height:0;flex-shrink:0;text-decoration:none}
+header.fx-uh .fx-visitors img{display:block;height:20px;width:auto;border-radius:3px}
+header.fx-uh .lang-switch{display:flex;background:var(--surface2,#eef2f8);border:1px solid var(--border,#e1e8f0);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
+header.fx-uh .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted,#586a82);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px;font-family:inherit}
+header.fx-uh .lang-switch button:hover{color:var(--text,#0f172a)}
+header.fx-uh .lang-switch button.active{background:var(--accent,#2563eb);color:var(--accent-ink,#fff)}
+header.fx-uh .lang-switch button:focus-visible,header.fx-uh .icon-btn:focus-visible,header.fx-uh .brand:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+header.fx-uh .icon-btn{width:34px;height:34px;border-radius:999px;border:1px solid var(--border,#e1e8f0);background:var(--surface2,#eef2f8);color:var(--text,#0f172a);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
+header.fx-uh .icon-btn svg{width:18px;height:18px}
+header.fx-uh .icon-btn .sun{display:none}
+header.fx-uh .icon-btn .moon{display:block}
+:root[data-theme="dark"] header.fx-uh .icon-btn .sun{display:block}
+:root[data-theme="dark"] header.fx-uh .icon-btn .moon{display:none}
+:root[data-theme="light"] header.fx-uh .icon-btn .sun{display:none}
+:root[data-theme="light"] header.fx-uh .icon-btn .moon{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) header.fx-uh .icon-btn .sun{display:block}
+  :root:not([data-theme="light"]) header.fx-uh .icon-btn .moon{display:none}
+}
+header.fx-uh .fx-tabs{display:flex;flex-wrap:nowrap;justify-content:center;align-items:center;gap:8px;padding:0 0 9px}
+header.fx-uh .fx-tab{display:inline-flex;align-items:center;justify-content:center;gap:5px;font-size:12.5px;font-weight:700;line-height:1.2;padding:6px 14px;border-radius:999px;border:1px solid var(--border,#e1e8f0);background:var(--surface,#fff);color:var(--text,#0f172a);text-decoration:none;white-space:nowrap}
+header.fx-uh .fx-tab:hover{border-color:var(--accent,#2563eb);color:var(--accent,#2563eb)}
+header.fx-uh .fx-tab.active{background:var(--accent,#2563eb);border-color:var(--accent,#2563eb);color:var(--accent-ink,#fff);box-shadow:0 4px 12px rgba(37,99,235,.22)}
+header.fx-uh .fx-tab.active:hover{color:var(--accent-ink,#fff)}
+header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+@media (max-width:760px){
+  header.fx-uh .header-in{padding:0 12px;gap:0}
+  header.fx-uh .fx-row1{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;min-height:0;padding:8px 0 4px}
+  header.fx-uh .brand{margin-right:auto;gap:6px;flex:0 0 auto}
+  header.fx-uh .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
+  header.fx-uh .brand-name{font-size:17px}
+  header.fx-uh .fx-visitors{display:none}
+  header.fx-uh .fx-pp-head{font-size:10.5px;padding:6px 8px}
+  header.fx-uh .lang-switch{gap:1px;padding:2px;flex-shrink:0}
+  header.fx-uh .lang-switch button{padding:4px 3px;min-width:0;font-size:10px;letter-spacing:0}
+  header.fx-uh .icon-btn{width:32px;height:32px;flex:0 0 32px}
+  header.fx-uh .icon-btn svg{width:17px;height:17px}
+  header.fx-uh .fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 8px}
+  header.fx-uh .fx-tab{width:100%;min-width:0;padding:8px 3px;font-size:12px;gap:4px}
+}
+@media (max-width:540px){
+  header.fx-uh .brand-tag{display:none}
+  header.fx-uh .lang-switch button{padding:4px 3px;font-size:10px}
+}
+@media (max-width:400px){
+  header.fx-uh .lang-switch button{padding:4px 2px;font-size:9.5px}
+  header.fx-uh .fx-tab{font-size:11px;padding:8px 2px;gap:2px}
+}
+</style>
+<script src="/fx-header.js" defer></script>
+<script src="/fx-retention.js" defer></script>
+<script src="/fx-save.js" defer></script>
+<script src="/fx-guide.js" defer></script>
+</head>
+<body>
+
+<header class="site-header fx-uh" id="fxHeader">
+  <div class="container header-in">
+    <div class="fx-row1">
+      <a class="brand" href="../index.html" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-text">
+          <span class="brand-name">Fix</span>
+          <span class="brand-tag" data-fx-tag="1">Free web tools · no signup</span>
+        </span>
+      </a>
+      <a class="fx-pp-head" id="fxCoffeeBtn" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" aria-label="커피값 후원 · PayPal">☕ 커피값 후원 · PayPal</a>
+      <span class="fx-visitors" aria-label="Views"></span>
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">ES</button>
+      </div>
+    
+      <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
+        <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+        <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      </button>
+    </div>
+    <nav class="fx-tabs" aria-label="Main sections">
+      <a class="fx-tab active" data-fx-tab="tools" href="/#tools" aria-current="page">🧰 툴 (34)</a>
+      <a class="fx-tab" data-fx-tab="games" href="/games">🎮 게임 (3)</a>
+      <a class="fx-tab" data-fx-tab="picks" href="/picks">🛒 추천 템 (5)</a>
+    </nav>
+  </div>
+</header>
+
+<main class="container">
+
+  <div class="tool-head">
+    <h1 data-i18n="h1">Watermark Maker</h1>
+    <p class="sub" data-i18n="sub">Add a text watermark to a photo without uploading it.</p>
+  </div>
+  <section class="card"><label class="lbl" for="file" data-i18n="lFile"></label><input type="file" id="file" accept="image/*"><label class="lbl" for="text" data-i18n="lText" style="margin-top:12px"></label><input type="text" id="text" value="© 2026" style="width:100%"><div class="grid2"><div><label class="lbl" for="op" data-i18n="lOp"></label><input type="number" id="op" inputmode="decimal" value="50" min="5" max="100"></div><div><label class="lbl" for="size" data-i18n="lSize"></label><input type="number" id="size" inputmode="decimal" value="5" min="1" max="30"></div></div><label class="switch" style="margin-top:12px"><input type="checkbox" id="tile"><span data-i18n="lTile"></span></label><div><button type="button" class="btn" id="bS" data-i18n="bS" style="margin:6px 6px 0 0;padding:10px 14px;cursor:pointer;font:inherit;border-radius:10px"></button></div><canvas id="cv" style="max-width:100%;margin-top:12px;border-radius:10px"></canvas><p id="err" role="alert" style="color:var(--red)"></p></section>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="disclaimer">Reference tool only. Always double-check the converted result.</p>
+    <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <p class="copy">© 2026 Fix · © fix_c</p>
+    <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var I18N = {
+ "ko": {
+  "back": "← 전체 도구",
+  "copyBtn": "복사",
+  "copied": "복사됨!",
+  "disclaimer": "참고용 도구입니다. 결과가 올바른지 꼭 확인하세요.",
+  "aiDisc": "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+  "themeToggle": "밝게 / 어둡게 테마 전환",
+  "langLabel": "언어 선택",
+  "metaTitle": "워터마크 넣기 — Fix",
+  "metaDesc": "사진에 글자 워터마크를 넣어 저장합니다. 업로드하지 않습니다.",
+  "h1": "워터마크 넣기",
+  "sub": "사진에 글자 워터마크를 넣어 저장합니다. 업로드하지 않습니다.",
+  "lFile": "이미지 선택",
+  "lText": "워터마크 글자",
+  "lOp": "진하기 (%)",
+  "lSize": "글자 크기 (%)",
+  "lTile": "전체에 반복",
+  "bS": "PNG 저장",
+  "errImg": "이미지를 읽을 수 없어요."
+ },
+ "en": {
+  "back": "← All tools",
+  "copyBtn": "Copy",
+  "copied": "Copied!",
+  "disclaimer": "Reference tool only. Always double-check the result.",
+  "aiDisc": "Built with AI assistance and reviewed for accuracy.",
+  "themeToggle": "Toggle light / dark theme",
+  "langLabel": "Language",
+  "metaTitle": "Watermark Maker — Fix",
+  "metaDesc": "Add a text watermark to a photo without uploading it.",
+  "h1": "Watermark Maker",
+  "sub": "Add a text watermark to a photo without uploading it.",
+  "lFile": "Choose an image",
+  "lText": "Watermark text",
+  "lOp": "Opacity (%)",
+  "lSize": "Text size (%)",
+  "lTile": "Repeat across the image",
+  "bS": "Save PNG",
+  "errImg": "Could not read that image."
+ },
+ "ja": {
+  "back": "← すべてのツール",
+  "copyBtn": "コピー",
+  "copied": "コピーしました!",
+  "disclaimer": "参考用ツールです。結果が正しいか必ず確認してください。",
+  "aiDisc": "AIの支援を受けて制作し、正確性を確認しています。",
+  "themeToggle": "ライト / ダークテーマ切替",
+  "langLabel": "言語",
+  "metaTitle": "透かし追加ツール — Fix",
+  "metaDesc": "写真に文字の透かしを入れて保存。アップロード不要。",
+  "h1": "透かし追加ツール",
+  "sub": "写真に文字の透かしを入れて保存。アップロード不要。",
+  "lFile": "画像を選択",
+  "lText": "透かしの文字",
+  "lOp": "不透明度 (%)",
+  "lSize": "文字サイズ (%)",
+  "lTile": "全体に繰り返す",
+  "bS": "PNGで保存",
+  "errImg": "画像を読み込めません。"
+ },
+ "zh": {
+  "back": "← 全部工具",
+  "copyBtn": "复制",
+  "copied": "已复制!",
+  "disclaimer": "仅供参考，请务必核对结果。",
+  "aiDisc": "借助 AI 制作并经过准确性审核。",
+  "themeToggle": "切换浅色 / 深色主题",
+  "langLabel": "语言",
+  "metaTitle": "图片加水印 — Fix",
+  "metaDesc": "为照片添加文字水印，无需上传。",
+  "h1": "图片加水印",
+  "sub": "为照片添加文字水印，无需上传。",
+  "lFile": "选择图片",
+  "lText": "水印文字",
+  "lOp": "不透明度 (%)",
+  "lSize": "文字大小 (%)",
+  "lTile": "铺满整张图",
+  "bS": "保存 PNG",
+  "errImg": "无法读取该图片。"
+ },
+ "hi": {
+  "back": "← सभी टूल्स",
+  "copyBtn": "कॉपी",
+  "copied": "कॉपी हो गया!",
+  "disclaimer": "यह केवल संदर्भ के लिए है। परिणाम ज़रूर जाँचें।",
+  "aiDisc": "AI की सहायता से बनाया गया और सटीकता के लिए जाँचा गया।",
+  "themeToggle": "लाइट / डार्क थीम बदलें",
+  "langLabel": "भाषा",
+  "metaTitle": "वॉटरमार्क लगाएँ — Fix",
+  "metaDesc": "बिना अपलोड किए फ़ोटो पर टेक्स्ट वॉटरमार्क लगाएँ।",
+  "h1": "वॉटरमार्क लगाएँ",
+  "sub": "बिना अपलोड किए फ़ोटो पर टेक्स्ट वॉटरमार्क लगाएँ।",
+  "lFile": "इमेज चुनें",
+  "lText": "वॉटरमार्क टेक्स्ट",
+  "lOp": "अपारदर्शिता (%)",
+  "lSize": "टेक्स्ट आकार (%)",
+  "lTile": "पूरी इमेज पर दोहराएँ",
+  "bS": "PNG सहेजें",
+  "errImg": "इमेज पढ़ी नहीं जा सकी।"
+ },
+ "es": {
+  "back": "← Todas las herramientas",
+  "copyBtn": "Copiar",
+  "copied": "¡Copiado!",
+  "disclaimer": "Herramienta orientativa. Comprueba siempre el resultado.",
+  "aiDisc": "Creada con ayuda de IA y revisada.",
+  "themeToggle": "Cambiar tema claro / oscuro",
+  "langLabel": "Idioma",
+  "metaTitle": "Creador de marcas de agua — Fix",
+  "metaDesc": "Añade una marca de texto a una foto sin subirla.",
+  "h1": "Creador de marcas de agua",
+  "sub": "Añade una marca de texto a una foto sin subirla.",
+  "lFile": "Elegir imagen",
+  "lText": "Texto de la marca",
+  "lOp": "Opacidad (%)",
+  "lSize": "Tamaño (%)",
+  "lTile": "Repetir en toda la imagen",
+  "bS": "Guardar PNG",
+  "errImg": "No se pudo leer la imagen."
+ }
+};
+  var lang = "en";
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function $(id) { return document.getElementById(id); }
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k);
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (m, g) { return vars[g] != null ? String(vars[g]) : m; });
+    return s;
+  }
+  function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
+  function fmt(n, dec) {
+    try { return new Intl.NumberFormat(HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
+    catch (e) { return n.toFixed(dec); }
+  }
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s) { s = String(s).toLowerCase().split("-")[0]; if (s === "cn") s = "zh"; }
+    if (s && I18N[s]) return s;
+    var n = "";
+    try { n = String(navigator.language || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
+    return "en";
+  }
+  function currentTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return s;
+    try { return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"; } catch (e) { return "light"; }
+  }
+  function copyText(text, btn) {
+    if (!text) return;
+    var done = function () { btn.textContent = T("copied"); setTimeout(function () { btn.textContent = T("copyBtn"); }, 1400); };
+    var fb = function () {
+      try { var ta = document.createElement("textarea"); ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+        document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); } catch (e) {}
+      done();
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done, fb); else fb();
+  }
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    document.documentElement.lang = HTML_LANG[l];
+    var d = I18N[l];
+    document.title = d.metaTitle;
+    $("metaDesc").setAttribute("content", d.metaDesc);
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) { var k = nodes[i].getAttribute("data-i18n"); if (d[k] != null) nodes[i].textContent = d[k]; }
+    var ars = document.querySelectorAll("[data-i18n-aria]");
+    for (var a = 0; a < ars.length; a++) { var k3 = ars[a].getAttribute("data-i18n-aria"); if (d[k3] != null) ars[a].setAttribute("aria-label", d[k3]); }
+    var btns = document.querySelectorAll(".lang-switch button");
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].getAttribute("data-lang") === l;
+      btns[j].setAttribute("aria-pressed", on ? "true" : "false");
+      btns[j].classList.toggle("active", on);
+    }
+    render();
+  }
+  
+  var img=null;
+  function onFile(cb){$("file").addEventListener("change",function(){var f=this.files[0];if(!f)return;var u=URL.createObjectURL(f),i=new Image();i.onload=function(){img=i;URL.revokeObjectURL(u);cb(f);};i.onerror=function(){$("err").textContent=T("errImg");};$("err").textContent="";i.src=u;});}
+  function save(canvas,name,type){var a=document.createElement("a");a.download=name;a.href=canvas.toDataURL(type||"image/png",0.92);a.click();}
+  function render(){if(!img)return;var c=$("cv"),x=c.getContext("2d");c.width=img.width;c.height=img.height;x.drawImage(img,0,0);var t=$("text").value;if(!t)return;var s=Math.max(8,c.width*Math.min(30,Math.max(1,num("size")))/100);
+    x.font="bold "+s+"px system-ui,sans-serif";x.globalAlpha=Math.min(100,Math.max(5,num("op")))/100;x.fillStyle="#fff";x.strokeStyle="#000";x.lineWidth=s/20;x.textBaseline="bottom";
+    function put(a,b){x.strokeText(t,a,b);x.fillText(t,a,b);}var w=x.measureText(t).width;
+    if($("tile").checked){for(var yy=s*2;yy<c.height+s*3;yy+=s*3)for(var xx=0;xx<c.width;xx+=w+s*2)put(xx,yy);}else put(c.width-w-s/2,c.height-s/2);x.globalAlpha=1;}
+  function setup(){onFile(render);["text","op","size","tile"].forEach(function(i){$(i).addEventListener("input",render);$(i).addEventListener("change",render);});$("bS").addEventListener("click",function(){if(img)save($("cv"),"watermarked.png");});}
+
+  function init() {
+    document.documentElement.setAttribute("data-theme", currentTheme());
+    $("themeBtn").addEventListener("click", function () {
+      var t = currentTheme() === "dark" ? "light" : "dark";
+      document.documentElement.setAttribute("data-theme", t); lsSet(THEME_KEY, t);
+    });
+    $("langSwitch").addEventListener("click", function (ev) {
+      var t = ev.target; while (t && t !== this && !(t.getAttribute && t.getAttribute("data-lang"))) t = t.parentNode;
+      if (t && t !== this) { var l = t.getAttribute("data-lang"); lsSet(LANG_KEY, l); applyLang(l); }
+    });
+    setup();
+    applyLang(detectLang());
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", init); else init();
+})();
+</script>
+<!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
+</body>
+</html>

@@ -1,6 +1,6 @@
 # 1004fix — Fix · 무료 브라우저 도구 (Free browser-local tools)
 
-> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 26 online tools, 3 mini games and 5 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
+> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 34 online tools, 3 mini games and 5 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
 
 - Canonical site: https://1004fix.pages.dev/
 - Languages: 한국어 (ko) · English (en) · 日本語 (ja) · 中文 (zh) · हिन्दी (hi) · Español (es, portal & info pages)
@@ -18,7 +18,7 @@
 - **Offline**: installable PWA; pages open from cache when offline.
 - **Honest**: AI-assisted build, reviewed for accuracy; results are estimates for reference only. Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned.
 
-## Tools (26)
+## Tools (34)
 
 ### Finance & Tax
 
@@ -55,6 +55,14 @@
 - [만능 생활 계산기 / All-in-One Everyday Calculator](https://1004fix.pages.dev/tools/percent-unit-date-calc) — 할인·마진·증감률·단위 변환(㎡↔평)·D-Day·영업일을 한 페이지에서.
 - [세계 시간 변환기 · 회의 플래너 / World Time Converter & Meeting Planner](https://1004fix.pages.dev/tools/world-time-converter) — 주요 10개 도시 시간 변환 + 모두가 업무 시간인 회의 시간대 찾기. DST 자동 반영.
 - [팁 · 더치페이 계산기 / Tip & Bill Split Calculator](https://1004fix.pages.dev/tools/tip-bill-split-calculator) — 팁을 더하고 인원수로 나눠 1인당 금액을 계산 — 올림 옵션 포함.
+- [예금 이자 계산기 / Deposit Interest Calculator](https://1004fix.pages.dev/tools/deposit-interest-calc) — 단리 예금의 세전 이자, 세금, 세후 만기 금액을 계산합니다.
+- [주유비 계산기 / Fuel Cost Calculator](https://1004fix.pages.dev/tools/fuel-cost-calc) — 거리, 연비, 기름값으로 필요한 연료량과 주유비를 계산합니다.
+- [레시피 분량 환산기 / Recipe Scaler](https://1004fix.pages.dev/tools/cooking-ratio-scaler) — 원래 인분의 재료를 원하는 인분으로 한 번에 환산합니다.
+- [이미지 회전·반전 / Image Rotate & Flip](https://1004fix.pages.dev/tools/image-rotate-flip) — 사진을 90°·180° 돌리거나 좌우·상하로 뒤집어 저장합니다.
+- [파비콘 생성기 / Favicon Generator](https://1004fix.pages.dev/tools/favicon-generator) — 이미지 한 장으로 16·32·180·192·512px 아이콘 PNG를 만듭니다.
+- [이미지 색상 추출기 / Image Color Palette Extractor](https://1004fix.pages.dev/tools/color-palette-extractor) — 사진에서 많이 쓰인 색 6개를 HEX 코드로 뽑습니다.
+- [워터마크 넣기 / Watermark Maker](https://1004fix.pages.dev/tools/watermark-maker-local) — 사진에 글자 워터마크를 넣어 저장합니다. 업로드하지 않습니다.
+- [사진 EXIF 확인·삭제 / Photo EXIF Viewer & Remover](https://1004fix.pages.dev/tools/exif-viewer-stripper) — JPEG 사진의 촬영 기기·날짜·위치 정보를 확인하고 지운 사본을 저장합니다.
 - [여행 경비 계산기 / Travel Budget Calculator](https://1004fix.pages.dev/tools/travel-budget-calculator) — 항공·숙박·식비·교통·액티비티를 통화 무관하게 입력 — 총액, 1인당, 하루 경비, 예비비.
 - [BMI 계산기 / BMI Calculator](https://1004fix.pages.dev/tools/bmi-calculator) — 키·몸무게로 BMI와 WHO 범주 확인 — 미터법/야드파운드법, 데이터는 기기 안에서만.
 
@@ -71,7 +79,7 @@
 
 ## Site pages
 
-- [Home / 도구함](https://1004fix.pages.dev/) — all 26 tools in one page, with built-in search and a search-engine portal bar.
+- [Home / 도구함](https://1004fix.pages.dev/) — all 34 tools in one page, with built-in search and a search-engine portal bar.
 - [About / 소개](https://1004fix.pages.dev/about)
 - [Privacy / 개인정보처리방침](https://1004fix.pages.dev/privacy)
 - [Contact / 문의](https://1004fix.pages.dev/contact)
