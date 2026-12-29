@@ -239,6 +239,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-header.js" defer></script>
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<script src="/fx-game-share.js" defer></script>
 </head>
 <body>
 
@@ -815,6 +816,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   reset();
   applyLang(detectLang());
   fit();
+
+  /* 📤 Share result (fx-game-share.js) */
+  window.FX_GAME_SHARE_CFG = {
+    game: "snake",
+    getState: function () {
+      return { score: score, best: best, over: state === "over" };
+    }
+  };
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
