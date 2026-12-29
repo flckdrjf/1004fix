@@ -159,10 +159,66 @@
     .lang-switch button{padding:5px 2px;min-width:22px;font-size:10px}
   }
 
-  /* Hero */
-  .hero{padding:22px 0 12px;text-align:center}
-  .hero h1{margin:0 auto 8px;font-size:clamp(25px,4.2vw,36px);line-height:1.15;letter-spacing:-.03em;font-weight:800;max-width:780px}
-  .hero-sub{margin:0 auto 12px;max-width:640px;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
+  /* Hero — gradient title + soft glow/micro-grid + search-engine portal bar (no animation) */
+  .hero{position:relative;overflow:hidden;isolation:isolate;padding:22px 0 14px;text-align:center}
+  .hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+    background:
+      radial-gradient(560px 220px at 50% -10%,rgba(37,99,235,.18),transparent 72%),
+      radial-gradient(360px 180px at 84% 35%,rgba(6,182,212,.12),transparent 72%),
+      radial-gradient(320px 160px at 12% 55%,rgba(79,70,229,.10),transparent 72%),
+      linear-gradient(rgba(37,99,235,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(37,99,235,.05) 1px,transparent 1px);
+    background-size:auto,auto,auto,26px 26px,26px 26px;
+    -webkit-mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.4) 78%,transparent);
+    mask-image:linear-gradient(180deg,#000 45%,rgba(0,0,0,.4) 78%,transparent)}
+  :root[data-theme="dark"] .hero::before{
+    background:
+      radial-gradient(560px 220px at 50% -10%,rgba(96,165,250,.20),transparent 72%),
+      radial-gradient(360px 180px at 84% 35%,rgba(34,211,238,.12),transparent 72%),
+      radial-gradient(320px 160px at 12% 55%,rgba(129,140,248,.12),transparent 72%),
+      linear-gradient(rgba(96,165,250,.07) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(96,165,250,.07) 1px,transparent 1px);
+    background-size:auto,auto,auto,26px 26px,26px 26px}
+  @media (prefers-color-scheme:dark){
+    :root:not([data-theme="light"]) .hero::before{
+      background:
+        radial-gradient(560px 220px at 50% -10%,rgba(96,165,250,.20),transparent 72%),
+        radial-gradient(360px 180px at 84% 35%,rgba(34,211,238,.12),transparent 72%),
+        radial-gradient(320px 160px at 12% 55%,rgba(129,140,248,.12),transparent 72%),
+        linear-gradient(rgba(96,165,250,.07) 1px,transparent 1px),
+        linear-gradient(90deg,rgba(96,165,250,.07) 1px,transparent 1px);
+      background-size:auto,auto,auto,26px 26px,26px 26px}
+  }
+  .hero .container{position:relative}
+  .hero h1{margin:0 auto 4px;font-size:clamp(25px,4.2vw,36px);line-height:1.18;letter-spacing:-.03em;font-weight:800;max-width:780px;
+    background:linear-gradient(92deg,#2563eb 0%,#4f46e5 48%,#0891b2 100%);
+    -webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+  :root[data-theme="dark"] .hero h1{background-image:linear-gradient(92deg,#60a5fa 0%,#a5b4fc 48%,#22d3ee 100%)}
+  @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .hero h1{background-image:linear-gradient(92deg,#60a5fa 0%,#a5b4fc 48%,#22d3ee 100%)}}
+  .hero h1 .hero-brand{display:inline-block;padding:.02em .32em .09em;border-radius:.3em;background:linear-gradient(135deg,#2563eb 0%,#4f46e5 55%,#0891b2 100%);color:#fff;-webkit-text-fill-color:#fff;letter-spacing:-.02em;box-shadow:0 6px 16px rgba(79,70,229,.26)}
+
+  /* Popular search-engine portal bar (hero) */
+  .fxp{max-width:640px;margin:16px auto 0;position:relative;z-index:1}
+  .fxp-chips{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:6px;margin:0 0 9px;padding:0}
+  .fxp-chip{appearance:none;-webkit-appearance:none;border:1px solid var(--border);background:var(--surface);color:var(--muted);font-family:inherit;font-size:12px;font-weight:800;line-height:1;letter-spacing:-.01em;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;transition:color .12s ease,border-color .12s ease,background .12s ease,box-shadow .12s ease}
+  .fxp-chip:hover{color:var(--text);border-color:var(--border-strong)}
+  .fxp-chip[aria-pressed="true"]{background:linear-gradient(135deg,#2563eb,#4f46e5);border-color:transparent;color:#fff;box-shadow:0 3px 10px rgba(79,70,229,.3)}
+  .fxp-chip:focus-visible,.fxp-btn:focus-visible{outline:2px solid #4f46e5;outline-offset:2px}
+  .fxp-form{display:flex;align-items:center;gap:8px;margin:0;background:var(--surface);border:1px solid var(--border-strong);border-radius:16px;padding:6px 6px 6px 14px;box-shadow:var(--shadow);transition:border-color .15s ease,box-shadow .15s ease}
+  .fxp-form:focus-within{border-color:#4f46e5;box-shadow:0 0 0 3px rgba(79,70,229,.18),var(--shadow)}
+  .fxp-ico{flex:0 0 auto;font-size:15px;line-height:1;opacity:.85}
+  .fxp-input{flex:1 1 auto;min-width:0;border:0;outline:0;background:transparent;color:var(--text);font-family:inherit;font-size:15px;line-height:1.3;padding:8px 2px}
+  .fxp-input::placeholder{color:var(--muted);opacity:.85}
+  .fxp-btn{flex:0 0 auto;border:0;cursor:pointer;border-radius:11px;padding:10px 16px;font-family:inherit;font-weight:800;font-size:13.5px;line-height:1;color:#fff;background:linear-gradient(135deg,#2563eb 0%,#4f46e5 55%,#0891b2 100%);box-shadow:0 3px 10px rgba(37,99,235,.25);transition:filter .12s ease}
+  .fxp-btn:hover{filter:brightness(1.06)}
+  @media (max-width:540px){
+    .fxp{margin-top:13px}
+    .fxp-chips{gap:5px;margin-bottom:8px}
+    .fxp-chip{font-size:11.5px;padding:6px 10px}
+    .fxp-form{gap:6px;padding:5px 5px 5px 11px;border-radius:14px}
+    .fxp-input{font-size:14px;padding:8px 2px}
+    .fxp-btn{padding:9px 12px;font-size:12.5px;border-radius:10px}
+  }
 
   /* Featured live tool */
   .featured{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,3.4vw,30px);box-shadow:var(--shadow);margin:8px 0 0}
@@ -229,6 +285,13 @@
     :root:not([data-theme="light"]) .fx-trust-pill{background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.5);color:#fcd34d;box-shadow:none}
   }
   @media (max-width:540px){.fx-trust{gap:6px}.fx-trust-pill{font-size:11.5px;padding:6px 10px}}
+
+  /* Channel link banner — one slim pill row right below the promise pills */
+  .fx-channels{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:7px 8px;margin:12px 0 0;padding:0;list-style:none}
+  .fx-ch-pill{display:inline-flex;align-items:center;gap:5px;font-size:12.5px;font-weight:800;line-height:1.2;letter-spacing:-.01em;padding:7px 13px;border-radius:999px;background:var(--surface);border:1px solid var(--border-strong);color:var(--text);text-decoration:none;box-shadow:0 1px 2px rgba(15,23,42,.05);transition:border-color .12s ease,transform .12s ease,box-shadow .12s ease}
+  .fx-ch-pill:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-1px);box-shadow:0 4px 12px rgba(37,99,235,.14)}
+  .fx-ch-pill:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  @media (max-width:540px){.fx-channels{gap:6px}.fx-ch-pill{font-size:11.5px;padding:6px 10px}}
 
   /* Footer */
   .site-footer{border-top:1px solid var(--border);margin-top:36px;padding:8px 0 30px;background:var(--surface)}
@@ -408,8 +471,15 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   <section class="hero">
     <div class="container">
-      <h1 data-i18n="heroTitle">Free tools that just work.</h1>
-      <p class="hero-sub" data-i18n="heroSub">Fast, clean, no signup, no uploads. Every tool runs 100% inside your browser.</p>
+      <h1><span class="hero-brand" data-i18n="heroBrand">Fix</span> <span data-i18n="heroTitle">— free tools that work right away, no signup, no install, no uploads</span></h1>
+      <div class="fxp" id="fxPortal" role="search" aria-label="Search with a popular search engine">
+        <div class="fxp-chips" id="fxPortalChips" role="group" aria-label="Choose a search engine"></div>
+        <form class="fxp-form" id="fxPortalForm" action="#" method="get" autocomplete="off">
+          <span class="fxp-ico" aria-hidden="true">🔍</span>
+          <input class="fxp-input" id="fxPortalInput" type="search" enterkeyhint="search" autocomplete="off" spellcheck="false" placeholder="Type to search the web…" aria-label="Search with a popular search engine">
+          <button class="fxp-btn" id="fxPortalBtn" type="submit">Search</button>
+        </form>
+      </div>
     </div>
   </section>
 
@@ -810,12 +880,19 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   </div>
 
   <div class="container fx-trust-wrap">
-    <p class="fx-trust-eyebrow" data-i18n="trustEyebrow">Our Promise</p>
-    <ul class="fx-trust" aria-label="Our Promise">
+    <p class="fx-trust-eyebrow" data-i18n="trustEyebrow">Our Promise to You</p>
+    <ul class="fx-trust" aria-label="Our Promise to You">
       <li class="fx-trust-pill"><span class="fx-trust-ic" aria-hidden="true">🛡️</span><span data-i18n="about1Title">Runs in your browser</span></li>
       <li class="fx-trust-pill"><span class="fx-trust-ic" aria-hidden="true">🆓</span><span data-i18n="about2Title">No signup, no cost</span></li>
       <li class="fx-trust-pill"><span class="fx-trust-ic" aria-hidden="true">✓</span><span data-i18n="about3Title">Honest estimates</span></li>
       <li class="fx-trust-pill"><span data-i18n="about4Title">✨ Clean · No Popups · No Adult · No Gambling</span></li>
+      <li class="fx-trust-pill" title="No uploads or history stored"><span data-i18n="about5Title" data-i18n-title="about5Tip">🔒 Zero Data Retained</span></li>
+    </ul>
+    <ul class="fx-channels" aria-label="Channels">
+      <li><a class="fx-ch-pill" href="https://www.youtube.com/@flyingLCJ" target="_blank" rel="noopener noreferrer">▶ YouTube</a></li>
+      <li><a class="fx-ch-pill" href="https://www.tiktok.com/@jetlee8463" target="_blank" rel="noopener noreferrer">♪ TikTok</a></li>
+      <li><a class="fx-ch-pill" href="https://blog.naver.com/lcj_zcl_lxz" target="_blank" rel="noopener noreferrer">📝 네이버 블로그</a></li>
+      <li><a class="fx-ch-pill" href="https://crossfixdaily.blogspot.com" target="_blank" rel="noopener noreferrer">🌐 CrossFix Daily</a></li>
     </ul>
   </div>
 </main>
@@ -858,8 +935,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — 브라우저에서 바로 쓰는 무료 도구",
         "metaDesc": "가입 없이 무료로 쓰는 빠른 온라인 도구. 모든 계산과 변환은 내 브라우저 안에서만 처리됩니다.",
         "brandTagline": "무료 웹 도구 · 가입 없음",
-        "heroTitle": "그냥 되는 무료 도구.",
-        "heroSub": "빠르고 깔끔하게, 가입도 업로드도 없이. 모든 도구가 브라우저 안에서 100% 실행됩니다.",
+        "heroBrand": "Fix의",
+        "heroTitle": "가입·설치·업로드 없이 바로 쓰는 무료 도구",
         "featuredBadge": "사용 가능",
         "catBills": "생활·요금",
         "featuredTitle": "겨울 난방비·전기요금 절약 계산기",
@@ -889,7 +966,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "about3Title": "솔직한 추정치",
         "about3Desc": "결과는 참고용입니다. 중요한 결정은 공식 문서나 전문가와 확인하세요.",
         "about4Title": "✨ 클린 · 무팝업 · 무음란 · 무도박",
-        "trustEyebrow": "사이트 약속",
+        "about5Title": "🔒 기록 무보존",
+        "about5Tip": "입력·파일 서버 저장 없음",
+        "trustEyebrow": "사용자와의 약속",
         "privacyPromise": "모든 계산과 변환은 내 브라우저에서만 처리되며, 파일은 기기를 벗어나지 않습니다.",
         "aiDisclosure": "이 사이트의 도구는 AI의 도움을 받아 제작했으며 정확성을 검토했습니다.",
         "unofficialDisclaimer": "비공식 도구 · 언급된 어떤 플랫폼·브랜드와도 제휴하거나 보증받지 않았습니다. 결과는 참고용 추정치입니다.",
@@ -962,8 +1041,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — Free Online Tools That Run in Your Browser",
         "metaDesc": "Free, fast, no-signup online tools. Everything is processed locally in your browser.",
         "brandTagline": "Free web tools · no signup",
-        "heroTitle": "Free tools that just work.",
-        "heroSub": "Fast, clean, no signup, no uploads. Every tool runs 100% inside your browser.",
+        "heroBrand": "Fix",
+        "heroTitle": "— free tools that work right away, no signup, no install, no uploads",
         "featuredBadge": "LIVE",
         "catBills": "Home & Bills",
         "featuredTitle": "Winter Heating & Electricity Cost Calculator",
@@ -993,7 +1072,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "about3Title": "Honest estimates",
         "about3Desc": "Results are for reference only. Always check official documents or a professional for decisions.",
         "about4Title": "✨ Clean · No Popups · No Adult · No Gambling",
-        "trustEyebrow": "Our Promise",
+        "about5Title": "🔒 Zero Data Retained",
+        "about5Tip": "No uploads or history stored",
+        "trustEyebrow": "Our Promise to You",
         "privacyPromise": "100% processed locally in your browser — no file leaves your device",
         "aiDisclosure": "Tools on this site were built with AI assistance and reviewed for accuracy.",
         "unofficialDisclaimer": "Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned. Results are estimates for reference only.",
@@ -1066,8 +1147,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — ブラウザですぐ使える無料ツール",
         "metaDesc": "登録不要で使える、高速でシンプルな無料オンラインツール。計算・変換はすべてブラウザ内で処理されます。",
         "brandTagline": "無料ウェブツール · 登録不要",
-        "heroTitle": "そのまま使える無料ツール。",
-        "heroSub": "速くてシンプル、登録もアップロードも不要。すべてのツールはブラウザ内で100%動作します。",
+        "heroBrand": "Fixの",
+        "heroTitle": "登録・インストール・アップロード不要ですぐ使える無料ツール",
         "featuredBadge": "公開中",
         "catBills": "暮らし・料金",
         "featuredTitle": "冬の暖房費・電気代 節約計算ツール",
@@ -1097,7 +1178,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "about3Title": "誠実な推定値",
         "about3Desc": "結果は参考値です。重要な判断は公式書類や専門家にご確認ください。",
         "about4Title": "✨ クリーン · ポップアップなし · アダルト・賭博なし",
-        "trustEyebrow": "サイトのお約束",
+        "about5Title": "🔒 記録を保存しない",
+        "about5Tip": "入力・ファイルはサーバーに保存されません",
+        "trustEyebrow": "ユーザーとの約束",
         "privacyPromise": "すべての処理はブラウザ内で完結し、ファイルが端末の外に出ることはありません。",
         "aiDisclosure": "このサイトのツールはAIの支援を受けて制作し、正確性を確認しています。",
         "unofficialDisclaimer": "非公式ツール · 記載されたいかなるプラットフォーム・ブランドとも提携・推奨関係はありません。結果は参考値です。",
@@ -1170,8 +1253,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — 在浏览器里直接使用的免费工具",
         "metaDesc": "无需注册的免费在线工具，快速、干净。所有计算和转换都在你的浏览器本地完成。",
         "brandTagline": "免费网页工具 · 无需注册",
-        "heroTitle": "拿来就能用的免费工具。",
-        "heroSub": "快速、简洁，无需注册，无需上传。所有工具都在你的浏览器里 100% 运行。",
+        "heroBrand": "Fix",
+        "heroTitle": "免费工具 — 无需注册、安装、上传，拿来即用",
         "featuredBadge": "可用",
         "catBills": "生活·账单",
         "featuredTitle": "冬季供暖费 · 电费节省计算器",
@@ -1201,7 +1284,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "about3Title": "诚实的估算",
         "about3Desc": "结果仅供参考。重要决定请以官方文件或专业人士的意见为准。",
         "about4Title": "✨ 绿色健康 · 无弹窗 · 无色情 · 无赌博",
-        "trustEyebrow": "网站承诺",
+        "about5Title": "🔒 不留存记录",
+        "about5Tip": "输入和文件不会上传服务器保存",
+        "trustEyebrow": "与用户的约定",
         "privacyPromise": "所有处理都在你的浏览器本地完成，文件不会离开你的设备。",
         "aiDisclosure": "本网站的工具在 AI 的协助下制作，并已进行准确性审核。",
         "unofficialDisclaimer": "非官方工具 · 与文中提到的任何平台或品牌均无关联，也未获其认可。结果仅为估算，仅供参考。",
@@ -1274,8 +1359,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — ब्राउज़र में चलने वाले मुफ़्त ऑनलाइन टूल्स",
         "metaDesc": "साइनअप के बिना मुफ़्त, तेज़ और साफ़ ऑनलाइन टूल्स। सारी गणना और रूपांतरण आपके ब्राउज़र में ही होते हैं।",
         "brandTagline": "मुफ़्त वेब टूल्स · साइनअप नहीं",
-        "heroTitle": "मुफ़्त टूल्स, जो सीधे काम करते हैं।",
-        "heroSub": "तेज़, साफ़-सुथरे, न साइनअप न अपलोड। हर टूल आपके ब्राउज़र में 100% चलता है।",
+        "heroBrand": "Fix के",
+        "heroTitle": "मुफ़्त टूल्स — बिना साइनअप, इंस्टॉल या अपलोड, सीधे काम करते हैं",
         "featuredBadge": "उपलब्ध",
         "catBills": "घर और बिल",
         "featuredTitle": "सर्दियों का हीटिंग और बिजली बिल बचत कैलकुलेटर",
@@ -1305,7 +1390,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "about3Title": "ईमानदार अनुमान",
         "about3Desc": "नतीजे केवल संदर्भ के लिए हैं। अहम फ़ैसलों के लिए आधिकारिक दस्तावेज़ या विशेषज्ञ से जाँच करें।",
         "about4Title": "✨ सुरक्षित · नो पॉप-अप · नो एडल्ट · नो जुआ",
-        "trustEyebrow": "हमारा वादा",
+        "about5Title": "🔒 कोई रिकॉर्ड नहीं",
+        "about5Tip": "इनपुट या फ़ाइल सर्वर पर सेव नहीं",
+        "trustEyebrow": "आपसे हमारा वादा",
         "privacyPromise": "सारी प्रोसेसिंग आपके ब्राउज़र में ही होती है — कोई फ़ाइल आपके डिवाइस से बाहर नहीं जाती।",
         "aiDisclosure": "इस साइट के टूल्स AI की मदद से बनाए गए हैं और सटीकता के लिए जाँचे गए हैं।",
         "unofficialDisclaimer": "अनौपचारिक टूल्स — ऊपर उल्लिखित किसी भी प्लेटफ़ॉर्म या ब्रांड से कोई संबंध या समर्थन नहीं। परिणाम केवल अनुमान हैं।",
@@ -1378,8 +1465,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "metaTitle": "Fix — Herramientas gratuitas que funcionan en tu navegador",
         "metaDesc": "Herramientas en línea gratuitas, rápidas y sin registro. Todo se procesa localmente en tu navegador.",
         "brandTagline": "Herramientas web gratis · sin registro",
-        "heroTitle": "Herramientas gratuitas que simplemente funcionan.",
-        "heroSub": "Rápidas, limpias, sin registro ni subidas. Todas las herramientas funcionan 100 % dentro de tu navegador.",
+        "heroBrand": "Fix",
+        "heroTitle": "— herramientas gratis sin registro, instalación ni subidas, listas para usar",
         "featuredBadge": "DISPONIBLE",
         "catBills": "Hogar y facturas",
         "featuredTitle": "Calculadora de calefacción y electricidad de invierno",
@@ -1409,7 +1496,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "about3Title": "Estimaciones honestas",
         "about3Desc": "Los resultados son solo de referencia. Consulta siempre documentos oficiales o a un profesional antes de decidir.",
         "about4Title": "✨ Limpio · Sin pop-ups · Sin adultos · Sin apuestas",
-        "trustEyebrow": "Nuestro compromiso",
+        "about5Title": "🔒 Sin retención de datos",
+        "about5Tip": "No se suben ni guardan entradas ni archivos",
+        "trustEyebrow": "Nuestra promesa para ti",
         "privacyPromise": "100 % procesado localmente en tu navegador: ningún archivo sale de tu dispositivo",
         "aiDisclosure": "Las herramientas de este sitio se crearon con ayuda de IA y se revisaron para comprobar su precisión.",
         "unofficialDisclaimer": "Herramientas no oficiales: no estamos afiliados ni respaldados por ninguna plataforma o marca mencionada. Los resultados son estimaciones solo de referencia.",
@@ -1518,6 +1607,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       var el = nodes[i];
       var key = el.getAttribute("data-i18n");
       if (Object.prototype.hasOwnProperty.call(t, key)) el.textContent = t[key];
+      var tkey = el.getAttribute("data-i18n-title");
+      if (tkey && Object.prototype.hasOwnProperty.call(t, tkey)) el.setAttribute("title", t[tkey]);
     }
 
     var cards = document.querySelectorAll(".tool-card");
@@ -1605,6 +1696,168 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   };
 })();
 
+</script>
+<script>
+/* 1004fix — hero search-engine portal bar
+ * • Chips follow <html lang>: ko Naver · en Google · ja Yahoo! JAPAN · zh Baidu · es/hi Google · fr Google · ru Yandex
+ *   (manual switch allowed; changing the page language resets to that country's default engine).
+ * • Enter or the Search button opens the chosen engine in a new tab
+ *   (target="_blank" rel="noopener noreferrer"). No cookies, no tracking, nothing sent until the user searches. */
+(function () {
+  "use strict";
+
+  var ENGINES = {
+    ko: [
+      { id: "naver", name: "Naver", url: "https://search.naver.com/search.naver?query={q}" },
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={q}" },
+      { id: "daum", name: "Daum", url: "https://search.daum.net/search?q={q}" }
+    ],
+    en: [
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "bing", name: "Bing", url: "https://www.bing.com/search?q={q}" },
+      { id: "duckduckgo", name: "DuckDuckGo", url: "https://duckduckgo.com/?q={q}" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={q}" }
+    ],
+    ja: [
+      { id: "yahoo-jp", name: "Yahoo! JAPAN", url: "https://search.yahoo.co.jp/search?p={q}" },
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={q}" }
+    ],
+    zh: [
+      { id: "baidu", name: "Baidu", url: "https://www.baidu.com/s?wd={q}" },
+      { id: "bing", name: "Bing", url: "https://www.bing.com/search?q={q}" },
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "bilibili", name: "Bilibili", url: "https://search.bilibili.com/all?keyword={q}" }
+    ],
+    es: [
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "bing", name: "Bing", url: "https://www.bing.com/search?q={q}" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={q}" }
+    ],
+    fr: [
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "qwant", name: "Qwant", url: "https://www.qwant.com/?q={q}" },
+      { id: "bing", name: "Bing", url: "https://www.bing.com/search?q={q}" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={q}" }
+    ],
+    hi: [
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "bing", name: "Bing", url: "https://www.bing.com/search?q={q}" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={q}" }
+    ],
+    ru: [
+      { id: "yandex", name: "Yandex", url: "https://yandex.com/search/?text={q}" },
+      { id: "google", name: "Google", url: "https://www.google.com/search?q={q}" },
+      { id: "youtube", name: "YouTube", url: "https://www.youtube.com/results?search_query={q}" }
+    ]
+  };
+
+  var UI = {
+    ko: { ph: "검색어를 입력하세요…", btn: "검색", aria: "인기 검색엔진으로 검색", chips: "검색엔진 선택" },
+    en: { ph: "Type to search the web…", btn: "Search", aria: "Search with a popular search engine", chips: "Choose a search engine" },
+    ja: { ph: "検索語を入力…", btn: "検索", aria: "人気の検索エンジンで検索", chips: "検索エンジンを選ぶ" },
+    zh: { ph: "输入搜索内容…", btn: "搜索", aria: "使用热门搜索引擎搜索", chips: "选择搜索引擎" },
+    hi: { ph: "खोजने के लिए टाइप करें…", btn: "खोजें", aria: "लोकप्रिय सर्च इंजन से खोजें", chips: "सर्च इंजन चुनें" },
+    es: { ph: "Escribe para buscar en la web…", btn: "Buscar", aria: "Busca con un motor de búsqueda popular", chips: "Elige un buscador" },
+    fr: { ph: "Tapez pour rechercher sur le web…", btn: "Rechercher", aria: "Rechercher avec un moteur de recherche populaire", chips: "Choisir un moteur de recherche" },
+    ru: { ph: "Введите запрос…", btn: "Найти", aria: "Поиск через популярную поисковую систему", chips: "Выбрать поисковую систему" }
+  };
+
+  var portalEl = document.getElementById("fxPortal");
+  if (!portalEl) return;
+  var chipsEl = document.getElementById("fxPortalChips");
+  var formEl = document.getElementById("fxPortalForm");
+  var inputEl = document.getElementById("fxPortalInput");
+  var btnEl = document.getElementById("fxPortalBtn");
+  if (!chipsEl || !formEl || !inputEl || !btnEl) return;
+
+  var currentLang = "";
+  var currentEngine = null;
+
+  function baseLang() {
+    var raw = "";
+    try { raw = String(document.documentElement.getAttribute("lang") || navigator.language || "en"); } catch (e) { raw = "en"; }
+    var l = raw.toLowerCase().split("-")[0];
+    return ENGINES[l] ? l : "en";
+  }
+
+  function selectEngine(id) {
+    var list = ENGINES[currentLang] || [];
+    var picked = null;
+    for (var i = 0; i < list.length; i++) { if (list[i].id === id) picked = list[i]; }
+    if (!picked) return;
+    currentEngine = picked;
+    var btns = chipsEl.querySelectorAll(".fxp-chip");
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].setAttribute("aria-pressed", btns[j].getAttribute("data-engine") === id ? "true" : "false");
+    }
+  }
+
+  function renderChips(lang) {
+    var list = ENGINES[lang] || ENGINES.en;
+    chipsEl.innerHTML = "";
+    for (var i = 0; i < list.length; i++) {
+      (function (eng, idx) {
+        var b = document.createElement("button");
+        b.type = "button";
+        b.className = "fxp-chip";
+        b.setAttribute("data-engine", eng.id);
+        b.setAttribute("aria-pressed", idx === 0 ? "true" : "false");
+        b.textContent = eng.name;
+        b.addEventListener("click", function () { selectEngine(eng.id); });
+        chipsEl.appendChild(b);
+      })(list[i], i);
+    }
+    currentEngine = list[0];
+  }
+
+  function sync() {
+    var lang = baseLang();
+    var ui = UI[lang] || UI.en;
+    portalEl.setAttribute("aria-label", ui.aria);
+    chipsEl.setAttribute("aria-label", ui.chips);
+    inputEl.setAttribute("placeholder", ui.ph);
+    inputEl.setAttribute("aria-label", ui.aria);
+    btnEl.textContent = ui.btn;
+    if (lang !== currentLang) {
+      currentLang = lang;
+      renderChips(lang);
+    }
+  }
+
+  function openInNewTab(url) {
+    var a = document.createElement("a");
+    a.href = url;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+    a.style.display = "none";
+    document.body.appendChild(a);
+    a.click();
+    if (a.parentNode) a.parentNode.removeChild(a);
+  }
+
+  formEl.addEventListener("submit", function (ev) {
+    ev.preventDefault();
+    var q = String(inputEl.value || "").trim();
+    if (!q) { try { inputEl.focus(); } catch (e) {} return; }
+    if (!currentEngine) return;
+    openInNewTab(currentEngine.url.replace("{q}", encodeURIComponent(q)));
+  });
+
+  sync();
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", sync);
+  try {
+    new MutationObserver(function () { sync(); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  } catch (e) {}
+
+  /* Exposed for local self-test only (does not send anything anywhere). */
+  window.FixSearchBar = {
+    engines: ENGINES,
+    state: function () { return { lang: currentLang, engine: currentEngine ? currentEngine.id : null }; },
+    select: selectEngine
+  };
+})();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script>
