@@ -1,6 +1,6 @@
 # 1004fix — Fix · 무료 브라우저 도구 (Free browser-local tools)
 
-> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 34 online tools, 3 mini games and 5 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
+> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 34 online tools, 5 mini games and 5 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
 
 - Canonical site: https://1004fix.pages.dev/
 - Languages: 한국어 (ko) · English (en) · 日本語 (ja) · 中文 (zh) · हिन्दी (hi) · Español (es, portal & info pages)
@@ -72,6 +72,8 @@
 - [2048 / 2048](https://1004fix.pages.dev/games/2048) — 숫자를 합쳐 2048 타일을 만드세요. 스와이프와 방향키로 조작.
 - [반응속도 테스트 / Reaction Test](https://1004fix.pages.dev/games/reaction) — 초록불이 켜지면 바로 탭! 5회 평균 반응속도를 측정하고 등급을 확인하세요.
 - [스네이크 / Snake](https://1004fix.pages.dev/games/snake) — 사과를 먹고 길어지세요. 방향키·스와이프·모바일 버튼으로 조작.
+- [카드 짝 맞추기 / Memory Match](https://1004fix.pages.dev/games/memory-match) — 카드를 뒤집어 같은 그림 8쌍을 찾는 기억력 게임
+- [15 슬라이드 퍼즐 / 15 Slide Puzzle](https://1004fix.pages.dev/games/slide-puzzle) — 빈 칸으로 타일을 밀어 1부터 15까지 순서대로 맞추기
 
 ## Picks (5 Amazon items)
 
