@@ -297,20 +297,82 @@
   }
 </style>
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3481725736649810" crossorigin="anonymous"></script>
+<style id="fx-uh-css">
+/* ===== FX unified sticky header (all pages) ===== */
+header.fx-uh{display:block;position:sticky;top:0;z-index:100;background:var(--header-bg,rgba(255,255,255,.86));backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border,#e1e8f0);color:var(--text,#0f172a);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;line-height:1.4}
+header.fx-uh .header-in{display:flex;align-items:center;gap:8px;min-height:62px;width:100%;margin:0 auto;padding:0 18px;box-sizing:border-box}
+header.fx-uh .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0;margin-right:auto;flex-shrink:1}
+header.fx-uh .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent,#2563eb);color:var(--accent-ink,#fff);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:0 0 34px}
+header.fx-uh .brand-text{display:flex;flex-direction:column;min-width:0}
+header.fx-uh .brand-name{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1;color:inherit}
+header.fx-uh .brand-tag{font-size:11.5px;color:var(--muted,#586a82);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:46vw}
+header.fx-uh .fx-pp-head{display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff !important;font-weight:800;font-size:12.5px;line-height:1;padding:8px 12px;border-radius:999px;text-decoration:none !important;white-space:nowrap;box-shadow:0 2px 6px rgba(29,78,216,.28);transition:background .15s ease,transform .15s ease;flex-shrink:0}
+header.fx-uh .fx-pp-head:hover{background:#1e40af;transform:translateY(-1px)}
+header.fx-uh .fx-pp-head:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+:root[data-theme="dark"] header.fx-uh .fx-pp-head{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+:root[data-theme="dark"] header.fx-uh .fx-pp-head:hover{background:#60a5fa}
+:root[data-theme="light"] header.fx-uh .fx-pp-head{background:#1d4ed8}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) header.fx-uh .fx-pp-head{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+  :root:not([data-theme="light"]) header.fx-uh .fx-pp-head:hover{background:#60a5fa}
+}
+header.fx-uh .fx-visitors{display:inline-flex;align-items:center;line-height:0;flex-shrink:0;text-decoration:none}
+header.fx-uh .fx-visitors img{display:block;height:20px;width:auto;border-radius:3px}
+header.fx-uh .lang-switch{display:flex;background:var(--surface2,#eef2f8);border:1px solid var(--border,#e1e8f0);border-radius:999px;padding:3px;gap:2px;flex-shrink:0}
+header.fx-uh .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted,#586a82);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1;min-width:32px;font-family:inherit}
+header.fx-uh .lang-switch button:hover{color:var(--text,#0f172a)}
+header.fx-uh .lang-switch button.active{background:var(--accent,#2563eb);color:var(--accent-ink,#fff)}
+header.fx-uh .lang-switch button:focus-visible,header.fx-uh .icon-btn:focus-visible,header.fx-uh .brand:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
+header.fx-uh .icon-btn{width:36px;height:36px;border-radius:999px;border:1px solid var(--border,#e1e8f0);background:var(--surface2,#eef2f8);color:var(--text,#0f172a);display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;flex:0 0 auto}
+header.fx-uh .icon-btn svg{width:18px;height:18px}
+header.fx-uh .icon-btn .sun{display:none}
+header.fx-uh .icon-btn .moon{display:block}
+:root[data-theme="dark"] header.fx-uh .icon-btn .sun{display:block}
+:root[data-theme="dark"] header.fx-uh .icon-btn .moon{display:none}
+:root[data-theme="light"] header.fx-uh .icon-btn .sun{display:none}
+:root[data-theme="light"] header.fx-uh .icon-btn .moon{display:block}
+@media (prefers-color-scheme:dark){
+  :root:not([data-theme="light"]) header.fx-uh .icon-btn .sun{display:block}
+  :root:not([data-theme="light"]) header.fx-uh .icon-btn .moon{display:none}
+}
+@media (max-width:760px){
+  header.fx-uh .header-in{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand pay theme" "visitors lang lang";align-items:center;row-gap:6px;column-gap:6px;min-height:0;padding-top:8px;padding-bottom:8px}
+  header.fx-uh .brand{grid-area:brand;margin-right:0;gap:8px}
+  header.fx-uh .fx-pp-head{grid-area:pay;justify-self:end}
+  header.fx-uh .fx-visitors{grid-area:visitors;justify-self:start}
+  header.fx-uh .fx-visitors img{height:18px}
+  header.fx-uh .lang-switch{grid-area:lang;justify-self:end}
+  header.fx-uh .icon-btn{grid-area:theme}
+}
+@media (max-width:540px){
+  header.fx-uh .brand-tag{display:none}
+  header.fx-uh .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+}
+@media (max-width:400px){
+  header.fx-uh .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
+  header.fx-uh .brand-name{font-size:17px}
+  header.fx-uh .fx-pp-head{font-size:10.5px;padding:6px 8px}
+  header.fx-uh .icon-btn{width:30px;height:30px}
+  header.fx-uh .icon-btn svg{width:16px;height:16px}
+  header.fx-uh .lang-switch{gap:1px;padding:2px}
+  header.fx-uh .lang-switch button{padding:5px 2px;min-width:22px;font-size:10px}
+}
+</style>
+<script src="/fx-header.js" defer></script>
 </head>
 <body>
 
-<header class="site-header">
+<header class="site-header fx-uh" id="fxHeader">
   <div class="container header-in">
     <a class="brand" href="./" aria-label="Fix">
       <span class="brand-mark" aria-hidden="true">F</span>
       <span class="brand-text">
         <span class="brand-name">Fix</span>
-        <span class="brand-tag" data-i18n="brandTagline">Free web tools · no signup</span>
+        <span class="brand-tag" data-fx-tag="1">Free web tools · no signup</span>
       </span>
     </a>
+    <a class="fx-pp-head" id="fxCoffeeBtn" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" aria-label="커피값 후원 · PayPal">☕ 커피값 후원 · PayPal</a>
     <span class="fx-visitors" aria-label="Visitors"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VISITORS&amp;color=2563eb" alt="Visitors" height="20"></span>
-    <a class="fx-pp-head" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" aria-label="PayPal 후원">☕ PayPal</a>
     <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button>
       <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
@@ -997,8 +1059,6 @@
         "td_color_converter": "HEX·RGB·HSL 색상 코드를 변환 — 색상 선택기, 미리보기, 대비비 표시.",
         "ti_translator": "다국어 번역 허브",
         "td_translator": "한국어·영어·중국어·일본어 등 10개 언어로 입력하고 Google 번역·DeepL·Papago를 원클릭으로 열어 바로 번역 — 오프라인 회화 20문장, 음성 읽기 포함.",
-        "ppBannerText": "☕ 무료 도구가 도움 되셨나요? 커피 한 잔으로 응원해 주세요 →",
-        "ppBannerCta": "PayPal 후원",
         "ppFooter": "☕ PayPal 후원",
         "fAbout": "소개",
         "fPrivacy": "개인정보처리방침",
@@ -1108,8 +1168,6 @@
         "td_color_converter": "Convert HEX, RGB and HSL color codes with a live picker, preview and contrast ratio.",
         "ti_translator": "Multilingual Translator Hub",
         "td_translator": "Type in 10 languages and open Google Translate, DeepL or Papago in one click with your text pre-filled — plus 20 offline phrases and voice playback.",
-        "ppBannerText": "☕ Found these free tools helpful? Buy us a coffee →",
-        "ppBannerCta": "Donate via PayPal",
         "ppFooter": "☕ Support via PayPal",
         "fAbout": "About",
         "fPrivacy": "Privacy",
@@ -1219,8 +1277,6 @@
         "td_color_converter": "HEX・RGB・HSLを相互変換 — カラーピッカー、プレビュー、コントラスト比表示。",
         "ti_translator": "多言語翻訳ハブ",
         "td_translator": "10言語で入力し、Google 翻訳・DeepL・Papago をワンクリックで開いて自動入力。オフライン会話 20 文と音声読み上げ付き。",
-        "ppBannerText": "☕ 無料ツールはお役に立ちましたか？一杯のコーヒーで応援してください →",
-        "ppBannerCta": "PayPal で支援",
         "ppFooter": "☕ PayPal で支援",
         "fAbout": "概要",
         "fPrivacy": "プライバシー",
@@ -1330,8 +1386,6 @@
         "td_color_converter": "HEX、RGB、HSL 互转 — 取色器、预览与对比度显示。",
         "ti_translator": "多语言翻译中心",
         "td_translator": "支持 10 种语言输入，一键打开 Google 翻译、DeepL、Papago 并自动填入文本 — 附 20 句离线常用语和语音朗读。",
-        "ppBannerText": "☕ 免费工具对您有帮助吗？请我们喝杯咖啡支持一下吧 →",
-        "ppBannerCta": "PayPal 赞助",
         "ppFooter": "☕ PayPal 赞助",
         "fAbout": "关于",
         "fPrivacy": "隐私政策",
@@ -1441,8 +1495,6 @@
         "td_color_converter": "HEX, RGB और HSL कोड बदलें — कलर पिकर, प्रीव्यू और कंट्रास्ट अनुपात।",
         "ti_translator": "बहुभाषी अनुवाद हब",
         "td_translator": "10 भाषाओं में टाइप करें और एक क्लिक में Google Translate, DeepL या Papago खोलें (टेक्स्ट अपने-आप भरा) — 20 ऑफ़लाइन वाक्य और वॉइस प्लेबैक।",
-        "ppBannerText": "☕ क्या मुफ़्त टूल्स उपयोगी रहे? एक कॉफ़ी से सहयोग करें →",
-        "ppBannerCta": "PayPal से सहयोग",
         "ppFooter": "☕ PayPal से सहयोग",
         "fAbout": "परिचय",
         "fPrivacy": "गोपनीयता",
@@ -1552,8 +1604,6 @@
         "td_color_converter": "Convierte códigos HEX, RGB y HSL con selector en vivo, vista previa y ratio de contraste.",
         "ti_translator": "Centro de Traducción Multilingüe",
         "td_translator": "Escribe en 10 idiomas y abre Google Translate, DeepL o Papago con un clic y el texto ya cargado — 20 frases sin conexión y lectura en voz alta.",
-        "ppBannerText": "☕ ¿Te resultaron útiles estas herramientas gratuitas? Invítanos a un café →",
-        "ppBannerCta": "Apoyar con PayPal",
         "ppFooter": "☕ Apoyar con PayPal",
         "fAbout": "Acerca de",
         "fPrivacy": "Privacidad",

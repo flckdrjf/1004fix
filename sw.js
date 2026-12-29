@@ -4,7 +4,7 @@
  * - Ads / analytics / counters (Monetag, AdSense, Cloudflare, hits.sh ...):
  *   never cached — straight network passthrough
  */
-const VERSION = 'fix-tools-v2';
+const VERSION = 'fix-tools-v3';
 const SHELL = [
   '/',
   '/index.html',
@@ -12,6 +12,7 @@ const SHELL = [
   '/games/index.html',
   '/picks',
   '/tools/translator.html',
+  '/fx-header.js',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
   '/icons/icon-512.png'
