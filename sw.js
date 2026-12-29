@@ -1,10 +1,10 @@
 /* Fix Free Online Tools — lightweight PWA service worker
  * - App shell: cache-first for same-origin static assets
  * - Pages: network-first, falls back to cached shell when offline
- * - Ads / analytics / counters (Monetag, AdSense, Cloudflare, hits.sh ...):
+ * - Ads / analytics / counters (AdSense, Cloudflare, hits.sh ...):
  *   never cached — straight network passthrough
  */
-const VERSION = 'fix-tools-v5';
+const VERSION = 'fix-tools-v6';
 const SHELL = [
   '/',
   '/index.html',
@@ -21,7 +21,7 @@ const SHELL = [
 
 /* Any request whose URL contains one of these is a pure network passthrough. */
 const PASSTHROUGH = [
-  'monetag', 'adsterra', 'propellerads', 'hilltopads', 'popads',
+  'adsterra', 'propellerads', 'hilltopads', 'popads',
   'googlesyndication', 'adsbygoogle', 'doubleclick', 'googleadservices', 'adservice',
   'googletagmanager', 'google-analytics', 'analytics', 'cloudflareinsights',
   'hits.sh', 'clarity.ms', 'hotjar', 'facebook.net', 'amazon-adsystem'
