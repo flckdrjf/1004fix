@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="숫자를 합쳐 2048 타일을 만드는 클래식 퍼즐. 스와이프·방향키 지원, 최고점 저장.">
+<meta name="robots" content="index,follow">
+<title>2048 퍼즐 — Fix 미니게임</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(37,99,235,.10),transparent 70%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#586a82;
+    --border:#e1e8f0;
+    --border-strong:#cfd9e6;
+    --accent:#2563eb;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#9a5b00;
+    --amber-soft:#fdf0d2;
+    --header-bg:rgba(255,255,255,.86);
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 10px 28px rgba(15,23,42,.07);
+    --cell-bg:rgba(15,23,42,.06);
+    --board-bg:#dfe6ef;
+    --ov-bg:rgba(244,247,251,.92);
+  }
+  @media (prefers-color-scheme:dark){
+    :root{
+      color-scheme:dark;
+      --bg:#0b1220;
+      --bg-grad:radial-gradient(60% 46% at 50% 0%,rgba(96,165,250,.14),transparent 70%);
+      --surface:#111a2c;
+      --surface2:#182338;
+      --text:#e9eff8;
+      --muted:#94a5be;
+      --border:#1e2c45;
+      --border-strong:#2b3d5c;
+      --accent:#60a5fa;
+      --accent-ink:#08111f;
+      --accent-soft:#152a4d;
+      --green:#34d399;
+      --green-soft:#0e2f28;
+      --amber:#fbbf24;
+      --amber-soft:#3a2b0a;
+      --header-bg:rgba(11,18,32,.86);
+      --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 32px rgba(0,0,0,.35);
+      --cell-bg:rgba(255,255,255,.06);
+      --board-bg:#16223a;
+      --ov-bg:rgba(11,18,32,.9);
+    }
+  }
+  html,body{margin:0;padding:0}
+  body{background-color:var(--bg);background-image:var(--bg-grad);background-repeat:no-repeat;background-size:100% 720px;color:var(--text);font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans KR","Malgun Gothic",sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased;min-height:100vh;display:flex;flex-direction:column}
+  main{flex:1}
+  .container{width:100%;max-width:1040px;margin:0 auto;padding:0 18px}
+  .container.narrow{max-width:520px}
+
+  /* Header */
+  .site-header{position:sticky;top:0;z-index:30;background:var(--header-bg);backdrop-filter:saturate(160%) blur(12px);-webkit-backdrop-filter:saturate(160%) blur(12px);border-bottom:1px solid var(--border)}
+  .header-in{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:62px}
+  .hleft{display:flex;align-items:center;gap:12px;min-width:0}
+  .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:inherit;min-width:0}
+  .brand-mark{width:34px;height:34px;border-radius:10px;background:var(--accent);color:var(--accent-ink);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:19px;letter-spacing:-.02em;flex:0 0 34px}
+  .brand-name{font-weight:800;font-size:20px;letter-spacing:-.02em;line-height:1.1}
+  .back{font-size:13px;font-weight:700;color:var(--muted);text-decoration:none;white-space:nowrap}
+  .back:hover{color:var(--accent)}
+  .header-tools{display:flex;align-items:center;gap:8px;flex-shrink:0}
+  .lang-switch{display:flex;background:var(--surface2);border:1px solid var(--border);border-radius:999px;padding:3px;gap:2px}
+  .lang-switch button{appearance:none;-webkit-appearance:none;border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.02em;padding:6px 8px;border-radius:999px;cursor:pointer;line-height:1}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button.active{background:var(--accent);color:var(--accent-ink)}
+
+  /* Game */
+  .game-wrap{padding:22px 0 10px}
+  .game-head{text-align:center;margin-bottom:14px}
+  .game-head h1{margin:0 0 4px;font-size:clamp(28px,6vw,38px);letter-spacing:-.03em;line-height:1.15;font-weight:800}
+  .game-head .sub{margin:0;color:var(--muted);font-size:14.5px}
+  .scorebar{display:flex;align-items:stretch;justify-content:center;flex-wrap:wrap;gap:8px;margin:0 auto 14px;width:min(92vw,440px)}
+  .scorebox{flex:1 1 80px;min-width:78px;background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:7px 10px;text-align:center;box-shadow:var(--shadow)}
+  .scorebox .label{display:block;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);text-transform:uppercase;line-height:1.3}
+  .scorebox strong{display:block;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.25;font-variant-numeric:tabular-nums}
+  .btn{appearance:none;-webkit-appearance:none;border:1px solid var(--accent);background:var(--accent);color:var(--accent-ink);font-family:inherit;font-weight:800;font-size:13.5px;padding:10px 16px;border-radius:12px;cursor:pointer;line-height:1.2;white-space:nowrap;box-shadow:0 4px 12px rgba(37,99,235,.18);transition:filter .12s ease,transform .12s ease}
+  .btn:hover{filter:brightness(1.06)}
+  .btn:active{transform:translateY(1px)}
+  .btn-ghost{background:var(--surface);color:var(--text);border-color:var(--border-strong);box-shadow:none}
+  .btn:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .scorebar .btn{flex:0 0 auto}
+
+  .board-wrap{position:relative;width:min(92vw,440px);margin:0 auto;touch-action:none;user-select:none;-webkit-user-select:none}
+  .board{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;background:var(--board-bg);border:1px solid var(--border);border-radius:16px;padding:10px;width:100%;aspect-ratio:1}
+  .cell{position:relative;border-radius:9px;background:var(--cell-bg)}
+  .tile{position:absolute;inset:0;border-radius:9px;display:flex;align-items:center;justify-content:center;font-weight:800;letter-spacing:-.03em;line-height:1;font-variant-numeric:tabular-nums;font-size:clamp(22px,7vw,40px)}
+  .tile.d3{font-size:clamp(18px,5.4vw,32px)}
+  .tile.d4{font-size:clamp(15px,4.4vw,26px)}
+  .tile.d5{font-size:clamp(12px,3.6vw,21px)}
+  .tile.v2{background:#eee4da;color:#776e65}
+  .tile.v4{background:#ede0c8;color:#776e65}
+  .tile.v8{background:#f2b179;color:#fff}
+  .tile.v16{background:#f59563;color:#fff}
+  .tile.v32{background:#f67c5f;color:#fff}
+  .tile.v64{background:#f65e3b;color:#fff}
+  .tile.v128{background:#edcf72;color:#fff}
+  .tile.v256{background:#edcc61;color:#fff}
+  .tile.v512{background:#edc850;color:#fff}
+  .tile.v1024{background:#edc53f;color:#fff}
+  .tile.v2048{background:#edc22e;color:#fff;box-shadow:0 0 0 2px rgba(237,194,46,.35),0 0 22px rgba(237,194,46,.55)}
+  .tile.vbig{background:#3c3a32;color:#fff}
+  @keyframes popNew{0%{transform:scale(.35);opacity:.2}100%{transform:scale(1);opacity:1}}
+  @keyframes popMerge{0%{transform:scale(1)}45%{transform:scale(1.16)}100%{transform:scale(1)}}
+  .tile.pop-new{animation:popNew .16s ease-out}
+  .tile.pop-merge{animation:popMerge .18s ease-out}
+
+  .overlay{position:absolute;inset:0;z-index:5;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:18px;text-align:center;background:var(--ov-bg);border-radius:16px;backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
+  .overlay[hidden]{display:none}
+  .overlay h2{margin:0;font-size:clamp(24px,6vw,32px);letter-spacing:-.02em;line-height:1.2}
+  .overlay p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+  .ov-actions{display:flex;flex-wrap:wrap;justify-content:center;gap:10px}
+
+  .hint{text-align:center;color:var(--muted);font-size:12.5px;margin:14px 0 0}
+
+  /* Footer */
+  .site-footer{border-top:1px solid var(--border);margin-top:30px;padding:22px 0 30px;background:var(--surface)}
+  .footer-in{max-width:820px;text-align:center}
+  .fine{margin:0 auto 6px;max-width:700px;font-size:12px;color:var(--muted);line-height:1.55}
+  .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+  @media (max-width:400px){
+    .board{gap:8px;padding:8px}
+    .lang-switch button{padding:6px 6px;font-size:11px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .tile.pop-new,.tile.pop-merge{animation:none}
+  }
+</style>
+<meta content='52cb5ee8ec141d9edcafb2f795915ee6' name='monetag'/>
+<script>(function(s){s.dataset.zone='12592622',s.src='https://nap5k.com/tag.min.js'})([document.documentElement, document.body].filter(Boolean).pop().appendChild(document.createElement('script')))</script>
+<style id="fx-paypal-banner-css">
+  #fxPayPalBanner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;min-height:40px;background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom:1px solid #e8dfcf;color:#3b3327;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:13px;line-height:1.4;text-align:center;letter-spacing:-.01em}
+  #fxPayPalBanner .fx-pp-text{font-weight:600}
+  #fxPayPalBanner .fx-pp-pill{display:inline-flex;align-items:center;justify-content:center;background:#1d4ed8;color:#fff !important;font-weight:800;font-size:12.5px;line-height:1;padding:7px 14px;border-radius:999px;text-decoration:none !important;white-space:nowrap;box-shadow:0 2px 6px rgba(29,78,216,.28);transition:background .15s ease,transform .15s ease}
+  #fxPayPalBanner .fx-pp-pill:hover{background:#1e40af;transform:translateY(-1px)}
+  #fxPayPalBanner .fx-pp-pill:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  a.fx-pp-foot{display:inline-flex;align-items:center;gap:4px;padding:6px 14px;border-radius:999px;background:#1d4ed8;color:#fff !important;font-weight:700;font-size:12px;line-height:1.2;text-decoration:none !important;box-shadow:0 2px 6px rgba(29,78,216,.22);transition:background .15s ease}
+  a.fx-pp-foot:hover{background:#1e40af}
+  a.fx-pp-foot:focus-visible{outline:2px solid #1d4ed8;outline-offset:2px}
+  #fxPayPalBanner.fx-pp-bleed{margin:-14px -14px 12px}
+  @media (prefers-color-scheme:dark){
+    #fxPayPalBanner{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+    #fxPayPalBanner .fx-pp-pill{background:#3b82f6;box-shadow:0 2px 6px rgba(59,130,246,.32)}
+    #fxPayPalBanner .fx-pp-pill:hover{background:#60a5fa}
+    a.fx-pp-foot{background:#3b82f6}
+    a.fx-pp-foot:hover{background:#60a5fa}
+  }
+  :root[data-theme="dark"] #fxPayPalBanner{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+  :root[data-theme="dark"] #fxPayPalBanner .fx-pp-pill{background:#3b82f6}
+  :root[data-theme="dark"] a.fx-pp-foot{background:#3b82f6}
+  :root[data-theme="light"] #fxPayPalBanner{background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom-color:#e8dfcf;color:#3b3327}
+  :root[data-theme="light"] #fxPayPalBanner .fx-pp-pill{background:#1d4ed8}
+  :root[data-theme="light"] a.fx-pp-foot{background:#1d4ed8}
+  #fxPayPalBanner.fx-pp-dark{background:linear-gradient(90deg,#1c2433 0%,#121c2e 100%);border-bottom-color:#27344a;color:#f0e9dc}
+  #fxPayPalBanner.fx-pp-dark .fx-pp-pill{background:#3b82f6}
+  @media (max-width:540px){
+    #fxPayPalBanner{padding:6px 10px;font-size:12.5px;gap:4px 8px}
+    #fxPayPalBanner .fx-pp-pill{padding:6px 12px;font-size:12px}
+    #fxPayPalBanner.fx-pp-bleed{margin:-14px -14px 10px}
+  }
+</style>
+</head>
+<body>
+
+<div id="fxPayPalBanner" role="complementary" aria-label="PayPal 후원"><span class="fx-pp-text">☕ 무료 도구가 도움 되셨나요? 커피 한 잔으로 응원해 주세요 →</span><a class="fx-pp-pill" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">PayPal 후원</a></div>
+<header class="site-header">
+  <div class="container header-in">
+    <div class="hleft">
+      <a class="brand" href="/" aria-label="Fix">
+        <span class="brand-mark" aria-hidden="true">F</span>
+        <span class="brand-name">Fix</span>
+      </a>
+      <a class="back" href="/games" data-i18n="back">← 미니게임</a>
+    </div>
+    <div class="header-tools">
+      <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
+        <button type="button" data-lang="ko" lang="ko" title="한국어">KO</button>
+        <button type="button" data-lang="en" lang="en" title="English">EN</button>
+        <button type="button" data-lang="es" lang="es" title="Español">ES</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<main class="container narrow game-wrap">
+  <div class="game-head">
+    <h1>2048</h1>
+    <p class="sub" data-i18n="sub">숫자를 합쳐 2048 타일을 만드세요!</p>
+  </div>
+
+  <div class="scorebar">
+    <div class="scorebox"><span class="label" data-i18n="score">점수</span><strong id="scoreEl">0</strong></div>
+    <div class="scorebox"><span class="label" data-i18n="best">최고</span><strong id="bestEl">0</strong></div>
+    <button class="btn" id="newBtn" type="button" data-i18n="newGame">새 게임</button>
+  </div>
+
+  <div class="board-wrap" id="boardWrap">
+    <div class="board" id="board" role="application" aria-label="2048"></div>
+    <div class="overlay" id="overlay" hidden>
+      <h2 id="ovTitle">게임 오버</h2>
+      <p id="ovSub"></p>
+      <div class="ov-actions">
+        <button class="btn" id="ovBtn" type="button">다시하기</button>
+        <button class="btn btn-ghost" id="ovKeep" type="button" hidden>계속하기</button>
+      </div>
+    </div>
+  </div>
+  <p class="hint" data-i18n="hint">화살표 키 · WASD · 스와이프로 이동</p>
+</main>
+
+<footer class="site-footer">
+  <div class="container footer-in">
+    <p class="fine" data-i18n="footerFine">모든 기록은 브라우저(localStorage)에만 저장됩니다.</p>
+    <p class="copy">© 2026 Fix · © fix_c</p>
+    <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+
+  var LANG_KEY = "fix_lang";
+  var BEST_KEY = "fix_2048_best";
+  var HTML_LANG = { ko: "ko", en: "en", es: "es" };
+
+  var I18N = {
+    ko: {
+      docTitle: "2048 퍼즐 — Fix 미니게임",
+      metaDesc: "숫자를 합쳐 2048 타일을 만드는 클래식 퍼즐. 스와이프·방향키 지원, 최고점 저장.",
+      back: "← 미니게임",
+      sub: "숫자를 합쳐 2048 타일을 만드세요!",
+      score: "점수", best: "최고", newGame: "새 게임",
+      hint: "화살표 키 · WASD · 스와이프로 이동",
+      winTitle: "🎉 2048 달성!", winSub: "계속해서 더 높은 숫자에 도전해 보세요.", keepGoing: "계속하기",
+      overTitle: "게임 오버", overSub: "점수 {s}점", tryAgain: "다시하기",
+      footerFine: "모든 기록은 브라우저(localStorage)에만 저장됩니다."
+    },
+    en: {
+      docTitle: "2048 Puzzle — Fix Mini Games",
+      metaDesc: "Classic 2048 puzzle: merge numbers to reach the 2048 tile. Swipe or arrow keys; high score saved locally.",
+      back: "← Games",
+      sub: "Merge tiles to reach 2048!",
+      score: "Score", best: "Best", newGame: "New Game",
+      hint: "Move with arrow keys, WASD, or swipe",
+      winTitle: "🎉 You made 2048!", winSub: "Keep going for an even higher tile.", keepGoing: "Keep going",
+      overTitle: "Game over", overSub: "Score {s}", tryAgain: "Try again",
+      footerFine: "High scores are stored only in your browser (localStorage)."
+    },
+    es: {
+      docTitle: "2048 — Minijuegos de Fix",
+      metaDesc: "Puzle clásico 2048: combina números hasta llegar a la ficha 2048. Desliza o usa las flechas; récord guardado localmente.",
+      back: "← Minijuegos",
+      sub: "¡Combina fichas hasta llegar a 2048!",
+      score: "Puntos", best: "Récord", newGame: "Nuevo juego",
+      hint: "Muévete con flechas, WASD o deslizando",
+      winTitle: "🎉 ¡Lograste 2048!", winSub: "Sigue jugando para una ficha más alta.", keepGoing: "Seguir",
+      overTitle: "Fin del juego", overSub: "Puntuación {s}", tryAgain: "Reintentar",
+      footerFine: "Los récords se guardan solo en tu navegador (localStorage)."
+    }
+  };
+
+  var currentLang = "ko";
+  function T(key) {
+    var t = I18N[currentLang] || I18N.en;
+    return Object.prototype.hasOwnProperty.call(t, key) ? t[key] : (I18N.en[key] || "");
+  }
+  function storeGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function detectLang() {
+    var saved = storeGet(LANG_KEY);
+    if (saved && I18N[saved]) return saved;
+    var n = "";
+    try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("es") === 0) return "es";
+    return "en";
+  }
+
+  var boardEl = document.getElementById("board");
+  var boardWrap = document.getElementById("boardWrap");
+  var scoreEl = document.getElementById("scoreEl");
+  var bestEl = document.getElementById("bestEl");
+  var overlay = document.getElementById("overlay");
+  var ovTitle = document.getElementById("ovTitle");
+  var ovSub = document.getElementById("ovSub");
+  var ovBtn = document.getElementById("ovBtn");
+  var ovKeep = document.getElementById("ovKeep");
+  var newBtn = document.getElementById("newBtn");
+
+  var cells = [];
+  for (var ci = 0; ci < 16; ci++) {
+    var cell = document.createElement("div");
+    cell.className = "cell";
+    boardEl.appendChild(cell);
+    cells.push(cell);
+  }
+
+  var grid = [];
+  var score = 0;
+  var best = parseInt(storeGet(BEST_KEY) || "0", 10) || 0;
+  var won = false;
+  var over = false;
+
+  function addRandom() {
+    var empty = [];
+    for (var i = 0; i < 16; i++) { if (!grid[i]) empty.push(i); }
+    if (!empty.length) return -1;
+    var idx = empty[Math.floor(Math.random() * empty.length)];
+    grid[idx] = Math.random() < 0.9 ? 2 : 4;
+    return idx;
+  }
+
+  function render(anim) {
+    var newIdx = (anim && anim.newIdx) || [];
+    var mergedIdx = (anim && anim.merged) || [];
+    for (var i = 0; i < 16; i++) {
+      var cell = cells[i];
+      while (cell.firstChild) cell.removeChild(cell.firstChild);
+      var v = grid[i];
+      if (!v) continue;
+      var t = document.createElement("div");
+      var cls = "tile v" + (v > 2048 ? "big" : String(v));
+      var len = String(v).length;
+      if (len === 3) cls += " d3";
+      else if (len === 4) cls += " d4";
+      else if (len >= 5) cls += " d5";
+      if (newIdx.indexOf(i) !== -1) cls += " pop-new";
+      if (mergedIdx.indexOf(i) !== -1) cls += " pop-merge";
+      t.className = cls;
+      t.textContent = String(v);
+      cell.appendChild(t);
+    }
+    scoreEl.textContent = String(score);
+    bestEl.textContent = String(best);
+  }
+
+  function slide(vals) {
+    var out = [], gain = 0, merged = [];
+    var arr = [];
+    for (var i = 0; i < 4; i++) { if (vals[i]) arr.push(vals[i]); }
+    for (var j = 0; j < arr.length; j++) {
+      if (j + 1 < arr.length && arr[j] === arr[j + 1]) {
+        var nv = arr[j] * 2;
+        out.push(nv); gain += nv; merged.push(out.length - 1);
+        j++;
+      } else {
+        out.push(arr[j]);
+      }
+    }
+    while (out.length < 4) out.push(0);
+    return { out: out, gain: gain, merged: merged };
+  }
+
+  function lineIndices(dir) {
+    var lines = [];
+    for (var a = 0; a < 4; a++) {
+      var idx = [];
+      for (var b = 0; b < 4; b++) {
+        var r, c;
+        if (dir === "left") { r = a; c = b; }
+        else if (dir === "right") { r = a; c = 3 - b; }
+        else if (dir === "up") { r = b; c = a; }
+        else { r = 3 - b; c = a; }
+        idx.push(r * 4 + c);
+      }
+      lines.push(idx);
+    }
+    return lines;
+  }
+
+  function canMove() {
+    for (var i = 0; i < 16; i++) {
+      if (!grid[i]) return true;
+      var r = Math.floor(i / 4), c = i % 4;
+      if (c < 3 && grid[i] === grid[i + 1]) return true;
+      if (r < 3 && grid[i] === grid[i + 4]) return true;
+    }
+    return false;
+  }
+
+  function showWinOverlay() {
+    ovTitle.textContent = T("winTitle");
+    ovSub.textContent = T("winSub");
+    ovBtn.textContent = T("tryAgain");
+    ovKeep.textContent = T("keepGoing");
+    ovKeep.hidden = false;
+    overlay.hidden = false;
+  }
+  function showOverOverlay() {
+    ovTitle.textContent = T("overTitle");
+    ovSub.textContent = T("overSub").replace("{s}", String(score));
+    ovBtn.textContent = T("tryAgain");
+    ovKeep.hidden = true;
+    overlay.hidden = false;
+  }
+
+  function move(dir) {
+    if (over) return;
+    var lines = lineIndices(dir);
+    var moved = false, gained = 0;
+    var mergedIdx = [], newIdx = [];
+    var next = grid.slice();
+    for (var li = 0; li < 4; li++) {
+      var idxs = lines[li];
+      var vals = [grid[idxs[0]], grid[idxs[1]], grid[idxs[2]], grid[idxs[3]]];
+      var res = slide(vals);
+      for (var k = 0; k < 4; k++) {
+        if (res.out[k] !== vals[k]) moved = true;
+        next[idxs[k]] = res.out[k];
+      }
+      gained += res.gain;
+      for (var m = 0; m < res.merged.length; m++) mergedIdx.push(idxs[res.merged[m]]);
+    }
+    if (!moved) return;
+    grid = next;
+    score += gained;
+    if (score > best) { best = score; storeSet(BEST_KEY, String(best)); }
+    var ni = addRandom();
+    if (ni >= 0) newIdx.push(ni);
+    render({ newIdx: newIdx, merged: mergedIdx });
+
+    var has2048 = false;
+    for (var g = 0; g < 16; g++) { if (grid[g] >= 2048) { has2048 = true; break; } }
+    if (has2048 && !won) {
+      won = true;
+      showWinOverlay();
+      return;
+    }
+    if (!canMove()) {
+      over = true;
+      showOverOverlay();
+    }
+  }
+
+  function newGame() {
+    grid = [];
+    for (var i = 0; i < 16; i++) grid.push(0);
+    score = 0; won = false; over = false;
+    overlay.hidden = true;
+    var a = addRandom();
+    var b = addRandom();
+    render({ newIdx: [a, b], merged: [] });
+  }
+
+  newBtn.addEventListener("click", function () { newGame(); });
+  ovBtn.addEventListener("click", function () { newGame(); });
+  ovKeep.addEventListener("click", function () { overlay.hidden = true; });
+
+  window.addEventListener("keydown", function (ev) {
+    if (ev.altKey || ev.ctrlKey || ev.metaKey) return;
+    var k = ev.key, dir = null;
+    if (k === "ArrowLeft" || k === "a" || k === "A") dir = "left";
+    else if (k === "ArrowRight" || k === "d" || k === "D") dir = "right";
+    else if (k === "ArrowUp" || k === "w" || k === "W") dir = "up";
+    else if (k === "ArrowDown" || k === "s" || k === "S") dir = "down";
+    if (!dir) return;
+    if (!overlay.hidden || over) return;
+    ev.preventDefault();
+    move(dir);
+  });
+
+  var sw = null;
+  boardWrap.addEventListener("pointerdown", function (ev) {
+    if (ev.target && ev.target.closest && ev.target.closest("button")) return;
+    sw = { x: ev.clientX, y: ev.clientY };
+  });
+  boardWrap.addEventListener("pointerup", function (ev) {
+    if (!sw) return;
+    var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y;
+    sw = null;
+    var ax = Math.abs(dx), ay = Math.abs(dy);
+    if (Math.max(ax, ay) < 24) return;
+    if (!overlay.hidden || over) return;
+    if (ax > ay) move(dx > 0 ? "right" : "left");
+    else move(dy > 0 ? "down" : "up");
+  });
+  boardWrap.addEventListener("pointercancel", function () { sw = null; });
+
+  function applyLang(lang) {
+    if (!I18N[lang]) lang = "en";
+    currentLang = lang;
+    document.documentElement.lang = HTML_LANG[lang] || "en";
+    document.title = T("docTitle");
+    var md = document.getElementById("metaDesc");
+    if (md) md.setAttribute("content", T("metaDesc"));
+    var nodes = document.querySelectorAll("[data-i18n]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i18n");
+      if (Object.prototype.hasOwnProperty.call(I18N[lang], key)) nodes[i].textContent = I18N[lang][key];
+    }
+    var btns = document.querySelectorAll("#langSwitch button");
+    for (var j = 0; j < btns.length; j++) {
+      var on = btns[j].getAttribute("data-lang") === lang;
+      btns[j].setAttribute("aria-pressed", on ? "true" : "false");
+      if (on) btns[j].classList.add("active"); else btns[j].classList.remove("active");
+    }
+    if (!overlay.hidden) {
+      if (over) showOverOverlay(); else showWinOverlay();
+    }
+  }
+
+  document.getElementById("langSwitch").addEventListener("click", function (ev) {
+    var el = ev.target;
+    while (el && el !== this && !(el.getAttribute && el.getAttribute("data-lang"))) el = el.parentNode;
+    if (el && el !== this) {
+      var l = el.getAttribute("data-lang");
+      storeSet(LANG_KEY, l);
+      applyLang(l);
+    }
+  });
+
+  bestEl.textContent = String(best);
+  applyLang(detectLang());
+  newGame();
+})();
+</script>
+</body>
+</html>
