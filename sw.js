@@ -4,7 +4,7 @@
  * - Ads / analytics / counters (AdSense, Cloudflare, hits.sh ...):
  *   never cached — straight network passthrough
  */
-const VERSION = 'fix-tools-v11';
+const VERSION = 'fix-tools-v12';
 const SHELL = [
   '/',
   '/index.html',
@@ -17,7 +17,8 @@ const SHELL = [
   '/fx-save.js',
   '/manifest.webmanifest',
   '/icons/icon-192.png',
-  '/icons/icon-512.png'
+  '/icons/icon-512.png',
+  '/assets/og-1004fix.png'
 ];
 
 /* Any request whose URL contains one of these is a pure network passthrough. */
