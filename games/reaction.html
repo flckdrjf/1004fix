@@ -257,6 +257,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" title="한국어">KO</button>
       <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      <button type="button" data-lang="ja" lang="ja" title="日本語">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
+      <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
       </div>
     
@@ -323,7 +326,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var LANG_KEY = "fix_lang";
   var BEST_KEY = "fix_reaction_best";
   var TOTAL = 5;
-  var HTML_LANG = { ko: "ko", en: "en", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
 
   var I18N = {
     ko: {
@@ -406,6 +409,87 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       shareLine: "⚡ Test de reacción: {avg}ms de promedio · {grade} — 1004fix.pages.dev/games/reaction",
       hint: "Mide en un lugar tranquilo para mayor precisión.",
       footerFine: "Tu récord se guarda solo en tu navegador (localStorage)."
+    },
+    ja: {
+      docTitle: "反応速度テスト — Fix ミニゲーム",
+      metaDesc: "緑の光がついたらすぐタップ！5回の平均反応時間をミリ秒で測り、ランクとベスト記録を確認できます。",
+      back: "← ミニゲーム",
+      title: "反応速度テスト",
+      stageAria: "反応速度テスト",
+      sub: "緑の光がついたらすぐタップ！5回の平均で測定します。",
+      avg: "平均", last: "直近", best: "ベスト",
+      idleTitle: "タップしてスタート", idleSub: "緑の光がついたらすぐタップしてください",
+      waitTitle: "待ってください…", waitSub: "緑になったらすぐタップ！",
+      goTitle: "今タップ！", goSub: "できるだけ早く！",
+      earlyTitle: "早すぎます！", earlySub: "タップしてもう一度",
+      roundSub: "{n}/{total} 回完了 · 次のラウンドを準備中…",
+      doneTitle: "🏁 テスト完了", doneSub: "平均 {avg} ms · 下でランクを確認してください",
+      retry: "もう一度テスト", copyShare: "結果をコピー", copiedBtn: "コピー済み ✓",
+      copied: "結果をコピーしました。友達にシェアしてみましょう！",
+      copyFail: "コピーできませんでした。長押しして手動でコピーしてください。",
+      grade_pro: "🚀 プロゲーマー級 · 上位 1%",
+      grade_great: "⚡ 上位 5%",
+      grade_good: "🔥 上位 20%",
+      grade_avg: "👍 平均的",
+      grade_slow: "🙂 のんびり",
+      grade_turtle: "🐢 余裕たっぷり",
+      shareLine: "⚡ 反応速度テスト：平均 {avg}ms · {grade} — 1004fix.pages.dev/games/reaction",
+      hint: "静かな場所で測るとより正確になります。",
+      footerFine: "記録はブラウザ（localStorage）にのみ保存されます。"
+    },
+    zh: {
+      docTitle: "反应速度测试 — Fix 小游戏",
+      metaDesc: "绿灯一亮就立刻点！测 5 次平均反应时间（毫秒），查看等级和最佳记录。",
+      back: "← 小游戏",
+      title: "反应速度测试",
+      stageAria: "反应速度测试",
+      sub: "绿灯一亮就立刻点！以 5 次平均值为准。",
+      avg: "平均", last: "最近", best: "最佳",
+      idleTitle: "点击开始", idleSub: "绿灯一亮就立刻点击",
+      waitTitle: "请稍等…", waitSub: "变绿就立刻点击！",
+      goTitle: "现在点！", goSub: "越快越好！",
+      earlyTitle: "太快了！", earlySub: "点击再试一次",
+      roundSub: "已完成 {n}/{total} 次 · 准备下一轮…",
+      doneTitle: "🏁 测试完成", doneSub: "平均 {avg} ms · 在下方查看等级",
+      retry: "再测一次", copyShare: "复制结果", copiedBtn: "已复制 ✓",
+      copied: "结果已复制，分享给朋友吧！",
+      copyFail: "复制失败，请长按手动复制。",
+      grade_pro: "🚀 职业选手级 · 前 1%",
+      grade_great: "⚡ 前 5%",
+      grade_good: "🔥 前 20%",
+      grade_avg: "👍 平均水平",
+      grade_slow: "🙂 比较悠闲",
+      grade_turtle: "🐢 从容不迫",
+      shareLine: "⚡ 反应速度测试：平均 {avg}ms · {grade} — 1004fix.pages.dev/games/reaction",
+      hint: "在安静的环境里测量会更准确。",
+      footerFine: "记录只保存在浏览器（localStorage）中。"
+    },
+    hi: {
+      docTitle: "रिएक्शन टाइम टेस्ट — Fix मिनी गेम्स",
+      metaDesc: "बत्ती हरी होते ही तुरंत टैप करें! 5 बार का औसत रिएक्शन समय (ms में) नापिए और रैंक व बेस्ट रिकॉर्ड देखिए।",
+      back: "← गेम्स",
+      title: "रिएक्शन टेस्ट",
+      stageAria: "रिएक्शन टेस्ट",
+      sub: "बत्ती हरी होते ही तुरंत टैप करें! 5 बार का औसत।",
+      avg: "औसत", last: "पिछला", best: "सर्वश्रेष्ठ",
+      idleTitle: "टैप करके शुरू करें", idleSub: "बत्ती हरी होते ही तुरंत टैप करें",
+      waitTitle: "थोड़ा रुकिए…", waitSub: "हरा होते ही टैप करें!",
+      goTitle: "अब टैप करें!", goSub: "जितनी जल्दी हो सके!",
+      earlyTitle: "बहुत जल्दी!", earlySub: "टैप करके फिर कोशिश करें",
+      roundSub: "{n}/{total} पूरे · अगला राउंड तैयार है…",
+      doneTitle: "🏁 टेस्ट पूरा", doneSub: "औसत {avg} ms · नीचे रैंक देखिए",
+      retry: "फिर से टेस्ट", copyShare: "नतीजा कॉपी करें", copiedBtn: "कॉपी हो गया ✓",
+      copied: "नतीजा कॉपी हो गया। दोस्तों को भेजिए!",
+      copyFail: "कॉपी नहीं हुआ। दबाकर रखिए और हाथ से कॉपी करें।",
+      grade_pro: "🚀 प्रो गेमर स्तर · टॉप 1%",
+      grade_great: "⚡ टॉप 5%",
+      grade_good: "🔥 टॉप 20%",
+      grade_avg: "👍 औसत",
+      grade_slow: "🙂 आराम से",
+      grade_turtle: "🐢 बहुत आराम से",
+      shareLine: "⚡ रिएक्शन टेस्ट: औसत {avg}ms · {grade} — 1004fix.pages.dev/games/reaction",
+      hint: "शांत जगह पर नापिए तो नतीजा और सही आता है।",
+      footerFine: "रिकॉर्ड सिर्फ़ आपके ब्राउज़र (localStorage) में सेव होता है।"
     }
   };
 
@@ -418,10 +502,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   function detectLang() {
     var saved = storeGet(LANG_KEY);
+    if (saved) { saved = String(saved).toLowerCase().split("-")[0]; if (saved === "cn") saved = "zh"; }
     if (saved && I18N[saved]) return saved;
     var n = "";
     try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
     if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
     return "en";
   }

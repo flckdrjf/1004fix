@@ -852,6 +852,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   function detectLang() {
     var saved = storeGet(STORE_LANG);
+    if (saved) { saved = String(saved).toLowerCase().split("-")[0]; if (saved === "cn") saved = "zh"; }
     if (saved && I18N[saved]) return saved;
     var n = "";
     try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}

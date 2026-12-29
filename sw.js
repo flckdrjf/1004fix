@@ -4,7 +4,7 @@
  * - Ads / analytics / counters (AdSense, Cloudflare, hits.sh ...):
  *   never cached — straight network passthrough
  */
-const VERSION = 'fix-tools-v14';
+const VERSION = 'fix-tools-v15';
 const SHELL = [
   '/',
   '/index.html',

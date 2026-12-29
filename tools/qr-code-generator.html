@@ -794,7 +794,8 @@ function T(key, vars){
 }
 function detectLang(){
   try {
-    const saved = localStorage.getItem("fix_lang");
+    let saved = localStorage.getItem("fix_lang");
+    if (saved) { saved = String(saved).toLowerCase().split("-")[0]; if (saved === "cn") saved = "zh"; }
     if (saved && I18N[saved]) return saved;
   } catch(e){}
   const nav = ((navigator.language || navigator.userLanguage || "en") + "").toLowerCase();

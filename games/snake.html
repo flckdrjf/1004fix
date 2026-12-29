@@ -257,6 +257,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" title="한국어">KO</button>
       <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      <button type="button" data-lang="ja" lang="ja" title="日本語">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
+      <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
       </div>
     
@@ -320,7 +323,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var LANG_KEY = "fix_lang";
   var BEST_KEY = "fix_snake_best";
   var COLS = 20, ROWS = 20;
-  var HTML_LANG = { ko: "ko", en: "en", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
 
   var I18N = {
     ko: {
@@ -370,6 +373,54 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       hint: "Cada manzana = 1 punto · se acelera al puntuar",
       dirUp: "Arriba", dirDown: "Abajo", dirLeft: "Izquierda", dirRight: "Derecha",
       footerFine: "Tu récord se guarda solo en tu navegador (localStorage)."
+    },
+    ja: {
+      docTitle: "スネーク — Fix ミニゲーム",
+      metaDesc: "定番のスネークゲーム：リンゴを食べて長くなりましょう。矢印キー・WASD・スワイプ・スマホボタン対応、ハイスコアは端末に保存。",
+      back: "← ミニゲーム",
+      title: "スネーク",
+      sub: "リンゴを食べて長くなりましょう！壁や自分の体にぶつかると終了。",
+      score: "スコア", best: "ベスト", newGame: "新しいゲーム",
+      pause: "一時停止", resume: "続ける",
+      start: "スタート", tryAgain: "もう一度",
+      gameOver: "ゲームオーバー！", overSub: "スコア {s} · ベスト {b}",
+      paused: "一時停止", pausedSub: "続けるには下のボタンを押してください。",
+      idleTitle: "スネーク", idleSub: "矢印キー・WASD・スワイプ・下のボタンで操作",
+      hint: "リンゴ1個 = 1点 · 点数が上がると速くなります",
+      dirUp: "上", dirDown: "下", dirLeft: "左", dirRight: "右",
+      footerFine: "記録はブラウザ（localStorage）にのみ保存されます。"
+    },
+    zh: {
+      docTitle: "贪吃蛇 — Fix 小游戏",
+      metaDesc: "经典贪吃蛇游戏：吃苹果变长。支持方向键、WASD、滑动和手机按钮，最高分保存在本地。",
+      back: "← 小游戏",
+      title: "贪吃蛇",
+      sub: "吃苹果，变长！撞到墙或自己的身体就结束。",
+      score: "得分", best: "最高", newGame: "新游戏",
+      pause: "暂停", resume: "继续",
+      start: "开始", tryAgain: "再来一次",
+      gameOver: "游戏结束！", overSub: "得分 {s} · 最高 {b}",
+      paused: "已暂停", pausedSub: "按下方按钮继续。",
+      idleTitle: "贪吃蛇", idleSub: "方向键 · WASD · 滑动 · 下方按钮操作",
+      hint: "一个苹果 = 1 分 · 分数越高速度越快",
+      dirUp: "上", dirDown: "下", dirLeft: "左", dirRight: "右",
+      footerFine: "记录只保存在浏览器（localStorage）中。"
+    },
+    hi: {
+      docTitle: "स्नेक — Fix मिनी गेम्स",
+      metaDesc: "क्लासिक स्नेक गेम: सेब खाइए और लंबे होते जाइए। ऐरो की, WASD, स्वाइप और मोबाइल बटन; हाई स्कोर फ़ोन पर सेव।",
+      back: "← गेम्स",
+      title: "स्नेक",
+      sub: "सेब खाकर लंबे होते जाइए! दीवार या अपने शरीर से टकराए तो खत्म।",
+      score: "स्कोर", best: "सर्वश्रेष्ठ", newGame: "नया गेम",
+      pause: "रोकें", resume: "जारी रखें",
+      start: "शुरू करें", tryAgain: "फिर कोशिश करें",
+      gameOver: "गेम खत्म!", overSub: "स्कोर {s} · सर्वश्रेष्ठ {b}",
+      paused: "रुका हुआ", pausedSub: "जारी रखने के लिए नीचे का बटन दबाइए।",
+      idleTitle: "स्नेक", idleSub: "ऐरो की · WASD · स्वाइप · नीचे के बटन से चलाइए",
+      hint: "हर सेब = 1 अंक · स्कोर बढ़ने पर तेज़ी आती है",
+      dirUp: "ऊपर", dirDown: "नीचे", dirLeft: "बाएँ", dirRight: "दाएँ",
+      footerFine: "रिकॉर्ड सिर्फ़ आपके ब्राउज़र (localStorage) में सेव होता है।"
     }
   };
 
@@ -382,10 +433,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   function storeSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
   function detectLang() {
     var saved = storeGet(LANG_KEY);
+    if (saved) { saved = String(saved).toLowerCase().split("-")[0]; if (saved === "cn") saved = "zh"; }
     if (saved && I18N[saved]) return saved;
     var n = "";
     try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
     if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
     return "en";
   }

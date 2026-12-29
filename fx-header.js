@@ -70,6 +70,11 @@
   function readSavedLang() {
     try {
       var v = String(localStorage.getItem(LANG_KEY) || "").toLowerCase().split("-")[0];
+      if (v === "cn") {
+        /* Legacy / alternate code for Chinese → normalize to the one canonical key. */
+        v = "zh";
+        try { localStorage.setItem(LANG_KEY, "zh"); } catch (e2) {}
+      }
       return LANG_CODES[v] ? v : "";
     } catch (e) { return ""; }
   }
@@ -112,11 +117,19 @@
     var hasSwitch = false;
     for (var k in map) { if (Object.prototype.hasOwnProperty.call(map, k)) { hasSwitch = true; break; } }
     if (!hasSwitch) {
+      /* Select-based switchers (e.g. #langSel) read fix_lang themselves. Never
+       * force <html lang> to a language the page does not offer: that made the
+       * shared header/guide claim a language the page body was not showing. */
+      var sel = document.getElementById("langSel") || document.querySelector("select.lang-select, .lang-switch select");
+      if (sel) return;
       /* Static pages without a language switcher (about / privacy / contact): keep the header in step. */
       var attr = saved === "zh" ? "zh-CN" : saved;
       if (document.documentElement.getAttribute("lang") !== attr) document.documentElement.setAttribute("lang", attr);
       return;
     }
+    /* Apply the saved language through the page's own button. When the page lacks
+     * that language (fallback = en) it is applied WITHOUT touching fix_lang, so
+     * pages that do offer it still open in the saved language. */
     var target = map[saved] ? saved : (map.en ? "en" : "");
     if (!target || isLangActive(map[target])) return;
     clickLangQuietly(map[target]);
@@ -130,6 +143,7 @@
     while (sw && sw !== document && !(sw.classList && sw.classList.contains("lang-switch"))) sw = sw.parentNode;
     if (!sw || sw === document) return;
     var code = String(el.getAttribute("data-lang") || "").toLowerCase();
+    if (code === "cn") code = "zh";
     if (!LANG_CODES[code]) return;
     try { localStorage.setItem(LANG_KEY, code); } catch (e) {}
   }

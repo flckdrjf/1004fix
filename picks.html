@@ -313,6 +313,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" title="한국어">KO</button>
       <button type="button" data-lang="en" lang="en" title="English">EN</button>
+      <button type="button" data-lang="ja" lang="ja" title="日本語">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
+      <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
       </div>
     
@@ -519,7 +522,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
   var LANG_KEY = "fix_lang";
   var THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
   var I18N = {
     ko: {
       docTitle: "1004fix Picks — 아마존 가성비 아이템 5선",
@@ -652,6 +655,138 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       fHome: "Inicio", fAbout: "Acerca de", fPrivacy: "Privacidad", fContact: "Contacto",
       footerCopy: "© 2026 Fix · Herramientas en línea gratuitas · © fix_c",
       footerNote: "Precios y stock según Amazon.com."
+    },
+    ja: {
+      docTitle: "1004fix Picks — Amazon お買い得アイテム5選",
+      metaDesc: "1004fixが実際に選んで確認した Amazon.com のお買い得5品：Anker USB-Cケーブル、Aothia デスクマット、Lamicall スマホスタンド、INIU 45W モバイルバッテリー、BESIGN ノートPCスタンド。",
+      back: "← ホーム",
+      h1: "小さなお買い得、5つ",
+      heroSub: "毎日使うデスクまわりのアイテムだけを選びました。価格・在庫は Amazon.com 基準で、下のリンクはアフィリエイトリンクです。",
+      chip1: "実際に確認した5品", chip2: "価格は頻繁に変わります", chip3: "アフィリエイトリンクあり",
+      discTitle: "アフィリエイト開示 · Affiliate Disclosure",
+      j1: "1 · USB-C ケーブル", j2: "2 · デスクマット", j3: "3 · スマホスタンド", j4: "4 · モバイルバッテリー", j5: "5 · ノートPCスタンド",
+      p1Tag: "充電ケーブル",
+      p1Desc: "カバンに1本、デスクに1本。60W Power Delivery 充電と 480Mbps データ転送に対応するナイロン編み USB-C to USB-C ケーブル2本セットです。",
+      p1b1: "60W PD 急速充電（USB-C ↔ USB-C）",
+      p1b2: "ナイロン編み · 5,000回の曲げ試験",
+      p1b3: "3.3ft(1m) 2本入り · 480Mbps データ",
+      p2Tag: "デスクマット",
+      p2Desc: "ノートPC・キーボード・マウスをまとめて支える 36×17インチのPUレザー製デスクマット。水がはねても拭きやすく、裏面のスエードが滑り止めになります。",
+      p2b1: "36 x 17 in の大判サイズ",
+      p2b2: "日常防水のPUレザー · ウェットティッシュで一拭き",
+      p2b3: "滑り止めスエード裏面",
+      p3Tag: "スマホスタンド",
+      p3Desc: "アルミ合金製のスマートフォンスタンド。角度を自由に変えられ、重心の低い土台なので画面をトントン押しても倒れにくいです。",
+      p3b1: "アルミ合金 · シルバー",
+      p3b2: "角度調整可能 · ケースを付けたまま設置",
+      p3b3: "滑り止めゴムパッド",
+      p4Tag: "モバイルバッテリー",
+      p4Desc: "10000mAh・45W出力、USB-Cケーブル内蔵。スマホはもちろんタブレットやSteam Deckも急速充電できる、機内持ち込み可能なモバイルバッテリーです。",
+      p4b1: "45W 急速充電 · 10,000mAh",
+      p4b2: "USB-Cケーブル内蔵 · ライト付き",
+      p4b3: "機内持ち込み可能 (Flight-Safe)",
+      p5Tag: "ノートPCスタンド",
+      p5Desc: "10〜15.6インチのノートPCを約6インチ持ち上げて目の高さに合わせるアルミスタンド。下部が開いていて放熱しやすく、分解・組み立てが簡単なので薄く畳んで持ち運べます。",
+      p5b1: "10〜15.6インチのノートPC · 最大4kg",
+      p5b2: "高さ約6 inアップ · 開放型の放熱構造",
+      p5b3: "分解組み立て式 · 薄く折りたたみ可能",
+      priceNote: "2026-12-29 時点 · 変動あり",
+      cta: "Amazonで価格を確認 →",
+      noteTitle: "購入前にご確認ください",
+      note1: "表示の価格・評価は 2026-12-29（米国時間）に Amazon.com で確認した値で、随時変わる場合があります。最終価格・配送・在庫は Amazon のページでご確認ください。",
+      note2: "このページでは商品写真を使用していません。価格は「Amazonで価格を確認」ボタンから Amazon で直接確認できます。",
+      note3: "返品・交換・配送はすべて Amazon.com のポリシーに従います。1004fix は販売者ではありません。",
+      fHome: "ホーム", fAbout: "紹介", fPrivacy: "プライバシー", fContact: "お問い合わせ",
+      footerCopy: "© 2026 Fix · 無料オンラインツール · © fix_c",
+      footerNote: "価格・在庫は Amazon.com 基準です。"
+    },
+    zh: {
+      docTitle: "1004fix Picks — 亚马逊 5 款高性价比好物",
+      metaDesc: "1004fix 亲自挑选并核实过的 5 款 Amazon.com 高性价比好物：Anker USB-C 数据线、Aothia 桌垫、Lamicall 手机支架、INIU 45W 充电宝、BESIGN 笔记本支架。",
+      back: "← 首页",
+      h1: "五件小物，高性价比",
+      heroSub: "只选了每天都会用到的桌面好物。价格和库存以 Amazon.com 为准，下面的链接为亚马逊联盟链接。",
+      chip1: "亲自核实的 5 款", chip2: "价格经常变动", chip3: "含联盟链接",
+      discTitle: "联盟推广声明 · Affiliate Disclosure",
+      j1: "1 · USB-C 数据线", j2: "2 · 桌垫", j3: "3 · 手机支架", j4: "4 · 充电宝", j5: "5 · 笔记本支架",
+      p1Tag: "充电线",
+      p1Desc: "包里一根、桌上一个。支持 60W Power Delivery 充电和 480Mbps 数据传输的尼龙编织 USB-C to USB-C 数据线 2 条装。",
+      p1b1: "60W PD 快充（USB-C ↔ USB-C）",
+      p1b2: "尼龙编织 · 5,000 次弯折测试",
+      p1b3: "3.3ft(1m) 两条装 · 480Mbps 数据",
+      p2Tag: "桌垫",
+      p2Desc: "一块就能垫住笔记本、键盘和鼠标的 36×17 英寸 PU 皮桌垫。溅水后一擦就干净，背面的绒面防滑不跑位。",
+      p2b1: "36 x 17 in 大尺寸",
+      p2b2: "生活防水 PU 皮 · 湿巾一擦即净",
+      p2b3: "防滑绒面背衬",
+      p3Tag: "手机支架",
+      p3Desc: "铝合金手机支架，角度可自由调节，低重心底座，轻点屏幕也不容易倒。",
+      p3b1: "铝合金 · 银色",
+      p3b2: "角度可调 · 带壳也能放",
+      p3b3: "防滑橡胶垫",
+      p4Tag: "充电宝",
+      p4Desc: "10000mAh、45W 输出，自带 USB-C 线。手机、平板甚至 Steam Deck 都能快充，可随身带上飞机。",
+      p4b1: "45W 快充 · 10,000mAh",
+      p4b2: "自带 USB-C 线 · 带手电筒",
+      p4b3: "可带上飞机 (Flight-Safe)",
+      p5Tag: "笔记本支架",
+      p5Desc: "把 10~15.6 英寸笔记本抬高约 6 英寸、与视线平齐的铝合金支架。底部镂空散热，拆装方便，可压平携带。",
+      p5b1: "适配 10~15.6 英寸笔记本 · 最大 4kg",
+      p5b2: "抬高约 6 in · 开放式散热",
+      p5b3: "可拆装 · 可折叠压平",
+      priceNote: "2026-12-29 为准 · 可能变动",
+      cta: "去亚马逊看价格 →",
+      noteTitle: "购买前请注意",
+      note1: "所示价格与评分为 2026-12-29（美国时间）在 Amazon.com 查询的结果，随时可能变动。最终价格、配送和库存请以亚马逊页面为准。",
+      note2: "本页未使用商品图片。点击“去亚马逊看价格”按钮即可在亚马逊直接查看价格。",
+      note3: "退货、换货和配送均遵循 Amazon.com 的政策。1004fix 不是卖家。",
+      fHome: "首页", fAbout: "关于", fPrivacy: "隐私", fContact: "联系",
+      footerCopy: "© 2026 Fix · 免费在线工具 · © fix_c",
+      footerNote: "价格与库存以 Amazon.com 为准。"
+    },
+    hi: {
+      docTitle: "1004fix Picks — Amazon की 5 काम की चीज़ें",
+      metaDesc: "1004fix ने खुद चुनकर जाँची Amazon.com की 5 वैल्यू-फ़ॉर-मनी चीज़ें: Anker USB-C केबल, Aothia डेस्क मैट, Lamicall फ़ोन स्टैंड, INIU 45W पावर बैंक, BESIGN लैपटॉप स्टैंड।",
+      back: "← होम",
+      h1: "छोटी चीज़ें, बड़ा फ़ायदा — पाँच",
+      heroSub: "सिर्फ़ रोज़ के डेस्क आइटम चुने हैं। दाम और स्टॉक Amazon.com के अनुसार हैं; नीचे के लिंक अफ़िलिएट लिंक हैं।",
+      chip1: "जाँची हुई 5 चीज़ें", chip2: "दाम अक्सर बदलते हैं", chip3: "अफ़िलिएट लिंक शामिल",
+      discTitle: "अफ़िलिएट सूचना · Affiliate Disclosure",
+      j1: "1 · USB-C केबल", j2: "2 · डेस्क मैट", j3: "3 · फ़ोन स्टैंड", j4: "4 · पावर बैंक", j5: "5 · लैपटॉप स्टैंड",
+      p1Tag: "चार्जिंग केबल",
+      p1Desc: "एक बैग में, एक डेस्क पर। 60W Power Delivery चार्जिंग और 480Mbps डेटा ट्रांसफ़र वाली नाइलॉन ब्रेडेड USB-C to USB-C केबल की 2-पैक।",
+      p1b1: "60W PD फ़ास्ट चार्जिंग (USB-C ↔ USB-C)",
+      p1b2: "नाइलॉन ब्रेडेड · 5,000 बार मोड़ने की जाँच",
+      p1b3: "3.3ft(1m) की 2 केबल · 480Mbps डेटा",
+      p2Tag: "डेस्क मैट",
+      p2Desc: "लैपटॉप, कीबोर्ड और माउस — सब एक साथ संभालने वाला 36×17 इंच का PU लेदर डेस्क मैट। पानी गिरे तो साफ़ करना आसान, पीछे की स्यूड बैकिंग फिसलने नहीं देती।",
+      p2b1: "36 x 17 in बड़ा आकार",
+      p2b2: "पानी-रोधी PU लेदर · गीले कपड़े से साफ़",
+      p2b3: "नॉन-स्लिप स्यूड बैकिंग",
+      p3Tag: "फ़ोन स्टैंड",
+      p3Desc: "एल्यूमीनियम मिश्र धातु का स्मार्टफ़ोन स्टैंड। कोण अपनी मर्ज़ी से बदलिए — नीचे भारी आधार है, तो स्क्रीन पर टैप करने पर भी नहीं गिरता।",
+      p3b1: "एल्यूमीनियम मिश्र धातु · सिल्वर",
+      p3b2: "कोण बदलने योग्य · कवर के साथ भी",
+      p3b3: "नॉन-स्लिप रबर पैड",
+      p4Tag: "पावर बैंक",
+      p4Desc: "10,000mAh, 45W आउटपुट और बिल्ट-इन USB-C केबल। फ़ोन, टैबलेट और Steam Deck तक को तेज़ी से चार्ज करने वाला, फ़्लाइट-सेफ पावर बैंक।",
+      p4b1: "45W फ़ास्ट चार्जिंग · 10,000mAh",
+      p4b2: "बिल्ट-इन USB-C केबल · टॉर्च",
+      p4b3: "केबिन बैग में ले जाने योग्य (Flight-Safe)",
+      p5Tag: "लैपटॉप स्टैंड",
+      p5Desc: "10–15.6 इंच के लैपटॉप को करीब 6 इंच ऊँचा कर आँखों के स्तर पर लाने वाला एल्यूमीनियम स्टैंड। नीचे खुला है तो गर्मी निकलती है, और जल्दी खोल-बंद कर चपटा करके साथ ले जा सकते हैं।",
+      p5b1: "10–15.6 इंच लैपटॉप · 4kg तक",
+      p5b2: "करीब 6 in ऊँचाई · खुला कूलिंग ढाँचा",
+      p5b3: "अलग-जोड़ संरचना · चपटा मोड़ें",
+      priceNote: "29 दिसंबर 2026 तक · बदल सकता है",
+      cta: "Amazon पर दाम देखिए →",
+      noteTitle: "ख़रीदने से पहले ध्यान दें",
+      note1: "दिखाए गए दाम और रेटिंग 29 दिसंबर 2026 (अमेरिकी समय) को Amazon.com पर देखे गए थे और कभी भी बदल सकते हैं। अंतिम दाम, डिलीवरी और स्टॉक Amazon पेज पर देखिए।",
+      note2: "इस पेज पर प्रोडक्ट की तस्वीरें नहीं हैं। दाम \"Amazon पर दाम देखिए\" बटन से सीधे Amazon पर देखिए।",
+      note3: "वापसी, बदलाव और डिलीवरी Amazon.com की नीति के अनुसार हैं। 1004fix विक्रेता नहीं है।",
+      fHome: "होम", fAbout: "परिचय", fPrivacy: "प्राइवेसी", fContact: "संपर्क",
+      footerCopy: "© 2026 Fix · मुफ़्त ऑनलाइन टूल्स · © fix_c",
+      footerNote: "दाम और स्टॉक Amazon.com के अनुसार।"
     }
   };
 
@@ -660,10 +795,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   function detectLang() {
     var saved = storeGet(LANG_KEY);
+    if (saved) { saved = String(saved).toLowerCase().split("-")[0]; if (saved === "cn") saved = "zh"; }
     if (saved && I18N[saved]) return saved;
     var n = "";
     try { n = String(navigator.language || navigator.userLanguage || "").toLowerCase(); } catch (e) {}
     if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
     return "en";
   }

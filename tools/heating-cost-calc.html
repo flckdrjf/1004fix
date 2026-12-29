@@ -249,6 +249,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
       <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false" title="Español">ES</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -376,10 +380,134 @@ const I18N = {
       { id:"led", label:"(e.g.) Switch to LED lighting", pct:1.5 },
       { id:"humidifier", label:"(e.g.) Use a humidifier to reduce heating reliance", pct:1.5 }
     ]
+  },
+  ja: {
+    pageTitle: "冬の暖房費・電気代 10秒節約計算機",
+    title: "🔥 冬の暖房費・電気代 節約計算機",
+    subtitle: "数字を入れるだけで、予想節約幅がすぐわかります",
+    langBtn: "EN",
+    inputTitle: "① 毎月の料金を入力",
+    heatLabel: "毎月の暖房費 (ウォン)",
+    heatPlaceholder: "(例) 150000",
+    elecLabel: "毎月の電気代 (ウォン)",
+    elecPlaceholder: "(例) 80000",
+    checkTitle: "② 断熱・節約の習慣チェック",
+    resultTitle: "③ 予想節約結果",
+    monthlyLabel: "予想月間節約額の範囲",
+    monthlyUnit: " ウォン/月",
+    winterLabel: "冬(4か月)の節約範囲(ウォン)",
+    percentLabel: "節約率の範囲",
+    disclaimerHtml: "<b>⚠ ご案内</b>：本計算結果は入力値と選択した習慣にもとづく参考の推定値で、実際の料金は使用量・住環境・契約プラン・エネルギー単価の変動などで変わることがあります。正確な金額は実際の請求書をご確認ください。",
+    footerText: "本ツールは参考用で、いかなる数値も保証しません。 · オフライン実行可 · v1",
+    checks: [
+      { id:"weatherstrip", label:"(例) 窓・ドアの隙間にすき間テープを貼る", pct:3 },
+      { id:"curtain", label:"(例) 厚手のカーテン/ブラインドで夜の保温をする", pct:2 },
+      { id:"thermostat", label:"(例) 暖房温度を1〜2度下げる(適温を保つ)", pct:5 },
+      { id:"standby", label:"(例) 待機電力を切る(電源タップのスイッチをオフ)", pct:2 },
+      { id:"led", label:"(例) LED照明に交換", pct:1.5 },
+      { id:"humidifier", label:"(例) 加湿器で体感温度を補う(暖房依存を減らす)", pct:1.5 }
+    ]
+  },
+  zh: {
+    pageTitle: "冬季供暖费·电费 10 秒节约计算器",
+    title: "🔥 冬季供暖费·电费节约计算器",
+    subtitle: "只需输入数字，立即查看预计节省范围",
+    langBtn: "EN",
+    inputTitle: "① 输入每月费用",
+    heatLabel: "每月供暖费 (韩元)",
+    heatPlaceholder: "(示例) 150000",
+    elecLabel: "每月电费 (韩元)",
+    elecPlaceholder: "(示例) 80000",
+    checkTitle: "② 勾选保温·节能习惯",
+    resultTitle: "③ 预计节省结果",
+    monthlyLabel: "预计每月节省范围",
+    monthlyUnit: " 韩元/月",
+    winterLabel: "冬季(4 个月)节省范围(韩元)",
+    percentLabel: "节省率范围",
+    disclaimerHtml: "<b>⚠ 说明</b>：本计算结果是根据输入值和勾选的习惯得出的参考估算，实际费用会因用量、居住环境、合约套餐、能源单价变动等而不同。准确金额请查看实际账单。",
+    footerText: "本工具仅供参考，不对任何数值作担保。 · 可离线运行 · v1",
+    checks: [
+      { id:"weatherstrip", label:"(示例) 在门窗缝隙贴密封条", pct:3 },
+      { id:"curtain", label:"(示例) 夜间用厚窗帘/百叶窗保温", pct:2 },
+      { id:"thermostat", label:"(示例) 供暖温度调低 1~2 度(保持适宜温度)", pct:5 },
+      { id:"standby", label:"(示例) 切断待机功耗(关掉插排开关)", pct:2 },
+      { id:"led", label:"(示例) 换成 LED 灯", pct:1.5 },
+      { id:"humidifier", label:"(示例) 用加湿器补充体感温度(减少供暖依赖)", pct:1.5 }
+    ]
+  },
+  hi: {
+    pageTitle: "सर्दियों का हीटिंग और बिजली बिल 10-सेकंड बचत कैलकुलेटर",
+    title: "🔥 सर्दियों का हीटिंग व बिजली बिल बचत कैलकुलेटर",
+    subtitle: "सिर्फ़ आँकड़े डालिए और अनुमानित बचत की रेंज तुरंत देखिए",
+    langBtn: "EN",
+    inputTitle: "① मासिक बिल डालिए",
+    heatLabel: "मासिक हीटिंग खर्च (वॉन)",
+    heatPlaceholder: "(उदा.) 150000",
+    elecLabel: "मासिक बिजली बिल (वॉन)",
+    elecPlaceholder: "(उदा.) 80000",
+    checkTitle: "② इंसुलेशन व बचत की आदतें चुनिए",
+    resultTitle: "③ अनुमानित बचत",
+    monthlyLabel: "अनुमानित मासिक बचत की रेंज",
+    monthlyUnit: " वॉन/महीना",
+    winterLabel: "सर्दी (4 महीने) की बचत रेंज (वॉन)",
+    percentLabel: "बचत दर की रेंज",
+    disclaimerHtml: "<b>⚠ सूचना</b>: यह नतीजा आपके आँकड़ों और चुनी हुई आदतों पर आधारित एक अनुमान है; असली बिल खपत, रहने की जगह, प्लान और ऊर्जा दरों के बदलाव से अलग हो सकता है। सही रकम के लिए अपना असली बिल देखिए।",
+    footerText: "यह टूल सिर्फ़ संदर्भ के लिए है और किसी आँकड़े की गारंटी नहीं देता। · ऑफ़लाइन भी चलता है · v1",
+    checks: [
+      { id:"weatherstrip", label:"(उदा.) खिड़की-दरवाज़े की दरारों पर वेदरस्ट्रिप लगाइए", pct:3 },
+      { id:"curtain", label:"(उदा.) रात में मोटे पर्दे/ब्लाइंड से गर्मी रोकिए", pct:2 },
+      { id:"thermostat", label:"(उदा.) हीटिंग का तापमान 1–2 डिग्री कम करें (ठीक तापमान रखें)", pct:5 },
+      { id:"standby", label:"(उदा.) स्टैंडबाय बिजली बंद करें (पावर स्ट्रिप का स्विच बंद)", pct:2 },
+      { id:"led", label:"(उदा.) LED लाइट लगाइए", pct:1.5 },
+      { id:"humidifier", label:"(उदा.) ह्यूमिडिफ़ायर से महसूस होने वाला तापमान बढ़ाइए (हीटिंग पर निर्भरता कम)", pct:1.5 }
+    ]
+  },
+  es: {
+    pageTitle: "Calculadora de ahorro en calefacción y luz de invierno (10 segundos)",
+    title: "🔥 Calculadora de ahorro en calefacción y electricidad de invierno",
+    subtitle: "Introduce tus facturas y mira al instante el ahorro estimado",
+    langBtn: "KR",
+    inputTitle: "① Introduce tus facturas mensuales",
+    heatLabel: "Calefacción mensual (wones)",
+    heatPlaceholder: "(ej.) 150000",
+    elecLabel: "Luz mensual (wones)",
+    elecPlaceholder: "(ej.) 80000",
+    checkTitle: "② Hábitos de aislamiento y ahorro",
+    resultTitle: "③ Ahorro estimado",
+    monthlyLabel: "Rango de ahorro mensual estimado",
+    monthlyUnit: " wones/mes",
+    winterLabel: "Rango de ahorro en invierno (4 meses, wones)",
+    percentLabel: "Rango de porcentaje de ahorro",
+    disclaimerHtml: "<b>⚠ Aviso</b>: este resultado es una estimación de referencia basada en tus datos y en los hábitos marcados. La factura real varía según el consumo, la vivienda, la tarifa contratada y los cambios de precio de la energía. Consulta tu factura real para cifras exactas.",
+    footerText: "Solo como referencia: no se garantiza ninguna cifra. · Funciona sin conexión · v1",
+    checks: [
+      { id:"weatherstrip", label:"(ej.) Colocar burletes en rendijas de puertas y ventanas", pct:3 },
+      { id:"curtain", label:"(ej.) Usar cortinas o persianas gruesas de noche para aislar", pct:2 },
+      { id:"thermostat", label:"(ej.) Bajar la calefacción 1–2 °C (mantener una temperatura adecuada)", pct:5 },
+      { id:"standby", label:"(ej.) Cortar el consumo en espera (apagar las regletas)", pct:2 },
+      { id:"led", label:"(ej.) Cambiar a iluminación LED", pct:1.5 },
+      { id:"humidifier", label:"(ej.) Usar humidificador para mejorar la sensación térmica (menos calefacción)", pct:1.5 }
+    ]
   }
 };
 
-let currentLang = "ko";
+const HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+const NUM_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", es: "es-ES" };
+function detectLang(){
+  var s = "";
+  try { s = String(localStorage.getItem("fix_lang") || "").toLowerCase().split("-")[0]; } catch(e){}
+  if (s === "cn") s = "zh";
+  if (s && I18N[s]) return s;
+  var n = "";
+  try { n = String(navigator.language || "").toLowerCase(); } catch(e){}
+  if (n.indexOf("ko") === 0) return "ko";
+  if (n.indexOf("ja") === 0) return "ja";
+  if (n.indexOf("zh") === 0) return "zh";
+  if (n.indexOf("hi") === 0) return "hi";
+  if (n.indexOf("es") === 0) return "es";
+  return "en";
+}
+let currentLang = detectLang();
 
 function renderChecks(){
   const container = document.getElementById("checksContainer");
@@ -403,7 +531,7 @@ function renderChecks(){
 function applyLang(){
   const t = I18N[currentLang];
   document.title = t.pageTitle;
-  document.documentElement.lang = currentLang === "ko" ? "ko" : "en";
+  document.documentElement.lang = HTML_LANG[currentLang] || "en";
   document.getElementById("title").textContent = t.title;
   document.getElementById("subtitle").textContent = t.subtitle;
   document.getElementById("langBtn").textContent = t.langBtn;
@@ -429,7 +557,7 @@ function toggleLang(){
 }
 
 function formatNum(n){
-  return Math.round(n).toLocaleString(currentLang === "ko" ? "ko-KR" : "en-US");
+  return Math.round(n).toLocaleString(NUM_LOCALE[currentLang] || "en-US");
 }
 
 function calculate(){
@@ -472,7 +600,7 @@ applyLang();
   var box=document.getElementById("langSwitch");
   if(!box) return;
   function sync(){var b=box.querySelectorAll("button[data-lang]");for(var i=0;i<b.length;i++){var on=b[i].getAttribute("data-lang")===currentLang;b[i].classList.toggle("active",on);b[i].setAttribute("aria-pressed",on?"true":"false");}}
-  box.addEventListener("click",function(e){var t=e.target;while(t&&t!==box&&!(t.getAttribute&&t.getAttribute("data-lang")))t=t.parentNode;if(!t||t===box)return;var l=t.getAttribute("data-lang");if(l===currentLang){sync();return;}currentLang=l;applyLang();sync();});
+  box.addEventListener("click",function(e){var t=e.target;while(t&&t!==box&&!(t.getAttribute&&t.getAttribute("data-lang")))t=t.parentNode;if(!t||t===box)return;var l=t.getAttribute("data-lang");if(!I18N[l])return;try{localStorage.setItem("fix_lang",l);}catch(err){}if(l===currentLang){sync();return;}currentLang=l;applyLang();sync();});
   sync();
 })();</script>
 </body>
