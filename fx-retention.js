@@ -145,6 +145,7 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es"],"CATS":{"fin":["금융·
     "@media (prefers-color-scheme:dark){:root:not([data-theme=\"light\"]) .fxr-pinbtn[aria-pressed=\"true\"]{background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.5);color:#fcd34d}}",
     ".fxr-crumb-search{appearance:none;-webkit-appearance:none;display:inline-flex;align-items:center;gap:5px;margin-left:10px;font:inherit;font-size:12px;font-weight:700;line-height:1.2;padding:5px 10px;border-radius:999px;border:1px solid var(--border,#e1e8f0);background:var(--surface,#fff);color:var(--muted,#586a82);cursor:pointer;vertical-align:middle}",
     ".fxr-crumb-search:hover{border-color:var(--accent,#2563eb);color:var(--accent,#2563eb)}",
+    ".fxr-crumb-search.fxr-h1-search{display:inline-flex;margin:2px 0 8px}",
     /* ---- related 3 ---- */
     ".fxr-related{padding:6px 0 8px}",
     ".fxr-rel-head{display:flex;align-items:baseline;gap:8px 12px;flex-wrap:wrap;margin:0 0 10px}",
@@ -189,7 +190,8 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es"],"CATS":{"fin":["금융·
     ".fxr-qlink{display:inline-flex;align-items:center;font-size:12px;font-weight:700;color:var(--accent,#2563eb);background:var(--surface2,#eef2f8);border:1px solid var(--border,#e1e8f0);border-radius:999px;padding:5px 11px;text-decoration:none;white-space:nowrap}",
     ".fxr-qlink:hover{border-color:var(--accent,#2563eb)}",
     "@media (max-width:640px){.fxr-backdrop{padding:0;align-items:stretch}.fxr-pal{width:100%;max-height:none;height:100%;border-radius:0;border:0}.fxr-pal-foot{display:none}}",
-    "@media (max-width:540px){.fxr-searchbox{height:42px}.fxr-searchrow{flex-wrap:nowrap}.fxr-rel-actions{margin-left:0}}"
+    "@media (max-width:540px){.fxr-searchbox{height:42px}.fxr-searchrow{flex-wrap:nowrap}.fxr-rel-actions{margin-left:0}}",
+    "@media (hover: none), (pointer: coarse){.fxr-kbd{display:none}}"
   ].join("\n");
 
   /* ---------------- helpers ---------------- */
@@ -563,13 +565,19 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es"],"CATS":{"fin":["금융·
   }
   function addCrumbSearch() {
     if (pageKind() !== "tool") return;
-    var crumbs = document.querySelector(".crumbs");
-    if (!crumbs || crumbs.querySelector(".fxr-crumb-search")) return;
+    if (document.querySelector(".fxr-crumb-search")) return;
     var t = ui();
     var b = h("button", "fxr-crumb-search"); b.type = "button";
     b.appendChild(h("span", "", "🔍 " + t.searchBtn));
     b.addEventListener("click", function () { openPalette(""); });
-    crumbs.appendChild(b);
+    var crumbs = document.querySelector(".crumbs");
+    if (crumbs) { crumbs.appendChild(b); return; }
+    /* Legacy tool pages have no .crumbs: put a slim search button right above the first h1. */
+    var main = document.querySelector("main") || document.body;
+    var h1 = main.querySelector("h1");
+    if (!h1 || !h1.parentNode) return;
+    b.className += " fxr-h1-search";
+    h1.parentNode.insertBefore(b, h1);
   }
 
   /* ---------------- command palette ---------------- */

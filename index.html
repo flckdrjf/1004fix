@@ -163,9 +163,6 @@
   .hero{padding:22px 0 12px;text-align:center}
   .hero h1{margin:0 auto 8px;font-size:clamp(25px,4.2vw,36px);line-height:1.15;letter-spacing:-.03em;font-weight:800;max-width:780px}
   .hero-sub{margin:0 auto 12px;max-width:640px;color:var(--muted);font-size:clamp(14px,1.9vw,16px)}
-  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
-  .chips li{font-size:12.5px;font-weight:600;color:var(--text);background:var(--surface);border:1px solid var(--border);border-radius:999px;padding:6px 12px;display:inline-flex;align-items:center;gap:6px}
-  .chips li::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--green);flex:0 0 6px}
 
   /* Featured live tool */
   .featured{position:relative;overflow:hidden;background:var(--surface);border:1px solid var(--border);border-radius:20px;padding:clamp(20px,3.4vw,30px);box-shadow:var(--shadow);margin:8px 0 0}
@@ -345,29 +342,27 @@ header.fx-uh .fx-tab.active{background:var(--accent,#2563eb);border-color:var(--
 header.fx-uh .fx-tab.active:hover{color:var(--accent-ink,#fff)}
 header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
 @media (max-width:760px){
-  header.fx-uh .fx-row1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand pay theme" "visitors lang lang";align-items:center;row-gap:5px;column-gap:6px;min-height:0;padding-top:7px;padding-bottom:5px}
-  header.fx-uh .brand{grid-area:brand;margin-right:0;gap:8px}
-  header.fx-uh .fx-pp-head{grid-area:pay;justify-self:end}
-  header.fx-uh .fx-visitors{grid-area:visitors;justify-self:start}
-  header.fx-uh .fx-visitors img{height:18px}
-  header.fx-uh .lang-switch{grid-area:lang;justify-self:end}
-  header.fx-uh .icon-btn{grid-area:theme}
-  header.fx-uh .fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 7px}
-  header.fx-uh .fx-tab{width:100%;min-width:0;padding:6px 3px;font-size:12px;gap:4px}
+  header.fx-uh .header-in{padding:0 12px;gap:0}
+  header.fx-uh .fx-row1{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;min-height:0;padding:8px 0 4px}
+  header.fx-uh .brand{margin-right:auto;gap:6px;flex:0 0 auto}
+  header.fx-uh .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
+  header.fx-uh .brand-name{font-size:17px}
+  header.fx-uh .fx-visitors{display:none}
+  header.fx-uh .fx-pp-head{font-size:10.5px;padding:6px 8px}
+  header.fx-uh .lang-switch{gap:1px;padding:2px;flex-shrink:0}
+  header.fx-uh .lang-switch button{padding:4px 3px;min-width:0;font-size:10px;letter-spacing:0}
+  header.fx-uh .icon-btn{width:32px;height:32px;flex:0 0 32px}
+  header.fx-uh .icon-btn svg{width:17px;height:17px}
+  header.fx-uh .fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 8px}
+  header.fx-uh .fx-tab{width:100%;min-width:0;padding:8px 3px;font-size:12px;gap:4px}
 }
 @media (max-width:540px){
   header.fx-uh .brand-tag{display:none}
-  header.fx-uh .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  header.fx-uh .lang-switch button{padding:4px 3px;font-size:10px}
 }
 @media (max-width:400px){
-  header.fx-uh .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
-  header.fx-uh .brand-name{font-size:17px}
-  header.fx-uh .fx-pp-head{font-size:10.5px;padding:6px 8px}
-  header.fx-uh .icon-btn{width:30px;height:30px}
-  header.fx-uh .icon-btn svg{width:16px;height:16px}
-  header.fx-uh .lang-switch{gap:1px;padding:2px}
-  header.fx-uh .lang-switch button{padding:5px 2px;min-width:22px;font-size:10px}
-  header.fx-uh .fx-tab{font-size:11px;padding:6px 2px;gap:2px}
+  header.fx-uh .lang-switch button{padding:4px 2px;font-size:9.5px}
+  header.fx-uh .fx-tab{font-size:11px;padding:8px 2px;gap:2px}
 }
 </style>
 <script src="/fx-header.js" defer></script>
@@ -386,7 +381,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         </span>
       </a>
       <a class="fx-pp-head" id="fxCoffeeBtn" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" aria-label="커피값 후원 · PayPal">☕ 커피값 후원 · PayPal</a>
-      <span class="fx-visitors" aria-label="Visitors"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VISITORS&amp;color=2563eb" alt="Visitors" height="20"></span>
+      <span class="fx-visitors" aria-label="Views"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VIEWS&amp;color=2563eb" alt="Views" height="20"></span>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" title="한국어" aria-pressed="false">KO</button>
       <button type="button" data-lang="en" lang="en" title="English" aria-pressed="false">EN</button>
@@ -415,11 +410,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <div class="container">
       <h1 data-i18n="heroTitle">Free tools that just work.</h1>
       <p class="hero-sub" data-i18n="heroSub">Fast, clean, no signup, no uploads. Every tool runs 100% inside your browser.</p>
-      <ul class="chips">
-        <li data-i18n="chip1">100% free</li>
-        <li data-i18n="chip2">No signup</li>
-        <li data-i18n="chip3">Works offline after saving</li>
-      </ul>
     </div>
   </section>
 
@@ -870,9 +860,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "brandTagline": "무료 웹 도구 · 가입 없음",
         "heroTitle": "그냥 되는 무료 도구.",
         "heroSub": "빠르고 깔끔하게, 가입도 업로드도 없이. 모든 도구가 브라우저 안에서 100% 실행됩니다.",
-        "chip1": "100% 무료",
-        "chip2": "가입 없음",
-        "chip3": "저장하면 오프라인 실행",
         "featuredBadge": "사용 가능",
         "catBills": "생활·요금",
         "featuredTitle": "겨울 난방비·전기요금 절약 계산기",
@@ -977,9 +964,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "brandTagline": "Free web tools · no signup",
         "heroTitle": "Free tools that just work.",
         "heroSub": "Fast, clean, no signup, no uploads. Every tool runs 100% inside your browser.",
-        "chip1": "100% free",
-        "chip2": "No signup",
-        "chip3": "Works offline after saving",
         "featuredBadge": "LIVE",
         "catBills": "Home & Bills",
         "featuredTitle": "Winter Heating & Electricity Cost Calculator",
@@ -1084,9 +1068,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "brandTagline": "無料ウェブツール · 登録不要",
         "heroTitle": "そのまま使える無料ツール。",
         "heroSub": "速くてシンプル、登録もアップロードも不要。すべてのツールはブラウザ内で100%動作します。",
-        "chip1": "100%無料",
-        "chip2": "登録不要",
-        "chip3": "保存すればオフラインでも動作",
         "featuredBadge": "公開中",
         "catBills": "暮らし・料金",
         "featuredTitle": "冬の暖房費・電気代 節約計算ツール",
@@ -1191,9 +1172,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "brandTagline": "免费网页工具 · 无需注册",
         "heroTitle": "拿来就能用的免费工具。",
         "heroSub": "快速、简洁，无需注册，无需上传。所有工具都在你的浏览器里 100% 运行。",
-        "chip1": "100% 免费",
-        "chip2": "无需注册",
-        "chip3": "保存后可离线运行",
         "featuredBadge": "可用",
         "catBills": "生活·账单",
         "featuredTitle": "冬季供暖费 · 电费节省计算器",
@@ -1298,9 +1276,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "brandTagline": "मुफ़्त वेब टूल्स · साइनअप नहीं",
         "heroTitle": "मुफ़्त टूल्स, जो सीधे काम करते हैं।",
         "heroSub": "तेज़, साफ़-सुथरे, न साइनअप न अपलोड। हर टूल आपके ब्राउज़र में 100% चलता है।",
-        "chip1": "100% मुफ़्त",
-        "chip2": "साइनअप नहीं",
-        "chip3": "सेव करके ऑफ़लाइन भी चलें",
         "featuredBadge": "उपलब्ध",
         "catBills": "घर और बिल",
         "featuredTitle": "सर्दियों का हीटिंग और बिजली बिल बचत कैलकुलेटर",
@@ -1405,9 +1380,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         "brandTagline": "Herramientas web gratis · sin registro",
         "heroTitle": "Herramientas gratuitas que simplemente funcionan.",
         "heroSub": "Rápidas, limpias, sin registro ni subidas. Todas las herramientas funcionan 100 % dentro de tu navegador.",
-        "chip1": "100 % gratis",
-        "chip2": "Sin registro",
-        "chip3": "Funciona sin conexión tras guardarla",
         "featuredBadge": "DISPONIBLE",
         "catBills": "Hogar y facturas",
         "featuredTitle": "Calculadora de calefacción y electricidad de invierno",

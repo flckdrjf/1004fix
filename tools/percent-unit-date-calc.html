@@ -153,29 +153,27 @@ header.fx-uh .fx-tab.active{background:var(--accent,#2563eb);border-color:var(--
 header.fx-uh .fx-tab.active:hover{color:var(--accent-ink,#fff)}
 header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}
 @media (max-width:760px){
-  header.fx-uh .fx-row1{display:grid;grid-template-columns:minmax(0,1fr) auto auto;grid-template-areas:"brand pay theme" "visitors lang lang";align-items:center;row-gap:5px;column-gap:6px;min-height:0;padding-top:7px;padding-bottom:5px}
-  header.fx-uh .brand{grid-area:brand;margin-right:0;gap:8px}
-  header.fx-uh .fx-pp-head{grid-area:pay;justify-self:end}
-  header.fx-uh .fx-visitors{grid-area:visitors;justify-self:start}
-  header.fx-uh .fx-visitors img{height:18px}
-  header.fx-uh .lang-switch{grid-area:lang;justify-self:end}
-  header.fx-uh .icon-btn{grid-area:theme}
-  header.fx-uh .fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 7px}
-  header.fx-uh .fx-tab{width:100%;min-width:0;padding:6px 3px;font-size:12px;gap:4px}
+  header.fx-uh .header-in{padding:0 12px;gap:0}
+  header.fx-uh .fx-row1{display:flex;flex-wrap:nowrap;align-items:center;gap:5px;min-height:0;padding:8px 0 4px}
+  header.fx-uh .brand{margin-right:auto;gap:6px;flex:0 0 auto}
+  header.fx-uh .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
+  header.fx-uh .brand-name{font-size:17px}
+  header.fx-uh .fx-visitors{display:none}
+  header.fx-uh .fx-pp-head{font-size:10.5px;padding:6px 8px}
+  header.fx-uh .lang-switch{gap:1px;padding:2px;flex-shrink:0}
+  header.fx-uh .lang-switch button{padding:4px 3px;min-width:0;font-size:10px;letter-spacing:0}
+  header.fx-uh .icon-btn{width:32px;height:32px;flex:0 0 32px}
+  header.fx-uh .icon-btn svg{width:17px;height:17px}
+  header.fx-uh .fx-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding:0 0 8px}
+  header.fx-uh .fx-tab{width:100%;min-width:0;padding:8px 3px;font-size:12px;gap:4px}
 }
 @media (max-width:540px){
   header.fx-uh .brand-tag{display:none}
-  header.fx-uh .lang-switch button{padding:6px 6px;min-width:29px;font-size:11px}
+  header.fx-uh .lang-switch button{padding:4px 3px;font-size:10px}
 }
 @media (max-width:400px){
-  header.fx-uh .brand-mark{width:28px;height:28px;flex:0 0 28px;font-size:16px;border-radius:8px}
-  header.fx-uh .brand-name{font-size:17px}
-  header.fx-uh .fx-pp-head{font-size:10.5px;padding:6px 8px}
-  header.fx-uh .icon-btn{width:30px;height:30px}
-  header.fx-uh .icon-btn svg{width:16px;height:16px}
-  header.fx-uh .lang-switch{gap:1px;padding:2px}
-  header.fx-uh .lang-switch button{padding:5px 2px;min-width:22px;font-size:10px}
-  header.fx-uh .fx-tab{font-size:11px;padding:6px 2px;gap:2px}
+  header.fx-uh .lang-switch button{padding:4px 2px;font-size:9.5px}
+  header.fx-uh .fx-tab{font-size:11px;padding:8px 2px;gap:2px}
 }
 </style>
 <script src="/fx-header.js" defer></script>
@@ -193,7 +191,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         </span>
       </a>
       <a class="fx-pp-head" id="fxCoffeeBtn" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" aria-label="커피값 후원 · PayPal">☕ 커피값 후원 · PayPal</a>
-      <span class="fx-visitors" aria-label="Visitors"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VISITORS&amp;color=2563eb" alt="Visitors" height="20"></span>
+      <span class="fx-visitors" aria-label="Views"><img src="https://hits.sh/1004fix.pages.dev.svg?label=VIEWS&amp;color=2563eb" alt="Views" height="20"></span>
       <div class="lang-switch" id="langSwitch" role="group" aria-label="Language">
       <button type="button" data-lang="ko" lang="ko" aria-pressed="false" title="한국어">KO</button>
       <button type="button" data-lang="en" lang="en" aria-pressed="false" title="English">EN</button>
