@@ -80,7 +80,34 @@
   .note b{color:var(--accent2);}
   .ad-slot{margin:12px 0;min-height:1px;}
   footer{text-align:center;font-size:11px;color:var(--text-muted);margin-top:14px;padding-bottom:10px;}
-  @media (max-width:420px){.summary{grid-template-columns:1fr 1fr;} }
+  .dropzone.has{padding:11px 10px;text-align:left;}
+  .dz-head{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px;padding:0 2px;flex-wrap:wrap;}
+  .dz-sum{font-size:12.5px;font-weight:700;color:var(--text);}
+  .dz-minihint{font-size:11px;color:var(--text-muted);}
+  .dz-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px;}
+  .dz-item{background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:6px;min-width:0;}
+  .dz-thumbwrap{position:relative;width:100%;aspect-ratio:1/1;border-radius:7px;overflow:hidden;background:#0b1626;}
+  .dz-thumb{width:100%;height:100%;object-fit:cover;display:block;}
+  .dz-ph{background:#0b1626;}
+  .dz-num{position:absolute;top:3px;left:3px;background:rgba(15,27,45,.82);color:#fff;font-size:10px;font-weight:700;padding:1px 5px;border-radius:999px;line-height:1.5;}
+  .dz-x{position:absolute;top:3px;right:3px;width:20px;height:20px;border-radius:999px;border:0;background:rgba(15,27,45,.82);color:#fff;font-size:13px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0;font-family:inherit;}
+  .dz-x:hover{background:var(--bad);}
+  .dz-name{font-size:11px;font-weight:600;margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+  .dz-meta{font-size:10.5px;color:var(--text-muted);margin-top:1px;word-break:break-word;}
+  .dz-meta.err{color:var(--bad);}
+  .dz-add{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:104px;border:2px dashed rgba(79,195,247,0.45);border-radius:10px;background:rgba(79,195,247,0.05);color:var(--accent);font-size:11.5px;font-weight:700;cursor:pointer;font-family:inherit;padding:6px;}
+  .dz-add .dz-plus{font-size:20px;line-height:1;font-weight:400;}
+  .dz-add:hover{background:rgba(79,195,247,0.14);}
+  .chip:disabled{opacity:.4;cursor:default;}
+  .chip.scale{border-color:rgba(255,183,77,.45);}
+  .chip.scale.on{background:var(--accent2);color:#3a2400;border-color:transparent;}
+  .est{background:var(--bg-card2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;margin-top:10px;font-size:13px;}
+  .est-k{font-weight:700;color:var(--accent);margin-right:4px;}
+  .est-v{font-weight:600;}
+  .est-v.muted{color:var(--text-muted);font-weight:400;font-size:12.5px;}
+  .est-total{font-size:12px;color:var(--text-muted);margin-top:3px;}
+  .warn-line{font-size:11.5px;color:var(--accent2);margin-top:6px;}
+  @media (max-width:420px){.summary{grid-template-columns:1fr 1fr;} .dz-grid{grid-template-columns:repeat(auto-fill,minmax(92px,1fr));} }
 </style>
 <style id="fx-paypal-banner-css">
   #fxPayPalBanner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;min-height:40px;background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom:1px solid #e8dfcf;color:#3b3327;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:13px;line-height:1.4;text-align:center;letter-spacing:-.01em}
@@ -249,9 +276,15 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   <div class="card">
     <h2 id="t-step1">① 이미지 선택</h2>
     <div class="dropzone" id="dropzone" tabindex="0" role="button">
-      <div class="big" id="t-dropTitle">이미지를 여기로 끌어다 놓거나 클릭하세요</div>
-      <div class="small" id="t-dropHint">여러 장 한 번에 선택 가능 · JPG / PNG / WebP</div>
-      <div class="small" id="t-filesN" style="display:none;"></div>
+      <div class="dz-empty" id="dzEmpty">
+        <div class="big" id="t-dropTitle">이미지를 여기로 끌어다 놓거나 클릭하세요</div>
+        <div class="small" id="t-dropHint">여러 장 한 번에 선택 가능 · JPG / PNG / WebP</div>
+      </div>
+      <div class="dz-head" id="dzHead" style="display:none;">
+        <span class="dz-sum" id="dzSum"></span>
+        <span class="dz-minihint" id="t-dzHint2"></span>
+      </div>
+      <div class="dz-grid" id="dzGrid" style="display:none;"></div>
     </div>
     <input class="hidden-file" type="file" id="fileInput" accept="image/*" multiple>
     <div class="row between mt8" id="clearRow" style="display:none;">
@@ -267,12 +300,20 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <input type="number" id="maxW" min="0" max="20000" step="10" value="1280" inputmode="numeric">
       <div class="chips mt8" id="wPresets">
         <button type="button" class="chip" data-w="0">Original</button>
-        <button type="button" class="chip" data-w="1920">1920</button>
-        <button type="button" class="chip" data-w="1280">1280</button>
-        <button type="button" class="chip" data-w="800">800</button>
         <button type="button" class="chip" data-w="640">640</button>
+        <button type="button" class="chip" data-w="800">800</button>
+        <button type="button" class="chip" data-w="1280">1280</button>
+        <button type="button" class="chip" data-w="1920">1920</button>
+        <button type="button" class="chip" data-w="2560">2560</button>
+        <button type="button" class="chip" data-w="3840">3840 (4K)</button>
+      </div>
+      <div class="chips mt8" id="wScale">
+        <button type="button" class="chip scale" data-scale="1.5">1.5×</button>
+        <button type="button" class="chip scale" data-scale="2">2×</button>
+        <span class="hint" id="t-scaleHint" style="margin-top:0;align-self:center;"></span>
       </div>
       <label class="check"><input type="checkbox" id="noUpscale" checked><span id="t-noUpscale">작은 이미지는 늘리지 않음</span></label>
+      <div class="warn-line" id="upscaleWarn" style="display:none;"></div>
     </div>
     <div class="field">
       <label class="f" for="fmtSel" id="t-format">출력 형식</label>
@@ -291,7 +332,12 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       </div>
       <div class="hint" id="t-qualityHint">JPG·WebP에만 적용 (PNG는 무손실)</div>
     </div>
-    <button class="btn" id="goBtn" type="button" disabled>압축 시작</button>
+    <div class="est" id="estBox" aria-live="polite">
+      <span class="est-k" id="estK">예상</span><span class="est-v muted" id="estVal"></span>
+      <div class="est-total" id="estTotal" style="display:none;"></div>
+    </div>
+    <div class="hint" id="t-estHint">실제 압축 결과와 거의 비슷해요</div>
+    <button class="btn mt12" id="goBtn" type="button" disabled>압축 시작</button>
     <div class="hint" id="t-privacy">브라우저 안에서만 처리 · 서버 업로드 0 · 인터넷 없이 동작</div>
   </div>
 
@@ -353,7 +399,20 @@ const I18N = {
     noFiles: "먼저 이미지를 선택하세요",
     fmtFallback: "이 브라우저는 WebP 저장을 지원하지 않아 다른 형식으로 저장했습니다",
     footer: "100% 브라우저 로컬 처리 — 파일이 기기를 떠나지 않습니다 · Fix Tools",
-    notImage: "이미지 파일이 아닙니다"
+    notImage: "이미지 파일이 아닙니다",
+    dzSum: "{n}장 · 총 {size}",
+    dzAdd: "사진 추가",
+    dzHeadHint: "클릭하거나 끌어다 놓으면 더 추가돼요",
+    remove: "제거",
+    loading: "읽는 중…",
+    scaleHint: "더 크게 만들기 (첫 장 기준)",
+    upscaleWarn: "확대하면 선명도가 살짝 떨어질 수 있어요",
+    estLabel: "예상",
+    estCalc: "계산 중…",
+    estNoImg: "사진을 넣으면 예상 크기가 여기에 나와요",
+    estFirst: "첫 장 ",
+    estAll: "전체 {n}장 합계",
+    estHint: "실제 압축 결과와 거의 비슷해요"
   },
   en: {
     pageTitle: "Batch Image Resize & Compress — Fix Tools",
@@ -391,7 +450,20 @@ const I18N = {
     noFiles: "Please choose images first",
     fmtFallback: "This browser cannot save WebP; saved in another format instead",
     footer: "100% processed locally in your browser — no file leaves your device · Fix Tools",
-    notImage: "Not an image file"
+    notImage: "Not an image file",
+    dzSum: "{n} image(s) · {size} total",
+    dzAdd: "Add photos",
+    dzHeadHint: "Click or drop here to add more",
+    remove: "Remove",
+    loading: "Reading…",
+    scaleHint: "Make bigger (based on first image)",
+    upscaleWarn: "Upscaling may slightly soften sharpness",
+    estLabel: "Estimate",
+    estCalc: "Calculating…",
+    estNoImg: "Add photos to see the estimated size here",
+    estFirst: "First ",
+    estAll: "All {n} images total",
+    estHint: "Very close to the actual result"
   },
   ja: {
     pageTitle: "画像の一括リサイズ・圧縮 — Fix Tools",
@@ -429,7 +501,20 @@ const I18N = {
     noFiles: "先に画像を選択してください",
     fmtFallback: "このブラウザはWebP保存に対応していないため別形式で保存しました",
     footer: "100%ブラウザ内で処理 — ファイルは端末の外に出ません · Fix Tools",
-    notImage: "画像ファイルではありません"
+    notImage: "画像ファイルではありません",
+    dzSum: "{n}枚 · 合計 {size}",
+    dzAdd: "写真を追加",
+    dzHeadHint: "クリックまたはドロップで追加できます",
+    remove: "削除",
+    loading: "読み込み中…",
+    scaleHint: "大きくする（1枚目が基準）",
+    upscaleWarn: "拡大すると鮮明さが少し落ちることがあります",
+    estLabel: "予想",
+    estCalc: "計算中…",
+    estNoImg: "写真を入れると予想サイズがここに表示されます",
+    estFirst: "1枚目 ",
+    estAll: "全{n}枚の合計",
+    estHint: "実際の圧縮結果とほぼ同じです"
   },
   zh: {
     pageTitle: "批量图片缩放与压缩 — Fix Tools",
@@ -467,7 +552,20 @@ const I18N = {
     noFiles: "请先选择图片",
     fmtFallback: "此浏览器不支持保存 WebP，已改用其他格式保存",
     footer: "100% 浏览器本地处理 — 文件不会离开你的设备 · Fix Tools",
-    notImage: "不是图片文件"
+    notImage: "不是图片文件",
+    dzSum: "{n} 张 · 共 {size}",
+    dzAdd: "添加图片",
+    dzHeadHint: "点击或拖放到这里可继续添加",
+    remove: "移除",
+    loading: "读取中…",
+    scaleHint: "放大（以第一张为准）",
+    upscaleWarn: "放大会让清晰度稍微下降",
+    estLabel: "预计",
+    estCalc: "计算中…",
+    estNoImg: "加入图片后这里会显示预计大小",
+    estFirst: "第一张 ",
+    estAll: "共 {n} 张合计",
+    estHint: "与实际压缩结果几乎一样"
   },
   hi: {
     pageTitle: "बैच इमेज रीसाइज़ और कंप्रेस — Fix Tools",
@@ -505,7 +603,20 @@ const I18N = {
     noFiles: "पहले इमेज चुनें",
     fmtFallback: "यह ब्राउज़र WebP सेव नहीं कर सकता; दूसरे फ़ॉर्मेट में सेव किया गया",
     footer: "100% ब्राउज़र में लोकल प्रोसेसिंग — फ़ाइल डिवाइस से बाहर नहीं जाती · Fix Tools",
-    notImage: "यह इमेज फ़ाइल नहीं है"
+    notImage: "यह इमेज फ़ाइल नहीं है",
+    dzSum: "{n} इमेज · कुल {size}",
+    dzAdd: "फ़ोटो जोड़ें",
+    dzHeadHint: "और जोड़ने के लिए यहाँ क्लिक या ड्रॉप करें",
+    remove: "हटाएँ",
+    loading: "पढ़ रहा है…",
+    scaleHint: "बड़ा करें (पहली इमेज के आधार पर)",
+    upscaleWarn: "बड़ा करने पर तीक्ष्णता थोड़ी कम हो सकती है",
+    estLabel: "अनुमान",
+    estCalc: "गणना हो रही है…",
+    estNoImg: "फ़ोटो जोड़ने पर अनुमानित आकार यहाँ दिखेगा",
+    estFirst: "पहली इमेज ",
+    estAll: "सभी {n} इमेज का कुल",
+    estHint: "असली नतीजे से लगभग एक जैसा"
   }
 };
 
@@ -540,6 +651,11 @@ function fmtKB(bytes){
   if (kb >= 10240) return Math.round(kb).toLocaleString("en-US");
   if (kb >= 100) return Math.round(kb).toString();
   return kb.toFixed(1);
+}
+
+function fmtSize(bytes){
+  if (bytes >= 1048576) return (bytes / 1048576).toFixed(bytes >= 10485760 ? 0 : 1) + " MB";
+  return fmtKB(bytes) + " KB";
 }
 
 const CRC_TABLE = (function(){
@@ -674,15 +790,25 @@ function applyLang(){
   document.getElementById("t-sumSavedL").textContent = T("savedL");
   document.getElementById("zipBtn").textContent = T("zip");
   document.getElementById("t-footer").textContent = T("footer");
+  document.getElementById("t-dzHint2").textContent = T("dzHeadHint");
+  document.getElementById("t-scaleHint").textContent = T("scaleHint");
+  document.getElementById("upscaleWarn").textContent = T("upscaleWarn");
+  document.getElementById("t-estHint").textContent = T("estHint");
+  document.getElementById("estK").textContent = T("estLabel") + ":";
   updateButtons();
+  renderDz();
   renderItems();
   renderSummary();
+  renderEstimate();
 }
 
-let items = [];       // {id, file, name, origW, origH, origBytes, thumbUrl, outBlob, outUrl, outName, outW, outH, status, note}
+let items = [];       // {id, file, img, name, origW, origH, origBytes, thumbUrl, outBlob, outUrl, outName, outW, outH, status, note}
 let skippedCount = 0;
 let seq = 0;
 let busy = false;
+let userChangedWidth = false;
+let estTimer = null, estToken = 0;
+let estState = { status: "empty" };
 
 const dropzone = document.getElementById("dropzone");
 const fileInput = document.getElementById("fileInput");
@@ -697,8 +823,14 @@ const goBtn = document.getElementById("goBtn");
 const zipBtn = document.getElementById("zipBtn");
 const clearBtn = document.getElementById("clearBtn");
 const clearRow = document.getElementById("clearRow");
-const filesNEl = document.getElementById("t-filesN");
 const skippedEl = document.getElementById("t-skipped");
+const dzEmpty = document.getElementById("dzEmpty");
+const dzHead = document.getElementById("dzHead");
+const dzGrid = document.getElementById("dzGrid");
+const dzSum = document.getElementById("dzSum");
+const upscaleWarn = document.getElementById("upscaleWarn");
+const estVal = document.getElementById("estVal");
+const estTotal = document.getElementById("estTotal");
 const summaryEls = {
   files: document.getElementById("sumFiles"),
   size: document.getElementById("sumSize"),
@@ -708,8 +840,6 @@ const summaryEls = {
 function updateButtons(){
   const has = items.length > 0;
   clearRow.style.display = has ? "flex" : "none";
-  filesNEl.style.display = has ? "block" : "none";
-  filesNEl.textContent = T("filesN", { n: items.length });
   skippedEl.style.display = skippedCount > 0 ? "inline" : "none";
   skippedEl.textContent = T("skipped", { n: skippedCount });
   goBtn.textContent = has ? T("goN", { n: items.length }) : T("go");
@@ -717,6 +847,217 @@ function updateButtons(){
   const doneCount = items.filter(function(it){ return it.status === "done"; }).length;
   zipBtn.disabled = busy || doneCount === 0;
   zipBtn.textContent = T("zip");
+  const hasW = firstOrigW() > 0;
+  document.querySelectorAll("#wScale .chip[data-scale]").forEach(function(c){ c.disabled = !hasW; });
+}
+
+/* ---- original info grid inside the dropzone ---- */
+function renderDz(){
+  const has = items.length > 0;
+  dropzone.classList.toggle("has", has);
+  dzEmpty.style.display = has ? "none" : "block";
+  dzHead.style.display = has ? "flex" : "none";
+  dzGrid.style.display = has ? "grid" : "none";
+  dzGrid.innerHTML = "";
+  if (!has) return;
+  let total = 0;
+  items.forEach(function(it){ total += it.origBytes || 0; });
+  dzSum.textContent = T("dzSum", { n: items.length, size: fmtSize(total) });
+  items.forEach(function(it, idx){
+    const tile = document.createElement("div");
+    tile.className = "dz-item";
+    const wrap = document.createElement("div");
+    wrap.className = "dz-thumbwrap";
+    if (it.thumbUrl){
+      const img = document.createElement("img");
+      img.className = "dz-thumb";
+      img.alt = "";
+      img.src = it.thumbUrl;
+      wrap.appendChild(img);
+    } else {
+      const ph = document.createElement("div");
+      ph.className = "dz-thumb dz-ph";
+      wrap.appendChild(ph);
+    }
+    const num = document.createElement("span");
+    num.className = "dz-num";
+    num.textContent = "#" + (idx + 1);
+    wrap.appendChild(num);
+    const x = document.createElement("button");
+    x.type = "button";
+    x.className = "dz-x";
+    x.textContent = "×";
+    x.setAttribute("aria-label", T("remove") + " #" + (idx + 1));
+    x.addEventListener("click", function(e){ e.stopPropagation(); removeItem(it.id); });
+    wrap.appendChild(x);
+    const nm = document.createElement("div");
+    nm.className = "dz-name";
+    nm.textContent = it.name;
+    nm.title = it.name;
+    const mt = document.createElement("div");
+    mt.className = "dz-meta";
+    if (it.status === "error"){
+      mt.className = "dz-meta err";
+      mt.textContent = it.note || T("failed");
+    } else if (it.origW){
+      mt.textContent = it.origW + "×" + it.origH + " px · " + fmtSize(it.origBytes);
+    } else {
+      mt.textContent = T("loading") + " · " + fmtSize(it.origBytes);
+    }
+    tile.appendChild(wrap);
+    tile.appendChild(nm);
+    tile.appendChild(mt);
+    dzGrid.appendChild(tile);
+  });
+  const add = document.createElement("button");
+  add.type = "button";
+  add.className = "dz-add";
+  add.id = "dzAdd";
+  const plus = document.createElement("span");
+  plus.className = "dz-plus";
+  plus.setAttribute("aria-hidden", "true");
+  plus.textContent = "＋";
+  const addTxt = document.createElement("span");
+  addTxt.textContent = T("dzAdd");
+  add.appendChild(plus);
+  add.appendChild(addTxt);
+  add.addEventListener("click", function(e){ e.stopPropagation(); fileInput.click(); });
+  dzGrid.appendChild(add);
+}
+
+/* ---- upscaling helpers ---- */
+function firstOrigW(){
+  for (let i = 0; i < items.length; i++) if (items[i].origW > 0) return items[i].origW;
+  return 0;
+}
+
+function syncPresetChips(){
+  const cur = String(Math.max(0, parseInt(maxWEl.value, 10) || 0));
+  document.querySelectorAll("#wPresets .chip[data-w]").forEach(function(c){ c.classList.toggle("on", c.dataset.w === cur); });
+  const fw = firstOrigW();
+  document.querySelectorAll("#wScale .chip[data-scale]").forEach(function(c){
+    const target = fw > 0 ? Math.round(fw * parseFloat(c.dataset.scale)) : -1;
+    c.classList.toggle("on", fw > 0 && String(target) === cur);
+  });
+}
+
+function applyUpscaleRule(forceUncheck){
+  const mw = Math.max(0, parseInt(maxWEl.value, 10) || 0);
+  const fw = firstOrigW();
+  const over = mw > 0 && fw > 0 && mw > fw;
+  if (over && forceUncheck) noUpscaleEl.checked = false;
+  upscaleWarn.style.display = (over && !noUpscaleEl.checked) ? "block" : "none";
+}
+
+/* ---- live size estimate (canvas.toBlob sampling) ---- */
+function getSettings(){
+  return {
+    maxW: Math.max(0, parseInt(maxWEl.value, 10) || 0),
+    noUp: noUpscaleEl.checked,
+    mimeSel: fmtSel.value,
+    q: Math.min(100, Math.max(10, parseInt(qualityEl.value, 10) || 80)) / 100
+  };
+}
+
+function resolveMime(it, mimeSel){
+  if (mimeSel === "keep"){
+    return (it.file.type === "image/png" || it.file.type === "image/jpeg" || it.file.type === "image/webp") ? it.file.type : "image/jpeg";
+  }
+  return mimeSel;
+}
+
+function scheduleEstimate(){
+  clearTimeout(estTimer);
+  estTimer = setTimeout(runEstimate, 150);
+}
+
+async function runEstimate(){
+  const tok = ++estToken;
+  if (!items.length){
+    estState = { status: "empty" };
+    renderEstimate();
+    return;
+  }
+  const loaded = items.filter(function(it){ return it.img && it.origW > 0; });
+  if (!loaded.length){
+    estState = { status: "calc" };
+    renderEstimate();
+    return;
+  }
+  const s = getSettings();
+  const canvas = document.createElement("canvas");
+  const ctx = canvas.getContext("2d");
+  let totalBytes = 0, totalOrig = 0, first = null, err = false;
+  for (let i = 0; i < loaded.length; i++){
+    const it = loaded[i];
+    const ts = targetSize(it.origW, it.origH, s.maxW, s.noUp);
+    const mime = resolveMime(it, s.mimeSel);
+    canvas.width = ts.w; canvas.height = ts.h;
+    if (mime === "image/jpeg"){
+      ctx.fillStyle = "#ffffff";
+      ctx.fillRect(0, 0, ts.w, ts.h);
+    }
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    try {
+      ctx.drawImage(it.img, 0, 0, ts.w, ts.h);
+    } catch(e){ err = true; continue; }
+    let blob = await canvasToBlob(canvas, mime, s.q);
+    if (tok !== estToken) return;
+    if (!blob){ err = true; continue; }
+    if (blob.type !== mime && mime !== "image/png"){
+      const fb = await canvasToBlob(canvas, "image/jpeg", s.q);
+      if (tok !== estToken) return;
+      if (fb) blob = fb;
+    }
+    if (!first) first = { w: ts.w, h: ts.h, bytes: blob.size, orig: it.origBytes };
+    totalBytes += blob.size;
+    totalOrig += it.origBytes;
+  }
+  if (tok !== estToken) return;
+  if (!first){
+    estState = { status: "empty" };
+    renderEstimate();
+    return;
+  }
+  estState = { status: "done", first: first, totalBytes: totalBytes, totalOrig: totalOrig, n: loaded.length, err: err };
+  renderEstimate();
+}
+
+function pctStr(after, before){
+  const pct = before > 0 ? (1 - after / before) * 100 : 0;
+  return { text: (pct >= 0 ? "−" : "+") + Math.abs(pct).toFixed(1) + "%", pct: pct };
+}
+
+function appendPct(node, after, before){
+  const p = pctStr(after, before);
+  node.appendChild(document.createTextNode("("));
+  const b = document.createElement("b");
+  b.textContent = p.text;
+  b.style.color = p.pct >= 0 ? "var(--good)" : "var(--accent2)";
+  node.appendChild(b);
+  node.appendChild(document.createTextNode(")"));
+}
+
+function renderEstimate(){
+  estVal.innerHTML = "";
+  estTotal.innerHTML = "";
+  estTotal.style.display = "none";
+  if (estState.status !== "done"){
+    estVal.className = "est-v muted";
+    estVal.textContent = estState.status === "calc" ? T("estCalc") : T("estNoImg");
+    return;
+  }
+  estVal.className = "est-v";
+  const f = estState.first;
+  const pre = estState.n > 1 ? T("estFirst") : "";
+  estVal.appendChild(document.createTextNode(pre + f.w + "×" + f.h + " px · ~" + fmtSize(f.bytes) + " "));
+  appendPct(estVal, f.bytes, f.orig);
+  if (estState.n > 1){
+    estTotal.style.display = "block";
+    estTotal.appendChild(document.createTextNode(T("estAll", { n: estState.n }) + " ~" + fmtSize(estState.totalBytes) + " "));
+    appendPct(estTotal, estState.totalBytes, estState.totalOrig);
+  }
 }
 
 function loadImageEl(file){
@@ -738,27 +1079,33 @@ function addFiles(fileList){
       return;
     }
     const it = {
-      id: ++seq, file: file, name: file.name, origW: 0, origH: 0, origBytes: file.size,
+      id: ++seq, file: file, img: null, name: file.name, origW: 0, origH: 0, origBytes: file.size,
       thumbUrl: "", outBlob: null, outUrl: "", outName: "", outW: 0, outH: 0, status: "ready", note: ""
     };
     items.push(it);
     loadImageEl(file).then(function(res){
       it.origW = res.img.naturalWidth;
       it.origH = res.img.naturalHeight;
+      it.img = res.img;
       it.thumbUrl = res.url;
-      renderItems();
+      renderDz();
       updateButtons();
+      syncPresetChips();
+      applyUpscaleRule(userChangedWidth);
+      scheduleEstimate();
     }).catch(function(){
       it.status = "error";
       it.note = T("failed");
+      renderDz();
       renderItems();
       updateButtons();
     });
   });
-  resultCard.style.display = items.length ? "block" : "none";
+  renderDz();
   renderItems();
   renderSummary();
   updateButtons();
+  scheduleEstimate();
   fileInput.value = "";
 }
 
@@ -778,7 +1125,9 @@ function renderSummary(){
 
 function renderItems(){
   itemsEl.innerHTML = "";
-  items.forEach(function(it){
+  const shown = items.filter(function(it){ return it.status !== "ready"; });
+  resultCard.style.display = shown.length ? "block" : "none";
+  shown.forEach(function(it){
     const row = document.createElement("div");
     row.className = "item";
     const thumb = document.createElement("img");
@@ -845,8 +1194,10 @@ function removeItem(id){
   if (it.thumbUrl) URL.revokeObjectURL(it.thumbUrl);
   if (it.outUrl) URL.revokeObjectURL(it.outUrl);
   items.splice(idx, 1);
-  renderItems(); renderSummary(); updateButtons();
-  if (!items.length) resultCard.style.display = "none";
+  renderDz(); renderItems(); renderSummary(); updateButtons();
+  syncPresetChips();
+  applyUpscaleRule(false);
+  scheduleEstimate();
 }
 
 function triggerDownload(url, filename){
@@ -876,16 +1227,20 @@ async function processOne(it){
   it.status = "working";
   it.note = "";
   renderItems();
-  let res;
-  try {
-    res = await loadImageEl(it.file);
-  } catch(e){
-    it.status = "error"; it.note = T("failed"); renderItems(); updateButtons(); return;
+  let img = it.img;
+  if (!img){
+    let res;
+    try {
+      res = await loadImageEl(it.file);
+    } catch(e){
+      it.status = "error"; it.note = T("failed"); renderItems(); updateButtons(); return;
+    }
+    img = res.img;
+    it.img = img;
+    if (!it.thumbUrl) it.thumbUrl = res.url; else URL.revokeObjectURL(res.url);
   }
-  const img = res.img;
   const w = img.naturalWidth, h = img.naturalHeight;
-  it.origW = w; it.origH = h;
-  if (!it.thumbUrl) it.thumbUrl = res.url; else URL.revokeObjectURL(res.url);
+  if (!it.origW){ it.origW = w; it.origH = h; renderDz(); }
   const maxW = Math.max(0, parseInt(maxWEl.value, 10) || 0);
   const noUp = noUpscaleEl.checked;
   const ts = targetSize(w, h, maxW, noUp);
@@ -969,8 +1324,12 @@ async function downloadZip(){
 }
 
 /* ---- events ---- */
-dropzone.addEventListener("click", function(){ fileInput.click(); });
+dropzone.addEventListener("click", function(e){
+  if (e.target && e.target.closest && e.target.closest(".dz-x")) return;
+  fileInput.click();
+});
 dropzone.addEventListener("keydown", function(e){
+  if (e.target !== dropzone) return;
   if (e.key === "Enter" || e.key === " "){ e.preventDefault(); fileInput.click(); }
 });
 fileInput.addEventListener("change", function(){ addFiles(fileInput.files); });
@@ -991,19 +1350,43 @@ clearBtn.addEventListener("click", function(){
     if (it.outUrl) URL.revokeObjectURL(it.outUrl);
   });
   items = []; skippedCount = 0;
-  resultCard.style.display = "none";
-  renderItems(); renderSummary(); updateButtons();
+  estToken++;
+  estState = { status: "empty" };
+  renderDz(); renderItems(); renderSummary(); updateButtons();
+  syncPresetChips(); applyUpscaleRule(false); renderEstimate();
 });
 document.getElementById("wPresets").addEventListener("click", function(e){
   const b = e.target.closest(".chip");
-  if (!b) return;
+  if (!b || b.disabled) return;
   maxWEl.value = b.dataset.w;
-  document.querySelectorAll("#wPresets .chip").forEach(function(c){ c.classList.toggle("on", c === b); });
+  userChangedWidth = true;
+  syncPresetChips();
+  applyUpscaleRule(true);
+  scheduleEstimate();
+});
+document.getElementById("wScale").addEventListener("click", function(e){
+  const b = e.target.closest(".chip[data-scale]");
+  if (!b || b.disabled) return;
+  const fw = firstOrigW();
+  if (!fw) return;
+  maxWEl.value = String(Math.round(fw * parseFloat(b.dataset.scale)));
+  userChangedWidth = true;
+  syncPresetChips();
+  applyUpscaleRule(true);
+  scheduleEstimate();
 });
 maxWEl.addEventListener("input", function(){
-  document.querySelectorAll("#wPresets .chip").forEach(function(c){ c.classList.toggle("on", c.dataset.w === maxWEl.value); });
+  userChangedWidth = true;
+  syncPresetChips();
+  applyUpscaleRule(true);
+  scheduleEstimate();
 });
-qualityEl.addEventListener("input", function(){ qualVal.textContent = qualityEl.value + "%"; });
+noUpscaleEl.addEventListener("change", function(){
+  applyUpscaleRule(false);
+  scheduleEstimate();
+});
+fmtSel.addEventListener("change", scheduleEstimate);
+qualityEl.addEventListener("input", function(){ qualVal.textContent = qualityEl.value + "%"; scheduleEstimate(); });
 goBtn.addEventListener("click", processAll);
 zipBtn.addEventListener("click", downloadZip);
 document.getElementById("langSel").addEventListener("change", function(e){
@@ -1016,7 +1399,6 @@ document.getElementById("langSel").addEventListener("change", function(e){
 LANG = detectLang();
 document.getElementById("langSel").value = LANG;
 qualVal.textContent = qualityEl.value + "%";
-document.querySelector('#wPresets .chip[data-w="1280"]').classList.add("on");
 applyLang();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
