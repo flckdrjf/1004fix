@@ -4,7 +4,7 @@
  * - Ads / analytics / counters (AdSense, Cloudflare, hits.sh ...):
  *   never cached — straight network passthrough
  */
-const VERSION = 'fix-tools-v26';
+const VERSION = 'fix-tools-v27';
 const SHELL = [
   '/',
   '/index.html',
@@ -14,6 +14,7 @@ const SHELL = [
   '/tools/translator.html',
   '/fx-header.js',
   '/fx-retention.js',
+  '/fx-today.js',
   '/fx-save.js',
   '/fx-guide.js',
   '/fx-game-share.js',

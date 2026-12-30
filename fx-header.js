@@ -448,3 +448,61 @@
   visitReady = true;
   loadVisitorCount();
 })();
+
+/* ---- 언어별 국가 대표색: 테마 색(CSS 변수)과 언어 버튼 ---- */
+(function () {
+  // [accent, second, soft, dark accent, dark second, dark soft]
+  var C = {
+    ko: ["#c60c30", "#0047a0", "#fdeaee", "#ff7a86", "#7fb0ff", "#3a1620"],
+    en: ["#0a3161", "#b31942", "#e8edf6", "#9db8f0", "#ff8095", "#1a2744"],
+    ja: ["#bc002d", "#d4537a", "#fdecef", "#ff8aa3", "#ffc0cd", "#3a1622"],
+    zh: ["#c8102e", "#9a6200", "#fff3d1", "#ff7b72", "#ffd24d", "#3a2410"],
+    hi: ["#b04d06", "#12700a", "#fff0dd", "#ffab4d", "#5fd25a", "#3a260d"],
+    es: ["#aa151b", "#946400", "#fff4cc", "#ff8077", "#ffd24d", "#3a2a0b"]
+  };
+  function vars(a, b, soft, ink) {
+    return "--accent:" + a + ";--accent2:" + b + ";--accent-soft:" + soft + ";--accent-ink:" + ink +
+      ";--bg-grad:radial-gradient(60% 46% at 50% 0%," + a + "1f,transparent 70%)" +
+      ";--fxz-border:" + a + ";--fxz-pct-bg:" + a + ";--fxz-pct-hover:" + a + ";--fxz-pct-fg:" + ink +
+      ";--fxz-btn-fg:" + a + ";--fxz-btn-hover:" + soft;
+  }
+  var css = "";
+  Object.keys(C).forEach(function (k) {
+    var c = C[k], L = ":lang(" + k + ")";
+    var dark = vars(c[3], c[4], c[5], "#0b1220") + ";--fxz-btn-bg:#111a2c;--fxz-bg:#111a2c";
+    css += "html:root" + L + "{" + vars(c[0], c[1], c[2], "#ffffff") + "}" +
+      'html:root[data-theme="dark"]' + L + "{" + dark + "}" +
+      '@media (prefers-color-scheme:dark){html:root:not([data-theme="light"])' + L + "{" + dark + "}}";
+  });
+  // 기본 파란색으로 고정돼 있던 부분을 언어 색으로
+  var G = "linear-gradient(92deg,var(--accent),var(--accent2))";
+  var on = "html:root:lang(ko) body,html:root:lang(en) body,html:root:lang(ja) body,html:root:lang(zh) body,html:root:lang(hi) body,html:root:lang(es) body";
+  function all(sel, rule) {
+    css += on.split(",").map(function (p) { return p + " " + sel; }).join(",") + "{" + rule + "}";
+  }
+  all(".hero::before", "background:radial-gradient(560px 220px at 50% -10%,var(--accent-soft),transparent 72%)");
+  all('.fxp-chip[aria-pressed="true"]', "background:" + G + ";color:var(--accent-ink);box-shadow:none");
+  all(".fxp-btn", "background:" + G + ";color:var(--accent-ink);box-shadow:none");
+  all(".fxp-form:focus-within", "border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)");
+  all("header.fx-uh .fx-pp-head", "background:var(--accent);color:var(--accent-ink) !important;box-shadow:none");
+  all("header.fx-uh .fx-tab.active", "box-shadow:none");
+  // 언어 버튼: 고르기 전에도 그 나라 색
+  var B = {
+    ko: ["linear-gradient(180deg,#cd2e3a 50%,#0047a0 50%)", "#fff"],
+    en: ["linear-gradient(180deg,#0a3161 72%,#b31942 72%)", "#fff"],
+    ja: ["radial-gradient(circle,#bc002d 0 9px,#fff 10px)", "#fff"],
+    zh: ["#de2910", "#ffde00"],
+    hi: ["linear-gradient(135deg,#c2410c 50%,#12700a 50%)", "#fff"],
+    es: ["linear-gradient(180deg,#aa151b 22%,#f1bf00 22% 78%,#aa151b 78%)", "#5c0a0d"]
+  };
+  Object.keys(B).forEach(function (k) {
+    var s = 'html:root body .lang-switch button[data-lang="' + k + '"]';
+    css += s + "," + s + ":hover{background:" + B[k][0] + ";color:" + B[k][1] + ";text-shadow:none;opacity:.82}" +
+      s + ".active," + s + '[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--surface,#fff),0 0 0 4px var(--text,#0f172a)}';
+  });
+  css += "html:root body .lang-switch{gap:5px}@media (max-width:400px){html:root body .lang-switch{gap:4px}html:root body .lang-switch button{min-width:24px;padding:6px 3px}}";
+  var el = document.createElement("style");
+  el.id = "fx-lang-colors";
+  el.textContent = css;
+  document.head.appendChild(el);
+})();
