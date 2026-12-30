@@ -332,6 +332,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         <label class="lbl" for="mdIn" data-i18n="mdLabel">Markdown input</label>
         <textarea id="mdIn" class="mono" rows="14" spellcheck="false" data-i18n-ph="mdPh"></textarea>
         <p class="stats" id="mdStats"></p>
+        <label style="display:flex;gap:6px;align-items:center;font-size:14px"><input type="checkbox" id="taskBox" checked><span id="taskLbl"></span></label>
       </div>
       <div class="pane">
         <span class="lbl" data-i18n="previewLabel">Preview (sandboxed)</span>
@@ -794,6 +795,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       /^\s{0,3}([-*+]|\d{1,9}[.)])\s+/.test(line);
   }
 
+  function taskOn() { var b = document.getElementById("taskBox"); return !b || b.checked; }
   function parseList(lines, start) {
     var baseIndent = leadingSpaces(lines[start]);
     var ordered = /^\s*\d{1,9}[.)]\s+/.test(lines[start]);
@@ -827,7 +829,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     }
     var html = "<" + (ordered ? "ol" : "ul") + ">";
     for (var k = 0; k < items.length; k++) {
-      html += "<li>" + paraInline(items[k].text) + (items[k].sub || "") + "</li>";
+      var task = /^\[([ xX])\](?=\s|$)\s*/.exec(items[k].text); // 할 일 목록: [ ] 미완료, [x] 완료
+      html += "<li>" + (task && taskOn() ? (task[1] === " " ? "☐ " : "☑ ") + paraInline(items[k].text.slice(task[0].length)) : paraInline(items[k].text)) + (items[k].sub || "") + "</li>";
     }
     html += "</" + (ordered ? "ol" : "ul") + ">";
     return { html: html, next: i };
@@ -1043,7 +1046,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
           textParts += kn.nodeValue.replace(/\s+/g, " ");
         }
       }
-      lines.push(pad + (ordered ? (num + ". ") : "- ") + textParts.trim());
+      var box = li.querySelector(':scope > input[type="checkbox"], :scope > p > input[type="checkbox"]'); // GitHub 등에서 붙인 할 일 목록
+      var item = textParts.trim().replace(/^([☐☑])\s*/, function (m, c) { return c === "☑" ? "[x] " : "[ ] "; });
+      if (box && !/^\[[ x]\]/.test(item)) item = (box.checked || box.hasAttribute("checked") ? "[x] " : "[ ] ") + item;
+      lines.push(pad + (ordered ? (num + ". ") : "- ") + item);
       for (var n2 = 0; n2 < nested.length; n2++) lines.push(listToMd(nested[n2], depth + 1));
       num++;
     }
@@ -1267,6 +1273,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       if (t && t !== this) showTab(t.getAttribute("data-tab"));
     });
     $("mdIn").addEventListener("input", refreshMd);
+    var TASK = {"ko": "할 일 표시 [x] [ ] 를 ☑ ☐ 로 바꾸기", "en": "Turn task marks [x] [ ] into ☑ ☐", "ja": "[x] [ ] を ☑ ☐ に変換", "zh": "把 [x] [ ] 转成 ☑ ☐", "hi": "[x] [ ] को ☑ ☐ में बदलें", "es": "Convertir [x] [ ] en ☑ ☐"};
+    var paintTask = function () { $("taskLbl").textContent = TASK[(document.documentElement.lang || "en").slice(0, 2)] || TASK.en; };
+    new MutationObserver(paintTask).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    paintTask();
+    $("taskBox").addEventListener("change", refreshMd);
     $("mdClear").addEventListener("click", function () { $("mdIn").value = ""; refreshMd(); });
     $("sampleBtn").addEventListener("click", function () {
       $("mdIn").value = T("sampleMd");

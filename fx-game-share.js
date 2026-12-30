@@ -28,74 +28,74 @@
 
   var UI = {
     ko: {
-      btn: "📤 결과 공유",
-      tip: "카톡·문자·SNS에 바로 붙여 넣어 친구랑 대결해요!",
+      btn: "결과 공유",
+      tip: "카톡·문자·SNS로 친구랑 대결!",
       copied: "복사 완료! 카톡·SNS에 붙여 넣으세요",
       copyFail: "복사에 실패했어요. 길게 눌러 직접 복사해 주세요.",
       t_2048: "Fix 2048", t_reaction: "Fix 반응속도", t_snake: "Fix 스네이크",
       m_2048: "🎮 Fix 2048 | 점수 {score} · 최고 {best} · 최고 타일 {tile} — 나보다 높게 깨 볼래요?",
-      m_reaction: "⚡ Fix 반응속도 | {avg}ms! · 최고 {best}ms — 나보다 빠를 수 있어?",
-      m_reactionBest: "⚡ Fix 반응속도 | 최고 {best}ms — 나보다 빠를 수 있어?",
+      m_reaction: "⚡ Fix 반응속도 | {avg}s! · 최고 {best}s — 나보다 빠를 수 있어?",
+      m_reactionBest: "⚡ Fix 반응속도 | 최고 {best}s — 나보다 빠를 수 있어?",
       m_reactionNo: "⚡ Fix 반응속도 — 나보다 빠를 수 있어?",
       m_snake: "🐍 Fix 스네이크 | 점수 {score} · 최고 {best} — 도전!"
     },
     en: {
-      btn: "📤 Share Result",
-      tip: "Paste it right into KakaoTalk, SMS or SNS and challenge a friend!",
+      btn: "Share Result",
+      tip: "Challenge a friend by chat, SMS or SNS!",
       copied: "Copied! Paste it into KakaoTalk, SMS or SNS",
       copyFail: "Copy failed. Press and hold to copy it manually.",
       t_2048: "Fix 2048", t_reaction: "Fix Reaction Test", t_snake: "Fix Snake",
       m_2048: "🎮 Fix 2048 | Score {score} · Best {best} · Top tile {tile} — Can you beat that?",
-      m_reaction: "⚡ Fix Reaction | {avg}ms! · Best {best}ms — Can you be faster than me?",
-      m_reactionBest: "⚡ Fix Reaction | Best {best}ms — Can you be faster than me?",
+      m_reaction: "⚡ Fix Reaction | {avg}s! · Best {best}s — Can you be faster than me?",
+      m_reactionBest: "⚡ Fix Reaction | Best {best}s — Can you be faster than me?",
       m_reactionNo: "⚡ Fix Reaction — Can you be faster than me?",
       m_snake: "🐍 Fix Snake | Score {score} · Best {best} — Beat it!"
     },
     ja: {
-      btn: "📤 結果をシェア",
-      tip: "カカオトーク・SMS・SNSに貼り付けて友だちと勝負しよう！",
+      btn: "結果をシェア",
+      tip: "チャット・SMS・SNSで友だちと勝負！",
       copied: "コピー完了！カカオトーク・SNSに貼り付けてください",
       copyFail: "コピーに失敗しました。長押しで手動コピーしてください。",
       t_2048: "Fix 2048", t_reaction: "Fix 反応速度テスト", t_snake: "Fix スネーク",
       m_2048: "🎮 Fix 2048 | スコア {score} · ベスト {best} · 最高タイル {tile} — 私より高くクリアできる？",
-      m_reaction: "⚡ Fix 反応速度 | {avg}ms! · ベスト {best}ms — 私より速くなれる？",
-      m_reactionBest: "⚡ Fix 反応速度 | ベスト {best}ms — 私より速くなれる？",
+      m_reaction: "⚡ Fix 反応速度 | {avg}s! · ベスト {best}s — 私より速くなれる？",
+      m_reactionBest: "⚡ Fix 反応速度 | ベスト {best}s — 私より速くなれる？",
       m_reactionNo: "⚡ Fix 反応速度 — 私より速くなれる？",
       m_snake: "🐍 Fix スネーク | スコア {score} · ベスト {best} — 挑戦しよう！"
     },
     zh: {
-      btn: "📤 分享结果",
-      tip: "直接粘贴到 KakaoTalk、短信或社交平台，和好友一决高下！",
+      btn: "分享结果",
+      tip: "发到聊天、短信或社交平台比一比！",
       copied: "已复制！粘贴到 KakaoTalk·短信·社交平台分享吧",
       copyFail: "复制失败，请长按手动复制。",
       t_2048: "Fix 2048", t_reaction: "Fix 反应速度测试", t_snake: "Fix 贪吃蛇",
       m_2048: "🎮 Fix 2048 | 得分 {score} · 最高 {best} · 最大方块 {tile} — 敢不敢超过我？",
-      m_reaction: "⚡ Fix 反应速度 | {avg}ms! · 最高 {best}ms — 你能比我更快吗？",
-      m_reactionBest: "⚡ Fix 反应速度 | 最高 {best}ms — 你能比我更快吗？",
+      m_reaction: "⚡ Fix 反应速度 | {avg}s! · 最高 {best}s — 你能比我更快吗？",
+      m_reactionBest: "⚡ Fix 反应速度 | 最高 {best}s — 你能比我更快吗？",
       m_reactionNo: "⚡ Fix 反应速度 — 你能比我更快吗？",
       m_snake: "🐍 Fix 贪吃蛇 | 得分 {score} · 最高 {best} — 来挑战！"
     },
     hi: {
-      btn: "📤 रिज़ल्ट शेयर करें",
-      tip: "KakaoTalk, SMS या SNS पर सीधे पेस्ट करके दोस्त को चुनौती दीजिए!",
+      btn: "रिज़ल्ट शेयर करें",
+      tip: "चैट, SMS या SNS से चुनौती दें!",
       copied: "कॉपी हो गया! KakaoTalk·SNS पर पेस्ट कीजिए",
       copyFail: "कॉपी नहीं हुआ। देर तक दबाकर खुद कॉपी कीजिए।",
       t_2048: "Fix 2048", t_reaction: "Fix रिएक्शन टेस्ट", t_snake: "Fix स्नेक",
       m_2048: "🎮 Fix 2048 | स्कोर {score} · सर्वश्रेष्ठ {best} · सबसे बड़ी टाइल {tile} — मुझसे ज़्यादा बना सकते हो?",
-      m_reaction: "⚡ Fix रिएक्शन | {avg}ms! · सर्वश्रेष्ठ {best}ms — मुझसे तेज़ हो सकते हो?",
-      m_reactionBest: "⚡ Fix रिएक्शन | सर्वश्रेष्ठ {best}ms — मुझसे तेज़ हो सकते हो?",
+      m_reaction: "⚡ Fix रिएक्शन | {avg}s! · सर्वश्रेष्ठ {best}s — मुझसे तेज़ हो सकते हो?",
+      m_reactionBest: "⚡ Fix रिएक्शन | सर्वश्रेष्ठ {best}s — मुझसे तेज़ हो सकते हो?",
       m_reactionNo: "⚡ Fix रिएक्शन — मुझसे तेज़ हो सकते हो?",
       m_snake: "🐍 Fix स्नेक | स्कोर {score} · सर्वश्रेष्ठ {best} — चुनौती स्वीकारो!"
     },
     es: {
-      btn: "📤 Compartir resultado",
-      tip: "¡Pégalo en KakaoTalk, SMS o redes y reta a un amigo!",
+      btn: "Compartir",
+      tip: "¡Reta por chat, SMS o redes!",
       copied: "¡Copiado! Pégalo en KakaoTalk o redes sociales",
       copyFail: "No se pudo copiar. Mantén pulsado para copiar a mano.",
       t_2048: "Fix 2048", t_reaction: "Fix Test de reacción", t_snake: "Fix Serpiente",
       m_2048: "🎮 Fix 2048 | Puntos {score} · Récord {best} · Ficha máxima {tile} — ¿Puedes superarme?",
-      m_reaction: "⚡ Fix Reacción | ¡{avg}ms! · Récord {best}ms — ¿Puedes ser más rápido?",
-      m_reactionBest: "⚡ Fix Reacción | Récord {best}ms — ¿Puedes ser más rápido?",
+      m_reaction: "⚡ Fix Reacción | ¡{avg}s! · Récord {best}s — ¿Puedes ser más rápido?",
+      m_reactionBest: "⚡ Fix Reacción | Récord {best}s — ¿Puedes ser más rápido?",
       m_reactionNo: "⚡ Fix Reacción — ¿Puedes ser más rápido?",
       m_snake: "🐍 Fix Serpiente | Puntos {score} · Récord {best} — ¡Atrévete!"
     }
@@ -108,9 +108,9 @@
     ".fx-share-btn:focus-visible{outline:2px solid var(--accent,#2563eb);outline-offset:2px}",
     ".fx-share-btn.fx-share-ghost{background:var(--surface,#fff);color:var(--text,#0f172a);border-color:var(--border-strong,#cfd9e6);box-shadow:none}",
     ".fx-share-btn[hidden]{display:none}",
-    ".fx-share-bar{display:flex;flex-direction:column;align-items:center;gap:6px;margin:0 auto 14px;width:min(92vw,440px);text-align:center}",
+    ".fx-share-bar{display:flex;align-items:center;justify-content:center;gap:10px;margin:0 auto 8px;width:min(94vw,460px)}.fx-share-bar .fx-share-btn{flex:0 0 auto}",
     ".fx-share-bar .fx-share-btn{border-radius:999px;padding:9px 20px}",
-    ".fx-share-tip{margin:0;font-size:12px;line-height:1.45;color:var(--muted,#586a82)}",
+    ".fx-share-tip{margin:0;min-width:0;text-align:left;font-size:13px;line-height:1.35;color:var(--muted,#586a82)}",
     ".overlay .fx-share-btn{margin-top:4px}",
     "#fxShareToast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,16px);z-index:9999;max-width:calc(100vw - 32px);padding:11px 18px;border-radius:999px;background:var(--text,#0f172a);color:var(--bg,#fff);font-family:system-ui,-apple-system,BlinkMacSystemFont,\"Segoe UI\",Roboto,\"Noto Sans KR\",\"Malgun Gothic\",Arial,sans-serif;font-size:13px;font-weight:700;line-height:1.35;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease}",
     "#fxShareToast.fx-on{opacity:1;transform:translate(-50%,0)}"
@@ -133,14 +133,17 @@
   }
   function U() { return UI[S.lang] || UI.en; }
 
+  // 직접 그린 일반 공유 기호(점 세 개). 다른 회사 로고는 쓰지 않습니다.
+  var ICON = '<svg viewBox="0 0 24 24" width="17" height="17" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.7 10.5l6.6-4M8.7 13.5l6.6 4"/></svg>';
   function applyLang() {
     S.lang = curLang();
     var u = U();
     var btns = [S.barBtn, S.ovBtn, S.resBtn];
     for (var i = 0; i < btns.length; i++) {
       if (!btns[i]) continue;
-      btns[i].textContent = u.btn;
-      btns[i].setAttribute("aria-label", u.btn.replace(/^\S+\s+/, ""));
+      btns[i].innerHTML = ICON;
+      btns[i].appendChild(document.createTextNode(u.btn));
+      btns[i].setAttribute("aria-label", u.btn);
     }
     if (S.barTip) S.barTip.textContent = u.tip;
   }
@@ -158,6 +161,7 @@
     try { return (S.cfg && S.cfg.getState && S.cfg.getState()) || {}; } catch (e) { return {}; }
   }
 
+  function secs(n) { var v = Number(n); return isFinite(v) ? (v / 1000).toFixed(3) : "0.000"; }
   function fmt(n) {
     var v = Number(n);
     if (!isFinite(v)) return "0";
@@ -176,9 +180,9 @@
     } else if (g === "reaction") {
       if (st.avg != null) {
         var best = (st.best != null) ? st.best : st.avg;
-        text = u.m_reaction.replace("{avg}", fmt(st.avg)).replace("{best}", fmt(best));
+        text = u.m_reaction.replace("{avg}", secs(st.avg)).replace("{best}", secs(best));
       } else if (st.best != null) {
-        text = u.m_reactionBest.replace("{best}", fmt(st.best));
+        text = u.m_reactionBest.replace("{best}", secs(st.best));
       } else {
         text = u.m_reactionNo;
       }

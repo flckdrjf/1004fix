@@ -250,7 +250,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-guide.js" defer></script>
 <script src="/fx-game-share.js" defer></script>
-<style>.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:14px auto}.tile{aspect-ratio:1;font:700 28px system-ui,sans-serif;border-radius:12px;border:1px solid var(--border,#cfd9e6);background:var(--surface,#fff);color:inherit;cursor:pointer}</style>
+<style>.board{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;max-width:360px;margin:14px auto;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}.tile{aspect-ratio:1;font:700 28px system-ui,sans-serif;border-radius:12px;border:1px solid var(--border,#cfd9e6);background:var(--surface,#fff);color:inherit;cursor:pointer}</style>
 </head>
 <body>
 
@@ -319,11 +319,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function show(){el("moves").textContent=moves;el("best").textContent=get(BEST)||"—";el("msg").textContent=won?I18N[lang].win:"";}
-  function finish(){won=true;var b=+get(BEST);if(!b||moves<b)set(BEST,moves);if(window.fxRank)window.fxRank(moves);}
-  var FACES=["🍎","🍋","🍇","🍒","🥝","🍑","🍍","🥥"],open=[],found=0,wait=0;
+  function finish(){won=true;var b=+get(BEST);if(!b||moves<b)set(BEST,moves);if(window.fxRank)window.fxRank(moves,performance.now()-t0);}
+  var FACES=["🍎","🍋","🍇","🍒","🥝","🍑","🍍","🥥"],open=[],found=0,wait=0,t0=0;
   function start(){clearTimeout(wait);wait=0;moves=0;found=0;open=[];var a=FACES.concat(FACES);for(var i=a.length-1;i>0;i--){var j=Math.random()*(i+1)|0,t=a[i];a[i]=a[j];a[j]=t;}
-    board.textContent="";a.forEach(function(f){var b=document.createElement("button");b.type="button";b.className="tile";b.dataset.f=f;b.textContent="❔";b.addEventListener("click",function(){flip(b);});board.appendChild(b);});won=false;show();}
-  function flip(b){if(wait||b.textContent!=="❔")return;b.textContent=b.dataset.f;open.push(b);if(open.length<2)return;moves++;
+    board.textContent="";a.forEach(function(f){var b=document.createElement("button");b.type="button";b.className="tile";b.dataset.f=f;b.textContent="❔";b.addEventListener("pointerdown",function(ev){if(ev.button)return;ev.preventDefault();flip(b);});b.addEventListener("click",function(ev){if(!ev.detail)flip(b);});board.appendChild(b);});won=false;show();}
+  function flip(b){if(wait||b.textContent!=="❔")return;if(!moves&&!open.length)t0=performance.now();b.textContent=b.dataset.f;open.push(b);if(open.length<2)return;moves++;
     if(open[0].dataset.f===open[1].dataset.f){open=[];if(++found===8)finish();show();}else{show();wait=setTimeout(function(){open.forEach(function(x){x.textContent="❔";});open=[];wait=0;},800);}}
   function apply(l){if(!I18N[l])l="en";lang=l;document.documentElement.lang=HTML_LANG[l];document.title=I18N[l].title+" — Fix";
     document.querySelectorAll("[data-i18n]").forEach(function(n){var v=I18N[l][n.getAttribute("data-i18n")];if(v)n.textContent=v;});
@@ -337,5 +337,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-rank.js" defer></script>
+<script src="/fx-comment.js" defer></script>
 </body>
 </html>

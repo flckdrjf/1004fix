@@ -263,6 +263,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button class="tool" type="button" data-act="sort" id="t-actSort">줄 정렬 (A→Z)</button>
       <button class="tool" type="button" data-act="shuffle" id="t-actShuffle">줄 순서 섞기</button>
     </div>
+    <p id="dedupeNote" style="margin:6px 0 0;font-size:13px;opacity:.75"></p>
+    <p id="lineDiff" role="status" hidden style="margin:6px 0 0;font-weight:700"><span></span> <button class="tool" type="button" id="undoBtn"></button></p>
     <div class="group-label" id="t-gSpace">공백·대소문자</div>
     <div class="tools">
       <button class="tool" type="button" data-act="cleanspace" id="t-actCleanSpace">여분 공백 정리</button>
@@ -633,7 +635,34 @@ function runAction(act){
   ta.value = res;
   updateStats();
   showMsg(msg, isErr);
+  if (res !== text){ undoText = text; undoAfter = res; }
+  paintUndo(res !== text ? text : null, res);
 }
+// 되돌리기: 바로 전 정리 한 번을 원래대로
+let undoText = null, undoAfter = null;
+ta.addEventListener("input", function(){ undoText = null; document.getElementById("lineDiff").hidden = true; });
+const NOTE = {"ko": "중복 줄 제거는 줄 앞뒤 공백을 무시해요", "en": "Duplicate removal ignores spaces at the start and end of lines", "ja": "重複行の削除は行の前後の空白を無視します", "zh": "删除重复行时忽略行首和行尾空格", "hi": "डुप्लिकेट हटाते समय पंक्ति के आगे-पीछे के स्पेस अनदेखे होते हैं", "es": "Al quitar duplicados se ignoran los espacios al inicio y al final"};
+const UNDO = {"ko": "되돌리기", "en": "Undo", "ja": "元に戻す", "zh": "撤销", "hi": "वापस लें", "es": "Deshacer"};
+const UNIT_L = {"ko": "줄", "en": " lines", "ja": "行", "zh": "行", "hi": " पंक्तियाँ", "es": " líneas"};
+function curL(){ return (document.documentElement.lang || "en").slice(0, 2).toLowerCase(); }
+function paintUndo(before, after){
+  const box = document.getElementById("lineDiff");
+  if (before === null){ box.hidden = true; return; }
+  const n = function(v){ return v ? v.split(/\r\n|\r|\n/).length : 0; }, u = UNIT_L[curL()] || UNIT_L.en;
+  box.querySelector("span").textContent = n(before) + u + " → " + n(after) + u;
+  document.getElementById("undoBtn").textContent = UNDO[curL()] || UNDO.en;
+  box.hidden = false;
+}
+function paintNote(){
+  document.getElementById("dedupeNote").textContent = NOTE[curL()] || NOTE.en;
+  if (!document.getElementById("lineDiff").hidden) paintUndo(undoText, undoAfter);
+}
+new MutationObserver(paintNote).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+document.getElementById("undoBtn").addEventListener("click", function(){
+  if (undoText === null) return;
+  ta.value = undoText; undoText = null; updateStats(); paintUndo(null); showMsg("", false);
+});
+paintNote();
 
 function copyText(){
   if (!ta.value){ showMsg(T("msgEmpty"), true); return; }

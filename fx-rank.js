@@ -39,7 +39,9 @@
     paint(); return;
   }
   var game = m[1], low = !/^(snake|2048|color-word|dot-hit)$/.test(game);
-  var UNIT = /^(reaction|number-tap|number-type|stop-timing)$/.test(game) ? " ms" : "";
+  var UNIT = /^(reaction|number-tap|number-type|stop-timing)$/.test(game) ? " s" : "";
+  // 시간 기록은 저장은 ms, 표시는 초(소수 셋째 자리)
+  function fmt(v) { return UNIT ? (game === "stop-timing" ? "±" : "") + (v / 1000).toFixed(3) + UNIT : String(v); }
   var T = {
     ko: ["이번 달 랭킹", "아직 기록이 없습니다. 첫 번째가 되어 보세요!", "랭킹에 올릴 수 있어요", "별명 (2~15자)", "등록", "등록했습니다!", "쓸 수 없는 별명입니다.", "잠시 후 다시 시도해 주세요.", "랭킹을 불러올 수 없습니다.", "별명만 공개됩니다. 이름·전화번호는 적지 마세요."],
     en: ["This month’s ranking", "No records yet. Be the first!", "You made the ranking", "Nickname (2–15)", "Submit", "Added!", "That nickname is not allowed.", "Please try again shortly.", "Ranking unavailable.", "Only the nickname is shown. Don’t enter real names or phone numbers."],
@@ -77,14 +79,14 @@
     put(gameName() + " · " + title(month), 56, 500, "#cbd5e1");
     put("#" + me.n, 170, 690, "#facc15");
     put(me.e.n, 90, 820);
-    put(me.e.s + UNIT, 76, 930, "#93c5fd");
+    put(fe(me.e), 76, 930, "#93c5fd");
     put("1004fix.pages.dev/games", 40, 1030, "#94a3b8");
     return c;
   }
   var picture = null;
   function shareRank(me, note) {
     var url = location.origin + location.pathname + (room ? "?room=" + room : "");
-    var text = x(3).replace("{g}", gameName()).replace("{n}", me.n).replace("{name}", me.e.n).replace("{s}", me.e.s + UNIT) + " " + url;
+    var text = x(3).replace("{g}", gameName()).replace("{n}", me.n).replace("{name}", me.e.n).replace("{s}", fe(me.e)) + " " + url;
     var copy = function () { if (navigator.clipboard) navigator.clipboard.writeText(text).then(function () { note.textContent = x(4); }); };
     if (!navigator.share) return copy();
     var data = picture && navigator.canShare && navigator.canShare({ files: [picture] }) ? { files: [picture], text: text } : { text: text };
@@ -131,12 +133,12 @@
   };
   function pn(i) { return (PIN[code()] || PIN.en)[i]; }
   var R = {
-    ko: ["우리끼리 방", "우리끼리 방 만들기", "초대 링크 보내기", "전체 랭킹 보기", "링크를 복사했습니다. 동료에게 보내세요.", "같이 겨루자!", "한 번이 90ms 이하면 무효, 5번 평균 100ms 이하는 순위에서 제외합니다."],
-    en: ["Private room", "Make a private room", "Send invite link", "See everyone’s ranking", "Link copied. Send it to friends.", "Play against me!", "A tap of 90 ms or less doesn’t count; a 5-tap average of 100 ms or less is not ranked."],
-    ja: ["仲間内ルーム", "仲間内ルームを作る", "招待リンクを送る", "全体ランキング", "リンクをコピーしました。仲間に送ってね。", "勝負しよう！", "90ms以下の1回は無効、5回平均が100ms以下はランキング対象外です。"],
-    zh: ["好友房间", "创建好友房间", "发送邀请链接", "查看总排行", "链接已复制，发给朋友吧。", "来比一比！", "单次 90 毫秒及以下无效，5 次平均 100 毫秒及以下不计入排行。"],
-    hi: ["निजी कमरा", "निजी कमरा बनाएँ", "आमंत्रण लिंक भेजें", "सबकी रैंकिंग देखें", "लिंक कॉपी हो गया। दोस्तों को भेजें।", "मुक़ाबला करो!", "90 ms या उससे कम का टैप मान्य नहीं; 5 टैप का औसत 100 ms या उससे कम हो तो रैंक नहीं।"],
-    es: ["Sala privada", "Crear sala privada", "Enviar invitación", "Ver ranking general", "Enlace copiado. Envíalo a tus amigos.", "¡Compite conmigo!", "Un toque de 90 ms o menos no cuenta; una media de 100 ms o menos no entra en el ranking."]
+    ko: ["우리끼리 방", "우리끼리 방 만들기", "초대 링크 보내기", "전체 랭킹 보기", "링크를 복사했습니다. 동료에게 보내세요.", "같이 겨루자!", "한 번이 0.090 s 이하면 무효, 5번 평균 0.100 s 이하는 순위에서 제외합니다."],
+    en: ["Private room", "Make a private room", "Send invite link", "See everyone’s ranking", "Link copied. Send it to friends.", "Play against me!", "A tap of 0.090 s or less doesn’t count; a 5-tap average of 0.100 s or less is not ranked."],
+    ja: ["仲間内ルーム", "仲間内ルームを作る", "招待リンクを送る", "全体ランキング", "リンクをコピーしました。仲間に送ってね。", "勝負しよう！", "0.090 s以下の1回は無効、5回平均が0.100 s以下はランキング対象外です。"],
+    zh: ["好友房间", "创建好友房间", "发送邀请链接", "查看总排行", "链接已复制，发给朋友吧。", "来比一比！", "单次 0.090 秒及以下无效，5 次平均 0.100 秒及以下不计入排行。"],
+    hi: ["निजी कमरा", "निजी कमरा बनाएँ", "आमंत्रण लिंक भेजें", "सबकी रैंकिंग देखें", "लिंक कॉपी हो गया। दोस्तों को भेजें।", "मुक़ाबला करो!", "0.090 s या उससे कम का टैप मान्य नहीं; 5 टैप का औसत 0.100 s या उससे कम हो तो रैंक नहीं।"],
+    es: ["Sala privada", "Crear sala privada", "Enviar invitación", "Ver ranking general", "Enlace copiado. Envíalo a tus amigos.", "¡Compite conmigo!", "Un toque de 0.090 s o menos no cuenta; una media de 0.100 s o menos no entra en el ranking."]
   };
   function r(i) { return (R[code()] || R.en)[i]; }
   var room = (new URLSearchParams(location.search).get("room") || "").toLowerCase(), said = false;
@@ -152,11 +154,14 @@
     if (navigator.share) navigator.share({ text: "1004fix " + r(0) + " · " + r(5) + " " + url }).catch(function () {});
     else if (navigator.clipboard) navigator.clipboard.writeText("1004fix " + r(0) + " · " + r(5) + " " + url).then(function () { said = true; draw(); });
   }
-  var top = null, pending = null, msg = 0;
+  var top = null, pending = null, msg = 0, down = false;
+  var DOWN = {"ko": "랭킹을 잠시 불러올 수 없어요. 게임은 계속할 수 있어요.", "en": "Rankings are unavailable right now. You can keep playing.", "ja": "ランキングを一時的に読み込めません。ゲームは続けられます。", "zh": "暂时无法读取排行榜，游戏可以继续玩。", "hi": "रैंकिंग अभी उपलब्ध नहीं। खेल जारी रख सकते हैं।", "es": "El ranking no está disponible ahora. Puedes seguir jugando."};
+  var BOTH = {"ko": "방에서 세운 기록은 전체 랭킹에도 함께 올라가요.", "en": "Room records also count in the overall ranking.", "ja": "ルームの記録は全体ランキングにも反映されます。", "zh": "房间里的成绩也计入总排行榜。", "hi": "कमरे का रिकॉर्ड कुल रैंकिंग में भी जुड़ता है।", "es": "Las marcas de la sala también cuentan en el ranking general."};
+  var NOTE = {"ko": "문제가 있으면 의견을 남겨 주세요 ↓", "en": "Something wrong? Leave feedback ↓", "ja": "不具合があればご意見をください ↓", "zh": "遇到问题请留言 ↓", "hi": "कोई दिक्कत? अपनी राय लिखें ↓", "es": "¿Algún problema? Déjanos tu opinión ↓"};
   function t(i) { var l = (document.documentElement.lang || "en").slice(0, 2); return (T[l] || T.en)[i]; }
   function el(tag, text) { var e = document.createElement(tag); if (text != null) e.textContent = text; return e; }
   var st = el("style", roomCss + ".fx-rank{text-align:left;max-width:420px;margin:16px auto;padding:14px 16px;background:var(--surface,#fff);color:var(--text,#0f172a);border:1px solid var(--border,#e1e8f0);border-radius:16px}" +
-    ".fx-rank a{color:var(--accent,#2563eb);font-size:13px}.fx-rank h2{margin:0 0 8px;font-size:15px;color:var(--accent,#2563eb)}.fx-rank ol{list-style:none;margin:0;padding:0;max-height:336px;overflow-y:auto;overscroll-behavior:auto}.fx-rank .fx-cup{font-style:normal;font-size:44px;vertical-align:middle;margin-right:8px}.fx-rank li.fx-top{align-items:center;padding:6px 0}.fx-rank li.fx-top b{font-size:28px;width:40px;line-height:1.2}.fx-rank li.fx-top1 b{font-size:36px;animation:fxshine 1.6s ease-in-out infinite}.fx-rank li.fx-top strong{font-size:16px}@keyframes fxshine{50%{filter:drop-shadow(0 0 7px #facc15) brightness(1.3);transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.fx-rank li.fx-top1 b{animation:none;filter:drop-shadow(0 0 5px #facc15)}}.fx-rank .fx-champ{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#fde047,#f59e0b);color:#422006;font-style:normal;font-size:13px;font-weight:800;white-space:nowrap}#fxGuide.fx-low{margin:2px auto 6px;width:calc(100% - 24px);box-sizing:border-box;padding:8px 12px;border-radius:12px;text-align:left}#fxGuide.fx-low h2{font-size:13px;margin:0 0 3px}#fxGuide.fx-low .fx-guide-sum{display:none}#fxGuide.fx-low ol{margin:0;gap:0}#fxGuide.fx-low li{margin:0;padding:0;font-size:12px;line-height:1.45;gap:6px;min-height:0}#fxGuide.fx-low .fx-guide-num{font-size:13px;width:auto;height:auto;min-width:0;line-height:1.3;border:0;background:none}#fxGuide.fx-low summary{font-size:12px;color:var(--muted,#586a82);cursor:pointer;margin-top:3px}#fxGuide.fx-low .fx-guide-tip{margin:6px 0 0;font-size:12px}.fx-rank p.fx-ok{color:#dc2626;font-size:20px;font-weight:800}.fx-rank.fx-reg{margin:12px auto}.fx-rank.fx-reg[hidden]{display:none}.fx-rank .fx-rank-other{background:none;color:var(--muted,#586a82);font-weight:600;font-size:13px;padding:8px 0 0;width:100%}.fx-rank .fx-rank-share{width:100%;margin-top:12px;font-size:15px}.fx-rank-bar{display:flex;align-items:center;gap:8px;margin:14px 0 4px}.fx-rank h3{margin:0;font-size:14px;flex:1}.fx-rank .fx-rank-bar select{width:auto;font-size:14px;padding:4px 8px}" +
+    ".fx-rank a{color:var(--accent,#2563eb);font-size:13px}.fx-rank h2{margin:0 0 8px;font-size:15px;color:var(--accent,#2563eb)}.fx-rank ol{list-style:none;margin:0;padding:0;max-height:336px;overflow-y:auto;overscroll-behavior:auto}.fx-rank .fx-cup{font-style:normal;font-size:44px;vertical-align:middle;margin-right:8px}.fx-rank li.fx-top{align-items:center;padding:6px 0}.fx-rank li.fx-top b{font-size:28px;width:40px;line-height:1.2}.fx-rank li.fx-top1 b{font-size:36px;animation:fxshine 1.6s ease-in-out infinite}.fx-rank li.fx-top strong{font-size:16px}@keyframes fxshine{50%{filter:drop-shadow(0 0 7px #facc15) brightness(1.3);transform:scale(1.08)}}@media (prefers-reduced-motion:reduce){.fx-rank li.fx-top1 b{animation:none;filter:drop-shadow(0 0 5px #facc15)}}.fx-rank .fx-champ{display:inline-block;margin-left:6px;padding:2px 9px;border-radius:999px;background:linear-gradient(90deg,#fde047,#f59e0b);color:#422006;font-style:normal;font-size:13px;font-weight:800;white-space:nowrap}#fxRule{margin:6px auto;max-width:440px;padding:0 12px;text-align:center;font-size:14.5px;font-weight:700;line-height:1.4;color:var(--text,#0f172a)}#fxGuide.fx-low{margin:2px auto 6px;width:calc(100% - 24px);box-sizing:border-box;padding:8px 12px;border-radius:12px;text-align:left}#fxGuide.fx-low h2{font-size:17px;margin:0 0 3px}#fxGuide.fx-low .fx-guide-sum{display:none}#fxGuide.fx-low ol{margin:0;gap:0}#fxGuide.fx-low li{margin:0;padding:0;font-size:15px;line-height:1.45;gap:6px;min-height:0}#fxGuide.fx-low .fx-guide-num{font-size:16px;width:auto;height:auto;min-width:0;line-height:1.3;border:0;background:none}#fxGuide.fx-low summary{font-size:12px;color:var(--muted,#586a82);cursor:pointer;margin-top:3px}#fxGuide.fx-low .fx-guide-tip{margin:4px 0 0;padding:4px 8px;font-size:12.5px;line-height:1.35}.fx-rank .fx-rank-share{color:transparent;text-shadow:0 0 0 var(--accent-ink,#fff)}.fx-note{display:block;margin:4px auto 8px;padding:4px 10px;text-align:center;font-size:14px;font-weight:700;color:var(--accent,#2563eb);text-decoration:underline;background:none;border:0;cursor:pointer;font-family:inherit}.fx-rank p.fx-ok{color:#dc2626;font-size:20px;font-weight:800}.fx-rank.fx-reg{margin:12px auto}.fx-rank.fx-reg[hidden]{display:none}.fx-rank .fx-rank-other{background:none;color:var(--muted,#586a82);font-weight:600;font-size:13px;padding:8px 0 0;width:100%}.fx-rank .fx-rank-share{width:100%;margin-top:12px;font-size:15px}.fx-rank-bar{display:flex;align-items:center;gap:8px;margin:14px 0 4px}.fx-rank h3{margin:0;font-size:14px;flex:1}.fx-rank .fx-rank-bar select{width:auto;font-size:14px;padding:4px 8px}" +
     ".fx-rank li{display:flex;gap:8px;padding:3px 0;font-size:14px;border-bottom:1px solid var(--border,#e1e8f0)}.fx-rank li b{width:40px;text-align:center}.fx-rank li span{flex:1}" +
     ".fx-rank form{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.fx-rank select{width:100%;font-size:16px;padding:8px;border-radius:10px;border:1px solid var(--border,#cfd9e6);background:var(--surface,#fff);color:inherit}.fx-rank input{flex:1;min-width:0;font-size:16px;padding:8px 10px;border-radius:10px;border:1px solid var(--border,#cfd9e6);background:transparent;color:inherit}" +
     ".fx-rank input.fx-rank-pin{flex:0 0 7.5em;width:7.5em}.fx-rank button{font:inherit;font-weight:800;border:0;border-radius:10px;padding:8px 14px;background:var(--accent,#2563eb);color:var(--accent-ink,#fff)}.fx-rank p{margin:8px 0 0;font-size:12px;color:var(--muted,#586a82)}");
@@ -170,17 +175,25 @@
   var anchor = document.getElementById("copiedMsg") || after || document.getElementById("msg") || main.querySelector(".dpad") || document.getElementById("boardWrap");
   if (anchor) anchor.after(reg); else box.before(reg);
   // 화면 순서: 제목 → 게임 방법(낮게) → 게임 → 결과·등록 → 기록 칸 → 공유 → 랭킹
-  var MORE = { ko: "팁 · 아이디 규칙", en: "Tip · nickname rules", ja: "ヒント・ニックネーム規則", zh: "小提示 · 昵称规则", hi: "टिप · उपनाम नियम", es: "Consejo · reglas del apodo" };
+  var RULES = {"reaction": {"ko": "총 5번 · 평균 시간 · 0.090 s 이하는 다시 · 평균 0.100 s 이하는 순위 제외", "en": "5 taps · average time · 0.090 s or less is redone · average 0.100 s or less is not ranked", "ja": "全5回 · 平均時間 · 0.090 s以下はやり直し · 平均0.100 s以下は対象外", "zh": "共 5 次 · 取平均时间 · 0.090 s 及以下重来 · 平均 0.100 s 及以下不上榜", "hi": "कुल 5 बार · औसत समय · 0.090 s या कम दोबारा · औसत 0.100 s या कम रैंक नहीं", "es": "5 toques · tiempo medio · 0.090 s o menos se repite · media de 0.100 s o menos no puntúa"}, "snake": {"ko": "횟수 제한 없음 · 사과 1개 1점 · 벽이나 몸에 닿으면 끝 · 동점은 빠른 사람", "en": "No limit · 1 point per apple · hitting a wall or yourself ends it · ties: faster wins", "ja": "回数無制限 · りんご1個1点 · 壁か体に当たると終了 · 同点は速い人", "zh": "不限次数 · 每个苹果 1 分 · 撞墙或撞身结束 · 同分用时短者在前", "hi": "कोई सीमा नहीं · हर सेब 1 अंक · दीवार या शरीर से टकराने पर ख़त्म · बराबरी में तेज़ आगे", "es": "Sin límite · 1 punto por manzana · chocar termina · empate: gana el más rápido"}, "2048": {"ko": "점수 = 합쳐 만든 숫자의 합 · 2048 달성 또는 못 움직일 때 등록 · 동점은 빠른 사람", "en": "Score = sum of merged tiles · saved at 2048 or when stuck · ties: faster wins", "ja": "得点=合体した数の合計 · 2048達成か手詰まりで登録 · 同点は速い人", "zh": "得分=合并出的数字之和 · 达到 2048 或无法移动时登记 · 同分用时短者在前", "hi": "स्कोर = जुड़े अंकों का योग · 2048 बनने या चाल ख़त्म होने पर दर्ज · बराबरी में तेज़ आगे", "es": "Puntos = suma de fusiones · se guarda al lograr 2048 o bloquearte · empate: gana el más rápido"}, "memory-match": {"ko": "총 8쌍 · 두 장 뒤집으면 1번 · 적을수록 1등 · 동점은 빠른 사람", "en": "8 pairs · two flips = 1 move · fewer is better · ties: faster wins", "ja": "全8組 · 2枚で1手 · 少ないほど上位 · 同点は速い人", "zh": "共 8 对 · 翻两张算 1 步 · 步数越少越好 · 同步数用时短者在前", "hi": "कुल 8 जोड़े · दो कार्ड = 1 चाल · कम चाल बेहतर · बराबरी में तेज़ आगे", "es": "8 parejas · dos cartas = 1 movimiento · menos es mejor · empate: gana el más rápido"}, "slide-puzzle": {"ko": "1~15 맞추기 · 한 칸 이동 1번 · 적을수록 1등 · 동점은 빠른 사람", "en": "Order 1–15 · each slide is 1 move · fewer is better · ties: faster wins", "ja": "1〜15を並べる · 1枚動かすと1手 · 少ないほど上位 · 同点は速い人", "zh": "排好 1~15 · 移一块算 1 步 · 步数越少越好 · 同步数用时短者在前", "hi": "1–15 क्रम में · हर खिसकाना 1 चाल · कम चाल बेहतर · बराबरी में तेज़ आगे", "es": "Ordena 1–15 · cada ficha es 1 movimiento · menos es mejor · empate: gana el más rápido"}, "number-tap": {"ko": "1~16 한 판 · 시간이 짧을수록 1등 · 틀려도 감점 없음", "en": "One round of 1–16 · shortest time wins · no penalty for misses", "ja": "1〜16を1回 · 時間が短いほど上位 · ミスの減点なし", "zh": "1~16 一局 · 用时越短越好 · 点错不扣分", "hi": "1–16 का एक दौर · कम समय बेहतर · गलती पर कटौती नहीं", "es": "Una ronda 1–16 · gana el menor tiempo · sin penalización"}, "color-word": {"ko": "20초 · 정답 +1, 오답 -1(0점 아래 없음) · 동점은 마지막 정답이 빠른 사람", "en": "20 s · +1 right, −1 wrong (not below 0) · ties: earlier last hit wins", "ja": "20秒 · 正解+1、ミス-1(0未満なし) · 同点は最後の正解が早い人", "zh": "20 秒 · 对 +1 错 −1（最低 0） · 同分看最后答对时间", "hi": "20 सेकंड · सही +1, गलत −1 (0 से नीचे नहीं) · बराबरी में आख़िरी सही पहले वाला", "es": "20 s · +1 acierto, −1 fallo (mínimo 0) · empate: último acierto más temprano"}, "dot-hit": {"ko": "15초 · 점 1개 1점 · 감점 없음 · 동점은 마지막 점수가 빠른 사람", "en": "15 s · 1 point per dot · no penalty · ties: earlier last hit wins", "ja": "15秒 · 点1個1点 · 減点なし · 同点は最後の得点が早い人", "zh": "15 秒 · 每点 1 分 · 不扣分 · 同分看最后得分时间", "hi": "15 सेकंड · हर बिंदु 1 अंक · कटौती नहीं · बराबरी में आख़िरी अंक पहले वाला", "es": "15 s · 1 punto por círculo · sin penalización · empate: último acierto más temprano"}, "stop-timing": {"ko": "1번 · 5.000 s에 가까울수록 1등 · 10초를 넘으면 기록 없음", "en": "One try · closest to 5.000 s wins · over 10 s is not recorded", "ja": "1回 · 5.000 sに近いほど上位 · 10秒超は記録なし", "zh": "1 次 · 越接近 5.000 s 越好 · 超过 10 秒不记录", "hi": "1 बार · 5.000 s के सबसे पास वाला आगे · 10 सेकंड से ऊपर दर्ज नहीं", "es": "Un intento · gana el más cercano a 5.000 s · más de 10 s no cuenta"}, "number-type": {"ko": "네 자리 5개 · 다 친 시간 · 틀리면 고쳐야 넘어감 · 붙여넣기 안 됨", "en": "5 four-digit numbers · total time · fix mistakes to continue · no pasting", "ja": "4桁を5個 · 合計時間 · 間違いは直すと次へ · 貼り付け不可", "zh": "5 个四位数 · 总用时 · 输错需改正 · 不能粘贴", "hi": "4 अंकों की 5 संख्याएँ · कुल समय · गलती सुधारने पर आगे · पेस्ट नहीं", "es": "5 números de 4 cifras · tiempo total · corrige para seguir · sin pegar"}};
   function arrange() {
     var id = function (i) { return document.getElementById(i); };
     var stage = id("stage") || id("boardWrap") || id("board"), g = id("fxGuide");
     if (!stage) return;
+    var rl = id("fxRule");
+    if (!rl) { rl = el("p"); rl.id = "fxRule"; (id("info") || stage).before(rl); }
+    rl.textContent = "📏 " + (RULES[game][code()] || RULES[game].en);
+    var note = id("fxNote");
+    if (!note) {
+      note = el("button"); note.id = "fxNote"; note.type = "button"; note.className = "fx-note";
+      note.addEventListener("click", function () { var f = document.querySelector(".fxc"); if (!f) return; f.scrollIntoView({ behavior: "smooth", block: "center" }); var a = f.querySelector("textarea"); if (a) a.focus({ preventScroll: true }); });
+    }
+    note.textContent = NOTE[code()] || NOTE.en;
+    var after2 = id("fxShareBar") || id("acts") || stage;
+    if (after2.nextSibling !== note) after2.after(note);
     if (g) {
-      g.classList.add("fx-low"); (id("info") || stage).before(g);
-      var more = id("fxGuideMore");
-      if (!more) { more = el("details"); more.id = "fxGuideMore"; more.appendChild(el("summary")); g.appendChild(more); }
-      more.firstChild.textContent = MORE[code()] || MORE.en;
-      [id("fxGuideTip"), id("fxGuideRule")].forEach(function (p) { if (p && p.parentNode !== more) more.appendChild(p); });
+      g.classList.add("fx-low"); rl.before(g);
+
     }
     var last = id("result") || reg;
     [main.querySelector(".stats, .scorebar"), id("fxShareBar")].forEach(function (n) { if (n && last.nextElementSibling !== n) last.after(n); if (n) last = n; });
@@ -190,9 +203,14 @@
   if (document.readyState === "complete") arrange(); else window.addEventListener("load", arrange);
   setTimeout(arrange, 600);
   new MutationObserver(function () { setTimeout(arrange, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  var pendingT = 0;
+  var MOVES = /^(memory-match|slide-puzzle)$/.test(game);
+  var WORD = MOVES ? { ko: "번", en: " moves", ja: "手", zh: "步", hi: " चाल", es: " mov." } : { ko: "점", en: " pts", ja: "点", zh: "分", hi: " अंक", es: " pts" };
+  function cmp(a, b) { return (low ? a.s - b.s : b.s - a.s) || (a.t || 1e12) - (b.t || 1e12); }
+  function fe(e) { return UNIT ? fmt(e.s) : e.s + (WORD[code()] || WORD.en) + (e.t ? " · " + (e.t / 1000).toFixed(3) + " s" : ""); }
   function fits(s) {
     if (!top) return false;
-    return top.length < 100 || (low ? s < top[top.length - 1].s : s > top[top.length - 1].s);
+    return top.length < 77 || cmp({ s: s, t: pendingT }, top[top.length - 1]) < 0;
   }
   function board(yearly) {
     var v = yearly ? year : month, list = shown[yearly ? "y" : "m"], current = yearly ? now.slice(0, 4) : now;
@@ -210,26 +228,29 @@
       li.appendChild(el("b", ["🏆", "🥈", "🥉"][i] || String(i + 1)));
       var fl = el("i", flag(e.c)); fl.title = country(e.c); fl.setAttribute("aria-label", country(e.c)); fl.style.fontStyle = "normal"; li.appendChild(fl);
       var who = el("span", e.n); li.appendChild(who);
-      if (i === 0) { var badge = el("em", "🎖️ " + x(!yearly && v === now ? 0 : 1)); badge.className = "fx-champ"; who.appendChild(badge); } li.appendChild(el("strong", e.s + UNIT)); ol.appendChild(li);
+      if (i === 0) { var badge = el("em", "🎖️ " + x(!yearly && v === now ? 0 : 1)); badge.className = "fx-champ"; who.appendChild(badge); } li.appendChild(el("strong", fe(e))); ol.appendChild(li);
     });
     box.appendChild(ol);
   }
   function draw() {
     box.textContent = "";
-    var h2 = el("h2"), cup = el("i", "🏆"); cup.className = "fx-cup"; h2.appendChild(cup); box.appendChild(h2); h2.appendChild(document.createTextNode(t(0).replace(/이번 달 |This month’s |今月の|本月|इस महीने की | del mes/, "") + " · TOP 100"));
-    if (!top) { box.appendChild(el("p", t(8))); return; }
+    var h2 = el("h2"), cup = el("i", "🏆"); cup.className = "fx-cup"; h2.appendChild(cup); box.appendChild(h2); h2.appendChild(document.createTextNode(t(0).replace(/이번 달 |This month’s |今月の|本月|इस महीने की | del mes/, "") + " · TOP 77"));
+    if (!top) { box.appendChild(el("p", down ? DOWN[code()] || DOWN.en : t(8))); return; }
     var bar = el("div"); bar.className = "fx-rank-bar";
     if (room) bar.appendChild(el("h3", "👥 " + r(0)));
     var inv = el("button", r(room ? 2 : 1)); inv.type = "button"; inv.addEventListener("click", invite); bar.appendChild(inv);
     box.appendChild(bar);
+    box.appendChild(el("p", BOTH[code()] || BOTH.en));
     if (said) box.appendChild(el("p", r(4)));
     if (room) { var all = el("a", r(3)); all.href = location.pathname; box.appendChild(all); }
     if (game === "reaction") box.appendChild(el("p", r(6)));
     reg.textContent = ""; reg.hidden = pending == null && !msg;
     var me = myRank(), sv = saved();   // 저장해 둔 값은 미리 채웁니다
-    if (pending != null) {
-      if (me && (low ? me.e.s <= pending : me.e.s >= pending)) reg.appendChild(el("p", q(2) + " " + me.e.s + UNIT));
-      reg.appendChild(el("p", t(2) + ": " + pending + UNIT));
+    if (sending === round + 1) {
+      var wait = el("p", WAIT[code()] || WAIT.en); wait.setAttribute("role", "status"); wait.style.cssText = "font-size:17px;font-weight:800"; reg.appendChild(wait);
+    } else if (pending != null) {
+      if (me && cmp(me.e, { s: pending, t: pendingT }) <= 0) reg.appendChild(el("p", q(2) + " " + fe(me.e)));
+      reg.appendChild(el("p", t(2) + ": " + fe({ s: pending, t: pendingT })));
       var f = el("form"), inp = el("input"), btn = el("button", t(4));
       inp.maxLength = 15; inp.required = true; inp.placeholder = t(3); inp.setAttribute("aria-label", t(3));
       try { inp.value = localStorage.getItem("fix_nick") || ""; } catch (e) {}
@@ -242,6 +263,7 @@
       pin.className = "fx-rank-pin"; pin.autocomplete = "off"; pin.placeholder = pn(0); pin.setAttribute("aria-label", pn(0));
       pin.addEventListener("keydown", function (ev) { ev.stopPropagation(); });
       if (sv) { inp.value = sv.n; pin.value = sv.p; }
+      if (typed) { inp.value = typed.n; pin.value = typed.p; sel.value = typed.c; }
       btn.textContent = q(0);
       f.appendChild(inp); f.appendChild(pin); f.appendChild(sel); f.appendChild(btn);
       f.addEventListener("submit", function (ev) { ev.preventDefault(); send(inp.value, sel.value, pin.value); });
@@ -253,33 +275,49 @@
       var ok = el("p", "✅ " + t(5)); ok.className = "fx-ok"; ok.setAttribute("role", "status"); reg.appendChild(ok);
       reg.appendChild(el("p", LATER[code()] || LATER.en));
       reg.appendChild(el("p", AGAIN[code()] || AGAIN.en));
-    } else if (msg) reg.appendChild(el("p", msg < 0 ? pn(-msg) : t(msg)));
+    } else if (msg) reg.appendChild(el("p", msg === -5 ? SLOW[code()] || SLOW.en : msg < 0 ? pn(-msg) : t(msg)));
     shareRow();
     board(false);
     board(true);
     var w = myRooms(); if (w) box.appendChild(w);
   }
+  var SLOW = {"ko": "잠시 뒤(최대 1분) 다시 눌러 주세요.", "en": "Please try again in a moment (up to 1 minute).", "ja": "少し待って（最大1分）もう一度押してください。", "zh": "请稍后（最多1分钟）再试。", "hi": "थोड़ी देर (अधिकतम 1 मिनट) बाद फिर दबाएँ।", "es": "Vuelve a intentarlo en un momento (máx. 1 minuto)."};
+  var WAIT = { ko: "⏳ 등록 중…", en: "⏳ Saving…", ja: "⏳ 登録中…", zh: "⏳ 登记中…", hi: "⏳ दर्ज हो रहा है…", es: "⏳ Guardando…" };
+  var sending = 0, round = 0, typed = null;
   function send(name, c, pinValue) {
-    fetch("/api/rank", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ game: game, name: name, score: pending, country: c, pin: pinValue, room: room }) })
+    if (sending || pending == null) return; // 두 번 눌러도 한 번만 보냅니다
+    var score = pending, time = pendingT || undefined, mineRound = round, prev = null;
+    typed = { n: name, p: pinValue, c: c };
+    try {
+      prev = sessionStorage.getItem(MINE_KEY);
+      sessionStorage.setItem(MINE_KEY, JSON.stringify({ n: name.trim(), s: score, t: time, c: c, room: room, m: now, at: Date.now() }));
+    } catch (e) {}
+    // 서버 답을 기다리지 않고 내 줄부터 보여 줍니다.
+    if (top) { shown = { m: fresh(shown.m, month), y: fresh(shown.y, year) }; top = fresh(top, now); }
+    sending = mineRound + 1; msg = 0; draw();
+    function undo() { try { if (prev) sessionStorage.setItem(MINE_KEY, prev); else sessionStorage.removeItem(MINE_KEY); } catch (e) {} }
+    function fail(code) { undo(); sending = 0; if (mineRound === round) msg = code; load(); }
+    fetch("/api/rank", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ game: game, name: name, score: score, time: time, country: c, pin: pinValue, room: room }) })
       .then(function (r) { return r.json().then(function (d) { return { ok: r.ok, d: d }; }); })
       .then(function (x) {
-        if (!x.ok) { if (x.d.error === "wrongpin") { other = true; try { localStorage.removeItem("fix_pin"); } catch (e) {} } msg = x.d.error === "name" ? 6 : x.d.error === "wrongpin" ? -1 : x.d.error === "locked" ? -2 : x.d.error === "manynew" ? -4 : 7; draw(); return; }
+        if (!x.ok) { if (x.d.error === "wrongpin") { other = true; typed.p = ""; try { localStorage.removeItem("fix_pin"); } catch (e) {} } fail(x.d.error === "name" ? 6 : x.d.error === "wrongpin" ? -1 : x.d.error === "locked" ? -2 : x.d.error === "manynew" ? -4 : x.d.error === "wait" ? -5 : 7); return; }
         try { localStorage.setItem("fix_nick", name.trim()); localStorage.setItem("fix_country", c); localStorage.setItem("fix_pin", pinValue); } catch (e) {}
-        other = false;
-        // 저장소(KV)는 방금 쓴 값이 최대 1분 넘게 늦게 읽힐 수 있어, 내 새 기록은 화면에서 바로 반영합니다.
-        if (x.d.ranked) try { sessionStorage.setItem(MINE_KEY, JSON.stringify({ n: name.trim(), s: pending, c: c, room: room, m: now, t: Date.now() })); } catch (e) {}
-        month = now; year = now.slice(0, 4); pending = null; msg = 5; load();
-      }).catch(function () { msg = 7; draw(); });
+        other = false; typed = null; sending = 0;
+        if (!x.d.ranked) undo();
+        if (mineRound === round) { pending = null; msg = 5; }
+        month = now; year = now.slice(0, 4); draw(); load();
+      }).catch(function () { fail(7); });
   }
   var MINE_KEY = "fix_rank_new_" + game;
   function fresh(list, period) {
     var mine = null; try { mine = JSON.parse(sessionStorage.getItem(MINE_KEY) || "null"); } catch (e) {}
-    if (!mine || Date.now() - mine.t > 300000 || mine.room !== room || (period !== mine.m && period !== mine.m.slice(0, 4))) return list;
+    list = (list || []).filter(function (e) { return Number.isInteger(e.s); });
+    if (!mine || !Number.isInteger(mine.s) || Date.now() - mine.at > 300000 || mine.room !== room || (period !== mine.m && period !== mine.m.slice(0, 4))) return list;
     var key = function (v) { return v.toLowerCase().replace(/[ _-]/g, ""); };
     var old = list.filter(function (e) { return key(e.n) === key(mine.n); })[0];
-    if (old && (low ? old.s <= mine.s : old.s >= mine.s)) return list;
-    return list.filter(function (e) { return e !== old; }).concat({ n: mine.n, s: mine.s, c: mine.c })
-      .sort(function (a, b) { return low ? a.s - b.s : b.s - a.s; }).slice(0, 100);
+    if (old && cmp(old, mine) <= 0) return list;
+    return list.filter(function (e) { return e !== old; }).concat({ n: mine.n, s: mine.s, c: mine.c, t: mine.t })
+      .sort(cmp).slice(0, 77);
   }
   function get(period) {
     return fetch("/api/rank?game=" + game + "&period=" + period + (room ? "&room=" + room : ""), { cache: "no-store" })
@@ -289,12 +327,12 @@
     var m = month, y = year;
     return Promise.all([get(m), get(y), m === now ? null : get(now)]).then(function (r) {
       if (m !== month || y !== year) return;
-      shown = { m: r[0], y: r[1] }; top = r[2] || r[0];
-    }).catch(function () { top = null; }).then(draw);
+      down = false; shown = { m: r[0], y: r[1] }; top = r[2] || r[0];
+    }).catch(function () { top = null; down = true; }).then(draw);
   }
   var ticks = 0;
   setInterval(function () {
-    if (document.visibilityState !== "visible" || pending != null || ticks >= 30 || box.contains(document.activeElement)) return;
+    if (document.visibilityState !== "visible" || pending != null || ticks >= 15 || box.contains(document.activeElement)) return;
     ticks++;
     var before = JSON.stringify([shown, top]), m = month, y = year;
     Promise.all([get(m), get(y), m === now ? null : get(now)]).then(function (r) {
@@ -303,8 +341,10 @@
       if (JSON.stringify([next, t2]) === before) return;
       shown = next; top = t2; draw();
     }).catch(function () {});
-  }, 60000);
-  window.fxRank = function (score) {
+  }, 120000);
+  window.fxRank = function (score, time) {
+    round++; typed = null;
+    pendingT = !UNIT && time > 0 ? Math.round(time) : 0;
     if (!(score >= 0)) return;
     month = now; year = now.slice(0, 4);
     load().then(function () { pending = fits(score) ? score : null; msg = 0; draw(); });

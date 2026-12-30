@@ -516,6 +516,8 @@
   var el = document.createElement("style");
   el.id = "fx-mobile";
   el.textContent =
+    /* 빨간 버튼 안 그림 글자가 배경에 묻히지 않게 글자색 실루엣으로 */
+    "html body :is(header.fx-uh .fx-tab.active,#fxCoffeeBtn,.fxr-install-btn,#fxSaveBtn,a.fx-pp-foot){color:transparent !important;text-shadow:0 0 0 var(--accent-ink,#fff) !important}" +
     /* 16px보다 작은 입력칸은 아이폰에서 누를 때 화면이 확대됨 */
     "@media (pointer:coarse){html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html body select,html body textarea{font-size:16px !important}}" +
     "@media (max-width:760px){header.fx-uh{transition:transform .2s ease}header.fx-uh.fx-away{transform:translateY(-105%)}}" +

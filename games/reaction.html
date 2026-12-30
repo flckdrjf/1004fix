@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
-<meta name="description" id="metaDesc" content="초록불이 켜지면 바로 탭! 5회 평균 반응속도를 ms로 측정하고 등급과 최고기록을 확인하세요.">
+<meta name="description" id="metaDesc" content="초록불이 켜지면 바로 탭! 5회 평균 반응속도를 초 단위로 측정하고 등급과 최고기록을 확인하세요.">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://1004fix.pages.dev/games/reaction">
 <link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/games/reaction">
@@ -96,7 +96,7 @@
   .stat span{display:block;font-size:11px;font-weight:700;letter-spacing:.05em;color:var(--muted);text-transform:uppercase;line-height:1.3}
   .stat b{display:block;font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1.3;font-variant-numeric:tabular-nums;white-space:nowrap}
 
-  .stage{width:min(92vw,480px);min-height:clamp(260px,52vh,360px);margin:0 auto;border-radius:22px;border:2px solid var(--border);background:var(--surface);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 18px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:var(--shadow);transition:background-color .1s ease,color .1s ease,border-color .1s ease}
+  .stage{width:min(92vw,480px);min-height:clamp(260px,52vh,360px);margin:0 auto;border-radius:22px;border:2px solid var(--border);background:var(--surface);color:var(--text);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:24px 18px;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;touch-action:manipulation;box-shadow:var(--shadow)}
   .stage:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
   .stage.waiting{background:#dc2626;border-color:#b91c1c;color:#fff}
   .stage.ready{background:#16a34a;border-color:#15803d;color:#fff}
@@ -308,7 +308,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   <section class="result" id="result" hidden aria-live="polite">
     <div class="result-top">
-      <div class="result-num"><span id="resAvg">—</span><small>ms</small></div>
+      <div class="result-num"><span id="resAvg">—</span><small>s</small></div>
       <div class="grade" id="resGrade">—</div>
     </div>
     <div class="times" id="resTimes"></div>
@@ -342,7 +342,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var I18N = {
     ko: {
       docTitle: "반응속도 테스트 — Fix 미니게임",
-      metaDesc: "초록불이 켜지면 바로 탭! 5회 평균 반응속도를 ms로 측정하고 등급과 최고기록을 확인하세요.",
+      metaDesc: "초록불이 켜지면 바로 탭! 5회 평균 반응속도를 초 단위로 측정하고 등급과 최고기록을 확인하세요.",
       back: "← 미니게임",
       title: "반응속도 테스트",
       stageAria: "반응속도 테스트",
@@ -353,7 +353,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       goTitle: "지금 탭!", goSub: "최대한 빨리!",
       earlyTitle: "너무 빨랐어요!", earlySub: "탭해서 다시 시도",
       roundSub: "{n}/{total} 완료 · 다음 라운드 준비 중…",
-      doneTitle: "테스트 완료", doneSub: "평균 {avg} ms · 아래에서 등급을 확인하세요",
+      doneTitle: "테스트 완료", doneSub: "평균 {avg} s · 아래에서 등급을 확인하세요",
       retry: "다시 테스트", copyShare: "결과 복사", copiedBtn: "복사됨 ✓",
       copied: "결과를 복사했어요. 친구에게 공유해 보세요!",
       copyFail: "복사에 실패했어요. 길게 눌러 직접 복사해 주세요.",
@@ -363,7 +363,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       grade_avg: "👍 평균",
       grade_slow: "🙂 느긋함",
       grade_turtle: "🐢 여유 만점",
-      shareLine: "⚡ 반응속도 테스트: 평균 {avg}ms · {grade} — https://1004fix.pages.dev/games/reaction",
+      shareLine: "⚡ 반응속도 테스트: 평균 {avg}s · {grade} — https://1004fix.pages.dev/games/reaction",
       hint: "소리 없이 조용한 곳에서 측정하면 더 정확해요.",
       footerFine: "기록은 브라우저(localStorage)에만 저장됩니다."
     },
@@ -380,7 +380,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       goTitle: "Tap now!", goSub: "As fast as you can!",
       earlyTitle: "Too soon!", earlySub: "Tap to try again",
       roundSub: "Try {n} of {total} done · Next round…",
-      doneTitle: "Done!", doneSub: "Average {avg} ms · See your rank below",
+      doneTitle: "Done!", doneSub: "Average {avg} s · See your rank below",
       retry: "Test again", copyShare: "Copy result", copiedBtn: "Copied ✓",
       copied: "Result copied. Share it with a friend!",
       copyFail: "Copy failed. Press and hold to copy manually.",
@@ -390,7 +390,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       grade_avg: "👍 Average",
       grade_slow: "🙂 Relaxed",
       grade_turtle: "🐢 Plenty of time",
-      shareLine: "⚡ Reaction test: {avg}ms average · {grade} — https://1004fix.pages.dev/games/reaction",
+      shareLine: "⚡ Reaction test: {avg}s average · {grade} — https://1004fix.pages.dev/games/reaction",
       hint: "Measure in a quiet place for the most accurate result.",
       footerFine: "Your record is stored only in your browser (localStorage)."
     },
@@ -407,7 +407,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       goTitle: "¡Ahora!", goSub: "¡Lo más rápido posible!",
       earlyTitle: "¡Demasiado pronto!", earlySub: "Toca para intentarlo de nuevo",
       roundSub: "Intento {n} de {total} · Siguiente ronda…",
-      doneTitle: "¡Listo!", doneSub: "Promedio {avg} ms · Mira tu nivel abajo",
+      doneTitle: "¡Listo!", doneSub: "Promedio {avg} s · Mira tu nivel abajo",
       retry: "Probar otra vez", copyShare: "Copiar resultado", copiedBtn: "Copiado ✓",
       copied: "Resultado copiado. ¡Compártelo con un amigo!",
       copyFail: "No se pudo copiar. Mantén pulsado para copiar manualmente.",
@@ -417,7 +417,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       grade_avg: "👍 Promedio",
       grade_slow: "🙂 Relajado",
       grade_turtle: "🐢 Con calma",
-      shareLine: "⚡ Test de reacción: {avg}ms de promedio · {grade} — https://1004fix.pages.dev/games/reaction",
+      shareLine: "⚡ Test de reacción: {avg}s de promedio · {grade} — https://1004fix.pages.dev/games/reaction",
       hint: "Mide en un lugar tranquilo para mayor precisión.",
       footerFine: "Tu récord se guarda solo en tu navegador (localStorage)."
     },
@@ -434,7 +434,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       goTitle: "今タップ！", goSub: "できるだけ早く！",
       earlyTitle: "早すぎます！", earlySub: "タップしてもう一度",
       roundSub: "{n}/{total} 回完了 · 次のラウンドを準備中…",
-      doneTitle: "テスト完了", doneSub: "平均 {avg} ms · 下でランクを確認してください",
+      doneTitle: "テスト完了", doneSub: "平均 {avg} s · 下でランクを確認してください",
       retry: "もう一度テスト", copyShare: "結果をコピー", copiedBtn: "コピー済み ✓",
       copied: "結果をコピーしました。友達にシェアしてみましょう！",
       copyFail: "コピーできませんでした。長押しして手動でコピーしてください。",
@@ -444,13 +444,13 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       grade_avg: "👍 平均的",
       grade_slow: "🙂 のんびり",
       grade_turtle: "🐢 余裕たっぷり",
-      shareLine: "⚡ 反応速度テスト：平均 {avg}ms · {grade} — https://1004fix.pages.dev/games/reaction",
+      shareLine: "⚡ 反応速度テスト：平均 {avg}s · {grade} — https://1004fix.pages.dev/games/reaction",
       hint: "静かな場所で測るとより正確になります。",
       footerFine: "記録はブラウザ（localStorage）にのみ保存されます。"
     },
     zh: {
       docTitle: "反应速度测试 — Fix 小游戏",
-      metaDesc: "绿灯一亮就立刻点！测 5 次平均反应时间（毫秒），查看等级和最佳记录。",
+      metaDesc: "绿灯一亮就立刻点！测 5 次平均反应时间（秒），查看等级和最佳记录。",
       back: "← 小游戏",
       title: "反应速度测试",
       stageAria: "反应速度测试",
@@ -461,7 +461,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       goTitle: "现在点！", goSub: "越快越好！",
       earlyTitle: "太快了！", earlySub: "点击再试一次",
       roundSub: "已完成 {n}/{total} 次 · 准备下一轮…",
-      doneTitle: "测试完成", doneSub: "平均 {avg} ms · 在下方查看等级",
+      doneTitle: "测试完成", doneSub: "平均 {avg} s · 在下方查看等级",
       retry: "再测一次", copyShare: "复制结果", copiedBtn: "已复制 ✓",
       copied: "结果已复制，分享给朋友吧！",
       copyFail: "复制失败，请长按手动复制。",
@@ -471,7 +471,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       grade_avg: "👍 平均水平",
       grade_slow: "🙂 比较悠闲",
       grade_turtle: "🐢 从容不迫",
-      shareLine: "⚡ 反应速度测试：平均 {avg}ms · {grade} — https://1004fix.pages.dev/games/reaction",
+      shareLine: "⚡ 反应速度测试：平均 {avg}s · {grade} — https://1004fix.pages.dev/games/reaction",
       hint: "在安静的环境里测量会更准确。",
       footerFine: "记录只保存在浏览器（localStorage）中。"
     },
@@ -488,7 +488,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       goTitle: "अब टैप करें!", goSub: "जितनी जल्दी हो सके!",
       earlyTitle: "बहुत जल्दी!", earlySub: "टैप करके फिर कोशिश करें",
       roundSub: "{n}/{total} पूरे · अगला राउंड तैयार है…",
-      doneTitle: "टेस्ट पूरा", doneSub: "औसत {avg} ms · नीचे रैंक देखिए",
+      doneTitle: "टेस्ट पूरा", doneSub: "औसत {avg} s · नीचे रैंक देखिए",
       retry: "फिर से टेस्ट", copyShare: "नतीजा कॉपी करें", copiedBtn: "कॉपी हो गया ✓",
       copied: "नतीजा कॉपी हो गया। दोस्तों को भेजिए!",
       copyFail: "कॉपी नहीं हुआ। दबाकर रखिए और हाथ से कॉपी करें।",
@@ -498,7 +498,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       grade_avg: "👍 औसत",
       grade_slow: "🙂 आराम से",
       grade_turtle: "🐢 बहुत आराम से",
-      shareLine: "⚡ रिएक्शन टेस्ट: औसत {avg}ms · {grade} — https://1004fix.pages.dev/games/reaction",
+      shareLine: "⚡ रिएक्शन टेस्ट: औसत {avg}s · {grade} — https://1004fix.pages.dev/games/reaction",
       hint: "शांत जगह पर नापिए तो नतीजा और सही आता है।",
       footerFine: "रिकॉर्ड सिर्फ़ आपके ब्राउज़र (localStorage) में सेव होता है।"
     }
@@ -557,6 +557,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (roundTimer) { clearTimeout(roundTimer); roundTimer = null; }
   }
 
+  function S(ms) { return (ms / 1000).toFixed(3); }
   function gradeOf(ms) {
     if (ms < 200) return "pro";
     if (ms < 250) return "great";
@@ -570,15 +571,22 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (attempts.length) {
       var sum = 0;
       for (var i = 0; i < attempts.length; i++) sum += attempts[i];
-      avgVal.textContent = Math.round(sum / attempts.length) + " ms";
+      avgVal.textContent = S(sum / attempts.length) + " s";
     } else {
       avgVal.textContent = "—";
     }
-    lastVal.textContent = (lastMs != null) ? (lastMs + " ms") : "—";
-    bestVal.textContent = (best != null) ? (best + " ms") : "—";
+    lastVal.textContent = (lastMs != null) ? (S(lastMs) + " s") : "—";
+    bestVal.textContent = (best != null) ? (S(best) + " s") : "—";
   }
 
+  function roundLine() {
+    var n = Math.min(attempts.length + 1, TOTAL), W = { ko: n + "번째 / 총 " + TOTAL + "번", en: "Tap " + n + " of " + TOTAL, ja: n + "回目 / 全" + TOTAL + "回", zh: "第 " + n + " 次 / 共 " + TOTAL + " 次", hi: n + " / " + TOTAL, es: "Toque " + n + " de " + TOTAL };
+    var p = document.getElementById("roundLine");
+    if (!p) { p = document.createElement("p"); p.id = "roundLine"; p.style.cssText = "margin:4px 0;text-align:center;font-weight:800"; stage.before(p); }
+    p.textContent = W[(document.documentElement.lang || "en").slice(0, 2)] || W.en;
+  }
   function renderProgress() {
+    roundLine();
     while (progressEl.firstChild) progressEl.removeChild(progressEl.firstChild);
     for (var i = 0; i < TOTAL; i++) {
       var d = document.createElement("span");
@@ -643,15 +651,15 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     stage.className = "stage done";
     stageIcon.textContent = "🏁";
     stageTitle.textContent = T("doneTitle");
-    stageSub.textContent = T("doneSub").replace("{avg}", String(finalAvg));
+    stageSub.textContent = T("doneSub").replace("{avg}", S(finalAvg));
 
-    resAvg.textContent = String(finalAvg);
+    resAvg.textContent = S(finalAvg);
     resGrade.textContent = T("grade_" + finalGrade);
     while (resTimes.firstChild) resTimes.removeChild(resTimes.firstChild);
     for (var t = 0; t < attempts.length; t++) {
       var chip = document.createElement("span");
       chip.className = "chip";
-      chip.textContent = (t + 1) + ") " + attempts[t] + " ms";
+      chip.textContent = (t + 1) + ") " + S(attempts[t]) + " s";
       resTimes.appendChild(chip);
     }
     copiedMsg.textContent = "";
@@ -701,7 +709,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       state = "round";
       stage.className = "stage round";
       stageIcon.textContent = "⏱";
-      stageTitle.textContent = ms + " ms";
+      stageTitle.textContent = S(ms) + " s";
       stageSub.textContent = T("roundSub").replace("{n}", String(attempts.length)).replace("{total}", String(TOTAL));
       renderProgress();
       roundTimer = setTimeout(function () { roundTimer = null; startRound(); }, 1100);
@@ -725,7 +733,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   retryBtn.addEventListener("click", function () { resetAll(); });
   copyBtn.addEventListener("click", function () {
     if (finalAvg == null) return;
-    var line = T("shareLine").replace("{avg}", String(finalAvg)).replace("{grade}", T("grade_" + finalGrade));
+    var line = T("shareLine").replace("{avg}", S(finalAvg)).replace("{grade}", T("grade_" + finalGrade));
     var room = /[?&]room=([a-z0-9]{6})(&|$)/.exec(location.search);
     if (room) line = "1004fix 👥 " + line + "?room=" + room[1];
     copyText(line, function (ok) {
@@ -775,11 +783,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     } else if (state === "early") {
       stageTitle.textContent = T("earlyTitle"); stageSub.textContent = T("earlySub");
     } else if (state === "round") {
-      stageTitle.textContent = (lastMs != null ? lastMs + " ms" : "");
+      stageTitle.textContent = (lastMs != null ? S(lastMs) + " s" : "");
       stageSub.textContent = T("roundSub").replace("{n}", String(attempts.length)).replace("{total}", String(TOTAL));
     } else if (state === "done" && finalAvg != null) {
       stageTitle.textContent = T("doneTitle");
-      stageSub.textContent = T("doneSub").replace("{avg}", String(finalAvg));
+      stageSub.textContent = T("doneSub").replace("{avg}", S(finalAvg));
       resGrade.textContent = T("grade_" + finalGrade);
       copyBtn.textContent = T("copyShare");
     } else if (state === "idle") {
@@ -840,5 +848,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-rank.js" defer></script>
+<script src="/fx-comment.js" defer></script>
 </body>
 </html>

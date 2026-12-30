@@ -512,6 +512,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     dir = { x: 1, y: 0 };
     queue = [];
     score = 0;
+    played = 0; lastPt = 0;
     stepMs = 170;
     acc = 0;
     placeFood();
@@ -530,7 +531,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     queue.push(nd);
   }
 
+  var played = 0, lastPt = 0;
   function tick() {
+    played += stepMs;
     if (queue.length) {
       var nd = queue.shift();
       if (!(nd.x === -dir.x && nd.y === -dir.y)) dir = nd;
@@ -545,6 +548,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     snake.unshift(head);
     if (willEat) {
       score += 1;
+      lastPt = played;
       if (score > best) { best = score; storeSet(BEST_KEY, String(best)); }
       stepMs = Math.max(70, 170 - score * 4);
       placeFood();
@@ -605,7 +609,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   function gameOver() {
     state = "over";
-    if (window.fxRank) window.fxRank(score);
+    if (window.fxRank) window.fxRank(score, lastPt);
     if (raf) { cancelAnimationFrame(raf); raf = null; }
     refreshOverlay();
     overlay.hidden = false;
@@ -759,15 +763,17 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (ev.target && ev.target.closest && ev.target.closest("button")) return;
     sw = { x: ev.clientX, y: ev.clientY };
   });
-  boardWrap.addEventListener("pointerup", function (ev) {
+  function swipe(ev) {
     if (!sw) return;
     var dx = ev.clientX - sw.x, dy = ev.clientY - sw.y;
-    sw = null;
     var ax = Math.abs(dx), ay = Math.abs(dy);
     if (Math.max(ax, ay) < 24) return;
+    sw = null;
     if (ax > ay) setDir(dx > 0 ? "right" : "left");
     else setDir(dy > 0 ? "down" : "up");
-  });
+  }
+  boardWrap.addEventListener("pointermove", swipe);
+  boardWrap.addEventListener("pointerup", function (ev) { swipe(ev); sw = null; });
   boardWrap.addEventListener("pointercancel", function () { sw = null; });
 
   ovBtn.addEventListener("click", function () {
@@ -839,5 +845,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-rank.js" defer></script>
+<script src="/fx-comment.js" defer></script>
 </body>
 </html>
