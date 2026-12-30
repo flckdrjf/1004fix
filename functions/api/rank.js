@@ -59,7 +59,7 @@ export async function onRequest(context) {
     const room = url.searchParams.get('room') || '';
     if (room && !ROOM.test(room)) return json({ error: 'room' }, 400);
     if (env.RANK_DB) {
-      try { return json({ month: month(), period, top: await dbTop(env, game, period, room) }); }
+      try { return json({ month: month(), period, top: await dbTop(env, game, period, room), store: 'd1' }); }
       catch (e) { console.error('rank db', e && e.message); return json({ error: 'unavailable' }, 503); }
     }
     return json({ month: month(), period, top: (await read(env, `rank:${game}:${period}${room ? ':r:' + room : ''}`)).slice(0, TOP) });
