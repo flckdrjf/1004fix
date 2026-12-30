@@ -273,6 +273,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -313,8 +314,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script>
 (function () {
   "use strict";
-  var I18N={"ko": {"back": "← 미니게임", "moves": "이동", "best": "최고", "again": "새 게임", "win": "완성! 🎉", "foot": "기록은 브라우저에만 저장됩니다.", "title": "15 슬라이드 퍼즐", "sub": "빈 칸으로 타일을 밀어 1부터 15까지 순서대로 맞추기"}, "en": {"back": "← Games", "moves": "Moves", "best": "Best", "again": "New game", "win": "Solved! 🎉", "foot": "Your record is stored only in this browser.", "title": "15 Slide Puzzle", "sub": "Slide tiles into the gap until they read 1 to 15"}, "ja": {"back": "← ミニゲーム", "moves": "手数", "best": "ベスト", "again": "新しいゲーム", "win": "クリア！🎉", "foot": "記録はこのブラウザにのみ保存されます。", "title": "15パズル", "sub": "空きマスにタイルを動かして1〜15を並べる"}, "zh": {"back": "← 小游戏", "moves": "步数", "best": "最佳", "again": "新游戏", "win": "完成！🎉", "foot": "记录只保存在本浏览器中。", "title": "数字华容道", "sub": "把方块滑入空格，按 1 到 15 排好"}, "hi": {"back": "← गेम्स", "moves": "चालें", "best": "सर्वश्रेष्ठ", "again": "नया गेम", "win": "पूरा! 🎉", "foot": "रिकॉर्ड केवल इस ब्राउज़र में रहता है।", "title": "15 स्लाइड पहेली", "sub": "खाली जगह में टाइल खिसकाकर 1 से 15 क्रम में लगाएँ"}, "es": {"back": "← Minijuegos", "moves": "Movimientos", "best": "Récord", "again": "Nueva partida", "win": "¡Completado! 🎉", "foot": "Tu récord se guarda solo en este navegador.", "title": "Puzzle del 15", "sub": "Desliza fichas al hueco hasta ordenar del 1 al 15"}};
-  var HTML_LANG={ko:"ko",en:"en",ja:"ja",zh:"zh-CN",hi:"hi",es:"es"},BEST="fix_slide_puzzle_best",lang="en",moves=0,won=false;
+  var I18N={"ko": {"back": "← 미니게임", "moves": "이동", "best": "최고", "again": "새 게임", "win": "완성! 🎉", "foot": "기록은 브라우저에만 저장됩니다.", "title": "15 슬라이드 퍼즐", "sub": "빈 칸으로 타일을 밀어 1부터 15까지 순서대로 맞추기"}, "ar": {"back": "→ الألعاب", "moves": "الحركات", "best": "الأفضل", "again": "لعبة جديدة", "win": "تم الحل! 🎉", "foot": "يُحفظ سجلك في هذا المتصفح فقط.", "title": "لغز 15", "sub": "حرّك المربعات حتى تترتب من 1 إلى 15"},
+    "en": {"back": "← Games", "moves": "Moves", "best": "Best", "again": "New game", "win": "Solved! 🎉", "foot": "Your record is stored only in this browser.", "title": "15 Slide Puzzle", "sub": "Slide tiles into the gap until they read 1 to 15"}, "ja": {"back": "← ミニゲーム", "moves": "手数", "best": "ベスト", "again": "新しいゲーム", "win": "クリア！🎉", "foot": "記録はこのブラウザにのみ保存されます。", "title": "15パズル", "sub": "空きマスにタイルを動かして1〜15を並べる"}, "zh": {"back": "← 小游戏", "moves": "步数", "best": "最佳", "again": "新游戏", "win": "完成！🎉", "foot": "记录只保存在本浏览器中。", "title": "数字华容道", "sub": "把方块滑入空格，按 1 到 15 排好"}, "hi": {"back": "← गेम्स", "moves": "चालें", "best": "सर्वश्रेष्ठ", "again": "नया गेम", "win": "पूरा! 🎉", "foot": "रिकॉर्ड केवल इस ब्राउज़र में रहता है।", "title": "15 स्लाइड पहेली", "sub": "खाली जगह में टाइल खिसकाकर 1 से 15 क्रम में लगाएँ"}, "es": {"back": "← Minijuegos", "moves": "Movimientos", "best": "Récord", "again": "Nueva partida", "win": "¡Completado! 🎉", "foot": "Tu récord se guarda solo en este navegador.", "title": "Puzzle del 15", "sub": "Desliza fichas al hueco hasta ordenar del 1 al 15"}};
+  var HTML_LANG={ko:"ko",en:"en",ja:"ja",zh:"zh-CN",hi:"hi",es:"es",ar:"ar"},BEST="fix_slide_puzzle_best",lang="en",moves=0,won=false;
   var board=document.getElementById("board"),el=function(i){return document.getElementById(i);};
   function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}

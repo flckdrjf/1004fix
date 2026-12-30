@@ -6,7 +6,7 @@
   var KEY = "fix_dday", MAX = 3;
   var T = {
     ko: ["오늘", "내 D-Day", "이름 (예: 시험)", "추가", "오늘의 도구", "오늘의 게임", "이 기기에만 저장됩니다", "삭제", "날짜"],
-    en: ["Today", "My D-Day", "Name (e.g. exam)", "Add", "Tool of the day", "Game of the day", "Saved on this device only", "Remove", "Date"],
+    "ar": ["اليوم", "عدّادي التنازلي", "الاسم (مثل: الامتحان)", "إضافة", "أداة اليوم", "لعبة اليوم", "يُحفظ على هذا الجهاز فقط", "حذف", "التاريخ"], en: ["Today", "My D-Day", "Name (e.g. exam)", "Add", "Tool of the day", "Game of the day", "Saved on this device only", "Remove", "Date"],
     ja: ["今日", "マイD-Day", "名前（例：試験）", "追加", "今日のツール", "今日のゲーム", "この端末にのみ保存されます", "削除", "日付"],
     zh: ["今天", "我的倒数日", "名称（如：考试）", "添加", "今日工具", "今日游戏", "仅保存在本设备", "删除", "日期"],
     hi: ["आज", "मेरा D-Day", "नाम (जैसे: परीक्षा)", "जोड़ें", "आज का टूल", "आज का गेम", "केवल इसी डिवाइस पर सहेजा जाता है", "हटाएँ", "तारीख"],
@@ -15,7 +15,7 @@
   var GAMES = ["2048", "memory-match", "reaction", "slide-puzzle", "snake", "number-tap", "color-word", "dot-hit", "stop-timing", "number-type"];
   var NAMES = {
     ko: ["2048 퍼즐", "카드 짝 맞추기", "반응속도 테스트", "15 슬라이드 퍼즐", "스네이크", "1~16 순서 누르기", "글자 색 맞히기", "점 잡기", "5초에 멈추기", "숫자 타자 속도"],
-    en: ["2048", "Memory Match", "Reaction Test", "15 Slide Puzzle", "Snake", "Tap 1 to 16", "Color Word", "Catch the Dot", "Stop at 5 Seconds", "Number Typing"],
+    "ar": ["2048", "مطابقة البطاقات", "سرعة الاستجابة", "لغز 15", "الثعبان", "من 1 إلى 16", "لون الكلمة", "التقط النقطة", "توقف عند 5 ثوانٍ", "كتابة الأرقام"], en: ["2048", "Memory Match", "Reaction Test", "15 Slide Puzzle", "Snake", "Tap 1 to 16", "Color Word", "Catch the Dot", "Stop at 5 Seconds", "Number Typing"],
     ja: ["2048", "神経衰弱", "反応速度テスト", "15パズル", "スネーク", "1〜16 順番タッチ", "文字の色あて", "ドットキャッチ", "5秒ぴったりストップ", "数字タイピング"],
     zh: ["2048", "翻牌配对", "反应速度测试", "15数字华容道", "贪吃蛇", "按顺序点 1~16", "辨色挑战", "点圆点", "5 秒挑战", "数字打字速度"],
     hi: ["2048", "मेमोरी मैच", "रिएक्शन टेस्ट", "15 स्लाइड पज़ल", "स्नेक", "1 से 16 क्रम से छुएँ", "रंग पहचानो", "बिंदु पकड़ो", "5 सेकंड पर रोको", "अंक टाइपिंग"],
@@ -32,12 +32,12 @@
     ko: "소한 대한 입춘 우수 경칩 춘분 청명 곡우 입하 소만 망종 하지 소서 대서 입추 처서 백로 추분 한로 상강 입동 소설 대설 동지".split(" "),
     ja: "小寒 大寒 立春 雨水 啓蟄 春分 清明 穀雨 立夏 小満 芒種 夏至 小暑 大暑 立秋 処暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至".split(" "),
     zh: "小寒 大寒 立春 雨水 惊蛰 春分 清明 谷雨 立夏 小满 芒种 夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至".split(" "),
-    en: ["Minor cold", "Major cold", "Start of spring", "Rain water", "Insects awaken", "Spring equinox", "Clear and bright", "Grain rain", "Start of summer", "Grain buds", "Grain in ear", "Summer solstice", "Minor heat", "Major heat", "Start of autumn", "End of heat", "White dew", "Autumn equinox", "Cold dew", "Frost descent", "Start of winter", "Minor snow", "Major snow", "Winter solstice"]
+    "ar": ["البرد الصغير", "البرد الكبير", "بداية الربيع", "ماء المطر", "استيقاظ الحشرات", "الاعتدال الربيعي", "الصفاء والنقاء", "مطر الحبوب", "بداية الصيف", "امتلاء الحبوب", "نضج السنابل", "الانقلاب الصيفي", "الحر الصغير", "الحر الكبير", "بداية الخريف", "نهاية الحر", "الندى الأبيض", "الاعتدال الخريفي", "الندى البارد", "نزول الصقيع", "بداية الشتاء", "الثلج الصغير", "الثلج الكبير", "الانقلاب الشتوي"], en: ["Minor cold", "Major cold", "Start of spring", "Rain water", "Insects awaken", "Spring equinox", "Clear and bright", "Grain rain", "Start of summer", "Grain buds", "Grain in ear", "Summer solstice", "Minor heat", "Major heat", "Start of autumn", "End of heat", "White dew", "Autumn equinox", "Cold dew", "Frost descent", "Start of winter", "Minor snow", "Major snow", "Winter solstice"]
   };
-  var CAL = { ko: "달력", en: "Calendar", ja: "カレンダー", zh: "日历", hi: "कैलेंडर", es: "Calendario" };
+  var CAL = { ko: "달력", en: "Calendar", ja: "カレンダー", zh: "日历", hi: "कैलेंडर", es: "Calendario", ar: "التقويم" };
   var calOpen = true, shift = 0; // 들어오면 바로 보이고, 버튼으로 숨김
   // 음력: 브라우저의 한국 음력(dangi). 지원하지 않으면 표시하지 않습니다. 중국어 화면은 중국 음력.
-  var LUNAR = { ko: "음", en: "Lunar", ja: "旧", zh: "农", hi: "Lunar", es: "Lunar" };
+  var LUNAR = { ko: "음", en: "Lunar", ja: "旧", zh: "农", hi: "Lunar", es: "Lunar", ar: "قمري" };
   function lunar(code, date) {
     var cal = code === "zh" ? "chinese" : "dangi";
     // 2027년 1월(음)은 중국이 2/6, 한국이 2/7 시작입니다. 브라우저 계산이 중국 날짜를 하루 늦게 내므로 바로잡습니다.

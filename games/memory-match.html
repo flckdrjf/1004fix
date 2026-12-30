@@ -273,6 +273,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -313,8 +314,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script>
 (function () {
   "use strict";
-  var I18N={"ko": {"back": "← 미니게임", "moves": "이동", "best": "최고", "again": "새 게임", "win": "완성! 🎉", "foot": "기록은 브라우저에만 저장됩니다.", "title": "카드 짝 맞추기", "sub": "카드를 뒤집어 같은 그림 8쌍을 찾는 기억력 게임"}, "en": {"back": "← Games", "moves": "Moves", "best": "Best", "again": "New game", "win": "Solved! 🎉", "foot": "Your record is stored only in this browser.", "title": "Memory Match", "sub": "Flip cards and find all 8 matching pairs"}, "ja": {"back": "← ミニゲーム", "moves": "手数", "best": "ベスト", "again": "新しいゲーム", "win": "クリア！🎉", "foot": "記録はこのブラウザにのみ保存されます。", "title": "神経衰弱", "sub": "カードをめくって8組のペアを探す記憶ゲーム"}, "zh": {"back": "← 小游戏", "moves": "步数", "best": "最佳", "again": "新游戏", "win": "完成！🎉", "foot": "记录只保存在本浏览器中。", "title": "记忆翻牌", "sub": "翻开卡片，找出全部 8 对图案"}, "hi": {"back": "← गेम्स", "moves": "चालें", "best": "सर्वश्रेष्ठ", "again": "नया गेम", "win": "पूरा! 🎉", "foot": "रिकॉर्ड केवल इस ब्राउज़र में रहता है।", "title": "मेमरी मैच", "sub": "कार्ड पलटकर सभी 8 जोड़े खोजें"}, "es": {"back": "← Minijuegos", "moves": "Movimientos", "best": "Récord", "again": "Nueva partida", "win": "¡Completado! 🎉", "foot": "Tu récord se guarda solo en este navegador.", "title": "Juego de memoria", "sub": "Voltea cartas y encuentra las 8 parejas"}};
-  var HTML_LANG={ko:"ko",en:"en",ja:"ja",zh:"zh-CN",hi:"hi",es:"es"},BEST="fix_memory_match_best",lang="en",moves=0,won=false;
+  var I18N={"ko": {"back": "← 미니게임", "moves": "이동", "best": "최고", "again": "새 게임", "win": "완성! 🎉", "foot": "기록은 브라우저에만 저장됩니다.", "title": "카드 짝 맞추기", "sub": "카드를 뒤집어 같은 그림 8쌍을 찾는 기억력 게임"}, "ar": {"back": "→ الألعاب", "moves": "الحركات", "best": "الأفضل", "again": "لعبة جديدة", "win": "تم الحل! 🎉", "foot": "يُحفظ سجلك في هذا المتصفح فقط.", "title": "مطابقة البطاقات", "sub": "اقلب البطاقات وجد الأزواج الثمانية"},
+    "en": {"back": "← Games", "moves": "Moves", "best": "Best", "again": "New game", "win": "Solved! 🎉", "foot": "Your record is stored only in this browser.", "title": "Memory Match", "sub": "Flip cards and find all 8 matching pairs"}, "ja": {"back": "← ミニゲーム", "moves": "手数", "best": "ベスト", "again": "新しいゲーム", "win": "クリア！🎉", "foot": "記録はこのブラウザにのみ保存されます。", "title": "神経衰弱", "sub": "カードをめくって8組のペアを探す記憶ゲーム"}, "zh": {"back": "← 小游戏", "moves": "步数", "best": "最佳", "again": "新游戏", "win": "完成！🎉", "foot": "记录只保存在本浏览器中。", "title": "记忆翻牌", "sub": "翻开卡片，找出全部 8 对图案"}, "hi": {"back": "← गेम्स", "moves": "चालें", "best": "सर्वश्रेष्ठ", "again": "नया गेम", "win": "पूरा! 🎉", "foot": "रिकॉर्ड केवल इस ब्राउज़र में रहता है।", "title": "मेमरी मैच", "sub": "कार्ड पलटकर सभी 8 जोड़े खोजें"}, "es": {"back": "← Minijuegos", "moves": "Movimientos", "best": "Récord", "again": "Nueva partida", "win": "¡Completado! 🎉", "foot": "Tu récord se guarda solo en este navegador.", "title": "Juego de memoria", "sub": "Voltea cartas y encuentra las 8 parejas"}};
+  var HTML_LANG={ko:"ko",en:"en",ja:"ja",zh:"zh-CN",hi:"hi",es:"es",ar:"ar"},BEST="fix_memory_match_best",lang="en",moves=0,won=false;
   var board=document.getElementById("board"),el=function(i){return document.getElementById(i);};
   function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}

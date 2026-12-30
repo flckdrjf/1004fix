@@ -272,6 +272,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -337,7 +338,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var LANG_KEY = "fix_lang";
   var BEST_KEY = "fix_reaction_best";
   var TOTAL = 5;
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
 
   var I18N = {
     ko: {
@@ -367,6 +368,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       hint: "소리 없이 조용한 곳에서 측정하면 더 정확해요.",
       footerFine: "기록은 브라우저(localStorage)에만 저장됩니다."
     },
+    "ar": {"docTitle": "اختبار سرعة الاستجابة — ألعاب Fix", "metaDesc": "اضغط عند ظهور الأخضر وقِس متوسط سرعتك في 5 محاولات.", "back": "→ الألعاب", "title": "اختبار سرعة الاستجابة", "stageAria": "اختبار الاستجابة", "sub": "اضغط عندما يضيء الأخضر! المتوسط من 5 محاولات.", "avg": "المتوسط", "last": "الأخيرة", "best": "الأفضل", "idleTitle": "اضغط للبدء", "idleSub": "اضغط فور ظهور اللون الأخضر", "waitTitle": "انتظر…", "waitSub": "اضغط عندما يصبح أخضر!", "goTitle": "اضغط الآن!", "goSub": "بأسرع ما يمكن!", "earlyTitle": "مبكر جدًا!", "earlySub": "اضغط للمحاولة مجددًا", "roundSub": "المحاولة {n} من {total} · الجولة التالية…", "doneTitle": "انتهى!", "doneSub": "المتوسط {avg} مللي ثانية · تقييمك بالأسفل", "retry": "أعد الاختبار", "copyShare": "انسخ النتيجة", "copiedBtn": "تم النسخ ✓", "copied": "تم النسخ. شاركها مع صديق!", "copyFail": "تعذّر النسخ. اضغط مطولًا للنسخ يدويًا.", "grade_pro": "🚀 محترف · أفضل 1%", "grade_great": "⚡ أفضل 5%", "grade_good": "🔥 أفضل 20%", "grade_avg": "👍 متوسط", "grade_slow": "🙂 على مهل", "grade_turtle": "🐢 لا داعي للعجلة", "shareLine": "⚡ اختبار الاستجابة: المتوسط {avg} مللي ثانية · {grade} — https://1004fix.pages.dev/games/reaction", "hint": "للحصول على قياس أدق العب في مكان هادئ.", "footerFine": "يُحفظ سجلك في متصفحك فقط."},
     en: {
       docTitle: "Reaction Time Test — Fix Mini Games",
       metaDesc: "Tap the moment the light turns green! Measure your average reaction time over 5 tries with a rank and personal best.",
@@ -522,6 +524,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 
@@ -580,11 +583,12 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
 
   function roundLine() {
-    var n = Math.min(attempts.length + 1, TOTAL), W = { ko: n + "번째 / 총 " + TOTAL + "번", en: "Tap " + n + " of " + TOTAL, ja: n + "回目 / 全" + TOTAL + "回", zh: "第 " + n + " 次 / 共 " + TOTAL + " 次", hi: n + " / " + TOTAL, es: "Toque " + n + " de " + TOTAL };
+    var n = Math.min(attempts.length + 1, TOTAL), W = { ar: "المحاولة " + n + " من " + TOTAL, ko: n + "번째 / 총 " + TOTAL + "번", en: "Tap " + n + " of " + TOTAL, ja: n + "回目 / 全" + TOTAL + "回", zh: "第 " + n + " 次 / 共 " + TOTAL + " 次", hi: n + " / " + TOTAL, es: "Toque " + n + " de " + TOTAL };
     var p = document.getElementById("roundLine");
     if (!p) { p = document.createElement("p"); p.id = "roundLine"; p.style.cssText = "margin:4px 0;text-align:center;font-weight:800"; stage.before(p); }
     p.textContent = W[(document.documentElement.lang || "en").slice(0, 2)] || W.en;
   }
+  new MutationObserver(roundLine).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   function renderProgress() {
     roundLine();
     while (progressEl.firstChild) progressEl.removeChild(progressEl.firstChild);

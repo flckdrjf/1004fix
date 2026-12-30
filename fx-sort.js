@@ -7,10 +7,11 @@
     ja: ["並び替え", "標準", "名前順", "最近使った順", "価格が安い順", "Amazon評価順", "人気順（データ未収集）", "購入順（データ未収集）"],
     zh: ["排序", "默认", "按名称", "我最近使用", "价格从低到高", "亚马逊评分", "按人气（暂无数据）", "按购买量（暂无数据）"],
     hi: ["क्रम", "डिफ़ॉल्ट", "नाम", "मेरे हाल के उपयोग", "कम कीमत पहले", "Amazon रेटिंग", "लोकप्रिय (डेटा नहीं)", "सबसे ज़्यादा ख़रीदे (डेटा नहीं)"],
+    ar: ["ترتيب","الافتراضي","الاسم","المستخدمة مؤخرًا","الأقل سعرًا","تقييم Amazon","الأكثر رواجًا (لا بيانات بعد)","الأكثر شراءً (لا بيانات بعد)"],
     es: ["Ordenar", "Predeterminado", "Nombre", "Usados recientemente", "Precio más bajo", "Valoración en Amazon", "Populares (sin datos)", "Más comprados (sin datos)"]
   };
-  var FIND = {"ko": "🔍 도구 검색", "en": "🔍 Search tools", "ja": "🔍 ツール検索", "zh": "🔍 搜索工具", "hi": "🔍 टूल खोजें", "es": "🔍 Buscar herramientas"};
-  var WHY = {"ko": "인기순은 아직 이용 데이터를 모으지 않아 꺼 두었어요.", "en": "\"Popular\" is off because we don't collect usage data yet.", "ja": "利用データをまだ集めていないため、人気順は使えません。", "zh": "尚未收集使用数据，所以暂不能按人气排序。", "hi": "उपयोग डेटा अभी नहीं जुटाया जाता, इसलिए लोकप्रिय क्रम बंद है।", "es": "\"Populares\" está desactivado porque aún no recogemos datos de uso."};
+  var FIND = {"ar": "🔍 البحث في الأدوات", "ko": "🔍 도구 검색", "en": "🔍 Search tools", "ja": "🔍 ツール検索", "zh": "🔍 搜索工具", "hi": "🔍 टूल खोजें", "es": "🔍 Buscar herramientas"};
+  var WHY = {"ar": "ترتيب «الأكثر شعبية» متوقف لأننا لا نجمع بيانات الاستخدام بعد.", "ko": "인기순은 아직 이용 데이터를 모으지 않아 꺼 두었어요.", "en": "\"Popular\" is off because we don't collect usage data yet.", "ja": "利用データをまだ集めていないため、人気順は使えません。", "zh": "尚未收集使用数据，所以暂不能按人气排序。", "hi": "उपयोग डेटा अभी नहीं जुटाया जाता, इसलिए लोकप्रिय क्रम बंद है।", "es": "\"Populares\" está desactivado porque aún no recogemos datos de uso."};
   function lang() { var l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase(); l = l === "cn" ? "zh" : l; return T[l] ? l : "en"; }
   function recent() {
     try { return JSON.parse(localStorage.getItem("fix_recent") || "[]").map(function (x) { return typeof x === "string" ? x : (x.id || x.slug || x.tool || ""); }); }

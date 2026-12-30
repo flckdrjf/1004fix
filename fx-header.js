@@ -11,7 +11,7 @@
 (function () {
   var TEXT = {
     ko: { pill: "☕ 커피값 후원 · PayPal", pillShort: "☕ 후원", tag: "무료 웹 도구 · 가입 없음", tools: "🧰 툴 (36)", games: "🎮 게임 (10)", picks: "🛒 추천 템 (5)", nav: "주요 메뉴", theme: "밝게 / 어둡게 테마 전환", zoomOut: "화면 축소", zoomIn: "화면 확대", zoomReset: "화면 크기를 100%로 되돌리기", zoomGroup: "화면 크기 조절", tip: "실측 기준: {since} 시작 · 같은 IP(해시) 1시간 내 1회 집계 (원문 IP 저장 없음)" },
-    en: { pill: "☕ Buy Me a Coffee · PayPal", pillShort: "☕ Tip", tag: "Free web tools · no signup", tools: "🧰 Tools (36)", games: "🎮 Games (10)", picks: "🛒 Picks (5)", nav: "Main sections", theme: "Toggle light / dark theme", zoomOut: "Zoom out", zoomIn: "Zoom in", zoomReset: "Reset zoom to 100%", zoomGroup: "Zoom controls", tip: "Measured since {since} · 1 visit per IP hash per hour (no raw IP stored)" },
+    "ar": {"pill": "☕ ادعمنا بقهوة · PayPal", "pillShort": "☕ دعم", "tag": "أدوات ويب مجانية · دون تسجيل", "tools": "🧰 الأدوات (36)", "games": "🎮 الألعاب (10)", "picks": "🛒 مختارات (5)", "nav": "الأقسام الرئيسية", "theme": "تبديل المظهر الفاتح / الداكن", "zoomOut": "تصغير", "zoomIn": "تكبير", "zoomReset": "إعادة التكبير إلى 100%", "zoomGroup": "التحكم بالتكبير", "tip": "يُقاس منذ {since} · زيارة واحدة لكل بصمة IP في الساعة (لا يُخزَّن العنوان)"}, en: { pill: "☕ Buy Me a Coffee · PayPal", pillShort: "☕ Tip", tag: "Free web tools · no signup", tools: "🧰 Tools (36)", games: "🎮 Games (10)", picks: "🛒 Picks (5)", nav: "Main sections", theme: "Toggle light / dark theme", zoomOut: "Zoom out", zoomIn: "Zoom in", zoomReset: "Reset zoom to 100%", zoomGroup: "Zoom controls", tip: "Measured since {since} · 1 visit per IP hash per hour (no raw IP stored)" },
     es: { pill: "☕ Apoya con un café · PayPal", pillShort: "☕ Apoyo", tag: "Herramientas web gratis · sin registro", tools: "🧰 Útiles (36)", games: "🎮 Juegos (10)", picks: "🛒 Elegidos (5)", nav: "Secciones principales", theme: "Cambiar tema claro / oscuro", zoomOut: "Reducir zoom", zoomIn: "Ampliar zoom", zoomReset: "Restablecer zoom al 100%", zoomGroup: "Control de zoom", tip: "Medido desde {since} · 1 visita por hash de IP por hora (sin guardar la IP original)" },
     ja: { pill: "☕ コーヒー代を応援 · PayPal", pillShort: "☕ 応援", tag: "無料ウェブツール · 登録不要", tools: "🧰 ツール (36)", games: "🎮 ゲーム (10)", picks: "🛒 おすすめ (5)", nav: "メインメニュー", theme: "ライト / ダークテーマの切り替え", zoomOut: "縮小", zoomIn: "拡大", zoomReset: "表示サイズを100%に戻す", zoomGroup: "表示サイズ調整", tip: "実測基準：{since} 開始 · 同じIPハッシュは1時間に1回のみ集計（元のIPは保存しません）" },
     zh: { pill: "☕ 赞助入口 · PayPal", pillShort: "☕ 赞助", tag: "免费网页工具 · 无需注册", tools: "🧰 工具 (36)", games: "🎮 游戏 (10)", picks: "🛒 精选 (5)", nav: "主要栏目", theme: "切换浅色 / 深色主题", zoomOut: "缩小", zoomIn: "放大", zoomReset: "重置缩放为 100%", zoomGroup: "缩放控制", tip: "实测基准：{since} 起 · 同一 IP 哈希每小时仅计 1 次（不保存原始 IP）" },
@@ -24,6 +24,7 @@
     if (l.indexOf("zh") === 0) return "zh";
     if (l.indexOf("hi") === 0) return "hi";
     if (l.indexOf("es") === 0) return "es";
+    if (l.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function setText(el, v) { if (el && el.textContent !== v) el.textContent = v; }
@@ -66,7 +67,16 @@
    *    the saved language still open in it.
    */
   var LANG_KEY = "fix_lang";
-  var LANG_CODES = { ko: 1, en: 1, ja: 1, zh: 1, hi: 1, es: 1 };
+  var LANG_CODES = { ko: 1, en: 1, ja: 1, zh: 1, hi: 1, es: 1, ar: 1 };
+  /* 아랍어는 오른쪽→왼쪽 배치 */
+  (function () {
+    var h = document.documentElement;
+    function dir() { var d = /^ar/.test(h.getAttribute("lang") || "") ? "rtl" : "ltr"; if (h.getAttribute("dir") !== d) h.setAttribute("dir", d); }
+    var st = document.createElement("style");
+    st.textContent = "html[dir=rtl] .fx-uv-badge::after{left:0!important;right:auto!important}html[dir=rtl] .fx-uv-badge::before{left:14px!important;right:auto!important}";
+    document.head.appendChild(st);
+    dir(); new MutationObserver(dir).observe(h, { attributes: true, attributeFilter: ["lang"] });
+  })();
   var langQuiet = false;
 
   function readSavedLang() {
@@ -461,7 +471,8 @@
     ja: ["#bc002d", "#d4537a", "#fdecef", "#ff8aa3", "#ffc0cd", "#3a1622"],
     zh: ["#c8102e", "#9a6200", "#fff3d1", "#ff7b72", "#ffd24d", "#3a2410"],
     hi: ["#b04d06", "#12700a", "#fff0dd", "#ffab4d", "#5fd25a", "#3a260d"],
-    es: ["#aa151b", "#946400", "#fff4cc", "#ff8077", "#ffd24d", "#3a2a0b"]
+    es: ["#aa151b", "#946400", "#fff4cc", "#ff8077", "#ffd24d", "#3a2a0b"],
+    ar: ["#006c35", "#7a5c00", "#e3f5ea", "#4fd08a", "#e8c766", "#0f2e1e"]
   };
   function vars(a, b, soft, ink) {
     return "--accent:" + a + ";--accent2:" + b + ";--accent-soft:" + soft + ";--accent-ink:" + ink +
@@ -497,7 +508,8 @@
     ja: ["radial-gradient(circle,#bc002d 0 9px,#fff 10px)", "#fff"],
     zh: ["#de2910", "#ffde00"],
     hi: ["linear-gradient(135deg,#c2410c 50%,#12700a 50%)", "#fff"],
-    es: ["linear-gradient(180deg,#aa151b 22%,#f1bf00 22% 78%,#aa151b 78%)", "#5c0a0d"]
+    es: ["linear-gradient(180deg,#aa151b 22%,#f1bf00 22% 78%,#aa151b 78%)", "#5c0a0d"],
+    ar: ["#006c35", "#fff"]
   };
   Object.keys(B).forEach(function (k) {
     var s = 'html:root body .lang-switch button[data-lang="' + k + '"]';

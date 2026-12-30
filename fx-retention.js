@@ -38,6 +38,7 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es"],"CATS":{"fin":["금융·
       hintEmpty: "툴·게임·추천 템을 검색하세요", hintKeys: "↑↓ 이동 · Enter 열기 · Esc 닫기",
       allTools: "툴 전체 보기", allGames: "게임 전체 보기", allPicks: "추천 템 보기"
     },
+    ar: {"searchPh": "ابحث في الأدوات والألعاب…", "searchAria": "ابحث في الأدوات والألعاب", "kbd": "⌘K", "palPh": "ابحث في الأدوات والألعاب…", "palAria": "ابحث في الأدوات والألعاب", "dialog": "بحث", "empty": "لا نتائج", "pins": "★ المثبّتة", "recent": "المستخدمة مؤخرًا", "related": "أدوات ذات صلة — جرّب 3", "relatedSub": "خطوات مفيدة بعد هذه الأداة", "pin": "تثبيت", "pinned": "مثبّتة", "unpin": "إلغاء التثبيت", "install": "📲 تثبيت التطبيق", "searchBtn": "بحث", "clear": "مسح", "remove": "حذف", "hintEmpty": "ابحث في الأدوات والألعاب", "hintKeys": "↑↓ تنقّل · Enter فتح · Esc إغلاق", "allTools": "كل الأدوات", "allGames": "كل الألعاب", "allPicks": "المختارات"},
     en: {
       searchPh: "Search tools, games & picks…", searchAria: "Search tools, games and picks", kbd: "⌘K",
       palPh: "Search tools, games & picks…", palAria: "Search tools, games and picks", dialog: "Search",
@@ -202,6 +203,7 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es"],"CATS":{"fin":["금융·
     if (l.indexOf("zh") === 0) return "zh";
     if (l.indexOf("hi") === 0) return "hi";
     if (l.indexOf("es") === 0) return "es";
+    if (l.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function li() {

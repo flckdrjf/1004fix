@@ -285,6 +285,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="zh" lang="zh-CN" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी">HI</button>
       <button type="button" data-lang="es" lang="es" title="Español">ES</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -340,7 +341,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var LANG_KEY = "fix_lang";
   var BEST_KEY = "fix_2048_best";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
 
   var I18N = {
     ko: {
@@ -354,6 +355,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       overTitle: "게임 오버", overSub: "점수 {s}점", tryAgain: "다시하기",
       footerFine: "모든 기록은 브라우저(localStorage)에만 저장됩니다."
     },
+    "ar": {"docTitle": "لغز 2048 — ألعاب Fix", "metaDesc": "لغز 2048 الكلاسيكي: ادمج الأرقام حتى تصل إلى 2048.", "back": "→ الألعاب", "sub": "ادمج المربعات لتصل إلى 2048!", "score": "النقاط", "best": "الأفضل", "newGame": "لعبة جديدة", "hint": "حرّك بالأسهم أو WASD أو بالسحب", "winTitle": "🎉 وصلت إلى 2048!", "winSub": "واصل لتحقق رقمًا أعلى.", "keepGoing": "واصل", "overTitle": "انتهت اللعبة", "overSub": "النقاط {s}", "tryAgain": "حاول مجددًا", "footerFine": "تُحفظ أفضل النتائج في متصفحك فقط."},
     en: {
       docTitle: "2048 Puzzle — Fix Mini Games",
       metaDesc: "Classic 2048 puzzle: merge numbers to reach the 2048 tile. Swipe or arrow keys; high score saved locally.",
@@ -429,6 +431,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 
