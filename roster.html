@@ -3,7 +3,7 @@
 <style>body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:8px;color-scheme:light dark}h1{font-size:18px;margin:4px 0}input,button{font:inherit;padding:8px 12px;margin:2px}p{margin:4px 0}
 .w{overflow:auto;max-height:82vh;max-height:82dvh;-webkit-overflow-scrolling:touch}table{border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.35}
 td,th{border:solid #8886;border-width:0 1px 1px 0;padding:3px 5px;white-space:nowrap;text-align:center;background:Canvas;height:18px}tr:first-child>*{border-top-width:1px}tr>:first-child{border-left-width:1px}
-th{font-weight:600}.fc{position:sticky;z-index:1}.fc>div{width:max-content;max-width:22vw;margin:auto;white-space:normal;word-break:keep-all;overflow-wrap:break-word}.fr{position:sticky;z-index:2}.fr.fc{z-index:3}.today{background:#fe8;color:#000}</style></head>
+th{font-weight:600}.fc{position:sticky;z-index:1}.fc>div{width:max-content;max-width:22vw;margin:auto;white-space:normal;word-break:keep-all;overflow-wrap:break-word}.fr{position:sticky;z-index:2}.fr.fc{z-index:3}.g{color:#111}td.gs{border-top:2px solid #444}.today{background:#fe8;color:#000}td.now,th.now{box-shadow:inset 2px 0 #e00,inset -2px 0 #e00}td.neg{background:#d00!important;color:#fff;font-weight:700}</style></head>
 <body><h1>비공개</h1>
 <div id="login"></div>
 <p id="admin" hidden><button id="sync">시트 반영</button> <a href="/roster-admin.html">허용 메일 관리</a></p>
@@ -21,12 +21,23 @@ function fail(d){
       d.error==="sheet_off"?"시트 연결 설정이 아직 없습니다":
       d.error==="sheet_failed"?"시트를 읽지 못했습니다. 기존 내용은 그대로입니다":"열 수 없습니다");
 }
+var shown=null;
+// today in Korea, written like the sheet's date header ("12/30")
+function today(){return new Date().toLocaleDateString("en-US",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric"})}
+var COLORS=["#e3f0ff","#e6f6e3","#fff0dd","#f3e8ff","#ffe6ee","#e0f6f5","#fbf6d5","#ececec"];
 function draw(d,head){
+  shown={d:d,head:head,day:today()};
   var t=$("t");t.textContent="";
   var rows=d.rows,merges=d.merges||[],fr=d.frozenRows||1,fc=d.frozenCols||0,width=0,used=[],span={},hidden={};
   rows.forEach(function(r){width=Math.max(width,r.length);r.forEach(function(v,c){if(v.trim())used[c]=true})});
   merges.forEach(function(m){span[m[0]+","+m[1]]=m;for(var r=m[0];r<m[0]+m[2];r++)for(var c=m[1];c<m[1]+m[3];c++)if(r!==m[0]||c!==m[1])hidden[r+","+c]=true});
-  var now=new Date(),today=(now.getMonth()+1)+"/"+now.getDate(),todayCell=null,lefts=[];
+  var day=shown.day,todayCol=-1,kindCol=-1,todayCell=null,lefts=[];
+  rows.slice(0,fr).forEach(function(r){r.forEach(function(v,c){if(v.trim()===day)todayCol=c;if(v.trim()==="구분")kindCol=c})});
+  // one block of rows per car type: the merged cells of the first column; colour follows the supplier name in it
+  var start={},color=[],seen={},n=0,cur="";
+  for(var i=fr;i<rows.length;i++){var name=(rows[i][0]||"").trim();
+    if(span[i+",0"]||(!hidden[i+",0"]&&name)){start[i]=true;if(name){if(!(name in seen))seen[name]=COLORS[n++%COLORS.length];cur=seen[name]}else cur=""}
+    color[i]=cur}
   rows.forEach(function(row,r){
     // skip blank spacer rows above the header
     if(r<fr&&!row.some(function(v){return v.trim()})&&!merges.some(function(m){return r>=m[0]&&r<m[0]+m[2]}))return;
@@ -36,7 +47,11 @@ function draw(d,head){
     if(m){var n=0;for(var k=c;k<c+m[3];k++)if(used[k])n++;cell.rowSpan=m[2];cell.colSpan=n}
     if(r<fr)cell.className="fr";
     if(c<fc){cell.classList.add("fc");lefts.push([cell,c])}
-    if(r<fr&&v===today){cell.classList.add("today");todayCell=cell}
+    if(color[r]){cell.style.background=color[r];cell.classList.add("g")}
+    if(start[r])cell.classList.add("gs");
+    if(c===todayCol){cell.classList.add("now");if(r<fr&&v.trim()===day){cell.classList.add("today");cell.style.background="";todayCell=cell}}
+    // shortage rows: only values below zero turn red
+    if(r>=fr&&c>=fc&&kindCol>=0&&(row[kindCol]||"").indexOf("과부족")>=0&&Number(v.replace(/[,\s]/g,"").replace("\u2212","-").replace(/^\((.*)\)$/,"-$1"))<0)cell.classList.add("neg");
     tr.appendChild(cell)}});
   // pin header rows and the sheet's frozen columns, using the rendered sizes
   var top=0;for(var i=0;i<fr&&i<t.rows.length;i++){[].forEach.call(t.rows[i].cells,function(c){c.style.top=top+"px"});top+=t.rows[i].offsetHeight}
@@ -46,6 +61,9 @@ function draw(d,head){
   var box=t.parentNode;box.scrollLeft=0;if(todayCell&&todayCell.cellIndex>=0)box.scrollLeft=Math.max(0,todayCell.offsetLeft-left-8);
   say(d.updated?head+new Date(d.updated).toLocaleString("ko-KR"):"아직 반영된 내용이 없습니다");
 }
+// move the highlight when the date changes while the page stays open
+function newDay(){if(shown&&$("t").rows.length&&shown.day!==today())draw(shown.d,shown.head)}
+setInterval(newDay,60000);document.addEventListener("visibilitychange",newDay);
 function signedIn(r){key=r.credential;say("확인 중...");
   api("view").then(function(d){if(d.error)return fail(d);$("login").hidden=true;$("admin").hidden=!d.admin;draw(d,"마지막 반영 ")})}
 $("sync").onclick=function(){say("반영 중...");api("sync").then(function(d){if(d.error)return fail(d);draw(d,"반영 완료 ")})};
