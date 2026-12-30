@@ -718,5 +718,6 @@ updateStats();
   box.addEventListener("click",function(e){var t=e.target;while(t&&t!==box&&!(t.getAttribute&&t.getAttribute("data-lang")))t=t.parentNode;if(!t||t===box)return;if(sel.value===t.getAttribute("data-lang")){sync();return;}sel.value=t.getAttribute("data-lang");sel.dispatchEvent(new Event("change"));sync();});
   sync();
 })();</script>
+<script src="/fx-comment.js" defer></script>
 </body>
 </html>

@@ -605,5 +605,6 @@ applyLang();
   box.addEventListener("click",function(e){var t=e.target;while(t&&t!==box&&!(t.getAttribute&&t.getAttribute("data-lang")))t=t.parentNode;if(!t||t===box)return;var l=t.getAttribute("data-lang");if(!I18N[l])return;try{localStorage.setItem("fix_lang",l);}catch(err){}if(l===currentLang){sync();return;}currentLang=l;applyLang();sync();});
   sync();
 })();</script>
+<script src="/fx-comment.js" defer></script>
 </body>
 </html>
