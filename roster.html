@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow,noarchive"><title>비공개</title>
+<style>body{font:15px/1.5 system-ui,sans-serif;margin:0;padding:8px;color-scheme:light dark}h1{font-size:18px;margin:4px 0}input,button{font:inherit;padding:8px 12px;margin:2px}p{margin:4px 0}
+.w{overflow:auto;max-height:82vh;max-height:82dvh;-webkit-overflow-scrolling:touch}table{border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.35}
+td,th{border:solid #8886;border-width:0 1px 1px 0;padding:3px 5px;white-space:nowrap;text-align:center;background:Canvas;height:18px}tr:first-child>*{border-top-width:1px}tr>:first-child{border-left-width:1px}
+th{font-weight:600}.fc{position:sticky;z-index:1}.fc>div{width:max-content;max-width:22vw;margin:auto;white-space:normal;word-break:keep-all;overflow-wrap:break-word}.fr{position:sticky;z-index:2}.fr.fc{z-index:3}.today{background:#fe8;color:#000}</style></head>
+<body><h1>비공개</h1>
+<div id="login"></div>
+<p id="admin" hidden><button id="sync">시트 반영</button> <a href="/roster-admin.html">허용 메일 관리</a></p>
+<p id="m" role="status"></p><div class="w"><table id="t"></table></div>
+<script>
+var key="",$=function(i){return document.getElementById(i)};
+function say(s){$("m").textContent=s}
+function api(action){return fetch("/api/roster",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+key},body:JSON.stringify({action:action})}).then(function(r){return r.json()}).catch(function(){return{error:"net"}})}
+function fail(d){
+  if(d.error!=="sheet_off"&&d.error!=="sheet_failed"&&d.error!=="net"){$("t").textContent="";$("admin").hidden=true;$("login").hidden=false}
+  say(d.error==="auth"?"볼 수 없는 계정입니다":
+      d.error==="expired"?"로그인 시간이 지났습니다. 다시 로그인해 주세요":
+      d.error==="locked"?"잠겼습니다. "+d.minutes+"분 뒤에 다시 해주세요":
+      d.error==="off"?"아직 설정 전입니다":
+      d.error==="sheet_off"?"시트 연결 설정이 아직 없습니다":
+      d.error==="sheet_failed"?"시트를 읽지 못했습니다. 기존 내용은 그대로입니다":"열 수 없습니다");
+}
+function draw(d,head){
+  var t=$("t");t.textContent="";
+  var rows=d.rows,merges=d.merges||[],fr=d.frozenRows||1,fc=d.frozenCols||0,width=0,used=[],span={},hidden={};
+  rows.forEach(function(r){width=Math.max(width,r.length);r.forEach(function(v,c){if(v.trim())used[c]=true})});
+  merges.forEach(function(m){span[m[0]+","+m[1]]=m;for(var r=m[0];r<m[0]+m[2];r++)for(var c=m[1];c<m[1]+m[3];c++)if(r!==m[0]||c!==m[1])hidden[r+","+c]=true});
+  var now=new Date(),today=(now.getMonth()+1)+"/"+now.getDate(),todayCell=null,lefts=[];
+  rows.forEach(function(row,r){
+    // skip blank spacer rows above the header
+    if(r<fr&&!row.some(function(v){return v.trim()})&&!merges.some(function(m){return r>=m[0]&&r<m[0]+m[2]}))return;
+    var tr=t.insertRow();for(var c=0;c<width;c++){
+    if(!used[c]||hidden[r+","+c])continue;
+    var m=span[r+","+c],cell=document.createElement(r<fr?"th":"td"),v=row[c]||"";if(c<fc){var box=document.createElement("div");box.textContent=v;cell.appendChild(box)}else cell.textContent=v;
+    if(m){var n=0;for(var k=c;k<c+m[3];k++)if(used[k])n++;cell.rowSpan=m[2];cell.colSpan=n}
+    if(r<fr)cell.className="fr";
+    if(c<fc){cell.classList.add("fc");lefts.push([cell,c])}
+    if(r<fr&&v===today){cell.classList.add("today");todayCell=cell}
+    tr.appendChild(cell)}});
+  // pin header rows and the sheet's frozen columns, using the rendered sizes
+  var top=0;for(var i=0;i<fr&&i<t.rows.length;i++){[].forEach.call(t.rows[i].cells,function(c){c.style.top=top+"px"});top+=t.rows[i].offsetHeight}
+  var colW=[],left=0,at=[];lefts.forEach(function(p){if(p[0].colSpan===1)colW[p[1]]=Math.max(colW[p[1]]||0,p[0].offsetWidth)});
+  for(var c=0;c<fc;c++){at[c]=left;left+=colW[c]||0}
+  lefts.forEach(function(p){p[0].style.left=at[p[1]]+"px"});
+  var box=t.parentNode;box.scrollLeft=0;if(todayCell&&todayCell.cellIndex>=0)box.scrollLeft=Math.max(0,todayCell.offsetLeft-left-8);
+  say(d.updated?head+new Date(d.updated).toLocaleString("ko-KR"):"아직 반영된 내용이 없습니다");
+}
+function signedIn(r){key=r.credential;say("확인 중...");
+  api("view").then(function(d){if(d.error)return fail(d);$("login").hidden=true;$("admin").hidden=!d.admin;draw(d,"마지막 반영 ")})}
+$("sync").onclick=function(){say("반영 중...");api("sync").then(function(d){if(d.error)return fail(d);draw(d,"반영 완료 ")})};
+fetch("/api/roster").then(function(r){return r.json()}).then(function(c){
+  if(!c.clientId)return fail({error:"off"});
+  var g=document.createElement("script");g.src="https://accounts.google.com/gsi/client";
+  g.onload=function(){google.accounts.id.initialize({client_id:c.clientId,callback:signedIn});google.accounts.id.renderButton($("login"),{theme:"outline",size:"large",text:"signin_with"})};
+  g.onerror=function(){say("구글 로그인을 불러오지 못했습니다")};
+  document.head.appendChild(g)}).catch(function(){fail({error:"net"})});
+</script></body></html>
