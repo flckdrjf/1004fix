@@ -2,7 +2,7 @@
    Plain links only: no pop-ups, no redirects. */
 (function () {
   "use strict";
-  var LINKS = { trip: "", klook: "" };
+  var LINKS = { trip: "", klook: "https://affiliate.klook.com/redirect?aid=151170&aff_adid=1721858&k_site=https%3A%2F%2Fwww.klook.com%2F" };
   var T = {
     ko: { trip: "Trip.com에서 항공·호텔 보기", klook: "Klook에서 투어·입장권 보기", note: "제휴 링크입니다. 예약하면 1004fix가 수수료를 받을 수 있습니다." },
     en: { trip: "See flights and hotels on Trip.com", klook: "See tours and tickets on Klook", note: "Affiliate link. 1004fix may earn a commission if you book." },
