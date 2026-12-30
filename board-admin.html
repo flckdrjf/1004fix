@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="robots" content="noindex,nofollow"><title>방명록 관리</title>
+<style>body{font:15px/1.6 system-ui,sans-serif;max-width:640px;margin:0 auto;padding:16px}input,button{font:inherit;padding:8px;margin:2px}.c{border:1px solid #ccc;border-radius:10px;padding:10px;margin:8px 0;overflow-wrap:anywhere}</style></head>
+<body><h1>방명록 관리</h1>
+<form id="f"><input id="k" type="password" placeholder="관리자 키" autocomplete="current-password" required><button>열기</button></form><p id="m"></p><div id="out"></div>
+<script>
+var key="";
+function api(action,id){return fetch("/api/board",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+key},body:JSON.stringify({action:action,id:id})}).then(function(r){return r.json()})}
+function add(title,list,approve){
+  var h=document.createElement("h3");h.textContent=title+" "+list.length;out.appendChild(h);
+  list.forEach(function(p){
+    var c=document.createElement("div");c.className="c";c.textContent=(p.name||"—")+": "+p.text+(p.reports?"  (신고 "+p.reports+")":"");
+    var br=document.createElement("br");c.appendChild(br);
+    [[approve,"approve"],["삭제","delete"]].forEach(function(a){
+      if(!a[0])return;var b=document.createElement("button");b.textContent=a[0];b.onclick=function(){api(a[1],p.id).then(load)};c.appendChild(b)});
+    out.appendChild(c);
+  });
+}
+var out=document.getElementById("out"),m=document.getElementById("m");
+function load(){return api("list").then(function(d){out.textContent="";if(d.error){m.textContent=d.error==="auth"?"키가 다릅니다":"관리자 키가 설정되지 않았습니다";return}
+  m.textContent="";add("대기",d.queue,"공개");add("공개됨",d.posts,"신고 해제")})}
+document.getElementById("f").onsubmit=function(e){e.preventDefault();key=document.getElementById("k").value;load()};
+</script></body></html>
