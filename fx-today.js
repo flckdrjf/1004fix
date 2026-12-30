@@ -135,7 +135,8 @@
     ".fxt-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 2px;text-align:center;font-size:12.5px}" +
     ".fxt-wd{font-size:10px;line-height:14px;color:var(--muted)}.fxt-day{display:flex;align-items:baseline;justify-content:center;gap:2px;border-radius:6px;border:1px solid transparent;line-height:18px;white-space:nowrap;overflow:hidden}" +
     ".fxt-day small{font-size:8.5px;color:var(--muted);letter-spacing:-.03em}.fxt-day small.is-term{font-size:9px;font-weight:800;color:var(--accent)}" +
-    ".fxt-day.is-mine{border-color:var(--accent)}.fxt-day.is-today{background:var(--accent);color:var(--accent-ink)}.fxt-day.is-today small,.fxt-day.is-today small.is-term{color:var(--accent-ink)}.fxt-calbar small{font-weight:600;color:var(--muted)}" + flat;
+    ".fxt-day.is-mine{border-color:var(--accent)}.fxt-day.is-today{background:var(--accent);color:var(--accent-ink)}.fxt-day.is-today small,.fxt-day.is-today small.is-term{color:var(--accent-ink)}.fxt-calbar small{font-weight:600;color:var(--muted)}" +
+    "@media (min-width:700px){.fxt.has-cal{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);column-gap:14px;align-items:start}.fxt.has-cal .fxt-top{grid-column:1/-1}.fxt.has-cal .fxt-cal{margin:0}.fxt.has-cal .fxt-picks{grid-template-columns:1fr}}" + flat;
   document.head.appendChild(st);
 
   function load() {
@@ -219,6 +220,12 @@
       det.appendChild(el("p", "fxt-note", t[6]));
       box.appendChild(det);
     }
+    // 머리줄과 달력을 뺀 나머지는 옆 칸 하나로 묶습니다 (PC에서는 달력 오른쪽).
+    var side = el("div", "fxt-side");
+    var from = box.querySelector(".fxt-picks");
+    while (from) { var next = from.nextSibling; side.appendChild(from); from = next; }
+    box.appendChild(side);
+    box.classList.toggle("has-cal", calOpen);
     mount.innerHTML = "";
     mount.appendChild(box);
   }

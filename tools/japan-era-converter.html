@@ -197,7 +197,7 @@ function T(k){return (I[lang]||I.en)[k];}
 var ERAS=[["令和","Reiwa","레이와","2019-05-01",2019,null],["平成","Heisei","헤이세이","1989-01-08",1989,2019],["昭和","Showa","쇼와","1926-12-25",1926,1989],["大正","Taisho","다이쇼","1912-07-30",1912,1926],["明治","Meiji","메이지","1873-01-01",1868,1912]];
 function name(e){return lang==="ja"||lang==="zh"?e[0]:e[0]+" ("+(lang==="ko"?e[2]:e[1])+")";}
 function yr(n){return n===1&&(lang==="ja"||lang==="zh")?"元年":lang==="ja"||lang==="zh"?n+"年":lang==="ko"?n+"년":" "+n;}
-function one(){var v=$("d").value,o=$("o1");o.textContent="";if(!v)return;var e=ERAS.filter(function(x){return v>=x[3];})[0];if(!e)return;o.textContent=name(e)+" "+yr(+v.slice(0,4)-e[4]+1);}
+function one(){var v=$("d").value,o=$("o1");o.textContent="";if(!v)return;var e=ERAS.filter(function(x){return v>=x[3];})[0];if(!e)return;o.textContent=name(e)+(lang==="ja"||lang==="zh"?"":" ")+yr(+v.slice(0,4)-e[4]+1);}
 function two(){var e=ERAS[+$("e").value],n=+$("y").value,o=$("o2"),y=e[4]+n-1,max=e[5]||2099;o.textContent=(n>=1&&n%1===0&&y<=max&&y>=1873)?String(y):T("bad");}
 function draw(){var s=$("e"),v=s.value||"0";s.textContent="";ERAS.forEach(function(e,i){var o=document.createElement("option");o.value=i;o.textContent=name(e);s.appendChild(o);});s.value=v;one();two();}
 var n=new Date();$("d").value=n.getFullYear()+"-"+("0"+(n.getMonth()+1)).slice(-2)+"-"+("0"+n.getDate()).slice(-2);

@@ -15,13 +15,15 @@
 
   var st = document.createElement("style");
   st.textContent =
-    ".hero.fx-season{padding-top:72px;overflow:visible}" +
+    ".hero.fx-season{padding-top:48px;overflow:visible}" +
     ".hero.fx-season::before{display:none}" +
     ".fxr-top,#fxToday,#fxToday+.container{position:relative;z-index:1}" +
     ".fx-season-art{position:absolute;left:0;right:0;top:0;height:340px;z-index:-1;pointer-events:none;opacity:.4;background:center top/cover no-repeat url(/assets/season/" + now[1] + ".svg)}" +
     ":root[data-theme=dark] .fx-season-art{opacity:.3}" +
     ".fx-season-note{position:absolute;left:12px;right:12px;top:8px;margin:0 auto;width:fit-content;max-width:calc(100% - 24px);background:var(--surface,#fff);color:var(--text,#0f172a);border-radius:14px;padding:7px 14px;font-size:12.5px;line-height:1.4;box-shadow:0 4px 14px rgba(15,23,42,.16)}" +
-    ".fx-season-note b{display:block;font-size:15px;color:var(--accent,#2563eb)}";
+    ".fx-season-note b{display:block;font-size:15px;color:var(--accent,#2563eb)}" +
+    "@media (min-width:600px){.fx-season-note{white-space:nowrap}.fx-season-note b{display:inline;margin-right:8px}.fx-season-note span{display:inline}}" +
+    "@media (max-width:599px){.fx-season-note{padding:4px 10px!important;font-size:11px!important}.fx-season-note b{display:inline;margin-right:6px;font-size:12px!important}.fx-season-note span{display:inline}}";
   document.head.appendChild(st);
   var art = document.createElement("div"); art.className = "fx-season-art"; art.setAttribute("aria-hidden", "true");
   var note = document.createElement("p"); note.className = "fx-season-note";

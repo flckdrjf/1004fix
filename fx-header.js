@@ -379,7 +379,8 @@
       "header.fx-uh .fx-zoom .icon-btn:focus-visible,header.fx-uh .fx-zoom .fx-zoom-pct:focus-visible{outline:3px solid var(--fxz-ring,#f59e0b);outline-offset:2px}" +
       /* narrow screens: own centred row below the tab strip */
       "header.fx-uh .fx-zoom.fx-zoom-below{align-self:center;display:inline-flex;margin:0 auto 8px}" +
-      "@media (max-width:400px){header.fx-uh .fx-zoom.fx-zoom-below{margin-bottom:6px}}";
+      "@media (max-width:400px){header.fx-uh .fx-zoom.fx-zoom-below{margin-bottom:6px}}" +
+      "@media (max-width:600px){header.fx-uh .fx-zoom.fx-zoom-below{margin-bottom:4px}header.fx-uh .fx-zoom.fx-zoom-below .icon-btn{width:30px;height:30px;min-width:30px;flex:0 0 30px}header.fx-uh .fx-zoom.fx-zoom-below .fx-zoom-pct{min-height:30px;height:30px;font-size:13px}}";
     var st = document.createElement("style");
     st.id = "fx-zoom-style";
     st.textContent = css;
