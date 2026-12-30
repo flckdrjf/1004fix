@@ -25,12 +25,19 @@ var shown=null;
 // today in Korea, written like the sheet's date header ("12/30")
 function today(){return new Date().toLocaleDateString("en-US",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric"})}
 var COLORS=["#e3f0ff","#e6f6e3","#fff0dd","#f3e8ff","#ffe6ee","#e0f6f5","#fbf6d5","#ececec"];
+// days from today (Korea) to a "12/30" header, taking the nearest year; null if it is not a date
+function fromToday(v){var m=/^(\d{1,2})\/(\d{1,2})$/.exec(v.trim());if(!m)return null;
+  var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date()).split("-"),now=Date.UTC(p[0],p[1]-1,p[2]),best=null;
+  [-1,0,1].forEach(function(k){var d=Math.round((Date.UTC(+p[0]+k,m[1]-1,+m[2])-now)/864e5);if(best===null||Math.abs(d)<Math.abs(best))best=d});return best}
 function draw(d,head){
   shown={d:d,head:head,day:today()};
   var t=$("t");t.textContent="";
   var rows=d.rows,merges=d.merges||[],fr=d.frozenRows||1,fc=d.frozenCols||0,width=0,used=[],span={},hidden={};
   rows.forEach(function(r){width=Math.max(width,r.length);r.forEach(function(v,c){if(v.trim())used[c]=true})});
-  merges.forEach(function(m){span[m[0]+","+m[1]]=m;for(var r=m[0];r<m[0]+m[2];r++)for(var c=m[1];c<m[1]+m[3];c++)if(r!==m[0]||c!==m[1])hidden[r+","+c]=true});
+  // on screen only: the last 3 days stay as plain numbers, older date columns are left out
+  var past={};
+  rows.slice(0,fr).forEach(function(r){r.forEach(function(v,c){var n=fromToday(v);if(n===null||c<fc||n>=0)return;if(n<-3)used[c]=false;else{past[c]=true;used[c]=true}})});
+  merges.forEach(function(m){var at=m[1];while(at<m[1]+m[3]-1&&!used[at])at++;span[m[0]+","+at]=m;if(at!==m[1])hidden[m[0]+","+m[1]]=true;for(var r=m[0];r<m[0]+m[2];r++)for(var c=m[1];c<m[1]+m[3];c++)if(r!==m[0]||c!==at)hidden[r+","+c]=true});
   var day=shown.day,todayCol=-1,kindCol=-1,todayCell=null,lefts=[];
   rows.slice(0,fr).forEach(function(r){r.forEach(function(v,c){if(v.trim()===day)todayCol=c;if(v.trim()==="구분")kindCol=c})});
   // one block of rows per car type: the merged cells of the first column; colour follows the supplier name in it
@@ -43,22 +50,23 @@ function draw(d,head){
     if(r<fr&&!row.some(function(v){return v.trim()})&&!merges.some(function(m){return r>=m[0]&&r<m[0]+m[2]}))return;
     var tr=t.insertRow();for(var c=0;c<width;c++){
     if(!used[c]||hidden[r+","+c])continue;
-    var m=span[r+","+c],cell=document.createElement(r<fr?"th":"td"),v=row[c]||"";if(c<fc){var box=document.createElement("div");box.textContent=v;cell.appendChild(box)}else cell.textContent=v;
+    var m=span[r+","+c],cell=document.createElement(r<fr?"th":"td"),v=row[m?m[1]:c]||"";if(c<fc){var box=document.createElement("div");box.textContent=v;cell.appendChild(box)}else cell.textContent=v;
     if(m){var n=0;for(var k=c;k<c+m[3];k++)if(used[k])n++;cell.rowSpan=m[2];cell.colSpan=n}
     if(r<fr)cell.className="fr";
     if(c<fc){cell.classList.add("fc");lefts.push([cell,c])}
-    if(color[r]){cell.style.background=color[r];cell.classList.add("g")}
+    if(color[r]&&!past[c]){cell.style.background=color[r];cell.classList.add("g")}
     if(start[r])cell.classList.add("gs");
     if(c===todayCol){cell.classList.add("now");if(r<fr&&v.trim()===day){cell.classList.add("today");cell.style.background="";todayCell=cell}}
     // shortage rows: only values below zero turn red
-    if(r>=fr&&c>=fc&&kindCol>=0&&(row[kindCol]||"").indexOf("과부족")>=0&&Number(v.replace(/[,\s]/g,"").replace("\u2212","-").replace(/^\((.*)\)$/,"-$1"))<0)cell.classList.add("neg");
+    if(r>=fr&&c>=fc&&!past[c]&&kindCol>=0&&(row[kindCol]||"").indexOf("과부족")>=0&&Number(v.replace(/[,\s]/g,"").replace("\u2212","-").replace(/^\((.*)\)$/,"-$1"))<0)cell.classList.add("neg");
     tr.appendChild(cell)}});
   // pin header rows and the sheet's frozen columns, using the rendered sizes
   var top=0;for(var i=0;i<fr&&i<t.rows.length;i++){[].forEach.call(t.rows[i].cells,function(c){c.style.top=top+"px"});top+=t.rows[i].offsetHeight}
   var colW=[],left=0,at=[];lefts.forEach(function(p){if(p[0].colSpan===1)colW[p[1]]=Math.max(colW[p[1]]||0,p[0].offsetWidth)});
   for(var c=0;c<fc;c++){at[c]=left;left+=colW[c]||0}
   lefts.forEach(function(p){p[0].style.left=at[p[1]]+"px"});
-  var box=t.parentNode;box.scrollLeft=0;if(todayCell&&todayCell.cellIndex>=0)box.scrollLeft=Math.max(0,todayCell.offsetLeft-left-8);
+  var box=t.parentNode;box.scrollLeft=0;// keep the 3 past days on screen when today still fits beside them
+  if(todayCell&&todayCell.offsetLeft+todayCell.offsetWidth>box.clientWidth)box.scrollLeft=Math.max(0,todayCell.offsetLeft-left-8);
   say(d.updated?head+new Date(d.updated).toLocaleString("ko-KR"):"아직 반영된 내용이 없습니다");
 }
 // move the highlight when the date changes while the page stays open
