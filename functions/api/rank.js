@@ -1,13 +1,13 @@
 /**
  * 1004fix 미니게임 랭킹. GET /api/rank?game=ID, POST /api/rank {game,name,score}
  * GET 에 &period=YYYY-MM 또는 YYYY 를 주면 그 달·그 해의 순위를 돌려줍니다.
- * 저장: VISITS_KV 의 rank:<game>:<YYYY-MM>, rank:<game>:<YYYY>(한국 시각, 상위 10명), 2분짜리 rl:<IP 해시>,
- * nick:<별명>(4자리 비번의 소금·해시), 틀린 횟수 pinf:* (최대 하루).
+ * 저장: VISITS_KV 의 rank:<game>:<YYYY-MM>, rank:<game>:<YYYY>(한국 시각, 상위 100명), 1분짜리 rl:<IP 해시>,
+ * nick:<별명>(4자리 비번의 소금·해시), 하루짜리 newid:<날짜>:<IP 해시>, 틀린 횟수 pinf:* (최대 하루).
  * IP 원문은 저장하지 않습니다. 점수는 게임이 브라우저에서 돌기 때문에 조작을 완전히 막을 수 없고,
  * 사람이 낼 수 없는 값만 거릅니다.
  */
 const GAMES = {
-  reaction: { low: true, min: 130, max: 3000 },
+  reaction: { low: true, min: 101, max: 3000 },
   snake: { low: false, min: 1, max: 400 },
   '2048': { low: false, min: 4, max: 400000, step: 4 },
   'memory-match': { low: true, min: 8, max: 500 },
@@ -18,7 +18,7 @@ const GAMES = {
   'stop-timing': { low: true, min: 0, max: 5000 },
   'number-type': { low: true, min: 3000, max: 120000 }
 };
-const TOP = 10;
+const TOP = 100;
 const ROOM = /^[a-z0-9]{6}$/; // '우리끼리 방' 코드. 링크를 받은 사람끼리의 순위.
 // 국가는 본인이 고른 값만 저장합니다(위치 추적 없음). 빈 값은 '월드'.
 const COUNTRIES = ['', 'KR', 'US', 'JP', 'CN', 'TW', 'HK', 'IN', 'ES', 'MX', 'GB', 'DE', 'FR', 'IT', 'BR', 'CA', 'AU', 'VN', 'TH', 'PH', 'ID', 'SG', 'MY', 'RU', 'TR', 'SA'];
@@ -99,6 +99,14 @@ export async function onRequest(context) {
     }
   }
 
+  // 새 별명은 IP(해시)당 하루 3개까지. 기존 별명은 제한 없습니다.
+  const newKey = `newid:${new Date(Date.now() + 9 * 3600 * 1000).toISOString().slice(0, 10)}:${ipHash}`;
+  let made = 0;
+  if (!owner) {
+    made = +(await env.VISITS_KV.get(newKey)) || 0;
+    if (made >= 3) return json({ error: 'manynew' }, 429);
+  }
+
   const better = (a, b) => (g.low ? a < b : a > b);
   const boards = {};
   let changed = false;
@@ -120,10 +128,11 @@ export async function onRequest(context) {
     if (suffix === (room ? ':r:' + room : '')) boards[period.length === 4 ? 'year' : 'month'] = next;
   }
   if (changed) {
-    await env.VISITS_KV.put(rl, '1', { expirationTtl: 120 });
+    await env.VISITS_KV.put(rl, '1', { expirationTtl: 60 });
     if (!owner) {
       const salt = crypto.randomUUID();
       await env.VISITS_KV.put(nickKey, JSON.stringify({ salt, hash: await hash(salt + ':' + pin + ':' + pepper) }));
+      await env.VISITS_KV.put(newKey, String(made + 1), { expirationTtl: 86400 });
     }
   }
   return json({ month: month(), period: month(), top: boards.month, ranked: changed });

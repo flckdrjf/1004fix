@@ -82,7 +82,17 @@ var MODES={
   stage.appendChild(target);stage.appendChild(input);next();t0=performance.now();input.focus();
  }
 };
-function start(){stop();running=true;result=null;stage.textContent="";acts.textContent="";info.textContent="";MODES[id]();}
+/* 3·2·1·시작 뒤에 문제를 보여 줍니다. 시간은 문제가 보인 때부터 잽니다. */
+function start(){
+  stop();running=true;result=null;stage.textContent="";acts.textContent="";info.textContent="";
+  var big=el("div","score");big.setAttribute("aria-live","assertive");stage.appendChild(big);
+  if(id==="number-type"){var keep=el("input","typein");keep.inputMode="numeric";keep.style.opacity="0";keep.setAttribute("aria-hidden","true");keep.addEventListener("keydown",function(ev){ev.stopPropagation();});stage.appendChild(keep);keep.focus();} /* 휴대폰 키보드를 미리 띄움 */
+  var steps=["3","2","1",T("start")+"!"],i=0;
+  (function step(){
+    if(i<steps.length){big.textContent=steps[i];timers.push(setTimeout(step,i++<3?800:500));return;}
+    big.remove();MODES[id]();var k=stage.querySelector('input[aria-hidden]');if(k)k.remove();
+  })();
+}
 function apply(l){
   lang=UI[l]?l:"en";document.documentElement.lang=HTML[lang];document.title=G.t[lang]+" — Fix";
   $("h1").textContent=G.t[lang];$("sub").textContent=G.d[lang];$("back").textContent=T("back");

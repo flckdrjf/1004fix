@@ -638,7 +638,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     }
     updateStats();
     renderProgress();
-    if (window.fxRank && finalAvg >= 130) window.fxRank(finalAvg);
+    if (window.fxRank && finalAvg > 100) window.fxRank(finalAvg);
 
     stage.className = "stage done";
     stageIcon.textContent = "🏁";
@@ -686,7 +686,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     }
     if (state === "ready") {
       var ms = Math.max(1, Math.round(performance.now() - goAt));
-      if (ms < 100) { // 사람 반응으로 보기 어려운 값은 무효, 그 판은 다시
+      if (ms <= 90) { // 사람 반응으로 보기 어려운 값은 무효, 그 판은 다시
         state = "early";
         stage.className = "stage early";
         stageIcon.textContent = "😅";
