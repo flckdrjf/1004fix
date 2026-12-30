@@ -33,6 +33,8 @@
     try { small = !!(window.matchMedia && window.matchMedia("(max-width:390px)").matches); } catch (e) {}
     var pill = document.getElementById("fxCoffeeBtn");
     if (pill) { setText(pill, small && d.pillShort ? d.pillShort : d.pill); pill.setAttribute("aria-label", d.pill); }
+    var foots = document.querySelectorAll("a.fx-pp-foot");
+    for (var f = 0; f < foots.length; f++) setText(foots[f], d.pillShort + " · PayPal");
     var tags = document.querySelectorAll("[data-fx-tag]");
     for (var i = 0; i < tags.length; i++) setText(tags[i], d.tag);
     var tabs = document.querySelectorAll("[data-fx-tab]");
@@ -487,6 +489,7 @@
   all(".fxp-form:focus-within", "border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-soft)");
   all("header.fx-uh .fx-pp-head", "background:var(--accent);color:var(--accent-ink) !important;box-shadow:none");
   all("header.fx-uh .fx-tab.active", "box-shadow:none");
+  all("a.fx-pp-foot", "background:var(--accent);color:var(--accent-ink) !important;box-shadow:none");
   // 언어 버튼: 고르기 전에도 그 나라 색
   var B = {
     ko: ["linear-gradient(180deg,#cd2e3a 50%,#0047a0 50%)", "#fff"],
@@ -506,4 +509,31 @@
   el.id = "fx-lang-colors";
   el.textContent = css;
   document.head.appendChild(el);
+})();
+
+/* ---- 휴대폰: 입력칸 확대 방지, 내리면 머리글 숨김, 어두운 구형 도구 페이지 가독성 ---- */
+(function () {
+  var el = document.createElement("style");
+  el.id = "fx-mobile";
+  el.textContent =
+    /* 16px보다 작은 입력칸은 아이폰에서 누를 때 화면이 확대됨 */
+    "@media (pointer:coarse){html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html body select,html body textarea{font-size:16px !important}}" +
+    "@media (max-width:760px){header.fx-uh{transition:transform .2s ease}header.fx-uh.fx-away{transform:translateY(-105%)}}" +
+    "html[data-fx-theme=dark] body{--surface:#162844;--border-strong:#2b3d5c}" +
+    "html:root[data-fx-theme=dark] header.fx-uh{--accent:#60a5fa;--accent-ink:#08111f}" +
+    "html:root[data-fx-theme=dark]:lang(ko) header.fx-uh{--accent:#ff7a86}html:root[data-fx-theme=dark]:lang(en) header.fx-uh{--accent:#9db8f0}" +
+    "html:root[data-fx-theme=dark]:lang(ja) header.fx-uh{--accent:#ff8aa3}html:root[data-fx-theme=dark]:lang(zh) header.fx-uh{--accent:#ff7b72}" +
+    "html:root[data-fx-theme=dark]:lang(hi) header.fx-uh{--accent:#ffab4d}html:root[data-fx-theme=dark]:lang(es) header.fx-uh{--accent:#ff8077}";
+  document.head.appendChild(el);
+
+  var header = document.querySelector("header.fx-uh");
+  if (!header) return;
+  var last = window.pageYOffset;
+  window.addEventListener("scroll", function () {
+    var y = window.pageYOffset;
+    if (Math.abs(y - last) < 8) return;
+    header.classList.toggle("fx-away", y > last && y > header.offsetHeight && !header.contains(document.activeElement));
+    last = y;
+  }, { passive: true });
+  header.addEventListener("focusin", function () { header.classList.remove("fx-away"); });
 })();
