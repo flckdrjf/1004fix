@@ -67,6 +67,31 @@ async function verify(token, clientId) {
 
 const emails = v => String(v || "").toLowerCase().split(/[\s,;]+/).filter(Boolean);
 
+const linked = env => !!env.SHEET_URL && String(env.SHEET_KEY || "").length >= 32;
+
+// Reads the sheet; null if it cannot be read, so the stored copy stays as it is.
+async function pull(env) {
+  let sheet;
+  try {
+    const res = await fetch(env.SHEET_URL, { method: "POST", body: env.SHEET_KEY, signal: AbortSignal.timeout(10000) });
+    sheet = await res.json();
+  } catch { return null; }
+  if (!sheet || !Array.isArray(sheet.rows) || !sheet.rows.every(Array.isArray)) return null;
+  // Blank rows are kept (merged cells depend on positions); only trailing ones are dropped.
+  const rows = sheet.rows.slice(0, 1000).map(r => r.slice(0, 1500).map(c => String(c).slice(0, 200)));
+  while (rows.length && !rows[rows.length - 1].some(c => c.trim())) rows.pop();
+  const int = (v, max) => Math.min(Math.max(parseInt(v, 10) || 0, 0), max);
+  const merges = (Array.isArray(sheet.merges) ? sheet.merges : []).slice(0, 3000).filter(Array.isArray)
+    .map(m => [int(m[0], 999), int(m[1], 1499), int(m[2], 1000), int(m[3], 1500)]);
+  return { rows, merges, frozenRows: int(sheet.frozenRows, 10), frozenCols: int(sheet.frozenCols, 10) };
+}
+
+async function save(kv, data) {
+  const t = Date.now();
+  await kv.put("roster:data", JSON.stringify({ ...data, t }));
+  return { ...data, updated: t };
+}
+
 export async function onRequest({ request, env }) {
   const kv = env.VISITS_KV;
   const admins = emails(env.ADMIN_EMAILS);
@@ -103,8 +128,12 @@ export async function onRequest({ request, env }) {
   const action = body && body.action;
 
   if (action === "view") {
-    const data = await kv.get("roster:data", "json");
-    return json({ admin, rows: [], updated: null, ...(data && { ...data, t: undefined, updated: data.t }) });
+    const stored = await kv.get("roster:data", "json");
+    let out = { rows: [], updated: null, ...(stored && { ...stored, t: undefined, updated: stored.t }) };
+    // Every view reads the sheet; storage is written only when something changed.
+    const fresh = linked(env) && await pull(env);
+    if (fresh && JSON.stringify(fresh) !== JSON.stringify({ ...stored, t: undefined })) out = await save(kv, fresh);
+    return json({ admin, ...out });
   }
   if (!admin) return json({ error: "forbidden" }, 403);
 
@@ -119,23 +148,10 @@ export async function onRequest({ request, env }) {
     return json({ emails: next });
   }
   if (action === "sync") {
-    if (!env.SHEET_URL || String(env.SHEET_KEY || "").length < 32) return json({ error: "sheet_off" }, 503);
-    let sheet;
-    try {
-      const res = await fetch(env.SHEET_URL, { method: "POST", body: env.SHEET_KEY });
-      sheet = await res.json();
-    } catch { sheet = null; }
-    if (!sheet || !Array.isArray(sheet.rows) || !sheet.rows.every(Array.isArray)) return json({ error: "sheet_failed" }, 502);
-    // Blank rows are kept (merged cells depend on positions); only trailing ones are dropped.
-    const rows = sheet.rows.slice(0, 1000).map(r => r.slice(0, 1500).map(c => String(c).slice(0, 200)));
-    while (rows.length && !rows[rows.length - 1].some(c => c.trim())) rows.pop();
-    const int = (v, max) => Math.min(Math.max(parseInt(v, 10) || 0, 0), max);
-    const merges = (Array.isArray(sheet.merges) ? sheet.merges : []).slice(0, 3000).filter(Array.isArray)
-      .map(m => [int(m[0], 999), int(m[1], 1499), int(m[2], 1000), int(m[3], 1500)]);
-    const data = { rows, merges, frozenRows: int(sheet.frozenRows, 10), frozenCols: int(sheet.frozenCols, 10) };
-    const t = Date.now();
-    await kv.put("roster:data", JSON.stringify({ ...data, t }));
-    return json({ ...data, updated: t });
+    if (!linked(env)) return json({ error: "sheet_off" }, 503);
+    const data = await pull(env);
+    if (!data) return json({ error: "sheet_failed" }, 502);
+    return json(await save(kv, data));
   }
   return json({ error: "bad" }, 400);
 }

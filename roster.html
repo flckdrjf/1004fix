@@ -81,7 +81,14 @@ function draw(d,head){
 }
 // move the highlight when the date changes while the page stays open
 function newDay(){if(shown&&$("t").rows.length&&shown.day!==today())draw(shown.d,shown.head)}
-setInterval(newDay,60000);document.addEventListener("visibilitychange",newDay);
+// while the page is open, pick up sheet changes; redraw only if something changed, keeping the scroll position
+function refresh(){if(!shown||!$("t").rows.length||document.hidden)return;
+  api("view").then(function(d){
+    if(d.error==="auth")return fail(d);
+    if(d.error||d.updated===shown.d.updated)return;
+    var box=$("t").parentNode,x=box.scrollLeft,y=box.scrollTop;draw(d,"마지막 반영 ");box.scrollLeft=x;box.scrollTop=y})}
+setInterval(newDay,60000);setInterval(refresh,300000);
+document.addEventListener("visibilitychange",function(){newDay();refresh()});
 function signedIn(r){key=r.credential;say("확인 중...");
   api("view").then(function(d){if(d.error)return fail(d);$("login").hidden=true;$("admin").hidden=!d.admin;draw(d,"마지막 반영 ")})}
 $("sync").onclick=function(){say("반영 중...");api("sync").then(function(d){if(d.error)return fail(d);draw(d,"반영 완료 ")})};
