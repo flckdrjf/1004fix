@@ -22,11 +22,102 @@
     es: ["2048", "Parejas de memoria", "Prueba de reacción", "Puzle 15", "Snake"]
   };
 
+  // 24절기 (한국 시각). 2027년 말 전에 다음 해를 추가해야 합니다.
+  var TERM_DATES = ["2026-12-07", "2026-12-22",
+    "2027-01-05", "2027-01-20", "2027-02-04", "2027-02-19", "2027-03-06", "2027-03-21", "2027-04-05", "2027-04-20",
+    "2027-05-06", "2027-05-21", "2027-06-06", "2027-06-21", "2027-07-07", "2027-07-23", "2027-08-08", "2027-08-23",
+    "2027-09-08", "2027-09-23", "2027-10-08", "2027-10-24", "2027-11-08", "2027-11-22", "2027-12-07", "2027-12-22"];
+  // 소한부터 동지까지 순서. 목록은 2026년 대설(22번), 동지(23번)부터 시작합니다.
+  var TERM_NAMES = {
+    ko: "소한 대한 입춘 우수 경칩 춘분 청명 곡우 입하 소만 망종 하지 소서 대서 입추 처서 백로 추분 한로 상강 입동 소설 대설 동지".split(" "),
+    ja: "小寒 大寒 立春 雨水 啓蟄 春分 清明 穀雨 立夏 小満 芒種 夏至 小暑 大暑 立秋 処暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至".split(" "),
+    zh: "小寒 大寒 立春 雨水 惊蛰 春分 清明 谷雨 立夏 小满 芒种 夏至 小暑 大暑 立秋 处暑 白露 秋分 寒露 霜降 立冬 小雪 大雪 冬至".split(" "),
+    en: ["Minor cold", "Major cold", "Start of spring", "Rain water", "Insects awaken", "Spring equinox", "Clear and bright", "Grain rain", "Start of summer", "Grain buds", "Grain in ear", "Summer solstice", "Minor heat", "Major heat", "Start of autumn", "End of heat", "White dew", "Autumn equinox", "Cold dew", "Frost descent", "Start of winter", "Minor snow", "Major snow", "Winter solstice"]
+  };
+  var CAL = { ko: "달력", en: "Calendar", ja: "カレンダー", zh: "日历", hi: "कैलेंडर", es: "Calendario" };
+  var calOpen = true, shift = 0; // 들어오면 바로 보이고, 버튼으로 숨김
+  // 음력: 브라우저의 한국 음력(dangi). 지원하지 않으면 표시하지 않습니다. 중국어 화면은 중국 음력.
+  var LUNAR = { ko: "음", en: "Lunar", ja: "旧", zh: "农", hi: "Lunar", es: "Lunar" };
+  function lunar(code, date) {
+    var cal = code === "zh" ? "chinese" : "dangi";
+    // 2027년 1월(음)은 중국이 2/6, 한국이 2/7 시작입니다. 브라우저 계산이 중국 날짜를 하루 늦게 내므로 바로잡습니다.
+    if (cal === "chinese") {
+      var key = date.getFullYear() * 10000 + (date.getMonth() + 1) * 100 + date.getDate();
+      if (key === 20270307) return "1.30";
+      if (key >= 20270206 && key <= 20270306) date = new Date(date.getFullYear(), date.getMonth(), date.getDate() + 1, 12);
+    }
+    try {
+      var f = new Intl.DateTimeFormat("en-US-u-ca-" + cal, { month: "numeric", day: "numeric" });
+      if (f.resolvedOptions().calendar !== cal) return "";
+      var p = f.formatToParts(date), m = "", d = "";
+      p.forEach(function (x) { if (x.type === "month") m = x.value; if (x.type === "day") d = x.value; });
+      return m.replace("bis", "*") + "." + d;
+    } catch (e) { return ""; }
+  }
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+  function calendar(code, now, items) {
+    var first = new Date(now.getFullYear(), now.getMonth() + shift, 1);
+    var y = first.getFullYear(), m = first.getMonth();
+    var names = TERM_NAMES[code] || TERM_NAMES.en;
+    var wrap = el("div", "fxt-cal");
+    var bar = el("div", "fxt-calbar");
+    function nav(text, step) {
+      var b = el("button", "", text); b.type = "button";
+      b.setAttribute("aria-label", new Intl.DateTimeFormat(code, { year: "numeric", month: "long" }).format(new Date(y, m + step, 1)));
+      b.addEventListener("click", function () { shift += step; render(); });
+      return b;
+    }
+    bar.appendChild(nav("‹", -1));
+    bar.appendChild(el("b", "", new Intl.DateTimeFormat(code, { year: "numeric", month: "long" }).format(first)));
+    bar.appendChild(nav("›", 1));
+    wrap.appendChild(bar);
+    var grid = el("div", "fxt-grid");
+    var wd = new Intl.DateTimeFormat(code, { weekday: "narrow" });
+    for (var w = 0; w < 7; w++) grid.appendChild(el("span", "fxt-wd", wd.format(new Date(2023, 0, 1 + w))));
+    for (var e = 0; e < first.getDay(); e++) grid.appendChild(el("span"));
+    var list = [];
+    var last = new Date(y, m + 1, 0).getDate();
+    for (var d = 1; d <= last; d++) {
+      var key = y + "-" + pad(m + 1) + "-" + pad(d);
+      var i = TERM_DATES.indexOf(key);
+      var mine = items.filter(function (it) { return it.d === key; });
+      var cell = el("span", "fxt-day", String(d));
+      if (d === now.getDate() && shift === 0) cell.classList.add("is-today");
+      var lu = lunar(code, new Date(y, m, d, 12));
+      if (i >= 0) {
+        var name = names[(i + 22) % 24];
+        var tag = el("small", "is-term", code === "ko" || code === "ja" || code === "zh" ? name : "●");
+        cell.appendChild(tag);
+        cell.title = name;
+        if (!(code === "ko" || code === "ja" || code === "zh")) list.push(d + " · " + name);
+      } else if (lu && (d === 1 || d % 5 === 0 || /\.(1|15)$/.test(lu) || (d === now.getDate() && shift === 0))) {
+        cell.appendChild(el("small", "", lu));
+      }
+      if (mine.length) {
+        cell.classList.add("is-mine");
+        mine.forEach(function (it) { list.push(d + " · ★ " + (it.n || "D-Day")); });
+      }
+      grid.appendChild(cell);
+    }
+    wrap.appendChild(grid);
+    var today = lunar(code, new Date(now.getFullYear(), now.getMonth(), now.getDate(), 12));
+    if (today && shift === 0) bar.querySelector("b").appendChild(el("small", "", " · " + (LUNAR[code] || LUNAR.en) + " " + today));
+    if (list.length) wrap.appendChild(el("p", "fxt-note", list.join("   |   ")));
+    return wrap;
+  }
+
+  var flat = "@media (max-width:600px){" +
+    ".fxt-top{margin-bottom:2px}.fxt-calbtn{padding:2px 10px;font-size:12px}" +
+    ".fxt-cal{margin-bottom:4px}.fxt-calbar{font-size:12px;line-height:16px}.fxt-calbar button{font-size:15px}" +
+    ".fxt-wd{font-size:9px;line-height:11px}" +
+    ".fxt-grid{font-size:11px}.fxt-day{line-height:13px;border-width:0}.fxt-day small{font-size:8px}.fxt-day small.is-term{font-size:8px}" +
+    ".fxt-day.is-mine{border-width:1px;line-height:11px}}";
+
   var st = document.createElement("style");
   st.textContent =
     "#fxToday{padding-top:10px}" +
     ".fxt{max-width:var(--fx-bar-max,640px);margin:0 auto;background:var(--surface);border:1px solid var(--border);border-top:4px solid var(--accent);border-radius:16px;padding:12px 14px}" +
-    ".fxt h2{margin:0 0 8px;font-size:15px}.fxt h2 span{color:var(--accent)}" +
+    ".fxt-top{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}.fxt h2{margin:0;font-size:15px}.fxt h2 span{color:var(--accent)}" +
     ".fxt-picks{display:grid;grid-template-columns:1fr 1fr;gap:8px}" +
     ".fxt-pick{display:block;min-width:0;text-decoration:none;color:var(--text);background:var(--accent-soft);border-radius:12px;padding:8px 10px}" +
     ".fxt-pick small{display:block;font-size:11px;font-weight:800;color:var(--accent)}.fxt-pick b{display:block;font-size:13px;line-height:1.3}" +
@@ -37,7 +128,14 @@
     ".fxt form{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}" +
     ".fxt input{flex:1 1 130px;min-width:0;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text)}" +
     ".fxt form button{font:inherit;font-weight:800;border:0;border-radius:8px;padding:6px 14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}" +
-    ".fxt-note{margin:6px 0 0;font-size:11px;color:var(--muted)}";
+    ".fxt-note{margin:6px 0 0;font-size:11px;color:var(--muted);white-space:pre-wrap}" +
+    ".fxt-calbtn{flex:0 0 auto;font:inherit;font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:0;border-radius:999px;padding:5px 12px;cursor:pointer}" +
+    ".fxt-cal{margin-bottom:8px}.fxt-calbar{display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px}" +
+    ".fxt-calbar button{font:inherit;font-size:18px;line-height:1;border:0;background:none;color:var(--accent);cursor:pointer;padding:0 14px}" +
+    ".fxt-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0 2px;text-align:center;font-size:12.5px}" +
+    ".fxt-wd{font-size:10px;line-height:14px;color:var(--muted)}.fxt-day{display:flex;align-items:baseline;justify-content:center;gap:2px;border-radius:6px;border:1px solid transparent;line-height:18px;white-space:nowrap;overflow:hidden}" +
+    ".fxt-day small{font-size:8.5px;color:var(--muted);letter-spacing:-.03em}.fxt-day small.is-term{font-size:9px;font-weight:800;color:var(--accent)}" +
+    ".fxt-day.is-mine{border-color:var(--accent)}.fxt-day.is-today{background:var(--accent);color:var(--accent-ink)}.fxt-day.is-today small,.fxt-day.is-today small.is-term{color:var(--accent-ink)}.fxt-calbar small{font-weight:600;color:var(--muted)}" + flat;
   document.head.appendChild(st);
 
   function load() {
@@ -67,7 +165,16 @@
     var box = el("section", "fxt");
     var head = el("h2", "", t[0] + " · ");
     head.appendChild(el("span", "", new Intl.DateTimeFormat(code, { month: "long", day: "numeric", weekday: "short" }).format(now)));
-    box.appendChild(head);
+    var top = el("div", "fxt-top");
+    top.appendChild(head);
+    var cal = el("button", "fxt-calbtn", "📅 " + (CAL[code] || CAL.en) + (calOpen ? " ▲" : " ▼"));
+    cal.type = "button"; cal.setAttribute("aria-expanded", String(calOpen));
+    cal.addEventListener("click", function () { calOpen = !calOpen; shift = 0; render(); });
+    top.appendChild(cal);
+    box.appendChild(top);
+
+    var items = load();
+    if (calOpen) box.appendChild(calendar(code, now, items));
 
     var picks = el("div", "fxt-picks");
     var cards = document.querySelectorAll("#tools a.tool-card[data-tool]");
@@ -81,7 +188,6 @@
     picks.appendChild(pick("/games/" + GAMES[g] + ".html", t[5], (NAMES[code] || NAMES.en)[g]));
     box.appendChild(picks);
 
-    var items = load();
     if (items.length) {
       var ul = el("ul", "fxt-list");
       items.forEach(function (it, i) {

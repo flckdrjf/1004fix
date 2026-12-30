@@ -210,7 +210,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       </button>
     </div>
     <nav class="fx-tabs" aria-label="Main sections">
-      <a class="fx-tab active" data-fx-tab="tools" href="/#tools" aria-current="page">🧰 툴 (34)</a>
+      <a class="fx-tab active" data-fx-tab="tools" href="/#tools" aria-current="page">🧰 툴 (36)</a>
       <a class="fx-tab" data-fx-tab="games" href="/games">🎮 게임 (5)</a>
       <a class="fx-tab" data-fx-tab="picks" href="/picks">🛒 추천 템 (5)</a>
     </nav>
@@ -286,6 +286,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         <button type="button" class="chip" data-cat="weight" id="t-catWeight">무게</button>
         <button type="button" class="chip" data-cat="area" id="t-catArea">넓이</button>
         <button type="button" class="chip" data-cat="temp" id="t-catTemp">온도</button>
+        <button type="button" class="chip" data-cat="volume" id="t-catVolume">부피</button>
+        <button type="button" class="chip" data-cat="speed" id="t-catSpeed">속도</button>
       </div>
     </div>
 
@@ -361,7 +363,7 @@ const I18N = {
     value: "기준값", changePct: "증감률 (%, − 가능)", fromVal: "이전 값 (A)", toVal: "이후 값 (B)",
     finalPrice: "할인가", savedAmt: "할인 금액", profit: "이익", marginPct: "마진율 (이익÷판매가)", markupPct: "마크업 (이익÷원가)",
     newValue: "변경 후 값", changeAmt: "증감액", ratePct: "변화율", diffAmt: "차이",
-    catLength: "길이", catWeight: "무게", catArea: "넓이", catTemp: "온도",
+    catLength: "길이", catWeight: "무게", catArea: "넓이", catTemp: "온도", catVolume: "부피", catSpeed: "속도",
     amount: "값", fromUnit: "변환 전", toUnit: "변환 후",
     ddayTitle: "① D-Day", ddayDate: "목표 날짜",
     ddayLeft: "{n}일 남음", ddayAgo: "{n}일 지남", ddayToday: "바로 오늘입니다 (D-Day)",
@@ -385,7 +387,7 @@ const I18N = {
     value: "Base value", changePct: "Change % (negative allowed)", fromVal: "Old value (A)", toVal: "New value (B)",
     finalPrice: "Sale price", savedAmt: "You save", profit: "Profit", marginPct: "Margin (profit ÷ price)", markupPct: "Markup (profit ÷ cost)",
     newValue: "New value", changeAmt: "Amount changed", ratePct: "Percent change", diffAmt: "Difference",
-    catLength: "Length", catWeight: "Weight", catArea: "Area", catTemp: "Temperature",
+    catLength: "Length", catWeight: "Weight", catArea: "Area", catTemp: "Temperature", catVolume: "Volume", catSpeed: "Speed",
     amount: "Value", fromUnit: "From", toUnit: "To",
     ddayTitle: "① D-Day", ddayDate: "Target date",
     ddayLeft: "{n} day(s) left", ddayAgo: "{n} day(s) ago", ddayToday: "Today is the day",
@@ -409,7 +411,7 @@ const I18N = {
     value: "基準値", changePct: "増減率 (%, −可)", fromVal: "変更前 (A)", toVal: "変更後 (B)",
     finalPrice: "割引価格", savedAmt: "割引額", profit: "利益", marginPct: "利益率 (利益÷販売価格)", markupPct: "マークアップ (利益÷原価)",
     newValue: "変更後の値", changeAmt: "増減額", ratePct: "変化率", diffAmt: "差額",
-    catLength: "長さ", catWeight: "重さ", catArea: "面積", catTemp: "温度",
+    catLength: "長さ", catWeight: "重さ", catArea: "面積", catTemp: "温度", catVolume: "体積", catSpeed: "速度",
     amount: "値", fromUnit: "変換元", toUnit: "変換先",
     ddayTitle: "① D-Day", ddayDate: "目標日",
     ddayLeft: "あと {n} 日", ddayAgo: "{n} 日経過", ddayToday: "今日がその日です (D-Day)",
@@ -433,7 +435,7 @@ const I18N = {
     value: "基准值", changePct: "增减率 (%，可为负)", fromVal: "原值 (A)", toVal: "新值 (B)",
     finalPrice: "折后价", savedAmt: "优惠金额", profit: "利润", marginPct: "利润率 (利润÷售价)", markupPct: "加价率 (利润÷成本)",
     newValue: "变化后数值", changeAmt: "增减金额", ratePct: "变化率", diffAmt: "差额",
-    catLength: "长度", catWeight: "重量", catArea: "面积", catTemp: "温度",
+    catLength: "长度", catWeight: "重量", catArea: "面积", catTemp: "温度", catVolume: "体积", catSpeed: "速度",
     amount: "数值", fromUnit: "从", toUnit: "到",
     ddayTitle: "① D-Day", ddayDate: "目标日期",
     ddayLeft: "还剩 {n} 天", ddayAgo: "已过 {n} 天", ddayToday: "就是今天 (D-Day)",
@@ -457,7 +459,7 @@ const I18N = {
     value: "आधार मान", changePct: "बदलाव % (− भी)", fromVal: "पुराना मान (A)", toVal: "नया मान (B)",
     finalPrice: "छूट के बाद मूल्य", savedAmt: "बचत", profit: "लाभ", marginPct: "मार्जिन (लाभ ÷ विक्रय मूल्य)", markupPct: "मार्कअप (लाभ ÷ लागत)",
     newValue: "नया मान", changeAmt: "बदलाव राशि", ratePct: "प्रतिशत बदलाव", diffAmt: "अंतर",
-    catLength: "लंबाई", catWeight: "वज़न", catArea: "क्षेत्रफल", catTemp: "तापमान",
+    catLength: "लंबाई", catWeight: "वज़न", catArea: "क्षेत्रफल", catTemp: "तापमान", catVolume: "आयतन", catSpeed: "गति",
     amount: "मान", fromUnit: "से", toUnit: "तक",
     ddayTitle: "① D-Day", ddayDate: "लक्ष्य तारीख़",
     ddayLeft: "{n} दिन बाकी", ddayAgo: "{n} दिन पहले", ddayToday: "आज ही वह दिन है (D-Day)",
@@ -540,7 +542,12 @@ const UNITS = {
     { id: "m2", f: 1 }, { id: "pyeong", f: 400 / 121 }, { id: "ft2", f: 0.09290304 }, { id: "cm2", f: 0.0001 },
     { id: "km2", f: 1000000 }, { id: "ha", f: 10000 }, { id: "acre", f: 4046.8564224 }
   ],
-  temp: [ { id: "C" }, { id: "F" }, { id: "K" } ]
+  temp: [ { id: "C" }, { id: "F" }, { id: "K" } ],
+  volume: [
+    { id: "L", f: 1 }, { id: "mL", f: 0.001 }, { id: "US cup", f: 0.2365882365 }, { id: "US fl oz", f: 0.0295735295625 },
+    { id: "US gal", f: 3.785411784 }, { id: "US tbsp", f: 0.01478676478125 }, { id: "US tsp", f: 0.00492892159375 }
+  ],
+  speed: [ { id: "km/h", f: 1 }, { id: "mph", f: 1.609344 }, { id: "m/s", f: 3.6 }, { id: "knot", f: 1.852 } ]
 };
 function unitLabel(id){
   if (id === "pyeong") return T("unitPyeong");
@@ -837,6 +844,8 @@ function applyLang(){
   $("t-catWeight").textContent = T("catWeight");
   $("t-catArea").textContent = T("catArea");
   $("t-catTemp").textContent = T("catTemp");
+  $("t-catVolume").textContent = T("catVolume");
+  $("t-catSpeed").textContent = T("catSpeed");
   $("t-amount").textContent = T("amount");
   $("t-fromUnit").textContent = T("fromUnit");
   $("t-toUnit").textContent = T("toUnit");
