@@ -10,6 +10,14 @@
 <link rel="canonical" href="https://1004fix.pages.dev/games/slide-puzzle">
 <link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/games/slide-puzzle">
 <title>15 슬라이드 퍼즐 — Fix</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="숫자 슬라이드 퍼즐 — Fix 미니게임">
+<meta property="og:description" content="최소 이동에 도전">
+<meta property="og:url" content="https://1004fix.pages.dev/games/slide-puzzle">
+<meta property="og:image" content="https://1004fix.pages.dev/assets/og/slide-puzzle.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   *,*::before,*::after{box-sizing:border-box}
@@ -274,7 +282,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     </div>
     <nav class="fx-tabs" aria-label="Main sections">
       <a class="fx-tab" data-fx-tab="tools" href="/#tools">🧰 툴 (36)</a>
-      <a class="fx-tab active" data-fx-tab="games" href="/games" aria-current="page">🎮 게임 (5)</a>
+      <a class="fx-tab active" data-fx-tab="games" href="/games" aria-current="page">🎮 게임 (10)</a>
       <a class="fx-tab" data-fx-tab="picks" href="/picks">🛒 추천 템 (5)</a>
     </nav>
   </div>
@@ -311,7 +319,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   function get(k){try{return localStorage.getItem(k);}catch(e){return null;}}
   function set(k,v){try{localStorage.setItem(k,v);}catch(e){}}
   function show(){el("moves").textContent=moves;el("best").textContent=get(BEST)||"—";el("msg").textContent=won?I18N[lang].win:"";}
-  function finish(){won=true;var b=+get(BEST);if(!b||moves<b)set(BEST,moves);}
+  function finish(){won=true;var b=+get(BEST);if(!b||moves<b)set(BEST,moves);if(window.fxRank)window.fxRank(moves);}
   var t=[];
   function near(i,j){return Math.abs(i%4-j%4)+Math.abs((i/4|0)-(j/4|0))===1;}
   function draw(){board.textContent="";t.forEach(function(v,i){var b=document.createElement("button");b.type="button";b.className="tile";b.textContent=v||"";if(!v)b.style.visibility="hidden";b.addEventListener("click",function(){move(i);});board.appendChild(b);});}
@@ -329,5 +337,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/fx-rank.js" defer></script>
 </body>
 </html>

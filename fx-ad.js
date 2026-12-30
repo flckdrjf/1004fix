@@ -4,7 +4,7 @@
  *  - ADFIT: 카카오 애드핏 광고단위(DAN-…). pc = 728x90, phone = 320x100. 넣으면 한국어 화면에서 애드센스 대신 나옵니다. */
 (function () {
   "use strict";
-  var ADSENSE_SLOT = "";
+  var ADSENSE_SLOT = "5503077147";
   var ADFIT = { pc: "", phone: "" };
   var box = document.getElementById("fxAd");
   if (!box) return;

@@ -10,6 +10,14 @@
 <link rel="canonical" href="https://1004fix.pages.dev/games/2048">
 <link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/games/2048">
 <title>2048 퍼즐 — Fix 미니게임</title>
+<meta property="og:type" content="website">
+<meta property="og:title" content="2048 — Fix 미니게임">
+<meta property="og:description" content="밀고 합쳐서 2048">
+<meta property="og:url" content="https://1004fix.pages.dev/games/2048">
+<meta property="og:image" content="https://1004fix.pages.dev/assets/og/2048.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232563eb'/%3E%3Cpath d='M22 16h22v8H31v8h11v8H31v14h-9z' fill='%23fff'/%3E%3C/svg%3E">
 <style>
   *,*::before,*::after{box-sizing:border-box}
@@ -285,7 +293,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     </div>
     <nav class="fx-tabs" aria-label="Main sections">
       <a class="fx-tab" data-fx-tab="tools" href="/#tools">🧰 툴 (36)</a>
-      <a class="fx-tab active" data-fx-tab="games" href="/games" aria-current="page">🎮 게임 (5)</a>
+      <a class="fx-tab active" data-fx-tab="games" href="/games" aria-current="page">🎮 게임 (10)</a>
       <a class="fx-tab" data-fx-tab="picks" href="/picks">🛒 추천 템 (5)</a>
     </nav>
   </div>
@@ -570,11 +578,13 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     for (var g = 0; g < 16; g++) { if (grid[g] >= 2048) { has2048 = true; break; } }
     if (has2048 && !won) {
       won = true;
+      if (window.fxRank) window.fxRank(score);
       showWinOverlay();
       return;
     }
     if (!canMove()) {
       over = true;
+      if (window.fxRank) window.fxRank(score);
       showOverOverlay();
     }
   }
@@ -672,5 +682,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/fx-rank.js" defer></script>
 </body>
 </html>

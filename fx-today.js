@@ -12,14 +12,14 @@
     hi: ["आज", "मेरा D-Day", "नाम (जैसे: परीक्षा)", "जोड़ें", "आज का टूल", "आज का गेम", "केवल इसी डिवाइस पर सहेजा जाता है", "हटाएँ", "तारीख"],
     es: ["Hoy", "Mi D-Day", "Nombre (p. ej., examen)", "Añadir", "Herramienta del día", "Juego del día", "Se guarda solo en este dispositivo", "Quitar", "Fecha"]
   };
-  var GAMES = ["2048", "memory-match", "reaction", "slide-puzzle", "snake"];
+  var GAMES = ["2048", "memory-match", "reaction", "slide-puzzle", "snake", "number-tap", "color-word", "dot-hit", "stop-timing", "number-type"];
   var NAMES = {
-    ko: ["2048 퍼즐", "카드 짝 맞추기", "반응속도 테스트", "15 슬라이드 퍼즐", "스네이크"],
-    en: ["2048", "Memory Match", "Reaction Test", "15 Slide Puzzle", "Snake"],
-    ja: ["2048", "神経衰弱", "反応速度テスト", "15パズル", "スネーク"],
-    zh: ["2048", "翻牌配对", "反应速度测试", "15数字华容道", "贪吃蛇"],
-    hi: ["2048", "मेमोरी मैच", "रिएक्शन टेस्ट", "15 स्लाइड पज़ल", "स्नेक"],
-    es: ["2048", "Parejas de memoria", "Prueba de reacción", "Puzle 15", "Snake"]
+    ko: ["2048 퍼즐", "카드 짝 맞추기", "반응속도 테스트", "15 슬라이드 퍼즐", "스네이크", "1~16 순서 누르기", "글자 색 맞히기", "점 잡기", "5초에 멈추기", "숫자 타자 속도"],
+    en: ["2048", "Memory Match", "Reaction Test", "15 Slide Puzzle", "Snake", "Tap 1 to 16", "Color Word", "Catch the Dot", "Stop at 5 Seconds", "Number Typing"],
+    ja: ["2048", "神経衰弱", "反応速度テスト", "15パズル", "スネーク", "1〜16 順番タッチ", "文字の色あて", "ドットキャッチ", "5秒ぴったりストップ", "数字タイピング"],
+    zh: ["2048", "翻牌配对", "反应速度测试", "15数字华容道", "贪吃蛇", "按顺序点 1~16", "辨色挑战", "点圆点", "5 秒挑战", "数字打字速度"],
+    hi: ["2048", "मेमोरी मैच", "रिएक्शन टेस्ट", "15 स्लाइड पज़ल", "स्नेक", "1 से 16 क्रम से छुएँ", "रंग पहचानो", "बिंदु पकड़ो", "5 सेकंड पर रोको", "अंक टाइपिंग"],
+    es: ["2048", "Parejas de memoria", "Prueba de reacción", "Puzle 15", "Snake", "Toca del 1 al 16", "Color de la palabra", "Atrapa el punto", "Para en 5 segundos", "Tecleo de números"]
   };
 
   // 24절기 (한국 시각). 2027년 말 전에 다음 해를 추가해야 합니다.

@@ -187,7 +187,7 @@
         .replace("{score}", fmt(st.score))
         .replace("{best}", fmt(st.best));
     }
-    return { title: u["t_" + g] || "Fix", text: text, url: URLS[g] };
+    return { title: u["t_" + g] || "Fix", text: text, url: URLS[g] + (/[?&]room=[a-z0-9]{6}(&|$)/.test(location.search) ? location.search : "") };
   }
 
   /* ---------- toast ---------- */
