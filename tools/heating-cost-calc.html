@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0">
 <title>겨울 난방비·전기요금 10초 절약 계산기 / Winter Heating & Electricity Savings Calculator</title>
+<meta name="description" content="난방비와 전기요금을 입력하면 단열 테이프, 온도 낮추기 등 절약 습관별 예상 절감액을 브라우저에서 바로 계산해요. 가입 없이 무료.">
 <meta property="og:type" content="website">
 <meta property="og:title" content="겨울 난방비·전기요금 10초 절약 계산기 / Winter Heating &amp; Electricity Savings Calculator">
 <meta property="og:description" content="겨울 난방비·전기요금 10초 절약 계산기 / Winter Heating &amp; Electricity Savings Calculator">
@@ -498,12 +499,62 @@ const I18N = {
       { id:"standby", label:"(ej.) Cortar el consumo en espera (apagar las regletas)", pct:2 },
       { id:"led", label:"(ej.) Cambiar a iluminación LED", pct:1.5 },
       { id:"humidifier", label:"(ej.) Usar humidificador para mejorar la sensación térmica (menos calefacción)", pct:1.5 }
-    ]
-  }
+    ]  },
+    ar: {
+      "pageTitle": "حاسبة توفير تكاليف التدفئة والكهرباء في الشتاء خلال 10 ثوانٍ",
+      "title": "🔥 حاسبة التوفير في فواتير التدفئة والكهرباء شتاءً",
+      "subtitle": "أدخل قيمة فواتيرك لتظهر لك فورًا حدود التوفير المتوقعة",
+      "langBtn": "EN",
+      "inputTitle": "① أدخل الفواتير الشهرية",
+      "heatLabel": "تكلفة التدفئة الشهرية (وون)",
+      "heatPlaceholder": "(مثال) 150000",
+      "elecLabel": "فاتورة الكهرباء الشهرية (وون)",
+      "elecPlaceholder": "(مثال) 80000",
+      "checkTitle": "② عادات العزل والتوفير",
+      "resultTitle": "③ التوفير المتوقع",
+      "monthlyLabel": "نطاق التوفير الشهري المتوقع",
+      "monthlyUnit": " وون/شهر",
+      "winterLabel": "نطاق التوفير في الشتاء (4 أشهر، وون)",
+      "percentLabel": "نطاق نسبة التوفير",
+      "disclaimerHtml": "<b>⚠ تنبيه</b>: هذه النتيجة تقدير استرشادي يستند إلى القيم التي أدخلتها والعادات التي حددتها. قد تختلف الفاتورة الفعلية بحسب الاستهلاك وظروف السكن وخطة التعرفة وتغيّر أسعار الطاقة. راجع فاتورتك الفعلية لمعرفة المبالغ الدقيقة.",
+      "footerText": "للاسترشاد فقط، ولا نضمن أي رقم. · تعمل دون اتصال بالإنترنت · v1",
+      "checks": [
+        {
+          "id": "weatherstrip",
+          "label": "(مثال) تركيب شرائط عزل على فتحات النوافذ والأبواب",
+          "pct": 3
+        },
+        {
+          "id": "curtain",
+          "label": "(مثال) استخدام ستائر سميكة ليلًا لحفظ الدفء",
+          "pct": 2
+        },
+        {
+          "id": "thermostat",
+          "label": "(مثال) خفض حرارة التدفئة درجة أو درجتين (مع الحفاظ على حرارة مناسبة)",
+          "pct": 5
+        },
+        {
+          "id": "standby",
+          "label": "(مثال) قطع كهرباء وضع الاستعداد (إطفاء مشترك الكهرباء)",
+          "pct": 2
+        },
+        {
+          "id": "led",
+          "label": "(مثال) استبدال الإنارة بمصابيح LED",
+          "pct": 1.5
+        },
+        {
+          "id": "humidifier",
+          "label": "(مثال) استخدام جهاز ترطيب لتحسين الإحساس بالدفء وتقليل الاعتماد على التدفئة",
+          "pct": 1.5
+        }
+      ]
+    }
 };
 
-const HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
-const NUM_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", es: "es-ES" };
+const HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
+const NUM_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", es: "es-ES", ar: "ar-u-nu-latn" };
 function detectLang(){
   var s = "";
   try { s = String(localStorage.getItem("fix_lang") || "").toLowerCase().split("-")[0]; } catch(e){}
@@ -515,6 +566,7 @@ function detectLang(){
   if (n.indexOf("ja") === 0) return "ja";
   if (n.indexOf("zh") === 0) return "zh";
   if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
   if (n.indexOf("es") === 0) return "es";
   return "en";
 }
@@ -592,7 +644,7 @@ function calculate(){
 
   const t = I18N[currentLang];
   document.getElementById("monthlyRange").innerHTML =
-    `${formatNum(monthlyMin)} ~ ${formatNum(monthlyMax)}<small>${t.monthlyUnit}</small>`;
+    `${currentLang==="ar"?"\u2066":""}${formatNum(monthlyMin)} ~ ${formatNum(monthlyMax)}${currentLang==="ar"?"\u2069":""}<small>${t.monthlyUnit}</small>`;
   document.getElementById("winterRange").textContent =
     `${formatNum(winterMin)} ~ ${formatNum(winterMax)}`;
   document.getElementById("percentRange").textContent =
@@ -615,5 +667,9 @@ applyLang();
   sync();
 })();</script>
 <script src="/fx-comment.js" defer></script>
+<style id="fx-ar-css">
+html[dir=rtl] input[type=number]{direction:ltr;text-align:right}
+html[dir=rtl] #winterRange,html[dir=rtl] #percentRange{direction:ltr}
+</style>
 </body>
 </html>

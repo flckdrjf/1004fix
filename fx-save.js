@@ -8,7 +8,7 @@
  *            primitive types, string length) and restores only .value / .checked, then
  *            fires input + change events so the tool recalculates.
  *  - Bad or tampered files are rejected with the localised alert
- *    ("손상됐거나 다른 툴의 파일이에요" / EN / JA / ZH / HI / ES).
+ *    ("손상됐거나 다른 툴의 파일이에요" / EN / JA / ZH / HI / ES / AR).
  */
 (function () {
   "use strict";
@@ -39,6 +39,15 @@
       saved: "Save file downloaded.",
       loaded: "Saved values restored.",
       fileBtn: "Choose a save file"
+    },
+    ar: {
+      bar: "حفظ وتحميل",
+      save: "💾 حفظ في جهازي",
+      load: "📂 تحميل ومتابعة",
+      bad: "هذا الملف تالف أو يخص أداة أخرى.",
+      saved: "تم تنزيل ملف الحفظ.",
+      loaded: "تمت استعادة القيم المحفوظة.",
+      fileBtn: "اختر ملف الحفظ"
     },
     ja: {
       bar: "保存・読み込み",
@@ -85,6 +94,7 @@
     if (l.indexOf("zh") === 0) return "zh";
     if (l.indexOf("hi") === 0) return "hi";
     if (l.indexOf("es") === 0) return "es";
+    if (l.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function curLang() {

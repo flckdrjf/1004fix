@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -361,13 +362,13 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <p class="sub" data-i18n="sub">Seconds and milliseconds are detected automatically by length.</p>
   </div>
   <section class="card">
-  <div class="grid2"><div><label class="lbl" for="tsIn" data-i18n="lTs">Timestamp</label><input class="fld" id="tsIn" inputmode="numeric" autocomplete="off"></div></div>
+  <div class="grid2"><div><label class="lbl" for="tsIn" data-i18n="lTs">Timestamp</label><input class="fld" id="tsIn" dir="ltr" inputmode="numeric" autocomplete="off"></div></div>
   <div class="row"><button class="btn small" id="nowBtn" type="button" data-i18n="lNow">Now</button></div>
-  <div class="res"><div class="box"><div class="v" id="oUtc">—</div><div class="l" data-i18n="rUtc"></div></div><div class="box"><div class="v" id="oLocal">—</div><div class="l" data-i18n="rLocal"></div></div><div class="box"><div class="v" id="oUnit">—</div><div class="l" data-i18n="rUnit"></div></div></div>
-  <div class="copyrow"><input class="fld" id="cpUtc" readonly><button class="btn small" id="cp1" type="button" data-i18n="copyBtn">Copy</button></div></section>
+  <div class="res"><div class="box"><div class="v" id="oUtc" dir="ltr">—</div><div class="l" data-i18n="rUtc"></div></div><div class="box"><div class="v" id="oLocal" dir="ltr">—</div><div class="l" data-i18n="rLocal"></div></div><div class="box"><div class="v" id="oUnit">—</div><div class="l" data-i18n="rUnit"></div></div></div>
+  <div class="copyrow"><input class="fld" id="cpUtc" dir="ltr" readonly><button class="btn small" id="cp1" type="button" data-i18n="copyBtn">Copy</button></div></section>
   <section class="card">
-  <div><div><label class="lbl" for="dtIn" data-i18n="lDate">Date &amp; time (local)</label><input class="fld" id="dtIn" type="datetime-local" step="1"></div></div>
-  <div class="res"><div class="box"><div class="v" id="oSec">—</div><div class="l" data-i18n="rSec"></div></div><div class="box"><div class="v" id="oMs">—</div><div class="l" data-i18n="rMs"></div></div></div></section>
+  <div><div><label class="lbl" for="dtIn" data-i18n="lDate">Date &amp; time (local)</label><input class="fld" id="dtIn" dir="ltr" type="datetime-local" step="1"></div></div>
+  <div class="res"><div class="box"><div class="v" id="oSec" dir="ltr">—</div><div class="l" data-i18n="rSec"></div></div><div class="box"><div class="v" id="oMs" dir="ltr">—</div><div class="l" data-i18n="rMs"></div></div></div></section>
 </main>
 
 <footer class="site-footer">
@@ -384,8 +385,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاسترشاد فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "metaTitle": "محوّل طابع يونكس الزمني — Fix", "metaDesc": "حوّل طوابع يونكس الزمنية (بالثواني أو بالملّي ثانية) إلى تواريخ وبالعكس. يعرض التوقيت العالمي والمحلي. كل شيء داخل متصفحك.", "h1": "محوّل طابع يونكس الزمني", "sub": "يُتعرَّف على الثواني والملّي ثانية تلقائيًا حسب طول العدد.", "lTs": "الطابع الزمني", "lNow": "الآن", "rUtc": "التوقيت العالمي UTC (ISO 8601)", "rLocal": "التوقيت المحلي", "rUnit": "الوحدة المكتشفة", "uS": "ثوانٍ", "uMs": "ملّي ثانية", "lDate": "التاريخ والوقت (محلي)", "rSec": "الثواني", "rMs": "الملّي ثانية", "bad": "قيمة غير صالحة."},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -532,6 +534,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {

@@ -379,7 +379,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
   var I18N = {
  "ko": {
   "back": "← 전체 도구",
@@ -500,7 +500,27 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "bV": "Voltear vertical",
   "bS": "Guardar PNG",
   "errImg": "No se pudo leer la imagen."
- }
+ },
+ "ar": {
+ "back": "← جميع الأدوات",
+ "copyBtn": "نسخ",
+ "copied": "تم النسخ!",
+ "aiDisc": "أُنشئت بمساعدة الذكاء الاصطناعي وتمت مراجعتها للتأكد من دقتها.",
+ "themeToggle": "تبديل المظهر الفاتح / الداكن",
+ "langLabel": "اللغة",
+ "disclaimer": "أداة للاسترشاد فقط. تحقق دائمًا من النتيجة.",
+ "metaTitle": "تدوير الصور وقلبها — Fix",
+ "metaDesc": "دوّر الصورة 90°/180° أو اعكسها ثم احفظها.",
+ "h1": "تدوير الصور وقلبها",
+ "sub": "دوّر الصورة 90°/180° أو اعكسها ثم احفظها.",
+ "lFile": "اختر صورة",
+ "bL": "تدوير لليسار 90°",
+ "bR": "تدوير لليمين 90°",
+ "bH": "قلب أفقي",
+ "bV": "قلب رأسي",
+ "bS": "حفظ PNG",
+ "errImg": "تعذّرت قراءة هذه الصورة."
+}
 };
   var lang = "en";
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -527,6 +547,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     if (n.indexOf("es") === 0) return "es";
     return "en";
   }
@@ -593,5 +614,13 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<style id="fx-ar-css">
+html[dir=rtl] #file{max-width:100%}
+</style>
+<script id="fx-ar-attrs">(function(){
+  var M=[["[data-ad-slot]", "aria-label", "إعلان"]],h=document.documentElement;
+  function run(){var ar=h.lang==="ar";M.forEach(function(m){Array.prototype.forEach.call(document.querySelectorAll(m[0]),function(el){var k="data-o-"+m[1],txt=m[1]==="text";if(ar){if(!el.hasAttribute(k))el.setAttribute(k,(txt?el.textContent:el.getAttribute(m[1]))||"");if(txt)el.textContent=m[2];else el.setAttribute(m[1],m[2]);}else if(el.hasAttribute(k)){if(txt)el.textContent=el.getAttribute(k);else el.setAttribute(m[1],el.getAttribute(k));el.removeAttribute(k);}});});}
+  new MutationObserver(run).observe(h,{attributes:true,attributeFilter:["lang"]});run();
+})();</script>
 </body>
 </html>

@@ -362,7 +362,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <h1 data-i18n="h1">Watermark Maker</h1>
     <p class="sub" data-i18n="sub">Add a text watermark to a photo without uploading it.</p>
   </div>
-  <section class="card"><label class="lbl" for="file" data-i18n="lFile"></label><input type="file" id="file" accept="image/*"><label class="lbl" for="text" data-i18n="lText" style="margin-top:12px"></label><input type="text" id="text" value="© 2026" style="width:100%"><div class="grid2"><div><label class="lbl" for="op" data-i18n="lOp"></label><input type="number" id="op" inputmode="decimal" value="50" min="5" max="100"></div><div><label class="lbl" for="size" data-i18n="lSize"></label><input type="number" id="size" inputmode="decimal" value="5" min="1" max="30"></div></div><label class="switch" style="margin-top:12px"><input type="checkbox" id="tile"><span data-i18n="lTile"></span></label><div><button type="button" class="btn" id="bS" data-i18n="bS" style="margin:6px 6px 0 0;padding:10px 14px;cursor:pointer;font:inherit;border-radius:10px"></button></div><canvas id="cv" style="max-width:100%;margin-top:12px;border-radius:10px"></canvas><p id="err" role="alert" style="color:var(--red)"></p></section>
+  <section class="card"><label class="lbl" for="file" data-i18n="lFile"></label><input type="file" id="file" accept="image/*"><label class="lbl" for="text" data-i18n="lText" style="margin-top:12px"></label><input type="text" id="text" dir="auto" value="© 2026" style="width:100%"><div class="grid2"><div><label class="lbl" for="op" data-i18n="lOp"></label><input type="number" id="op" dir="ltr" inputmode="decimal" value="50" min="5" max="100"></div><div><label class="lbl" for="size" data-i18n="lSize"></label><input type="number" id="size" dir="ltr" inputmode="decimal" value="5" min="1" max="30"></div></div><label class="switch" style="margin-top:12px"><input type="checkbox" id="tile"><span data-i18n="lTile"></span></label><div><button type="button" class="btn" id="bS" data-i18n="bS" style="margin:6px 6px 0 0;padding:10px 14px;cursor:pointer;font:inherit;border-radius:10px"></button></div><canvas id="cv" style="max-width:100%;margin-top:12px;border-radius:10px"></canvas><p id="err" role="alert" style="color:var(--red)"></p></section>
 </main>
 
 <footer class="site-footer">
@@ -379,8 +379,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاسترشاد فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "metaTitle": "صانع العلامة المائية — Fix", "metaDesc": "أضف علامة مائية نصية إلى صورة دون رفعها.", "h1": "صانع العلامة المائية", "sub": "أضف علامة مائية نصية إلى صورة دون رفعها.", "lFile": "اختر صورة", "lText": "نص العلامة المائية", "lOp": "الشفافية (%)", "lSize": "حجم النص (%)", "lTile": "تكرار على كامل الصورة", "bS": "حفظ PNG", "errImg": "تعذّرت قراءة هذه الصورة."},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -528,6 +529,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {

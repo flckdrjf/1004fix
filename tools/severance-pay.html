@@ -295,6 +295,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-save.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<style id="fx-ar-css">
+  html[dir="rtl"] input[type="number"],html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[inputmode="numeric"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="password"],html[dir="rtl"] input.mono,html[dir="rtl"] #rg{direction:ltr;text-align:right}
+</style>
 </head>
 <body>
 
@@ -316,6 +319,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -458,7 +462,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
 
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
     ko: {
@@ -660,7 +664,71 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       wageNote: "मासिक घंटे = (साप्ताहिक घंटे + छुट्टी घंटे) × 365 ÷ 7 ÷ 12। हफ़्ते में 40 घंटे और छुट्टी वेतन सहित यह 209 घंटे/माह है — 2026 न्यूनतम वेतन पर 2,156,880 KRW।",
       aiDisc: "इस टूल को AI की मदद से बनाया गया है और सटीकता के लिए जाँचा गया है।",
       footNote: "Fix — मुफ़्त ऑनलाइन टूल्स"
-    }
+    },
+  "ar": {
+"metaTitle": "حاسبة مكافأة نهاية الخدمة ومحوّل الأجر بالساعة ↔ الشهري — أدوات Fix المجانية",
+"metaDesc": "احسب مكافأة نهاية الخدمة وفق النظام الكوري من تاريخي البدء والانتهاء وأجور آخر 3 أشهر، وحوّل بين الأجر بالساعة والشهري. الحد الأدنى للأجور لعام 2026 قابل للتعديل مع تفصيل واضح. محليًا 100%.",
+"back": "→ كل الأدوات",
+"themeToggle": "تبديل المظهر الفاتح / الداكن",
+"langLabel": "اللغة",
+"h1": "حاسبة مكافأة نهاية الخدمة والأجر بالساعة ↔ الشهري",
+"sub": "قدّر مكافأة نهاية الخدمة القانونية من أجور آخر 3 أشهر، وحوّل الأجر من الساعة إلى الشهر أو العكس. تتم جميع الحسابات داخل متصفحك.",
+"tabSev": "مكافأة نهاية الخدمة",
+"tabWage": "بالساعة ↔ شهري",
+"sevTitle": "حاسبة مكافأة نهاية الخدمة",
+"hireLabel": "تاريخ بدء العمل",
+"quitLabel": "تاريخ انتهاء العمل",
+"wage3Label": "أجور آخر 3 أشهر (قبل الضريبة، بالوون الكوري)",
+"m1Label": "قبل 3 أشهر",
+"m2Label": "قبل شهرين",
+"m3Label": "الشهر الماضي",
+"wage3Note": "أدخل الأجر الإجمالي (الأساسي + البدلات + المكافآت المدفوعة) لكل شهر من الأشهر الثلاثة السابقة لترك العمل.",
+"bonusLabel": "إجمالي المكافآت السنوية (اختياري)",
+"bonusNote": "تُضاف 3/12 من المكافأة السنوية إلى مجموع الأشهر الثلاثة.",
+"minWageLabel": "الحد الأدنى للأجر بالساعة (قابل للتعديل)",
+"minWageNote": "الحد الأدنى للأجور في كوريا لعام 2026: ‏10,320 وون في الساعة (المعلن لعام 2027: ‏10,700).",
+"sevBigSub": "مدة الخدمة بالأيام: {days} · متوسط أجر اليوم {avg}",
+"kService": "أيام الخدمة",
+"kEligible": "الاستحقاق",
+"kEligibleYes": "مستحق (سنة أو أكثر)",
+"kEligibleNo": "غير مستحق (أقل من سنة)",
+"kPeriod": "فترة آخر 3 أشهر",
+"kTotal3": "مجموع أجور 3 أشهر",
+"kAvgDaily": "متوسط أجر اليوم",
+"kFormula": "المعادلة",
+"kFormulaVal": "المتوسط × 30 × {days} ÷ 365",
+"kBreakdown": "الأشهر: {m1} + {m2} + {m3}",
+"kBonus3": " + ‏3/12 من المكافأة {v}",
+"unitDay": "{n} يوم",
+"warnFloor": "كان متوسط أجر اليوم أقل من الأجر اليومي المحسوب بالحد الأدنى ({min})، لذا استُخدم الأخير (المادة 6 من قانون الحد الأدنى للأجور).",
+"warnEligible": "مدة الخدمة أقل من سنة (المطلوب 365 يومًا، والمدة: {days})، لذا لا تُستحق مكافأة نهاية الخدمة القانونية.",
+"warnNoWage": "أدخل أجور آخر 3 أشهر لإجراء الحساب.",
+"errDates": "أدخل تاريخي بدء وانتهاء صحيحين.",
+"errOrder": "يجب أن يكون تاريخ الانتهاء في يوم البدء أو بعده.",
+"formulaNote": "المعادلة القانونية: المكافأة = متوسط أجر اليوم × 30 × (أيام الخدمة ÷ 365). متوسط أجر اليوم = مجموع أجور 3 أشهر ÷ عدد الأيام التقويمية في تلك الفترة.",
+"lawNote": "يُستحق بعد سنة (365 يومًا) من الخدمة المتواصلة بمتوسط 15 ساعة أو أكثر أسبوعيًا. ويجب دفعه خلال 14 يومًا من ترك العمل.",
+"disclaimerSev": "تقدير استرشادي فقط — تحقق من وزارة التوظيف والعمل الكورية (1350).",
+"wageTitle": "محوّل الأجر بالساعة ↔ الشهري",
+"modeH2M": "بالساعة ← شهري",
+"modeM2H": "شهري ← بالساعة",
+"hourlyLabel": "الأجر بالساعة (وون)",
+"monthlyLabel": "الأجر الشهري (قبل الضريبة، وون)",
+"weeklyLabel": "ساعات العمل التعاقدية أسبوعيًا",
+"holidayLabel": "تضمين أجر الراحة الأسبوعية (15 ساعة أو أكثر أسبوعيًا)",
+"minWageShort": "الحد الأدنى للأجر بالساعة",
+"wageBigSub": "ساعات الشهر: {h} (أسبوعيًا {w} + الراحة المدفوعة {hh})",
+"kHourly": "بالساعة",
+"kDaily": "باليوم (8 ساعات)",
+"kWeeklyPay": "بالأسبوع (شامل أجر الراحة)",
+"kMonthly": "شهريًا (قبل الضريبة)",
+"kAnnual": "سنويًا (قبل الضريبة)",
+"kMinRatio": "مقارنة بالحد الأدنى",
+"warnBelow": "أقل من الحد الأدنى للأجر بالساعة ({min}).",
+"wageNoHoliday": "لا يُطبَّق أجر الراحة الأسبوعية على من يعمل أقل من 15 ساعة أسبوعيًا.",
+"wageNote": "ساعات الشهر = (ساعات الأسبوع + ساعات الراحة المدفوعة) × 365 ÷ 7 ÷ 12. عند 40 ساعة أسبوعيًا مع أجر الراحة تبلغ 209 ساعات شهريًا — أي 2,156,880 وون بالحد الأدنى لعام 2026.",
+"aiDisc": "أُنشئت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.",
+"footNote": "Fix — أدوات مجانية على الإنترنت"
+  }
   };
 
   var lang = "en";
@@ -690,6 +758,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function systemDark() {
@@ -722,7 +791,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
   function won(n) {
     var s = (typeof n === "number" && Math.abs(n - Math.round(n)) > 0.004) ? groupDec(n) : groupInt(n);
-    return lang === "ko" ? s + "원" : s + " KRW";
+    return lang === "ko" ? s + "원" : lang === "ar" ? s + " وون" : s + " KRW";
   }
 
   /* ---------- Date helpers (UTC, calendar-safe) ---------- */
@@ -849,7 +918,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     var rows = "";
     rows += kvRow(T("kService"), T("unitDay", { n: groupInt(res.serviceDays) }));
     rows += kvRow(T("kEligible"), res.eligible ? T("kEligibleYes") : T("kEligibleNo"));
-    rows += kvRow(T("kPeriod"), ymdUTC(res.start3) + " ~ " + ymdUTC(res.quitMs) + " · " + T("unitDay", { n: groupInt(res.days3) }));
+    rows += kvRow(T("kPeriod"), (lang === "ar" ? "\u2066" + ymdUTC(res.start3) + " ~ " + ymdUTC(res.quitMs) + "\u2069" : ymdUTC(res.start3) + " ~ " + ymdUTC(res.quitMs)) + " · " + T("unitDay", { n: groupInt(res.days3) }));
 
     if (res.total3 <= 0) {
       big.textContent = "—"; sub.textContent = "";
@@ -1054,5 +1123,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<script id="fx-ar-labels">(function(){var m={".fx-visitors": "المشاهدات", ".ad-slot[aria-label]": "إعلان"},h=document.documentElement,list=[];Object.keys(m).forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll(k),function(e){list.push([e,e.getAttribute("aria-label"),m[k]]);});});function f(){var ar=h.getAttribute("lang")==="ar";list.forEach(function(x){x[0].setAttribute("aria-label",ar?x[2]:x[1]);});}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body>
 </html>

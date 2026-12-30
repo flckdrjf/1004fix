@@ -332,6 +332,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-save.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<style id="fx-ar-css">
+  html[dir="rtl"] input[type="number"],html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[inputmode="numeric"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="password"],html[dir="rtl"] input.mono,html[dir="rtl"] #rg{direction:ltr;text-align:right}
+  html[dir="rtl"] .affix .pre{border-right:0;border-left:1px solid var(--border)}
+  html[dir="rtl"] .affix .suf{border-left:0;border-right:1px solid var(--border)}
+  html[dir="rtl"] .privacy-block{text-align:right}
+  html[dir="rtl"] .result-main .v{unicode-bidi:plaintext;text-align:right}
+  html[dir="rtl"] .kv .v{unicode-bidi:plaintext;text-align:left}
+</style>
 </head>
 <body>
 
@@ -353,6 +361,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -525,7 +534,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
@@ -756,13 +765,59 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     "note1": "खरीद फ़ीस, बिक्री फ़ीस और कर संपादन योग्य मान्यताएँ हैं। ब्रोकर और बाज़ार (KOSPI, KOSDAQ, विदेशी) के अनुसार दरें बदलती हैं — अपनी असली दरें डालें।",
     "note2": "विदेशी स्टॉक में ट्रांज़ैक्शन टैक्स की जगह कैपिटल गेन्स टैक्स और FX फ़ीस जैसे अलग नियम होते हैं। यह कैलकुलेटर केवल संदर्भ के लिए है।",
     "disclaimer": "केवल संदर्भ के लिए अनुमान — यह निवेश सलाह नहीं है। असली परिणाम ब्रोकर के ट्रेड और आधिकारिक कर नियमों से जाँचें। यह टूल पूरी तरह ब्राउज़र में चलता है।"
+  },
+  "ar": {
+"brandTagline": "أدوات ويب مجانية · دون تسجيل",
+"backAll": "→ كل الأدوات",
+"themeToggle": "تبديل المظهر الفاتح / الداكن",
+"langLabel": "اللغة",
+"currencyLabel": "العملة",
+"privacyPromise": "تتم المعالجة 100% محليًا في متصفحك — لا يغادر أي ملف جهازك",
+"aiDisclosure": "أُنشئت أدوات هذا الموقع بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.",
+"unofficialDisclaimer": "أدوات غير رسمية — لا ترتبط بأي منصة أو علامة تجارية مذكورة ولا تحظى بتأييدها. النتائج تقديرية وللاسترشاد فقط.",
+"footerCopy": "© 2026 Fix · أدوات مجانية على الإنترنت",
+"metaTitle": "حاسبة متوسط سعر السهم والربح/الخسارة (التعزيز، نقطة التعادل) · Fix",
+"metaDesc": "احسب متوسط سعر سهم اشتريته على دفعات، وسعر التعادل شاملًا الرسوم والضريبة، والربح أو الخسارة غير المحققة بالسعر الحالي. تعمل بالكامل داخل المتصفح.",
+"eyebrow": "الاستثمار · الأسهم",
+"h1": "حاسبة متوسط سعر السهم والربح/الخسارة",
+"lede": "احسب متوسط تكلفة أسهم اشتريتها بأسعار مختلفة، وسعر التعادل شاملًا الرسوم والضريبة، وعائدك بالسعر الحالي.",
+"inputTitle": "1. أدخل عمليات الشراء",
+"buyPriceLabel": "سعر الشراء",
+"qtyLabel": "الكمية (أسهم)",
+"buyPricePh": "مثال: 10.50",
+"qtyPh": "مثال: 100",
+"addRowBtn": "+ إضافة عملية شراء",
+"removeRowAria": "حذف عملية الشراء هذه",
+"currentPriceLabel": "السعر الحالي (اختياري)",
+"currentPricePh": "مثال: 12.00",
+"feeBlockTitle": "الرسوم والضريبة (قابلة للتعديل)",
+"buyFeeLabel": "عمولة الشراء (%)",
+"sellFeeLabel": "عمولة البيع (%)",
+"sellTaxLabel": "ضريبة البيع (%) — الأسهم الكورية المدرجة 2026: ‏0.20%",
+"feeNote": "ضريبة البيع الافتراضية 0.20% تعكس ضريبة معاملات الأوراق المالية في كوريا لعام 2026 (مرسوم التنفيذ) على الأسهم المدرجة في KOSPI وKOSDAQ. عمولات الوسيط أمثلة فقط — عدّلها حسب وسيطك وسوقك.",
+"resultTitle": "2. النتيجة",
+"resMainLabel": "متوسط السعر (شامل عمولة الشراء)",
+"resMainSub": "متوسط السعر دون العمولات {v}",
+"rQty": "إجمالي الأسهم",
+"rCost": "إجمالي التكلفة (شامل عمولة الشراء)",
+"rBreakeven": "سعر التعادل (شامل عمولة البيع والضريبة)",
+"rValue": "القيمة السوقية الحالية",
+"rPnl": "الربح/الخسارة غير المحققة (بعد الرسوم والضريبة)",
+"rReturn": "العائد",
+"rMove": "التغير اللازم لبلوغ التعادل",
+"pnlHint": "أدخل السعر الحالي لعرض الربح أو الخسارة غير المحققة والعائد.",
+"howTitle": "طريقة الحساب",
+"howText": "متوسط السعر = مجموع (سعر الشراء × الكمية) ÷ إجمالي الأسهم. تُضاف عمولة الشراء إلى إجمالي التكلفة. سعر التعادل = (إجمالي التكلفة + عمولة الشراء) ÷ [إجمالي الأسهم × (1 − عمولة البيع% − ضريبة البيع%)]. الربح/الخسارة = صافي حصيلة البيع بعد العمولة والضريبة − إجمالي التكلفة.",
+"note1": "عمولة الشراء وعمولة البيع والضريبة افتراضات قابلة للتعديل. تختلف النسب حسب الوسيط والسوق (KOSPI وKOSDAQ والأسواق الخارجية) — أدخل نسبك الفعلية.",
+"note2": "تخضع الأسهم الأجنبية لقواعد مختلفة (مثل ضريبة الأرباح الرأسمالية ورسوم تحويل العملة) بدلًا من ضريبة المعاملات. هذه الحاسبة للاسترشاد فقط.",
+"disclaimer": "تقدير استرشادي فقط — وليس نصيحة استثمارية. تحقق من تنفيذات وسيطك والقواعد الضريبية الرسمية. تعمل هذه الأداة بالكامل داخل متصفحك."
   }
 };
   var currentLang = "en";
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var DEFAULT_CUR = { ar: "USD", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -779,6 +834,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 
@@ -1015,5 +1071,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<script id="fx-ar-labels">(function(){var m={".fx-visitors": "المشاهدات", ".ad-slot[aria-label]": "إعلان"},h=document.documentElement,list=[];Object.keys(m).forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll(k),function(e){list.push([e,e.getAttribute("aria-label"),m[k]]);});});function f(){var ar=h.getAttribute("lang")==="ar";list.forEach(function(x){x[0].setAttribute("aria-label",ar?x[2]:x[1]);});}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body>
 </html>

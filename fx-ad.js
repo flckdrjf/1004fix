@@ -14,6 +14,15 @@
   if (!unit && !ADSENSE_SLOT) return;
 
   function hide() { box.hidden = true; }
+  // 아랍어 화면에서는 "광고" 표시를 아랍어로
+  function label() {
+    var t = (document.documentElement.lang || "").indexOf("ar") === 0 ? "إعلان" : "광고";
+    var p = box.querySelector("p");
+    if (p) p.textContent = t;
+    box.setAttribute("aria-label", t);
+  }
+  new MutationObserver(label).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  label();
   var ins = document.createElement("ins");
   box.appendChild(ins);
   box.hidden = false;

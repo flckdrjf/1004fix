@@ -311,6 +311,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -338,41 +339,41 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
     <div class="field">
       <label class="lbl" for="baseUrl" data-i18n="urlLabel">Website URL *</label>
-      <input type="text" id="baseUrl" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="example.com/landing" data-i18n-ph="urlPh">
+      <input type="text" id="baseUrl" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="example.com/landing" data-i18n-ph="urlPh">
     </div>
 
     <div class="grid2">
       <div class="field">
         <label class="lbl" for="utmSource" data-i18n="sourceLabel">Campaign source (utm_source) *</label>
-        <input type="text" id="utmSource" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="google" data-i18n-ph="sourcePh">
+        <input type="text" id="utmSource" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="google" data-i18n-ph="sourcePh">
         <div class="chips" id="srcChips" style="margin-top:8px"></div>
       </div>
       <div class="field">
         <label class="lbl" for="utmMedium" data-i18n="mediumLabel">Campaign medium (utm_medium) *</label>
-        <input type="text" id="utmMedium" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="cpc" data-i18n-ph="mediumPh">
+        <input type="text" id="utmMedium" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="cpc" data-i18n-ph="mediumPh">
         <div class="chips" id="medChips" style="margin-top:8px"></div>
       </div>
     </div>
 
     <div class="field">
       <label class="lbl" for="utmCampaign" data-i18n="campaignLabel">Campaign name (utm_campaign) *</label>
-      <input type="text" id="utmCampaign" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="spring-sale-2026" data-i18n-ph="campaignPh">
+      <input type="text" id="utmCampaign" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="spring-sale-2026" data-i18n-ph="campaignPh">
     </div>
 
     <div class="grid2">
       <div class="field">
         <label class="lbl" for="utmTerm" data-i18n="termLabel">Term (utm_term)</label>
-        <input type="text" id="utmTerm" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="termPh">
+        <input type="text" id="utmTerm" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="termPh">
       </div>
       <div class="field">
         <label class="lbl" for="utmContent" data-i18n="contentLabel">Content (utm_content)</label>
-        <input type="text" id="utmContent" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="contentPh">
+        <input type="text" id="utmContent" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="contentPh">
       </div>
     </div>
 
     <div class="field">
       <label class="lbl" for="utmId" data-i18n="idLabel">Campaign ID (utm_id)</label>
-      <input type="text" id="utmId" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="idPh">
+      <input type="text" id="utmId" dir="ltr" spellcheck="false" autocomplete="off" autocapitalize="off" placeholder="optional" data-i18n-ph="idPh">
     </div>
 
     <div class="row">
@@ -383,7 +384,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   <section class="card" aria-labelledby="resultTitle">
     <h2 id="resultTitle" data-i18n="resultTitle">Tracking link</h2>
-    <textarea id="outUrl" class="mono" rows="3" readonly spellcheck="false" aria-label="UTM link"></textarea>
+    <textarea id="outUrl" dir="ltr" class="mono" rows="3" readonly spellcheck="false" aria-label="UTM link"></textarea>
     <p class="note" id="msg" aria-live="polite"></p>
     <div class="row" style="margin-top:10px">
       <button type="button" class="btn primary" id="copyBtn" data-i18n="copyBtn">Copy link</button>
@@ -422,9 +423,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
 
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme", HIST_KEY = "fix_utm_history";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
+    "ar": {"metaTitle": "منشئ روابط UTM للحملات — أدوات Fix المجانية", "metaDesc": "أنشئ روابط تتبع UTM منظّمة للمدونات وحملات التسويق بالعمولة والإعلانات. قيم جاهزة لـ utm_source وmedium وcampaign وterm وcontent. نسخ بنقرة واحدة، والسجل يُحفظ في هذا المتصفح فقط.", "back": "→ كل الأدوات", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "h1": "منشئ روابط UTM للحملات", "sub": "أنشئ روابط تتبع UTM متسقة لأي حملة. قيم جاهزة للمصادر والوسائط الشائعة، ونسخ بنقرة واحدة، وسجل يُحفظ في هذا المتصفح فقط.", "formTitle": "تفاصيل الحملة", "urlLabel": "رابط الموقع *", "urlPh": "example.com/landing", "sourceLabel": "مصدر الحملة (utm_source) *", "sourcePh": "google", "mediumLabel": "وسيط الحملة (utm_medium) *", "mediumPh": "cpc", "campaignLabel": "اسم الحملة (utm_campaign) *", "campaignPh": "spring-sale-2026", "termLabel": "الكلمة المفتاحية (utm_term)", "termPh": "اختياري", "contentLabel": "المحتوى (utm_content)", "contentPh": "اختياري", "idLabel": "معرّف الحملة (utm_id)", "idPh": "اختياري", "lowerLabel": "تحويل كل القيم إلى أحرف صغيرة", "keepLabel": "الإبقاء على معاملات الاستعلام الموجودة", "resultTitle": "رابط التتبع", "copyBtn": "نسخ الرابط", "copied": "تم النسخ!", "clearBtn": "إعادة تعيين النموذج", "errNeedUrl": "أدخل رابط الموقع.", "errBadUrl": "تحقّق من صيغة الرابط (مثل example.com/landing).", "errMissing": "حقول مطلوبة: {fields}", "f_source": "المصدر", "f_medium": "الوسيط", "f_campaign": "الحملة", "readyMsg": "{n} حرفًا · جاهز للنسخ", "histTitle": "الروابط الأخيرة (محفوظة في هذا المتصفح فقط)", "histClear": "مسح السجل", "histEmpty": "تظهر هنا الروابط التي تنسخها. تُحفظ في التخزين المحلي لهذا المتصفح فقط.", "tip": "تُنشأ روابط UTM داخل متصفحك ولا تُرسل إلى أي مكان. استخدم أحرفًا صغيرة وشرطات في القيم لتحصل على تحليلات نظيفة.", "disclaimer": "أداة للاسترشاد فقط. راجع قواعد UTM في منصة التحليلات لديك (مثل GA4).", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "footNote": "Fix — أدوات مجانية على الإنترنت"},
     ko: {
       metaTitle: "UTM 링크 생성기 (캠페인 추적) — Fix 무료 도구",
       metaDesc: "블로그·제휴·광고 캠페인용 UTM 추적 링크를 깔끔하게 만드세요. utm_source·medium·campaign·term·content 프리셋, 원클릭 복사, 최근 기록은 이 브라우저에만 저장.",
@@ -597,6 +599,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function systemDark() {

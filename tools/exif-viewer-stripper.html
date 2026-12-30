@@ -369,7 +369,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   <div class="container footer-in">
     <p class="fine" data-i18n="disclaimer">Reference tool only. Always double-check the converted result.</p>
     <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
-    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><!-- AD_SLOT_TOOL_BOTTOM --></div>
     <p class="copy">© 2026 Fix · © fix_c</p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
   </div>
@@ -379,8 +379,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "عرض وإزالة بيانات EXIF من الصور — Fix", "metaDesc": "تحقّق من بيانات الكاميرا والتاريخ والموقع في صورة JPEG واحفظ نسخة نظيفة.", "h1": "عرض وإزالة بيانات EXIF من الصور", "sub": "تحقّق من بيانات الكاميرا والتاريخ والموقع في صورة JPEG واحفظ نسخة نظيفة.", "lFile": "اختر صورة", "bS": "حفظ نسخة نظيفة (JPG)", "kMake": "الشركة المصنّعة", "kModel": "الطراز", "kDate": "تاريخ التقاط الصورة", "kGps": "بيانات الموقع", "yes": "موجودة ⚠️", "no": "لا يوجد", "none": "لا توجد بيانات EXIF قابلة للقراءة (صور JPEG فقط).", "errImg": "تعذّرت قراءة هذه الصورة."},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -532,7 +533,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
   function fmt(n, dec) {
-    try { return new Intl.NumberFormat(HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
+    try { return new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
     catch (e) { return n.toFixed(dec); }
   }
   function detectLang() {
@@ -546,6 +547,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {
@@ -594,8 +596,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       var ifd=function(o){var c=u16(o);for(var i=0;i<c;i++){var e=o+2+i*12,g=u16(e);if(g===0x010F)r.make=str(e);if(g===0x0110)r.model=str(e);if(g===0x0132&&!r.date)r.date=str(e);if(g===0x9003)r.date=str(e);if(g===0x8825)r.gps=true;if(g===0x8769)ifd(t+u32(e+8));}};
       ifd(t+u32(t+4));return r;}if((m&0xFF00)!==0xFF00||m===0xFFDA)break;p+=2+len;}}catch(e){}return null;}
   function render(){var o=$("out");o.textContent="";if(!img)return;var c=$("cv");c.width=img.naturalWidth;c.height=img.naturalHeight;c.getContext("2d").drawImage(img,0,0);
+    function iso(v){return lang==="ar"&&v?"\u2068"+v+"\u2069":v;}
     function line(s){var p=document.createElement("p");p.style.margin="4px 0";p.textContent=s;o.appendChild(p);}
-    if(!info){line(T("none"));return;}line(T("kMake")+": "+(info.make||T("no")));line(T("kModel")+": "+(info.model||T("no")));line(T("kDate")+": "+(info.date||T("no")));line(T("kGps")+": "+(info.gps?T("yes"):T("no")));}
+    if(!info){line(T("none"));return;}line(T("kMake")+": "+(iso(info.make)||T("no")));line(T("kModel")+": "+(iso(info.model)||T("no")));line(T("kDate")+": "+(iso(info.date)||T("no")));line(T("kGps")+": "+(info.gps?T("yes"):T("no")));}
   function setup(){onFile(function(f){f.arrayBuffer().then(function(b){info=parse(b);render();});});$("bS").addEventListener("click",function(){if(img)save($("cv"),"clean.jpg","image/jpeg");});}
 
   function init() {

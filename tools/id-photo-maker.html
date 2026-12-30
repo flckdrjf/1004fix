@@ -349,6 +349,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -476,7 +477,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var DPI = 300;
   var PX_PER_MM = DPI / 25.4;
 
@@ -701,7 +702,53 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       disclaimer: "साइज़ केवल संदर्भ के लिए। जमा करने से पहले संस्था के फोटो नियम (साइज़, बैकग्राउंड, सिर का अनुपात) देखें।",
       aiDisc: "AI की सहायता से बनाया गया और सटीकता के लिए जाँचा गया।",
       footNote: "Fix — मुफ़्त ऑनलाइन टूल",
-      themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा"
+      themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा"    },
+    ar: {
+      "metaTitle": "مغيّر مقاس صور جواز السفر والهوية ولون الخلفية — Fix",
+      "metaDesc": "ارفع صورة واقتصّها على مقاسات جواز السفر والهوية (الأمريكي 2×2 بوصة، أوروبا/اليابان/كوريا 35×45 مم، الصيني 1 و2 بوصة) وبدّل الخلفية إلى أبيض أو أزرق أو رمادي واحفظها بصيغة JPG — كل ذلك داخل متصفحك.",
+      "back": "← جميع الأدوات",
+      "h1": "مغيّر مقاس صور جواز السفر والهوية",
+      "sub": "ارفع صورة، واختر المقاس القياسي ولون الخلفية، ثم احفظها بصيغة JPG بدقة 300 DPI — الاقتصاص والتكبير والتحريك كلها داخل متصفحك.",
+      "s1Title": "1. ارفع صورة",
+      "pickPhoto": "اختر صورة",
+      "dropHint": "اختر صورة JPG أو PNG، أو أفلتها هنا. صورتك لا تغادر جهازك أبدًا.",
+      "s2Title": "2. اختر المقاس",
+      "pUs": "أمريكا · الهند 2×2 بوصة",
+      "pEu": "أوروبا · اليابان · كوريا 35×45 مم",
+      "pCn1": "الصين 1 بوصة 25×35 مم",
+      "pCn2": "الصين 2 بوصة 35×49 مم",
+      "pCustom": "مقاس مخصص",
+      "customW": "العرض (مم)",
+      "customH": "الارتفاع (مم)",
+      "s3Title": "3. لون الخلفية",
+      "bgWhite": "أبيض",
+      "bgBlue": "أزرق",
+      "bgGray": "رمادي",
+      "bgRemove": "إزالة الخلفية تلقائيًا (الأفضل مع خلفية سادة)",
+      "tolLabel": "قوة الإزالة",
+      "bgHint": "يظهر لون الخلفية المختار عند تفعيل الإزالة التلقائية أو عند رفع صورة PNG شفافة.",
+      "s4Title": "4. الموضع والتكبير",
+      "zoomLabel": "التكبير",
+      "panHint": "اسحب صورة المعاينة لتحريكها.",
+      "guideToggle": "خطوط إرشادية للوجه",
+      "resetBtn": "إعادة ضبط",
+      "previewTitle": "المعاينة",
+      "noPhoto": "ارفع صورة للبدء",
+      "dlJpg": "تنزيل JPG",
+      "dlPng": "PNG",
+      "outInfo": "⁦{w}×{h} px · {wmm}×{hmm} mm · 300 DPI⁩",
+      "origInfo": "الأصلية: ⁦{w}×{h} px⁩",
+      "errLoad": "تعذّر تحميل هذه الصورة. اختر صورة JPG أو PNG.",
+      "needPhoto": "يرجى رفع صورة أولًا.",
+      "noteTitle": "ملاحظات",
+      "note1": "المقاسات وفق المعايير الشائعة — تحقق دائمًا من أحدث متطلبات الجهة التي ستقدّم إليها الصورة.",
+      "note2": "تعمل إزالة الخلفية التلقائية على أفضل وجه مع خلفية سادة وإضاءة متساوية.",
+      "note3": "تُعالَج صورتك داخل متصفحك فقط ولا تُرفَع أبدًا.",
+      "disclaimer": "المقاسات للاسترشاد فقط. راجع شروط الصور لدى الجهة المستلمة (المقاس والخلفية ونسبة الرأس) قبل التقديم.",
+      "aiDisc": "أُنشئت بمساعدة الذكاء الاصطناعي وتمت مراجعتها للتأكد من دقتها.",
+      "footNote": "Fix — أدوات مجانية على الإنترنت",
+      "themeToggle": "تبديل المظهر الفاتح / الداكن",
+      "langLabel": "اللغة"
     }
   };
 
@@ -737,6 +784,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {
@@ -1154,5 +1202,16 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<style id="fx-ar-css">
+html[dir=rtl] input[type=number]{direction:ltr;text-align:right}
+html[dir=rtl] .chip{text-align:right}
+html[dir=rtl] .chip small{direction:ltr;unicode-bidi:isolate;text-align:right}
+html[dir=rtl] .notes{padding-left:0;padding-right:18px}
+</style>
+<script id="fx-ar-attrs">(function(){
+  var M=[["[data-ad-slot]", "aria-label", "إعلان"], [".c-preview", "aria-label", "المعاينة"], ["#stage", "aria-label", "معاينة الصورة"], ["#presetRow", "aria-label", "مقاسات الصور الجاهزة"], ["#bgRow", "aria-label", "لون الخلفية"], ["[aria-label=\"Language\"]", "aria-label", "اللغة"]],h=document.documentElement;
+  function run(){var ar=h.lang==="ar";M.forEach(function(m){Array.prototype.forEach.call(document.querySelectorAll(m[0]),function(el){var k="data-o-"+m[1],txt=m[1]==="text";if(ar){if(!el.hasAttribute(k))el.setAttribute(k,(txt?el.textContent:el.getAttribute(m[1]))||"");if(txt)el.textContent=m[2];else el.setAttribute(m[1],m[2]);}else if(el.hasAttribute(k)){if(txt)el.textContent=el.getAttribute(k);else el.setAttribute(m[1],el.getAttribute(k));el.removeAttribute(k);}});});}
+  new MutationObserver(run).observe(h,{attributes:true,attributeFilter:["lang"]});run();
+})();</script>
 </body>
 </html>

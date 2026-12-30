@@ -192,6 +192,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-save.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<style id="fx-ar-css">
+  html[dir="rtl"] input[type="number"],html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[inputmode="numeric"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="password"],html[dir="rtl"] input.mono,html[dir="rtl"] #rg{direction:ltr;text-align:right}
+  html[dir="rtl"] .color-lab{direction:ltr}
+</style>
 </head>
 <body>
 <header class="site-header fx-uh" id="fxHeader">
@@ -212,6 +216,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -233,6 +238,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <option value="ja">日本語</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
+      <option value="ar">العربية</option>
     </select>
 <div class="wrap">
 
@@ -259,14 +265,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <div class="panel" id="panel-text" style="display:none;">
       <div class="field">
         <label class="f" for="textInput" id="t-textLabel">텍스트</label>
-        <textarea id="textInput" placeholder="QR 코드에 담을 텍스트를 입력하세요"></textarea>
+        <textarea dir="auto" id="textInput" placeholder="QR 코드에 담을 텍스트를 입력하세요"></textarea>
       </div>
     </div>
 
     <div class="panel" id="panel-wifi" style="display:none;">
       <div class="field">
         <label class="f" for="wifiSsid" id="t-wifiSsid">네트워크 이름 (SSID)</label>
-        <input type="text" id="wifiSsid" autocomplete="off" spellcheck="false" placeholder="MyWiFi">
+        <input dir="auto" type="text" id="wifiSsid" autocomplete="off" spellcheck="false" placeholder="MyWiFi">
       </div>
       <div class="field">
         <label class="f" for="wifiPass" id="t-wifiPass">비밀번호</label>
@@ -294,11 +300,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       </div>
       <div class="field">
         <label class="f" for="emailSubj" id="t-emailSubj">제목 (선택)</label>
-        <input type="text" id="emailSubj" autocomplete="off" placeholder="">
+        <input dir="auto" type="text" id="emailSubj" autocomplete="off" placeholder="">
       </div>
       <div class="field">
         <label class="f" for="emailBody" id="t-emailBody">본문 (선택)</label>
-        <textarea id="emailBody" placeholder=""></textarea>
+        <textarea dir="auto" id="emailBody" placeholder=""></textarea>
       </div>
     </div>
   </div>
@@ -790,6 +796,51 @@ const I18N = {
     lowContrast: "कम कंट्रास्ट — कुछ स्कैनर इसे नहीं पढ़ पा सकते",
     inverted: "हल्का फ़ोरग्राउंड और गहरा बैकग्राउंड कुछ ऐप में स्कैन नहीं हो सकता",
     footer: "100% ब्राउज़र में लोकल प्रोसेसिंग — कोई डेटा कहीं नहीं भेजा जाता · Fix Tools"
+  },
+  "ar": {
+"pageTitle": "مولّد رمز QR — أدوات Fix",
+"home": "→ أدوات Fix",
+"title": "📱 مولّد رمز QR",
+"sub": "حوّل رابطًا أو نصًا أو شبكة Wi-Fi أو بريدًا إلكترونيًا إلى رمز QR مباشرة في متصفحك دون أي اتصال بخادم",
+"tabUrl": "رابط",
+"tabText": "نص",
+"tabWifi": "Wi-Fi",
+"tabEmail": "البريد",
+"urlLabel": "رابط الموقع (URL)",
+"urlPh": "https://example.com",
+"textLabel": "النص",
+"textPh": "اكتب النص الذي تريد تضمينه في رمز QR",
+"wifiSsid": "اسم الشبكة (SSID)",
+"wifiSsidPh": "MyWiFi",
+"wifiPass": "كلمة المرور",
+"wifiPassPh": "••••••••",
+"wifiEnc": "نوع الحماية",
+"encWpa": "WPA / WPA2 / WPA3",
+"encWep": "WEP",
+"encNone": "بلا حماية (مفتوحة)",
+"wifiHidden": "شبكة مخفية",
+"emailTo": "المستلم",
+"emailToPh": "hello@example.com",
+"emailSubj": "الموضوع (اختياري)",
+"emailBody": "نص الرسالة (اختياري)",
+"optTitle": "② التصميم والحجم",
+"size": "حجم الصورة (بكسل)",
+"ec": "مستوى تصحيح الأخطاء",
+"ecL": "L — ‏7% (أقل مستوى تصحيح)",
+"ecM": "M — ‏15% (قياسي)",
+"ecQ": "Q — ‏25% (مرتفع)",
+"ecH": "H — ‏30% (الأقصى)",
+"fg": "لون الرمز",
+"bg": "لون الخلفية",
+"preview": "③ المعاينة والتنزيل",
+"placeholder": "أدخل المحتوى ليظهر رمز QR هنا فورًا",
+"download": "تنزيل PNG",
+"priv": "يُنشأ 100% داخل متصفحك — لا يغادر جهازك أي شيء تكتبه",
+"meta": "الإصدار {v} · الوحدات {m}×{m} · الحجم {b} بايت · {px}×{px} بكسل",
+"tooLong": "المحتوى طويل جدًا — الحد الأقصى {n} بايت عند المستوى {e}",
+"lowContrast": "التباين منخفض — قد تعجز بعض الماسحات عن قراءة هذا الرمز",
+"inverted": "قد لا تقرأ بعض التطبيقات رمزًا فاتحًا على خلفية داكنة",
+"footer": "تتم المعالجة 100% محليًا في متصفحك — لا تُرسَل أي بيانات · Fix Tools"
   }
 };
 
@@ -813,6 +864,7 @@ function detectLang(){
   if (nav.indexOf("ja") === 0) return "ja";
   if (nav.indexOf("zh") === 0) return "zh";
   if (nav.indexOf("hi") === 0) return "hi";
+  if (nav.indexOf("ar") === 0) return "ar";
   return "en";
 }
 
@@ -1081,5 +1133,6 @@ applyLang();
   sync();
 })();</script>
 <script src="/fx-comment.js" defer></script>
+<script id="fx-ar-labels">(function(){var m={".fx-visitors": "المشاهدات"},h=document.documentElement,list=[];Object.keys(m).forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll(k),function(e){list.push([e,e.getAttribute("aria-label"),m[k]]);});});function f(){var ar=h.getAttribute("lang")==="ar";list.forEach(function(x){x[0].setAttribute("aria-label",ar?x[2]:x[1]);});}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body>
 </html>

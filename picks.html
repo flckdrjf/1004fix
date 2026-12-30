@@ -359,6 +359,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <p class="disc-line" lang="ja"><span class="lang-tag">JA</span>このページにはAmazonのアフィリエイトリンクが含まれ、購入により紹介料を受け取ることがあります。</p>
       <p class="disc-line" lang="zh"><span class="lang-tag">ZH</span>本页包含亚马逊联盟链接，您购买后我们可能获得佣金。</p>
       <p class="disc-line" lang="hi"><span class="lang-tag">HI</span>इस पेज में Amazon एफ़िलिएट लिंक हैं; ख़रीद पर हमें कमीशन मिल सकता है।</p>
+      <p class="disc-line" lang="ar" dir="rtl"><span class="lang-tag">AR</span>تحتوي هذه الصفحة على روابط تسويق بالعمولة من Amazon، وقد نحصل على عمولة عند الشراء.</p>
     </section>
 
     <nav class="jump" aria-label="Picks">
@@ -510,6 +511,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <p class="disc-line" lang="ja"><span class="lang-tag">JA</span>このページにはAmazonのアフィリエイトリンクが含まれ、購入により紹介料を受け取ることがあります。</p>
       <p class="disc-line" lang="zh"><span class="lang-tag">ZH</span>本页包含亚马逊联盟链接，您购买后我们可能获得佣金。</p>
       <p class="disc-line" lang="hi"><span class="lang-tag">HI</span>इस पेज में Amazon एफ़िलिएट लिंक हैं; ख़रीद पर हमें कमीशन मिल सकता है।</p>
+      <p class="disc-line" lang="ar" dir="rtl"><span class="lang-tag">AR</span>تحتوي هذه الصفحة على روابط تسويق بالعمولة من Amazon، وقد نحصل على عمولة عند الشراء.</p>
     </div>
     <nav class="footer-nav" aria-label="Site pages">
       <a href="/" data-i18n="fHome">홈</a><span class="sep">·</span>
@@ -530,8 +532,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
   var LANG_KEY = "fix_lang";
   var THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
   var I18N = {
+    ar: {"docTitle": "1004fix Picks — خمسة منتجات مختارة من Amazon", "metaDesc": "خمسة منتجات من Amazon.com اختارها 1004fix وتحقق منها: كابل Anker USB-C، وحصيرة مكتب Aothia، وحامل هاتف Lamicall، وبطارية INIU 45W، وحامل حاسوب BESIGN.", "back": "→ الرئيسية", "h1": "خمسة أشياء صغيرة تستحق الشراء", "heroSub": "اخترنا وتحققنا من أغراض المكتب اليومية فقط. الأسعار والتوفر كما تظهر في Amazon.com، والروابط أدناه روابط تسويق بالعمولة.", "chip1": "5 منتجات تحققنا منها", "chip2": "الأسعار تتغير باستمرار", "chip3": "تتضمن روابط عمولة", "discTitle": "الإفصاح عن روابط العمولة · Affiliate Disclosure", "j1": "1 · كابل USB-C", "j2": "2 · حصيرة مكتب", "j3": "3 · حامل هاتف", "j4": "4 · بطارية متنقلة", "j5": "5 · حامل حاسوب", "p1Tag": "كابل شحن", "p1Desc": "واحد للحقيبة وآخر للمكتب. عبوة من كابلين USB-C إلى USB-C بغلاف نايلون مجدول، بشحن Power Delivery بقدرة 60 واط ونقل بيانات 480Mbps.", "p1b1": "شحن سريع PD بقدرة 60 واط (USB-C ↔ USB-C)", "p1b2": "نايلون مجدول · اختُبر 5,000 ثنية", "p1b3": "كابلان بطول 1 م (3.3 قدم) · بيانات 480Mbps", "p2Tag": "حصيرة مكتب", "p2Desc": "حصيرة مكتب من الجلد الصناعي PU بمقاس 36×17 بوصة تتسع للحاسوب ولوحة المفاتيح والفأرة معًا. تُمسح بسهولة عند انسكاب الماء، وظهرها المخملي يمنع انزلاقها.", "p2b1": "مساحة كبيرة 36×17 بوصة", "p2b2": "جلد PU مقاوم للماء وسهل المسح", "p2b3": "ظهر مخملي مانع للانزلاق", "p3Tag": "حامل هاتف", "p3Desc": "حامل هاتف من سبيكة الألومنيوم بزاوية قابلة للتعديل. قاعدته منخفضة مركز الثقل فلا يسقط عند النقر على الشاشة.", "p3b1": "سبيكة ألومنيوم · فضي", "p3b2": "زاوية قابلة للتعديل · يناسب الهاتف بغطائه", "p3b3": "وسادات مطاطية مانعة للانزلاق", "p4Tag": "بطارية متنقلة", "p4Desc": "سعة 10,000mAh بخرج 45 واط وكابل USB-C مدمج. بطارية يُسمح بحملها على الطائرة وتشحن الهاتف والجهاز اللوحي وحتى Steam Deck بسرعة.", "p4b1": "شحن سريع 45 واط · 10,000mAh", "p4b2": "كابل USB-C مدمج ومصباح", "p4b3": "يُسمح بها في حقيبة اليد على الطائرة", "p5Tag": "حامل حاسوب", "p5Desc": "حامل ألومنيوم يرفع الحواسيب المحمولة بمقاس 10–15.6 بوصة نحو 6 بوصات إلى مستوى العين. تصميمه المفتوح يساعد على التهوية، ويمكن فكّه وطيّه مسطحًا للسفر.", "p5b1": "للحواسيب 10–15.6 بوصة · حتى 4 كغ", "p5b2": "يرفع الشاشة نحو 6 بوصات · تصميم مفتوح للتبريد", "p5b3": "قابل للفك ويُطوى مسطحًا", "priceNote": "حتى 29 ديسمبر 2026 · قابل للتغيير", "cta": "تحقق من السعر في Amazon ←", "noteTitle": "قبل الشراء", "note1": "تم التحقق من الأسعار والتقييمات في Amazon.com بتاريخ 29 ديسمبر 2026 (بالتوقيت الأمريكي)، وقد تتغير في أي وقت. راجع السعر النهائي والتوصيل والتوفر في صفحة Amazon.", "note2": "لا تُستخدم صور المنتجات في هذه الصفحة. اضغط «تحقق من السعر في Amazon» لرؤية السعر الحالي مباشرة في Amazon.", "note3": "تخضع المرتجعات والاستبدال والشحن جميعها لسياسة Amazon.com. ‏1004fix ليس البائع.", "fHome": "الرئيسية", "fAbout": "حول", "fPrivacy": "الخصوصية", "fContact": "اتصل بنا", "footerCopy": "© 2026 Fix · أدوات مجانية على الإنترنت · © fix_c", "footerNote": "الأسعار والتوفر وفق Amazon.com."},
     ko: {
       docTitle: "1004fix Picks — 아마존 가성비 아이템 5선",
       metaDesc: "1004fix가 직접 골라 확인한 Amazon.com 가성비 아이템 5종: Anker USB-C 케이블, Aothia 데스크 매트, Lamicall 폰 거치대, INIU 45W 보조배터리, BESIGN 노트북 스탠드.",
@@ -812,6 +815,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 
@@ -833,6 +837,16 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       var key = nodes[i].getAttribute("data-i18n");
       if (Object.prototype.hasOwnProperty.call(I18N[lang], key)) nodes[i].textContent = I18N[lang][key];
     }
+    document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
+    /* 화면 낭독기·툴팁 문구: 아랍어일 때만 바꾸고, 아니면 원래 영어로 */
+    var AR_ATTR = [["nav.jump", "aria-label", "المختارات"], [".note-card", "aria-label", "قبل الشراء"], [".foot-disc", "aria-label", "الإفصاح عن روابط العمولة"], [".footer-nav", "aria-label", "صفحات الموقع"], [".pick-rating", "title", "تقييم Amazon"]];
+    AR_ATTR.forEach(function (x) {
+      Array.prototype.forEach.call(document.querySelectorAll(x[0]), function (el) {
+        if (el.fxOrig === undefined) el.fxOrig = el.getAttribute(x[1]);
+        if (lang === "ar") el.setAttribute(x[1], x[2]);
+        else if (el.fxOrig !== null) el.setAttribute(x[1], el.fxOrig);
+      });
+    });
     var btns = document.querySelectorAll("#langSwitch button");
     for (var j = 0; j < btns.length; j++) {
       var on = btns[j].getAttribute("data-lang") === lang;

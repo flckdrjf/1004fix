@@ -353,6 +353,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -393,7 +394,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
           <label for="amount" id="amountLabel">Payment amount (gross)</label>
           <div class="affix">
             <span class="pre cur-sym">$</span>
-            <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="3,000,000" data-i18n-ph="amountPh">
+            <input type="text" id="amount" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="3,000,000" data-i18n-ph="amountPh">
           </div>
         </div>
 
@@ -422,11 +423,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         <div class="two-col">
           <div class="field">
             <label for="rIncome" data-i18n="incomeTaxRateLabel">Income tax rate (%)</label>
-            <div class="affix"><input type="text" id="rIncome" inputmode="decimal" autocomplete="off" value="3"><span class="suf">%</span></div>
+            <div class="affix"><input type="text" id="rIncome" dir="ltr" inputmode="decimal" autocomplete="off" value="3"><span class="suf">%</span></div>
           </div>
           <div class="field">
             <label for="rLocal" data-i18n="localTaxRateLabel">Local income tax rate (%)</label>
-            <div class="affix"><input type="text" id="rLocal" inputmode="decimal" autocomplete="off" value="0.3"><span class="suf">%</span></div>
+            <div class="affix"><input type="text" id="rLocal" dir="ltr" inputmode="decimal" autocomplete="off" value="0.3"><span class="suf">%</span></div>
           </div>
         </div>
         <p class="hint" data-i18n="linkHint">Local income tax is usually 10% of the income tax (3% → 0.3%).</p>
@@ -437,13 +438,13 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         <h2 id="outTitle" data-i18n="resultTitle">2. Result</h2>
         <div class="result-main">
           <div class="l" id="mainLabel">Take-home pay (net)</div>
-          <div class="v" id="mainValue">—</div>
+          <div class="v" id="mainValue" dir="ltr">—</div>
         </div>
-        <div class="kv"><span class="l" data-i18n="resGross">Gross payment</span><span class="v" id="vGross">—</span></div>
-        <div class="kv"><span class="l" data-i18n="resIncomeTax">Income tax</span><span class="v" id="vIncome">—</span></div>
-        <div class="kv"><span class="l" data-i18n="resLocalTax">Local income tax</span><span class="v" id="vLocal">—</span></div>
-        <div class="kv"><span class="l" data-i18n="resWithholding">Withholding tax</span><span class="v" id="vWithhold">—</span></div>
-        <div class="kv strong"><span class="l" data-i18n="resNet">Take-home (net)</span><span class="v" id="vNet">—</span></div>
+        <div class="kv"><span class="l" data-i18n="resGross">Gross payment</span><span class="v" id="vGross" dir="ltr">—</span></div>
+        <div class="kv"><span class="l" data-i18n="resIncomeTax">Income tax</span><span class="v" id="vIncome" dir="ltr">—</span></div>
+        <div class="kv"><span class="l" data-i18n="resLocalTax">Local income tax</span><span class="v" id="vLocal" dir="ltr">—</span></div>
+        <div class="kv"><span class="l" data-i18n="resWithholding">Withholding tax</span><span class="v" id="vWithhold" dir="ltr">—</span></div>
+        <div class="kv strong"><span class="l" data-i18n="resNet">Take-home (net)</span><span class="v" id="vNet" dir="ltr">—</span></div>
       </section>
     </div>
 
@@ -503,8 +504,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "ar": {"brandTagline": "أدوات ويب مجانية · دون تسجيل", "backAll": "→ كل الأدوات", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "currencyLabel": "العملة", "privacyPromise": "تتم المعالجة بالكامل داخل متصفحك، ولا يغادر جهازك أي ملف", "aiDisclosure": "أُنشئت أدوات هذا الموقع بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "unofficialDisclaimer": "أدوات غير رسمية، لا تتبع أي منصة أو علامة تجارية مذكورة ولا تحظى بتأييدها. النتائج تقديرية للاسترشاد فقط.", "footerCopy": "© 2026 Fix · أدوات مجانية على الإنترنت", "metaTitle": "حاسبة الضريبة المقتطعة 3.3% (صافي دخل العمل الحر) · Fix", "metaDesc": "احسب الضريبة المقتطعة بنسبة 3.3% (3% ضريبة دخل + 0.3% ضريبة محلية). حوّل الإجمالي إلى صافٍ أو الصافي إلى إجمالي مع نسب قابلة للتعديل. تعمل داخل المتصفح.", "eyebrow": "المالية · الضرائب", "h1": "حاسبة الضريبة المقتطعة 3.3%", "lede": "لفواتير العاملين المستقلين والمتعاقدين: اعرف الضريبة المقتطعة والمبلغ الذي تستلمه، أو احسب عكسيًا من المبلغ الذي تريد استلامه.", "inputTitle": "1. أدخل المبلغ والنسبة", "modeLabel": "اتجاه الحساب", "modeGross": "الإجمالي ← الصافي", "modeNet": "الصافي ← الإجمالي", "grossLabel": "مبلغ الدفعة (الإجمالي)", "netLabel": "المبلغ المراد استلامه (الصافي)", "amountPh": "مثال: 3,000,000", "rateBlockTitle": "نسبة الاقتطاع (قابلة للتعديل)", "presetLabel": "إعداد جاهز", "preset33": "3.3% — العمل الحر في كوريا (3% دخل + 0.3% محلية)", "presetCustom": "مخصص", "incomeTaxRateLabel": "نسبة ضريبة الدخل (%)", "localTaxRateLabel": "نسبة ضريبة الدخل المحلية (%)", "linkHint": "ضريبة الدخل المحلية تساوي عادةً 10% من ضريبة الدخل (3% ← 0.3%).", "totalRateInfo": "إجمالي نسبة الاقتطاع {r}%", "resultTitle": "2. النتيجة", "resMainNetLabel": "المبلغ المستلم (الصافي)", "resMainGrossLabel": "مبلغ الدفعة (الإجمالي)", "resGross": "إجمالي الدفعة", "resWithholding": "الضريبة المقتطعة", "resIncomeTax": "ضريبة الدخل", "resLocalTax": "ضريبة الدخل المحلية", "resNet": "المستلم (الصافي)", "howTitle": "طريقة الحساب", "howText": "الإجمالي ← الصافي: الاقتطاع = الإجمالي × (نسبة الدخل + النسبة المحلية)، والصافي = الإجمالي − الاقتطاع. الصافي ← الإجمالي: الإجمالي = الصافي ÷ (1 − النسبة الكلية)، والاقتطاع = الإجمالي − الصافي.", "note1": "الاقتطاع من دخل العمل الحر في كوريا يكون عادةً 3.3% (3% ضريبة دخل + 0.3% ضريبة دخل محلية). قد تخضع أنواع الدخل الأخرى أو المعاهدات الضريبية لنسب مختلفة؛ عدّل الحقول عند الحاجة.", "note2": "تُسوّى الضريبة المقتطعة لاحقًا في إقرار نهاية السنة أو إقرار ضريبة الدخل الشامل. وتتوقف الضريبة النهائية على المصروفات والخصومات.", "disclaimer": "تقدير للاسترشاد فقط؛ تحقّق من القواعد الضريبية الرسمية (مثل NTS / HomeTax) قبل تقديم الإقرار. تعمل هذه الأداة بالكامل داخل متصفحك."},
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
     "backAll": "← 모든 도구",
@@ -730,7 +732,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR", ar: "USD" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -747,6 +749,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 

@@ -256,6 +256,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -277,6 +278,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <option value="ja">日本語</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
+      <option value="ar">العربية</option>
     </select>
 <div class="wrap">
 
@@ -628,8 +630,58 @@ const I18N = {
     estNoImg: "फ़ोटो जोड़ने पर अनुमानित आकार यहाँ दिखेगा",
     estFirst: "पहली इमेज ",
     estAll: "सभी {n} इमेज का कुल",
-    estHint: "असली नतीजे से लगभग एक जैसा"
-  }
+    estHint: "असली नतीजे से लगभग एक जैसा"  },
+    ar: {
+      "pageTitle": "تغيير حجم الصور وضغطها دفعة واحدة — Fix Tools",
+      "home": "← Fix Tools",
+      "title": "🖼️ تغيير حجم الصور وضغطها دفعة واحدة",
+      "sub": "غيّر حجم صور JPG وPNG وWebP واضغطها مباشرة في متصفحك — دون رفع أي ملف",
+      "step1": "① اختر الصور",
+      "dropTitle": "أفلت الصور هنا أو انقر للاختيار",
+      "dropHint": "عدة ملفات دفعة واحدة · JPG / PNG / WebP",
+      "filesN": "الصور المختارة: {n}",
+      "clear": "مسح الكل",
+      "skipped": "ملفات تم تخطيها لأنها ليست صورًا: {n}",
+      "step2": "② الإعدادات",
+      "maxW": "أقصى عرض (px) — 0 = الإبقاء على الأصل",
+      "noUpscale": "عدم تكبير الصور الأصغر",
+      "format": "صيغة الإخراج",
+      "fmtKeep": "الإبقاء على الصيغة الأصلية",
+      "fmtJpg": "JPEG (.jpg)",
+      "fmtPng": "PNG (.png)",
+      "fmtWebp": "WebP (.webp)",
+      "quality": "الجودة",
+      "qualityHint": "تنطبق على JPG وWebP فقط (PNG دون فقدان)",
+      "go": "ابدأ الضغط",
+      "goN": "ضغط الصور ({n})",
+      "privacy": "المعالجة داخل متصفحك فقط · دون أي رفع · تعمل بلا إنترنت",
+      "step3": "③ النتائج",
+      "filesL": "الملفات",
+      "sizeL": "قبل ← بعد",
+      "savedL": "نسبة التوفير",
+      "zip": "تنزيل الكل في ملف ZIP",
+      "zipWorking": "جارٍ إنشاء ملف ZIP…",
+      "dl": "تنزيل",
+      "processing": "جارٍ المعالجة…",
+      "failed": "فشل: تعذّرت قراءة هذه الصورة",
+      "noFiles": "يرجى اختيار الصور أولًا",
+      "fmtFallback": "لا يستطيع هذا المتصفح حفظ WebP، فتم الحفظ بصيغة أخرى",
+      "footer": "تتم المعالجة بالكامل داخل متصفحك — لا يغادر أي ملف جهازك · Fix Tools",
+      "notImage": "ليس ملف صورة",
+      "dzSum": "الصور: {n} · الإجمالي {size}",
+      "dzAdd": "إضافة صور",
+      "dzHeadHint": "انقر أو أفلت هنا لإضافة المزيد",
+      "remove": "إزالة",
+      "loading": "جارٍ القراءة…",
+      "scaleHint": "تكبير (بناءً على الصورة الأولى)",
+      "upscaleWarn": "قد يقلل التكبير من وضوح الصورة قليلًا",
+      "estLabel": "الحجم المتوقع",
+      "estCalc": "جارٍ الحساب…",
+      "estNoImg": "أضف صورًا ليظهر الحجم المتوقع هنا",
+      "estFirst": "الأولى: ",
+      "estAll": "إجمالي الصور ({n}):",
+      "estHint": "قريب جدًا من النتيجة الفعلية"
+    }
 };
 
 let LANG = "ko";
@@ -653,6 +705,7 @@ function detectLang(){
   if (nav.indexOf("ja") === 0) return "ja";
   if (nav.indexOf("zh") === 0) return "zh";
   if (nav.indexOf("hi") === 0) return "hi";
+    if (nav.indexOf("ar") === 0) return "ar";
   return "en";
 }
 
@@ -1064,11 +1117,12 @@ function renderEstimate(){
   estVal.className = "est-v";
   const f = estState.first;
   const pre = estState.n > 1 ? T("estFirst") : "";
-  estVal.appendChild(document.createTextNode(pre + f.w + "×" + f.h + " px · ~" + fmtSize(f.bytes) + " "));
+  if (LANG === "ar") estVal.style.direction = "rtl";
+  estVal.appendChild(document.createTextNode(pre + (LANG === "ar" ? "\u2066" : "") + f.w + "×" + f.h + " px · ~" + fmtSize(f.bytes) + (LANG === "ar" ? "\u2069" : "") + " "));
   appendPct(estVal, f.bytes, f.orig);
   if (estState.n > 1){
     estTotal.style.display = "block";
-    estTotal.appendChild(document.createTextNode(T("estAll", { n: estState.n }) + " ~" + fmtSize(estState.totalBytes) + " "));
+    estTotal.appendChild(document.createTextNode(T("estAll", { n: estState.n }) + (LANG === "ar" ? " \u2066~" + fmtSize(estState.totalBytes) + "\u2069 " : " ~" + fmtSize(estState.totalBytes) + " ")));
     appendPct(estTotal, estState.totalBytes, estState.totalOrig);
   }
 }
@@ -1423,5 +1477,18 @@ applyLang();
   sync();
 })();</script>
 <script src="/fx-comment.js" defer></script>
+<style id="fx-ar-css">
+html[dir=rtl] input[type=number]{direction:ltr;text-align:right}
+html[dir=rtl] .dropzone.has{text-align:right}
+html[dir=rtl] .est-k{margin-right:0;margin-left:4px}
+html[dir=rtl] .qual-val{text-align:left;direction:ltr}
+html[dir=rtl] .dz-meta:not(.err),html[dir=rtl] .dz-name,html[dir=rtl] .item .name,html[dir=rtl] #sumSize,html[dir=rtl] #sumSaved,html[dir=rtl] #wScale .chip,html[dir=rtl] #wPresets .chip{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .item .meta:not(.err){unicode-bidi:plaintext;text-align:right}
+</style>
+<script id="fx-ar-attrs">(function(){
+  var M=[["#wPresets .chip[data-w=\"0\"]", "text", "الأصلي"], ["#langSel", "aria-label", "اللغة"], ["[aria-label=\"Language\"]", "aria-label", "اللغة"]],h=document.documentElement;
+  function run(){var ar=h.lang==="ar";M.forEach(function(m){Array.prototype.forEach.call(document.querySelectorAll(m[0]),function(el){var k="data-o-"+m[1],txt=m[1]==="text";if(ar){if(!el.hasAttribute(k))el.setAttribute(k,(txt?el.textContent:el.getAttribute(m[1]))||"");if(txt)el.textContent=m[2];else el.setAttribute(m[1],m[2]);}else if(el.hasAttribute(k)){if(txt)el.textContent=el.getAttribute(k);else el.setAttribute(m[1],el.getAttribute(k));el.removeAttribute(k);}});});}
+  new MutationObserver(run).observe(h,{attributes:true,attributeFilter:["lang"]});run();
+})();</script>
 </body>
 </html>

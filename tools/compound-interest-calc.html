@@ -199,6 +199,7 @@
   .ad-slot{margin:22px auto;max-width:728px;min-height:90px;display:flex;align-items:center;justify-content:center;overflow:hidden}
   .ad-slot:empty{display:none}
   .copy{margin:14px 0 0;font-size:12px;color:var(--muted)}
+  html[dir=rtl] .chart-box svg{direction:ltr}
 </style>
 <style id="fx-paypal-banner-css">
   #fxPayPalBanner{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;gap:4px 10px;padding:7px 14px;min-height:40px;background:linear-gradient(90deg,#fff8ec 0%,#eef5ff 100%);border-bottom:1px solid #e8dfcf;color:#3b3327;font-family:system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans KR","Malgun Gothic",Arial,sans-serif;font-size:13px;line-height:1.4;text-align:center;letter-spacing:-.01em}
@@ -326,6 +327,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -379,7 +381,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       </div>
       <div class="field">
         <label class="lbl" for="currency" data-i18n="currency">Currency</label>
-        <select id="currency">
+        <select id="currency" dir="ltr">
           <option value="USD">USD $</option>
           <option value="EUR">EUR €</option>
           <option value="GBP">GBP £</option>
@@ -453,7 +455,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   <div class="container footer-in">
     <p class="fine" data-i18n="disclaimer">Reference estimate only. Taxes, fees and rate changes are not included. This is not investment advice.</p>
     <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
-    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><!-- AD_SLOT_TOOL_BOTTOM --></div>
     <p class="copy">© 2026 Fix · © fix_c</p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
   </div>
@@ -465,10 +467,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
-  var LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "en-US" };
 
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "تقدير للاستئناس فقط. لا يشمل الضرائب والرسوم وتغيّر أسعار الفائدة، وليس نصيحة استثمارية.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "حاسبة الفائدة المركّبة ونمو الاستثمار — Fix", "metaDesc": "اطّلع على نمو استثمارك الأولي ومساهماتك الشهرية بالفائدة المركّبة: القيمة المعدّلة حسب التضخم ورسم بياني وجدول سنوي. كل المعالجة داخل متصفحك.", "h1": "حاسبة الفائدة المركّبة ونمو الاستثمار", "sub": "اعرف كم ينمو استثمارك الأولي ومساهماتك الشهرية، مع القيمة المعدّلة حسب التضخم ورسم بياني للنمو.", "inTitle": "1. خطتك", "principal": "الاستثمار الأولي", "monthly": "المساهمة الشهرية", "rate": "معدل الفائدة السنوي (%)", "years": "عدد السنوات", "freq": "دورية احتساب الفائدة المركّبة", "fAnnually": "سنويًا (1×)", "fSemi": "نصف سنوي (2×)", "fQuarterly": "ربع سنوي (4×)", "fMonthly": "شهريًا (12×)", "fDaily": "يوميًا (365×)", "fShort1": "سنويًا", "fShort2": "كل ستة أشهر", "fShort4": "كل ثلاثة أشهر", "fShort12": "شهريًا", "fShort365": "يوميًا", "currency": "العملة", "inflToggle": "احتساب التضخم (القيمة الحقيقية)", "inflRate": "معدل التضخم السنوي (%)", "fvLabel": "القيمة المستقبلية", "fvSub": "بعد مدة (بالسنوات): {years} · بمعدل {rate}% سنويًا · تُحتسب الفائدة {freq}", "totalContrib": "إجمالي المساهمات", "totalInterest": "إجمالي الفائدة المكتسبة", "realValue": "القيمة المعدّلة حسب التضخم", "effRate": "المعدل السنوي الفعلي", "chartTitle": "الرسم البياني للنمو", "legContrib": "المساهمات", "legInterest": "الفائدة المكتسبة", "tableTitle": "النمو سنة بسنة", "thYear": "السنة", "thBalance": "الرصيد", "thContrib": "المساهمات", "thInterest": "الفائدة", "yearLabel": "السنة {n}", "noteTitle": "طريقة الحساب", "note1": "تُضاف المساهمات في نهاية كل شهر. ويُحوَّل المعدل السنوي إلى معدل شهري فعلي وفق دورية الاحتساب المختارة.", "note2": "تُحسب القيمة المعدّلة حسب التضخم بقسمة القيمة المستقبلية على (1 + معدل التضخم) مرفوعًا إلى أس عدد السنوات. فعّل خيار التضخم لحسابها.", "note3": "تقدير للاستئناس فقط، ولا يشمل الضرائب والرسوم وتغيّر الأسعار. وليس نصيحة استثمارية.", "simpleNote": "بالفائدة البسيطة: {simple}، وتضيف الفائدة المركّبة {diff} فوق ذلك.", "noData": "أدخل القيم لعرض النتائج.", "footNote": "Fix — أدوات مجانية عبر الإنترنت"},
     ko: {
       metaTitle: "복리 계산기 · 투자 성장 계산기 — Fix 무료 도구",
       metaDesc: "초기 투자금·월 적립금·연 이자율·복리 주기로 미래 가치를 계산합니다. 물가상승률 반영, 성장 그래프, 연도별 표. 100% 브라우저 로컬 처리.",
@@ -640,6 +643,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {
@@ -696,7 +700,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     return nf * base;
   }
 
-  function fmtMoney(v, cur, l) {
+  function moneyText(v, cur, l) {
     var zero = (cur === "KRW" || cur === "JPY");
     var dec = zero ? 0 : 2;
     try {
@@ -707,6 +711,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     } catch (e) {
       return (zero ? Math.round(v).toLocaleString("en-US") : v.toFixed(2)) + " " + cur;
     }
+  }
+  function fmtMoney(v, cur, l) {
+    var out = moneyText(v, cur, l);
+    /* keep the amount left-to-right inside right-to-left text */
+    return l === "ar" ? "\u2066" + out + "\u2069" : out;
   }
   function fmtCompact(v, l) {
     try {
@@ -822,7 +831,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     $("contribOut").textContent = fmtMoney(res.totalContributions, cur, lang);
     $("interestOut").textContent = fmtMoney(res.totalInterest, cur, lang);
     $("realOut").textContent = $("inflOn").checked ? fmtMoney(res.realValue, cur, lang) : "—";
-    $("effOut").textContent = fmtPct(res.effectiveRate * 100);
+    $("effOut").textContent = fmtPct(res.effectiveRate);
     $("simpleNote").textContent = T("simpleNote", {
       simple: fmtMoney(res.simpleValue, cur, lang),
       diff: fmtMoney(Math.max(0, res.futureValue - res.simpleValue), cur, lang)

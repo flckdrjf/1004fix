@@ -298,6 +298,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -384,7 +385,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var PREVIEW_CSS = "html,body{margin:0;padding:0}" +
     "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans Devanagari',Arial,sans-serif;color:#111827;background:#fff;padding:14px 16px;line-height:1.6;word-break:break-word}" +
@@ -537,6 +538,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     "मूल <script>alert('xss')<\/script> टैग सादे टेक्स्ट के रूप में दिखते हैं।"
   ].join("\n");
 
+  var SAMPLE_AR = ["# محوّل Markdown من Fix", "", "اكتب **Markdown** وستتحدّث المعاينة فورًا، مع ناتج HTML آمن في الأسفل.", "", "## الميزات المدعومة", "- العناوين و**الخط الغامق** و*المائل* و~~المشطوب~~ و`الشيفرة المضمّنة`", "- [الروابط](https://example.com) والصور", "- الجداول والاقتباسات ومقاطع الشيفرة والقوائم المرقّمة", "", "1. الخطوة الأولى", "2. الخطوة الثانية", "", "> تتم كل المعالجة داخل متصفحك.", "", "| الميزة | مدعومة |", "| --- | :---: |", "| الجداول | نعم |", "| مقاطع الشيفرة | نعم |", "", "```js", "console.log(\"مرحبًا\");", "```", "", "تظهر وسوم <script>alert('xss')<\/script> الخام كنص عادي."].join("\n");
+
   var I18N = {
     ko: {
       metaTitle: "마크다운 ↔ HTML 변환기 (실시간 미리보기) — Fix 무료 도구",
@@ -661,7 +664,39 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       aiDisc: "AI की सहायता से बनाया गया और सटीकता के लिए जाँचा गया।",
       footNote: "Fix — मुफ़्त ऑनलाइन टूल",
       themeToggle: "लाइट / डार्क थीम बदलें", langLabel: "भाषा",
-      sampleMd: SAMPLE_HI
+      sampleMd: SAMPLE_HI    },
+    ar: {
+      "metaTitle": "محوّل Markdown ↔ HTML (معاينة مباشرة) — Fix",
+      "metaDesc": "اكتب Markdown واحصل فورًا على HTML آمن مع معاينة مباشرة. حوّل HTML إلى Markdown وانسخ ونزّل ملفات .md أو .html. تُزال السكربتات ومعالجات on* — كل ذلك داخل متصفحك.",
+      "back": "← جميع الأدوات",
+      "h1": "محوّل Markdown ↔ HTML",
+      "sub": "اكتب Markdown لتحصل فورًا على HTML آمن ومعاينة مباشرة — أو حوّل HTML إلى Markdown.",
+      "tabMd2Html": "من Markdown إلى HTML",
+      "tabHtml2Md": "من HTML إلى Markdown",
+      "mdLabel": "إدخال Markdown",
+      "mdPh": "# عنوان\n\n**غامق**، *مائل*، [رابط](https://example.com)\n\n- العنصر 1\n- العنصر 2",
+      "previewLabel": "المعاينة (في بيئة معزولة)",
+      "htmlOutLabel": "ناتج HTML",
+      "htmlInLabel": "إدخال HTML",
+      "htmlInPh": "<h1>عنوان</h1>\n<p>فقرة فيها نص <strong>غامق</strong></p>",
+      "mdOutLabel": "ناتج Markdown",
+      "sample": "تحميل مثال",
+      "clear": "مسح",
+      "copyHtml": "نسخ HTML",
+      "copyMd": "نسخ Markdown",
+      "dlHtml": "تنزيل ‎.html",
+      "dlMd": "تنزيل ‎.md",
+      "copied": "تم النسخ!",
+      "statsMd": "عدد الأحرف: {chars} · عدد الكلمات: {words}",
+      "statsHtml": "عدد الأحرف: {chars}",
+      "noteMd": "تظهر وسوم HTML الخام كنص، وتُزال وسوم <script> وسمات on* وروابط javascript:‎. المعاينة بيئة معزولة لا تشغّل أي سكربت. يتحول السطر الجديد المفرد إلى <br>.",
+      "noteHtml": "يُقرأ إدخال HTML دون تشغيل السكربتات ثم يُحوَّل إلى Markdown.",
+      "disclaimer": "نتائج التحويل للاسترشاد فقط. احتفظ بنسخة احتياطية من مستنداتك المهمة.",
+      "aiDisc": "أُنشئت بمساعدة الذكاء الاصطناعي وتمت مراجعتها للتأكد من دقتها.",
+      "footNote": "Fix — أدوات مجانية على الإنترنت",
+      "themeToggle": "تبديل المظهر الفاتح / الداكن",
+      "langLabel": "اللغة",
+      sampleMd: SAMPLE_AR
     }
   };
 
@@ -690,6 +725,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {
@@ -1153,14 +1189,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
      UI
      ============================================================ */
   function countWords(text) {
-    var m = String(text).match(/[A-Za-z0-9\u00C0-\u024F]+|[\u0900-\u097F]+|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g);
+    var m = String(text).match(/[A-Za-z0-9\u00C0-\u024F]+|[\u0900-\u097F]+|[\u0621-\u065F\u066E-\u06D3]+|[\u3040-\u30ff\u3400-\u9fff\uac00-\ud7af]/g);
     return m ? m.length : 0;
   }
 
   function buildPreviewDoc(html) {
     return '<!DOCTYPE html><html><head><meta charset="utf-8">' +
       '<meta http-equiv="Content-Security-Policy" content="default-src \'none\'; img-src https: http: data:; style-src \'unsafe-inline\'">' +
-      "<style>" + PREVIEW_CSS + "</style></head><body>" + html + "</body></html>";
+      "<style>" + PREVIEW_CSS + "</style></head>" + (lang === "ar" ? '<body dir="auto"><style>body[dir=rtl] ul,body[dir=rtl] ol{padding-left:0;padding-right:1.4em}body[dir=rtl] blockquote{border-left:0;border-right:4px solid #93c5fd;padding:.2em 1em .2em 0}pre,code{direction:ltr;unicode-bidi:isolate}pre{text-align:left}</style>' : "<body>") + html + "</body></html>";
   }
 
   function refreshMd() {
@@ -1229,7 +1265,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
 
   function wrapHtmlDoc(fragment) {
-    return '<!DOCTYPE html>\n<html lang="en">\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Document</title>\n</head>\n<body>\n' + fragment + "\n</body>\n</html>\n";
+    return '<!DOCTYPE html>\n<html ' + (lang === "ar" ? 'lang="ar" dir="rtl"' : 'lang="en"') + '>\n<head>\n<meta charset="utf-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>Document</title>\n</head>\n<body>\n' + fragment + "\n</body>\n</html>\n";
   }
 
   function applyLang(l) {
@@ -1273,7 +1309,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       if (t && t !== this) showTab(t.getAttribute("data-tab"));
     });
     $("mdIn").addEventListener("input", refreshMd);
-    var TASK = {"ko": "할 일 표시 [x] [ ] 를 ☑ ☐ 로 바꾸기", "en": "Turn task marks [x] [ ] into ☑ ☐", "ja": "[x] [ ] を ☑ ☐ に変換", "zh": "把 [x] [ ] 转成 ☑ ☐", "hi": "[x] [ ] को ☑ ☐ में बदलें", "es": "Convertir [x] [ ] en ☑ ☐"};
+    var TASK = {"ko": "할 일 표시 [x] [ ] 를 ☑ ☐ 로 바꾸기", "en": "Turn task marks [x] [ ] into ☑ ☐", "ja": "[x] [ ] を ☑ ☐ に変換", "zh": "把 [x] [ ] 转成 ☑ ☐", "hi": "[x] [ ] को ☑ ☐ में बदलें", "es": "Convertir [x] [ ] en ☑ ☐", "ar": "تحويل علامات المهام [x] [ ] إلى ☑ ☐"};
     var paintTask = function () { $("taskLbl").textContent = TASK[(document.documentElement.lang || "en").slice(0, 2)] || TASK.en; };
     new MutationObserver(paintTask).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     paintTask();
@@ -1344,5 +1380,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<style id="fx-ar-css">
+html[dir=rtl] #htmlOut,html[dir=rtl] #htmlIn{direction:ltr;text-align:left}
+html[dir=rtl] #mdIn:not(:placeholder-shown),html[dir=rtl] #mdOut:not(:placeholder-shown){unicode-bidi:plaintext;text-align:start}
+</style>
+<script id="fx-ar-attrs">(function(){
+  var M=[["[data-ad-slot]", "aria-label", "إعلان"], ["#preview", "title", "المعاينة"]],h=document.documentElement;
+  function run(){var ar=h.lang==="ar";M.forEach(function(m){Array.prototype.forEach.call(document.querySelectorAll(m[0]),function(el){var k="data-o-"+m[1],txt=m[1]==="text";if(ar){if(!el.hasAttribute(k))el.setAttribute(k,(txt?el.textContent:el.getAttribute(m[1]))||"");if(txt)el.textContent=m[2];else el.setAttribute(m[1],m[2]);}else if(el.hasAttribute(k)){if(txt)el.textContent=el.getAttribute(k);else el.setAttribute(m[1],el.getAttribute(k));el.removeAttribute(k);}});});}
+  new MutationObserver(run).observe(h,{attributes:true,attributeFilter:["lang"]});run();
+})();</script>
 </body>
 </html>

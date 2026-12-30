@@ -307,6 +307,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -384,7 +385,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
 
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
     ko: {
@@ -485,7 +486,40 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       tip: "सारी प्रोसेसिंग आपके ब्राउज़र में ही होती है — JSON आपके डिवाइस से बाहर नहीं जाता।",
       disclaimer: "केवल संदर्भ के लिए टूल। ज़रूरी डेटा का बैकअप रखें।",
       aiDisc: "इस टूल को AI की मदद से बनाया गया है और सटीकता के लिए जाँचा गया है।",
-      footNote: "Fix — मुफ़्त ऑनलाइन टूल्स"
+      footNote: "Fix — मुफ़्त ऑनलाइन टूल्स"    },
+    ar: {
+      "metaTitle": "منسّق JSON والمدقق والمصغّر — أدوات Fix المجانية",
+      "metaDesc": "نسّق JSON وتحقق من صحته وصغّره داخل متصفحك. يحدد سطر الخطأ وعموده بدقة، مع ترتيب اختياري للمفاتيح والنسخ والتنزيل. معالجة محلية بالكامل دون رفع.",
+      "back": "← جميع الأدوات",
+      "themeToggle": "تبديل المظهر الفاتح / الداكن",
+      "langLabel": "اللغة",
+      "h1": "منسّق JSON والمدقق والمصغّر",
+      "sub": "نسّق JSON أو صغّره واعرف سطر أي خطأ صياغي وعموده بدقة. كل شيء يعمل داخل متصفحك.",
+      "inLabel": "إدخال JSON",
+      "inPh": "{\"hello\": \"world\"}",
+      "indentLabel": "المسافة البادئة",
+      "opt2": "مسافتان",
+      "opt4": "4 مسافات",
+      "optTab": "مفتاح Tab",
+      "sortLabel": "ترتيب المفاتيح أبجديًا",
+      "sampleBtn": "تحميل مثال",
+      "clearBtn": "مسح",
+      "fmtBtn": "تنسيق",
+      "minBtn": "تصغير",
+      "copyBtn": "نسخ النتيجة",
+      "copied": "تم النسخ!",
+      "dlBtn": "تنزيل ‎.json",
+      "loadBtn": "تحميل ملف",
+      "outTitle": "النتيجة",
+      "emptyMsg": "الصق JSON في الأعلى ثم اضغط «تنسيق».",
+      "errInvalid": "JSON غير صالح",
+      "errAt": "السطر {line}، العمود {col}",
+      "statsOk": "JSON صالح · عدد الأسطر: {lines} · ⁦{inb} → {outb}⁩",
+      "errRead": "تعذّرت قراءة هذا الملف.",
+      "tip": "كل شيء يعمل داخل متصفحك — بيانات JSON لا تغادر جهازك أبدًا.",
+      "disclaimer": "أداة للاسترشاد فقط. احتفظ بنسخة احتياطية من بياناتك المهمة.",
+      "aiDisc": "أُنشئت بمساعدة الذكاء الاصطناعي وتمت مراجعتها للتأكد من دقتها.",
+      "footNote": "Fix — أدوات مجانية على الإنترنت"
     }
   };
 
@@ -516,6 +550,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function systemDark() {
@@ -724,13 +759,37 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
 
   /* ---------- UI ---------- */
+  var AR_ERR = {
+    "Unterminated string": "سلسلة نصية غير مغلقة",
+    "Invalid unicode escape": "رمز unicode غير صالح",
+    "Invalid escape sequence": "تسلسل هروب غير صالح",
+    "Unescaped control character in string": "محرف تحكم غير مُهرَّب داخل السلسلة النصية",
+    "Invalid number": "رقم غير صالح",
+    "Unexpected end of input": "انتهى الإدخال قبل الأوان",
+    "Expected double-quoted property name": "المتوقع اسم خاصية بين علامتي تنصيص مزدوجتين",
+    "Expected ':' after property name": "المتوقع ':' بعد اسم الخاصية",
+    "Expected ',' or '}' after property value": "المتوقع ',' أو '}' بعد قيمة الخاصية",
+    "Expected ',' or ']' after array element": "المتوقع ',' أو ']' بعد عنصر المصفوفة",
+    "Unexpected data after JSON value": "بيانات زائدة بعد قيمة JSON"
+  };
+  function arabicError(src) {
+    if (src.charCodeAt(0) === 0xFEFF) src = src.slice(1);
+    try { jsonLocate(src); } catch (le) {
+      var m = String(le && le.message);
+      var c = /^Unexpected character '([\s\S]*)'$/.exec(m);
+      if (c) return "محرف غير متوقع \u2066'" + c[1] + "'\u2069";
+      if (AR_ERR[m]) return AR_ERR[m];
+    }
+    return "خطأ في الصياغة";
+  }
+  function errText(err) { return lang === "ar" && err.ar ? err.ar : err.message; }
   function showStatus(kind, text) {
     var el = $("status");
     el.className = "status " + kind;
     el.textContent = text;
   }
   function showError(res, src) {
-    showStatus("bad", T("errInvalid") + (res.error.line ? " — " + T("errAt", { line: res.error.line, col: res.error.col }) : "") + ": " + res.error.message);
+    showStatus("bad", T("errInvalid") + (res.error.line ? " — " + T("errAt", { line: res.error.line, col: res.error.col }) : "") + ": " + errText(res.error));
     var sn = $("errSnippet");
     var snippet = res.error.line ? snippetFor(src, res.error.line, res.error.col) : "";
     if (snippet) { sn.textContent = snippet; sn.hidden = false; } else { sn.hidden = true; sn.textContent = ""; }
@@ -756,6 +815,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       return;
     }
     if (!res.ok) {
+      res.error.ar = arabicError(src);
       lastState = { kind: "err", err: res.error };
       showError(res, src);
       return;
@@ -824,7 +884,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         showStatus("bad", T("emptyMsg"));
       } else if (lastState.kind === "err") {
         var e = lastState.err;
-        showStatus("bad", T("errInvalid") + (e.line ? " — " + T("errAt", { line: e.line, col: e.col }) : "") + ": " + e.message);
+        showStatus("bad", T("errInvalid") + (e.line ? " — " + T("errAt", { line: e.line, col: e.col }) : "") + ": " + errText(e));
       }
     }
     var cb = $("copyBtn");
@@ -943,5 +1003,13 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<style id="fx-ar-css">
+html[dir=rtl] #jsonIn,html[dir=rtl] #jsonOut,html[dir=rtl] #errSnippet,html[dir=rtl] #stats{direction:ltr;text-align:left}
+</style>
+<script id="fx-ar-attrs">(function(){
+  var M=[["[data-ad-slot]", "aria-label", "إعلان"], ["#jsonOut", "aria-label", "النتيجة"]],h=document.documentElement;
+  function run(){var ar=h.lang==="ar";M.forEach(function(m){Array.prototype.forEach.call(document.querySelectorAll(m[0]),function(el){var k="data-o-"+m[1],txt=m[1]==="text";if(ar){if(!el.hasAttribute(k))el.setAttribute(k,(txt?el.textContent:el.getAttribute(m[1]))||"");if(txt)el.textContent=m[2];else el.setAttribute(m[1],m[2]);}else if(el.hasAttribute(k)){if(txt)el.textContent=el.getAttribute(k);else el.setAttribute(m[1],el.getAttribute(k));el.removeAttribute(k);}});});}
+  new MutationObserver(run).observe(h,{attributes:true,attributeFilter:["lang"]});run();
+})();</script>
 </body>
 </html>

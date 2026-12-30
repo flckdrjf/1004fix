@@ -305,6 +305,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -336,20 +337,20 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   <!-- Text -> Base64 -->
   <section class="card panel" id="panel-enc" role="tabpanel" aria-labelledby="tabEnc">
     <label class="lbl" for="encIn" data-i18n="encLabel">Plain text (any language)</label>
-    <textarea id="encIn" rows="5" spellcheck="false" placeholder="Hello 안녕하세요 你好 こんにちは नमस्ते 😀" data-i18n-ph="encPh"></textarea>
+    <textarea id="encIn" dir="auto" rows="5" spellcheck="false" placeholder="Hello 안녕하세요 你好 こんにちは नमस्ते 😀" data-i18n-ph="encPh"></textarea>
     <p class="note" id="encStats"></p>
     <div class="row" style="margin-top:10px">
       <button type="button" class="btn" id="encCopy" data-i18n="copyBtn">Copy Base64</button>
       <button type="button" class="btn" id="encClear" data-i18n="clearBtn">Clear</button>
     </div>
     <label class="lbl" for="encOut" style="margin-top:14px" data-i18n="encOutLabel">Base64 output</label>
-    <textarea id="encOut" class="mono" rows="4" readonly spellcheck="false"></textarea>
+    <textarea id="encOut" dir="ltr" class="mono" rows="4" readonly spellcheck="false"></textarea>
   </section>
 
   <!-- Base64 -> Text -->
   <section class="card panel" id="panel-dec" role="tabpanel" aria-labelledby="tabDec" hidden>
     <label class="lbl" for="decIn" data-i18n="decLabel">Base64 or data: URL</label>
-    <textarea id="decIn" class="mono" rows="5" spellcheck="false" placeholder="SGVsbG8g7JWI64WV7ZWY7IS47JqU"></textarea>
+    <textarea id="decIn" dir="ltr" class="mono" rows="5" spellcheck="false" placeholder="SGVsbG8g7JWI64WV7ZWY7IS47JqU"></textarea>
     <p class="note" id="decStats"></p>
     <div class="row" style="margin-top:10px">
       <button type="button" class="btn" id="decCopy" data-i18n="copyTextBtn">Copy text</button>
@@ -358,7 +359,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     </div>
     <div id="decErr" class="msgbox" role="status" aria-live="polite" hidden></div>
     <label class="lbl" for="decOut" style="margin-top:14px" data-i18n="decOutLabel">Decoded text (UTF-8)</label>
-    <textarea id="decOut" rows="4" readonly spellcheck="false"></textarea>
+    <textarea id="decOut" dir="auto" rows="4" readonly spellcheck="false"></textarea>
     <img id="decPreview" class="preview" alt="Image preview" data-i18n-alt="imgAlt" hidden>
   </section>
 
@@ -373,10 +374,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     </div>
     <img id="filePrev" class="preview" alt="Image preview" data-i18n-alt="imgAlt" hidden>
     <label class="lbl" for="fileOut" style="margin-top:12px" data-i18n="fileOutLabel">Output (data URL or Base64)</label>
-    <textarea id="fileOut" class="mono" rows="5" readonly spellcheck="false"></textarea>
+    <textarea id="fileOut" dir="ltr" class="mono" rows="5" readonly spellcheck="false"></textarea>
   </section>
 
-  <section class="card" aria-label="Tip">
+  <section class="card" aria-label="Tip" data-i18n-aria="tipLabel">
     <p class="note" style="margin:0" data-i18n="tip">All conversion runs in your browser — text and files are never uploaded to a server.</p>
   </section>
 
@@ -386,7 +387,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   <div class="container footer-in">
     <p class="fine" data-i18n="disclaimer">Reference tool only. Base64 is encoding, not encryption.</p>
     <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
-    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><!-- AD_SLOT_TOOL_BOTTOM --></div>
     <p class="copy">© 2026 Fix · © fix_c</p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
   </div>
@@ -397,9 +398,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
 
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ Base64", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. ‏Base64 ترميز وليس تشفيرًا.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "ترميز وفك ترميز Base64 (نص وصور) — أدوات Fix المجانية", "metaDesc": "رمّز وفك ترميز Base64 مع دعم كامل لـ UTF-8 لجميع اللغات. حوّل الصور والملفات إلى Base64 وبالعكس، بما في ذلك روابط data URL. كل المعالجة محلية داخل متصفحك.", "h1": "ترميز وفك ترميز Base64", "sub": "حوّل النصوص (UTF-8) والصور أو الملفات إلى Base64 وبالعكس. تتم جميع عمليات التحويل داخل متصفحك.", "tabEnc": "نص ← Base64", "tabDec": "Base64 ← نص", "tabFile": "ملف ← Base64", "encLabel": "نص عادي (بأي لغة)", "encPh": "مرحبًا Hello 안녕하세요 你好 こんにちは नमस्ते 😀", "encOutLabel": "ناتج Base64", "encStats": "عدد المحارف: {chars} · عدد البايتات: {bytes} ← محارف Base64: {b64}", "decLabel": "Base64 أو رابط data:", "decOutLabel": "النص بعد فك الترميز (UTF-8)", "decStats": "عدد البايتات: {n} · النوع المكتشف: \u2066{mime}\u2069", "decBinary": "هذه بيانات ثنائية لا يمكن عرضها كنص. نزّل الملف الناتج عن فك الترميز بدلًا من ذلك.", "decInvalid": "هذا ليس ترميز Base64 صالحًا.", "dlFileBtn": "تنزيل الملف المفكوك", "copyTextBtn": "نسخ النص", "clearBtn": "مسح", "fileLabel": "اختر صورة أو أي ملف (لن يغادر جهازك أبدًا)", "fileOutLabel": "الناتج (data URL أو Base64)", "rawLabel": "‏Base64 فقط (دون البادئة data:)", "fileStats": "\u2068{name}\u2069 · \u2066{size}\u2069 · \u2066{mime}\u2069", "fileNone": "اختر ملفًا لتحويله إلى Base64.", "fileErr": "تعذّرت قراءة هذا الملف.", "imgAlt": "معاينة الصورة", "tipLabel": "ملاحظة", "tip": "تتم جميع عمليات التحويل داخل متصفحك، ولا تُرفع النصوص ولا الملفات إلى أي خادم.", "footNote": "Fix — أدوات مجانية عبر الإنترنت"},
     ko: {
       metaTitle: "Base64 인코더 · 디코더 (텍스트 · 이미지) — Fix 무료 도구",
       metaDesc: "한글·중문·일문·힌디어 UTF-8을 깨짐 없이 Base64로 인코딩·디코딩하세요. 이미지·파일을 Base64로 바꾸거나 되돌리기, 데이터 URL 지원. 100% 브라우저 로컬.",
@@ -558,6 +560,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function systemDark() {

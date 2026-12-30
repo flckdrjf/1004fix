@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -371,7 +372,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   <div class="container footer-in">
     <p class="fine" data-i18n="disclaimer">Reference tool only. Always double-check the converted result.</p>
     <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
-    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><!-- AD_SLOT_TOOL_BOTTOM --></div>
     <p class="copy">© 2026 Fix · © fix_c</p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
   </div>
@@ -381,8 +382,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "حاسبة مؤشر كتلة الجسم (BMI) — Fix", "metaDesc": "احسب مؤشر كتلة الجسم من الطول والوزن واعرف تصنيفك حسب منظمة الصحة العالمية. بالوحدات المترية أو الإمبراطورية، ولا تغادر بياناتك جهازك.", "h1": "حاسبة مؤشر كتلة الجسم (BMI)", "sub": "أدخل طولك ووزنك لمعرفة مؤشر كتلة الجسم وتصنيفك حسب منظمة الصحة العالمية.", "uMetric": "متري (سم، كغ)", "uImp": "إمبراطوري (بوصة، رطل)", "lH": "الطول", "lW": "الوزن", "rBmi": "مؤشر كتلة الجسم", "rCat": "التصنيف (منظمة الصحة العالمية)", "rRange": "نطاق الوزن لمؤشر من 18.5 إلى 24.9", "c1": "نقص الوزن", "c2": "وزن طبيعي", "c3": "زيادة الوزن", "c4": "سمنة", "med": "مؤشر كتلة الجسم أداة فحص أولي وليس تشخيصًا. استشر مختصًا صحيًا للحصول على المشورة الطبية."},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -521,7 +523,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
   function fmt(n, dec) {
-    try { return new Intl.NumberFormat(HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
+    try { return new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
     catch (e) { return n.toFixed(dec); }
   }
   function detectLang() {
@@ -534,6 +536,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {
@@ -581,7 +584,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     $("oBmi").textContent = fmt(b, 1); $("oCat").textContent = T(c);
     var lo = 18.5 * hm * hm, hi = 24.9 * hm * hm, u = unit === "m" ? "kg" : "lb";
     if (unit !== "m") { lo /= 0.45359237; hi /= 0.45359237; }
-    $("oRange").textContent = fmt(lo, 1) + " – " + fmt(hi, 1) + " " + u;
+    var range = fmt(lo, 1) + " – " + fmt(hi, 1) + " " + u;
+    $("oRange").textContent = lang === "ar" ? "\u2066" + range + "\u2069" : range;
   }
   function setup() {
     ["h", "w"].forEach(function (id) { $(id).addEventListener("input", render); });

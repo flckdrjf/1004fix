@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -361,8 +362,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <p class="sub" data-i18n="sub">Use any currency — just enter everything in the same one. Values shown are examples; replace them with your own.</p>
   </div>
   <section class="card">
-  <div class="grid2"><div><label class="lbl" for="days" data-i18n="lDays">Trip days</label><input type="number" id="days" inputmode="decimal" min="1" step="1" value="5"></div><div><label class="lbl" for="trav" data-i18n="lTrav">Travelers</label><input type="number" id="trav" inputmode="decimal" min="1" step="1" value="2"></div><div><label class="lbl" for="flight" data-i18n="lFlight">Flights / transport to destination (per person)</label><input type="number" id="flight" inputmode="decimal" min="0" step="any" value="500"></div><div><label class="lbl" for="lodge" data-i18n="lLodge">Lodging (per night, total)</label><input type="number" id="lodge" inputmode="decimal" min="0" step="any" value="100"></div><div><label class="lbl" for="food" data-i18n="lFood">Food (per person per day)</label><input type="number" id="food" inputmode="decimal" min="0" step="any" value="40"></div><div><label class="lbl" for="local" data-i18n="lLocal">Local transport (per person per day)</label><input type="number" id="local" inputmode="decimal" min="0" step="any" value="10"></div><div><label class="lbl" for="act" data-i18n="lAct">Activities &amp; tickets (per person per day)</label><input type="number" id="act" inputmode="decimal" min="0" step="any" value="20"></div><div><label class="lbl" for="buf" data-i18n="lBuf">Buffer (%)</label><input type="number" id="buf" inputmode="decimal" min="0" step="1" value="10"></div></div>
-  <div class="res"><div class="box big"><div class="v" id="oTotal">—</div><div class="l" data-i18n="rTotal"></div></div><div class="box"><div class="v" id="oPP">—</div><div class="l" data-i18n="rPP"></div></div><div class="box"><div class="v" id="oPD">—</div><div class="l" data-i18n="rPD"></div></div><div class="box"><div class="v" id="oBase">—</div><div class="l" data-i18n="rBase"></div></div><div class="box"><div class="v" id="oBuf">—</div><div class="l" data-i18n="rBufAmt"></div></div></div></section>
+  <div class="grid2"><div><label class="lbl" for="days" data-i18n="lDays">Trip days</label><input type="number" id="days" dir="ltr" inputmode="decimal" min="1" step="1" value="5"></div><div><label class="lbl" for="trav" data-i18n="lTrav">Travelers</label><input type="number" id="trav" dir="ltr" inputmode="decimal" min="1" step="1" value="2"></div><div><label class="lbl" for="flight" data-i18n="lFlight">Flights / transport to destination (per person)</label><input type="number" id="flight" dir="ltr" inputmode="decimal" min="0" step="any" value="500"></div><div><label class="lbl" for="lodge" data-i18n="lLodge">Lodging (per night, total)</label><input type="number" id="lodge" dir="ltr" inputmode="decimal" min="0" step="any" value="100"></div><div><label class="lbl" for="food" data-i18n="lFood">Food (per person per day)</label><input type="number" id="food" dir="ltr" inputmode="decimal" min="0" step="any" value="40"></div><div><label class="lbl" for="local" data-i18n="lLocal">Local transport (per person per day)</label><input type="number" id="local" dir="ltr" inputmode="decimal" min="0" step="any" value="10"></div><div><label class="lbl" for="act" data-i18n="lAct">Activities &amp; tickets (per person per day)</label><input type="number" id="act" dir="ltr" inputmode="decimal" min="0" step="any" value="20"></div><div><label class="lbl" for="buf" data-i18n="lBuf">Buffer (%)</label><input type="number" id="buf" dir="ltr" inputmode="decimal" min="0" step="1" value="10"></div></div>
+  <div class="res"><div class="box big"><div class="v" id="oTotal" dir="ltr">—</div><div class="l" data-i18n="rTotal"></div></div><div class="box"><div class="v" id="oPP" dir="ltr">—</div><div class="l" data-i18n="rPP"></div></div><div class="box"><div class="v" id="oPD" dir="ltr">—</div><div class="l" data-i18n="rPD"></div></div><div class="box"><div class="v" id="oBase" dir="ltr">—</div><div class="l" data-i18n="rBase"></div></div><div class="box"><div class="v" id="oBuf" dir="ltr">—</div><div class="l" data-i18n="rBufAmt"></div></div></div></section>
 </main>
 
 <footer class="site-footer">
@@ -379,8 +380,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاسترشاد فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "metaTitle": "حاسبة ميزانية السفر — Fix", "metaDesc": "أدخل تكاليف الطيران والإقامة والطعام والتنقل والأنشطة لمعرفة إجمالي تكلفة الرحلة، وتكلفة الفرد واليوم، مع هامش احتياطي. أي عملة، وكل شيء داخل متصفحك.", "h1": "حاسبة ميزانية السفر", "sub": "استخدم أي عملة، على أن تُدخل جميع المبالغ بالعملة نفسها. القيم المعروضة أمثلة؛ استبدلها بقيمك.", "lDays": "أيام الرحلة", "lTrav": "عدد المسافرين", "lFlight": "الطيران / الانتقال إلى الوجهة (للفرد)", "lLodge": "الإقامة (لليلة، الإجمالي)", "lFood": "الطعام (للفرد يوميًا)", "lLocal": "التنقل المحلي (للفرد يوميًا)", "lAct": "الأنشطة والتذاكر (للفرد يوميًا)", "lBuf": "الهامش الاحتياطي (%)", "rTotal": "الإجمالي التقديري (مع الاحتياطي)", "rPP": "للفرد", "rPD": "لليوم (للمجموعة)", "rBase": "قبل الاحتياطي", "rBufAmt": "مبلغ الاحتياطي"},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -537,6 +539,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {

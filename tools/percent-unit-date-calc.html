@@ -190,6 +190,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-save.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<style id="fx-ar-css">
+  html[dir="rtl"] input[type="number"],html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[inputmode="numeric"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="password"],html[dir="rtl"] input.mono,html[dir="rtl"] #rg{direction:ltr;text-align:right}
+  html[dir="rtl"] .rbox .v,html[dir="rtl"] .big,html[dir="rtl"] .uv{unicode-bidi:plaintext}
+</style>
 </head>
 <body>
 <header class="site-header fx-uh" id="fxHeader">
@@ -210,6 +214,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -231,6 +236,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <option value="ja">日本語</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
+      <option value="ar">العربية</option>
     </select>
 <div class="wrap">
 
@@ -479,6 +485,67 @@ const I18N = {
     addSub: "वार सहित",
     unitPyeong: "pyeong (평)", unitMile: "मील", unitInch: "इंच",
     footer: "100% ब्राउज़र में लोकल प्रोसेसिंग — कोई डेटा कहीं नहीं भेजा जाता · Fix Tools"
+  },
+  "ar": {
+"pageTitle": "الحاسبة اليومية الشاملة (النسب، الوحدات، التواريخ) — أدوات Fix",
+"home": "→ أدوات Fix",
+"title": "🧮 الحاسبة اليومية الشاملة",
+"sub": "الخصم وهامش الربح وتحويل الوحدات (م² ↔ بيونغ) والعد التنازلي وأيام العمل — كلها في صفحة واحدة",
+"tabPercent": "النسب المئوية",
+"tabUnits": "الوحدات",
+"tabDate": "التواريخ",
+"mDiscount": "الخصم",
+"mMargin": "هامش الربح",
+"mChange": "زيادة / نقصان",
+"mRate": "نسبة التغير (من A إلى B)",
+"price": "السعر الأصلي",
+"pct": "نسبة الخصم (%)",
+"cost": "التكلفة",
+"sell": "سعر البيع",
+"value": "القيمة الأساسية",
+"changePct": "نسبة التغير % (يمكن أن تكون سالبة)",
+"fromVal": "القيمة القديمة (A)",
+"toVal": "القيمة الجديدة (B)",
+"finalPrice": "السعر بعد الخصم",
+"savedAmt": "مقدار التوفير",
+"profit": "الربح",
+"marginPct": "هامش الربح (الربح ÷ السعر)",
+"markupPct": "نسبة الإضافة (الربح ÷ التكلفة)",
+"newValue": "القيمة الجديدة",
+"changeAmt": "مقدار التغير",
+"ratePct": "نسبة التغير",
+"diffAmt": "الفرق",
+"catLength": "الطول",
+"catWeight": "الوزن",
+"catArea": "المساحة",
+"catTemp": "الحرارة",
+"catVolume": "الحجم",
+"catSpeed": "السرعة",
+"amount": "القيمة",
+"fromUnit": "من",
+"toUnit": "إلى",
+"ddayTitle": "① العد التنازلي (D-Day)",
+"ddayDate": "التاريخ المستهدف",
+"ddayLeft": "الأيام المتبقية: {n}",
+"ddayAgo": "الأيام المنقضية: {n}",
+"ddayToday": "اليوم هو الموعد",
+"ddayLabel": "الأيام من اليوم",
+"diffTitle": "② الفرق بين تاريخين · أيام العمل",
+"startDate": "تاريخ البداية",
+"endDate": "تاريخ النهاية",
+"totalDays": "إجمالي الأيام",
+"workdays": "أيام العمل (دون السبت والأحد)",
+"weekendDays": "أيام نهاية الأسبوع",
+"weeksDays": "الأسابيع: {w}، الأيام: {d}",
+"inclusiveNote": "يشمل عدّ أيام العمل تاريخي البداية والنهاية",
+"addTitle": "③ إضافة أيام أو طرحها",
+"baseDate": "تاريخ الأساس",
+"addDays": "عدد الأيام (+ / −)",
+"addSub": "يتضمن يوم الأسبوع",
+"unitPyeong": "بيونغ (평)",
+"unitMile": "ميل",
+"unitInch": "بوصة",
+"footer": "تتم المعالجة 100% محليًا في متصفحك — لا يُرسَل أي شيء · Fix Tools"
   }
 };
 
@@ -502,9 +569,10 @@ function detectLang(){
   if (nav.indexOf("ja") === 0) return "ja";
   if (nav.indexOf("zh") === 0) return "zh";
   if (nav.indexOf("hi") === 0) return "hi";
+  if (nav.indexOf("ar") === 0) return "ar";
   return "en";
 }
-const INTL_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN" };
+const INTL_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "ar-u-nu-latn" };
 
 /* ============================================================
    PURE HELPERS
@@ -557,7 +625,9 @@ const UNITS = {
   ],
   speed: [ { id: "km/h", f: 1 }, { id: "mph", f: 1.609344 }, { id: "m/s", f: 3.6 }, { id: "knot", f: 1.852 } ]
 };
+var AR_UNITS = {m:"م",cm:"سم",mm:"مم",km:"كم",ft:"قدم",yd:"ياردة",kg:"كغ",g:"غ",mg:"ملغ",t:"طن",lb:"رطل",oz:"أونصة",m2:"م²",ft2:"قدم²",cm2:"سم²",km2:"كم²",ha:"هكتار",acre:"فدان إنجليزي",L:"لتر",mL:"مل","US cup":"كوب أمريكي","US fl oz":"أونصة سائلة أمريكية","US gal":"غالون أمريكي","US tbsp":"ملعقة كبيرة أمريكية","US tsp":"ملعقة صغيرة أمريكية",K:"كلفن","km/h":"كم/س",mph:"ميل/س","m/s":"م/ث",knot:"عقدة"};
 function unitLabel(id){
+  if (LANG === "ar" && AR_UNITS[id]) return AR_UNITS[id];
   if (id === "pyeong") return T("unitPyeong");
   if (id === "mi") return T("unitMile");
   if (id === "in") return T("unitInch");
@@ -905,5 +975,6 @@ calcUnits();
   sync();
 })();</script>
 <script src="/fx-comment.js" defer></script>
+<script id="fx-ar-labels">(function(){var m={".fx-visitors": "المشاهدات", "#swapBtn": "تبديل"},h=document.documentElement,list=[];Object.keys(m).forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll(k),function(e){list.push([e,e.getAttribute("aria-label"),m[k]]);});});function f(){var ar=h.getAttribute("lang")==="ar";list.forEach(function(x){x[0].setAttribute("aria-label",ar?x[2]:x[1]);});}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body>
 </html>

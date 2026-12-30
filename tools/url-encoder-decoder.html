@@ -324,6 +324,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -364,12 +365,12 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <div class="pane-grid">
       <div class="pane">
         <label class="lbl" for="codecIn" id="codecInLbl">Input</label>
-        <textarea id="codecIn" rows="6" spellcheck="false" autocomplete="off"></textarea>
+        <textarea id="codecIn" dir="auto" rows="6" spellcheck="false" autocomplete="off"></textarea>
         <p class="stats" id="inStats"></p>
       </div>
       <div class="pane">
         <label class="lbl" for="codecOut" data-i18n="outLabel">Output</label>
-        <textarea id="codecOut" class="mono" rows="6" readonly spellcheck="false"></textarea>
+        <textarea id="codecOut" dir="auto" class="mono" rows="6" readonly spellcheck="false"></textarea>
         <p class="stats" id="outStats"></p>
       </div>
     </div>
@@ -386,7 +387,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   <!-- Query panel -->
   <section class="card panel" id="panel-query" role="tabpanel" aria-labelledby="tabQuery" hidden>
     <label class="lbl" for="qIn" data-i18n="queryLabel">URL or query string (?a=1&amp;b=2)</label>
-    <textarea id="qIn" rows="3" spellcheck="false" autocomplete="off" data-i18n-ph="queryPh"></textarea>
+    <textarea id="qIn" dir="ltr" rows="3" spellcheck="false" autocomplete="off" data-i18n-ph="queryPh"></textarea>
     <div class="tbl-wrap">
       <table class="qtable">
         <thead>
@@ -405,7 +406,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <label class="switch"><input type="checkbox" id="plusEncode"><span data-i18n="plusEncode">Encode spaces as + (form)</span></label>
     </div>
     <label class="lbl" for="qOut" style="margin-top:14px" data-i18n="rebuiltLabel">Rebuilt URL</label>
-    <textarea id="qOut" class="mono" rows="3" readonly spellcheck="false"></textarea>
+    <textarea id="qOut" dir="ltr" class="mono" rows="3" readonly spellcheck="false"></textarea>
     <div class="row">
       <button type="button" class="btn primary" id="qCopy" data-i18n="copyBtn">Copy</button>
     </div>
@@ -437,9 +438,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
+    "ar": {"metaTitle": "ترميز وفك ترميز URL ومحلل سلسلة الاستعلام — Fix", "metaDesc": "رمّز عناوين URL وفك ترميزها (encodeURIComponent / encodeURI) وفكّك سلاسل الاستعلام إلى جدول معاملات قابل للتعديل. يدعم UTF-8 بأمان، وكل شيء داخل متصفحك.", "back": "→ كل الأدوات", "h1": "ترميز وفك ترميز URL ومحلل سلسلة الاستعلام", "sub": "رمّز عناوين URL أو فك ترميزها بأمان بترميز UTF-8، وقسّم معاملات الاستعلام إلى جدول قابل للتعديل، ثم أعد بناء العنوان.", "tabCodec": "تحويل النص", "tabQuery": "سلسلة الاستعلام", "dirEncode": "ترميز", "dirDecode": "فك الترميز", "modeComp": "مكوّن (encodeURIComponent)", "modeUri": "العنوان كاملًا (encodeURI)", "inLabel": "المدخلات", "outLabel": "المخرجات", "inPhEnc": "بحث: مرحبا ABC 123 & hello", "inPhDec": "%D9%85%D8%B1%D8%AD%D8%A8%D8%A7%20ABC%20123%20%26%20hello", "plusSpace": "معاملة + كمسافة (ترميز النماذج)", "copyBtn": "نسخ", "clearBtn": "مسح", "copied": "تم النسخ!", "swapBtn": "استخدام المخرجات كمدخلات", "statsChars": "عدد الأحرف: {n}", "errDecode": "تعذّر فك الترميز: صيغة ترميز % غير سليمة.", "errEncode": "تعذّر الترميز: يحتوي النص على حرف غير صالح.", "queryLabel": "عنوان URL أو سلسلة استعلام (?a=1&b=2)", "queryPh": "https://example.com/search?q=%EA%B0%80%EB%82%98&lang=en#top", "keyCol": "المفتاح", "valCol": "القيمة", "keyPh": "المفتاح", "valPh": "القيمة", "delBtn": "حذف", "noParams": "لا توجد معاملات استعلام. الصق عنوان URL أعلاه أو أضف معاملًا أدناه.", "addParam": "＋ إضافة معامل", "plusEncode": "ترميز المسافات بعلامة + (النماذج)", "rebuiltLabel": "العنوان المعاد بناؤه", "paramCount": "عدد المعاملات: {n}", "note1": "يحوّل العربية والكورية والصينية واليابانية والهندية والرموز التعبيرية بترميز UTF-8 دون أي تلف.", "note2": "يرمّز encodeURIComponent أيضًا المحارف المحجوزة مثل ? & = / : #، لذا فهو آمن للقيم؛ أما encodeURI فيحافظ على بنية العنوان الكامل.", "note3": "بعد فك الترميز، أعد ترميز النتيجة للتأكد من مطابقتها للأصل.", "disclaimer": "أداة للاسترشاد فقط. تحقّق دائمًا من النتيجة المحوّلة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "footNote": "Fix — أدوات مجانية على الإنترنت", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة"},
     ko: {
       metaTitle: "URL 인코더 · 디코더 & 쿼리 문자열 파서 — Fix 무료 도구",
       metaDesc: "URL 인코딩·디코딩(encodeURIComponent / encodeURI)과 쿼리 문자열 분석을 한 페이지에서. 한국어·중국어·일본어·힌디어 UTF-8 안전, 100% 브라우저 로컬.",
@@ -646,6 +648,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {

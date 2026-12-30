@@ -318,6 +318,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-save.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<style id="fx-ar-css">
+  html[dir="rtl"] input[type="number"],html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[inputmode="numeric"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="password"],html[dir="rtl"] input.mono,html[dir="rtl"] #rg{direction:ltr;text-align:right}
+  html[dir="rtl"] .res .v{unicode-bidi:plaintext}
+</style>
 </head>
 <body>
 
@@ -339,6 +343,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -382,7 +387,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
  "ko": {
   "back": "← 전체 도구",
@@ -488,7 +493,28 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "rTotal": "कुल भुगतान",
   "rEach": "प्रति व्यक्ति",
   "q10": "10%"
- }
+ },
+  "ar": {
+"back": "→ كل الأدوات",
+"copyBtn": "نسخ",
+"copied": "تم النسخ!",
+"disclaimer": "أداة استرشادية فقط. تحقق دائمًا من النتيجة.",
+"aiDisc": "أُنشئت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.",
+"themeToggle": "تبديل المظهر الفاتح / الداكن",
+"langLabel": "اللغة",
+"metaTitle": "حاسبة الإكرامية وتقسيم الفاتورة — Fix",
+"metaDesc": "أدخل قيمة الفاتورة ونسبة الإكرامية وعدد الأشخاص لتحصل فورًا على الإكرامية والإجمالي ونصيب كل شخص. تعمل بالكامل داخل متصفحك.",
+"h1": "حاسبة الإكرامية وتقسيم الفاتورة",
+"sub": "أضف الإكرامية وقسّم الفاتورة لتعرف ما يدفعه كل شخص.",
+"lBill": "قيمة الفاتورة",
+"lTip": "الإكرامية (%)",
+"lPeople": "عدد الأشخاص",
+"lRound": "تقريب نصيب الفرد إلى الأعلى",
+"rTip": "قيمة الإكرامية",
+"rTotal": "الإجمالي المطلوب",
+"rEach": "نصيب كل شخص",
+"q10": "10%"
+  }
 };
   var lang = "en";
   function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
@@ -502,7 +528,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
   function fmt(n, dec) {
-    try { return new Intl.NumberFormat(HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
+    try { return new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
     catch (e) { return n.toFixed(dec); }
   }
   function detectLang() {
@@ -515,6 +541,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {
@@ -581,5 +608,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<script id="fx-ar-labels">(function(){var m={".fx-visitors": "المشاهدات", ".ad-slot[aria-label]": "إعلان"},h=document.documentElement,list=[];Object.keys(m).forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll(k),function(e){list.push([e,e.getAttribute("aria-label"),m[k]]);});});function f(){var ar=h.getAttribute("lang")==="ar";list.forEach(function(x){x[0].setAttribute("aria-label",ar?x[2]:x[1]);});}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body>
 </html>

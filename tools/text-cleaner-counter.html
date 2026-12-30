@@ -184,6 +184,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-save.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<style id="fx-ar-css">
+  html[dir="rtl"] input[type="number"],html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[inputmode="numeric"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="password"],html[dir="rtl"] input.mono,html[dir="rtl"] #rg{direction:ltr;text-align:right}
+</style>
 </head>
 <body>
 <header class="site-header fx-uh" id="fxHeader">
@@ -204,6 +207,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -225,6 +229,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <option value="ja">日本語</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
+      <option value="ar">العربية</option>
     </select>
 <div class="wrap">
 
@@ -235,7 +240,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   <div class="card">
     <h2 id="t-inputTitle">① 텍스트 입력</h2>
-    <textarea id="textIn" spellcheck="false" placeholder="여기에 텍스트를 붙여넣거나 입력하세요"></textarea>
+    <textarea dir="auto" id="textIn" spellcheck="false" placeholder="여기에 텍스트를 붙여넣거나 입력하세요"></textarea>
     <div class="hint" id="t-liveHint">입력하는 즉시 아래 숫자가 실시간으로 갱신됩니다</div>
     <div class="stats">
       <div class="stat"><div class="v" id="stChars">0</div><div class="l" id="t-stChars">글자 (공백 포함)</div></div>
@@ -489,6 +494,57 @@ const I18N = {
     msgEmpty: "पहले कुछ टेक्स्ट लिखें",
     msgNothing: "बदलने के लिए कुछ नहीं है",
     footer: "100% ब्राउज़र में लोकल प्रोसेसिंग — आपका टेक्स्ट डिवाइस से बाहर नहीं जाता · Fix Tools"
+  },
+  "ar": {
+"pageTitle": "عدّاد النصوص وتنسيقها — أدوات Fix",
+"home": "→ أدوات Fix",
+"title": "📝 عدّاد النصوص وتنسيقها",
+"sub": "عُدّ الأحرف والكلمات والبايتات، واحذف الأسطر المكررة، ونظّف المسافات، وغيّر حالة الأحرف، ونسّق JSON — مباشرة في متصفحك",
+"inputTitle": "① أدخل النص",
+"placeholder": "الصق النص أو اكتبه هنا",
+"liveHint": "تتحدث الأرقام أدناه فورًا أثناء الكتابة",
+"stChars": "الأحرف (مع المسافات)",
+"stNoSpace": "الأحرف (دون مسافات)",
+"stWords": "الكلمات",
+"stLines": "الأسطر",
+"stBytes": "البايتات (UTF-8)",
+"stRead": "وقت القراءة (دقيقة)",
+"copy": "نسخ",
+"dl": "حفظ ‎.txt",
+"clear": "مسح",
+"toolsTitle": "② أدوات التنظيف",
+"gLines": "الأسطر",
+"gSpace": "المسافات وحالة الأحرف",
+"gJson": "JSON",
+"actDedupe": "حذف الأسطر المكررة",
+"actNoBlank": "حذف الأسطر الفارغة",
+"actCollapse": "دمج الأسطر الفارغة المتتالية",
+"actSort": "ترتيب الأسطر (من A إلى Z)",
+"actShuffle": "خلط الأسطر",
+"actCleanSpace": "تنظيف المسافات الزائدة",
+"actUpper": "أحرف كبيرة",
+"actLower": "أحرف صغيرة",
+"actTitle": "أول حرف كبير",
+"actJsonPretty": "تنسيق JSON",
+"actJsonMin": "ضغط JSON",
+"msgDeduped": "عدد الأسطر المكررة المحذوفة: {n}",
+"msgNoBlank": "عدد الأسطر الفارغة المحذوفة: {n}",
+"msgCollapsed": "دُمجت الأسطر الفارغة المتتالية في سطر واحد",
+"msgSorted": "رُتبت الأسطر من A إلى Z",
+"msgShuffled": "خُلط ترتيب الأسطر",
+"msgCleaned": "نُظفت المسافات الزائدة",
+"msgUpper": "حُوّل النص إلى أحرف كبيرة",
+"msgLower": "حُوّل النص إلى أحرف صغيرة",
+"msgTitle": "حُوّل أول حرف من كل كلمة إلى حرف كبير",
+"msgPretty": "نُسّق JSON",
+"msgMin": "ضُغط JSON في سطر واحد",
+"msgJsonErr": "صيغة JSON غير صالحة — تحقق من التنسيق",
+"msgCopied": "تم النسخ إلى الحافظة",
+"msgCopyFail": "تعذر النسخ — حدد النص وانسخه يدويًا",
+"msgSaved": "حُفظ كملف نصي",
+"msgEmpty": "يرجى إدخال نص أولًا",
+"msgNothing": "لا يوجد ما يمكن تغييره",
+"footer": "تتم المعالجة 100% محليًا في متصفحك — لا يغادر نصك جهازك أبدًا · Fix Tools"
   }
 };
 
@@ -512,6 +568,7 @@ function detectLang(){
   if (nav.indexOf("ja") === 0) return "ja";
   if (nav.indexOf("zh") === 0) return "zh";
   if (nav.indexOf("hi") === 0) return "hi";
+  if (nav.indexOf("ar") === 0) return "ar";
   return "en";
 }
 
@@ -641,15 +698,15 @@ function runAction(act){
 // 되돌리기: 바로 전 정리 한 번을 원래대로
 let undoText = null, undoAfter = null;
 ta.addEventListener("input", function(){ undoText = null; document.getElementById("lineDiff").hidden = true; });
-const NOTE = {"ko": "중복 줄 제거는 줄 앞뒤 공백을 무시해요", "en": "Duplicate removal ignores spaces at the start and end of lines", "ja": "重複行の削除は行の前後の空白を無視します", "zh": "删除重复行时忽略行首和行尾空格", "hi": "डुप्लिकेट हटाते समय पंक्ति के आगे-पीछे के स्पेस अनदेखे होते हैं", "es": "Al quitar duplicados se ignoran los espacios al inicio y al final"};
-const UNDO = {"ko": "되돌리기", "en": "Undo", "ja": "元に戻す", "zh": "撤销", "hi": "वापस लें", "es": "Deshacer"};
-const UNIT_L = {"ko": "줄", "en": " lines", "ja": "行", "zh": "行", "hi": " पंक्तियाँ", "es": " líneas"};
+const NOTE = {"ko": "중복 줄 제거는 줄 앞뒤 공백을 무시해요", "en": "Duplicate removal ignores spaces at the start and end of lines", "ja": "重複行の削除は行の前後の空白を無視します", "zh": "删除重复行时忽略行首和行尾空格", "hi": "डुप्लिकेट हटाते समय पंक्ति के आगे-पीछे के स्पेस अनदेखे होते हैं", "es": "Al quitar duplicados se ignoran los espacios al inicio y al final", "ar": "يتجاهل حذف المكرر المسافات في بداية السطر ونهايته"};
+const UNDO = {"ko": "되돌리기", "en": "Undo", "ja": "元に戻す", "zh": "撤销", "hi": "वापस लें", "es": "Deshacer", "ar": "تراجع"};
+const UNIT_L = {"ko": "줄", "en": " lines", "ja": "行", "zh": "行", "hi": " पंक्तियाँ", "es": " líneas", "ar": " سطر"};
 function curL(){ return (document.documentElement.lang || "en").slice(0, 2).toLowerCase(); }
 function paintUndo(before, after){
   const box = document.getElementById("lineDiff");
   if (before === null){ box.hidden = true; return; }
   const n = function(v){ return v ? v.split(/\r\n|\r|\n/).length : 0; }, u = UNIT_L[curL()] || UNIT_L.en;
-  box.querySelector("span").textContent = n(before) + u + " → " + n(after) + u;
+  box.querySelector("span").textContent = n(before) + u + (curL() === "ar" ? " ← " : " → ") + n(after) + u;
   document.getElementById("undoBtn").textContent = UNDO[curL()] || UNDO.en;
   box.hidden = false;
 }
@@ -756,5 +813,6 @@ updateStats();
   sync();
 })();</script>
 <script src="/fx-comment.js" defer></script>
+<script id="fx-ar-labels">(function(){var m={".fx-visitors": "المشاهدات"},h=document.documentElement,list=[];Object.keys(m).forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll(k),function(e){list.push([e,e.getAttribute("aria-label"),m[k]]);});});function f(){var ar=h.getAttribute("lang")==="ar";list.forEach(function(x){x[0].setAttribute("aria-label",ar?x[2]:x[1]);});}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body>
 </html>

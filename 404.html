@@ -187,13 +187,22 @@
           <a class="btn ghost" href="/picks">🛒 Elegidos</a>
         </div>
       </div>
+      <div class="lblock" data-l="ar" lang="ar" dir="rtl">
+        <h1>الصفحة غير موجودة</h1>
+        <p class="msg">العنوان المطلوب غير موجود أو نُقل. استخدم الروابط أدناه للعودة.</p>
+        <div class="links">
+          <a class="btn" href="/">🏠 الصفحة الرئيسية</a>
+          <a class="btn ghost" href="/games/">🎮 الألعاب</a>
+          <a class="btn ghost" href="/picks">🛒 مختارات</a>
+        </div>
+      </div>
     </div>
 
     <footer>
-      <a href="/#tools">Tools · 도구</a>·
-      <a href="/about">About</a>·
-      <a href="/privacy">Privacy</a>·
-      <a href="/contact">Contact</a>
+      <a href="/#tools" data-ar="الأدوات">Tools · 도구</a>·
+      <a href="/about" data-ar="حول">About</a>·
+      <a href="/privacy" data-ar="الخصوصية">Privacy</a>·
+      <a href="/contact" data-ar="اتصل بنا">Contact</a>
       <div>© 2026 Fix · © fix_c</div>
     </footer>
   </div>
@@ -202,15 +211,16 @@
 <script>
 (function(){
   var KEY = "fix_lang";
-  var CODES = { ko: 1, en: 1, ja: 1, zh: 1, hi: 1, es: 1 };
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var CODES = { ko: 1, en: 1, ja: 1, zh: 1, hi: 1, es: 1, ar: 1 };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
   var TITLE = {
     ko: "404 — 페이지를 찾을 수 없습니다 · 1004fix",
     en: "404 — Page not found · 1004fix",
     ja: "404 — ページが見つかりません · 1004fix",
     zh: "404 — 找不到页面 · 1004fix",
     hi: "404 — पेज नहीं मिला · 1004fix",
-    es: "404 — Página no encontrada · 1004fix"
+    es: "404 — Página no encontrada · 1004fix",
+    ar: "404 — الصفحة غير موجودة · 1004fix"
   };
   function readSaved() {
     var s = "";
@@ -228,12 +238,19 @@
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function apply(lang) {
     if (!CODES[lang]) lang = "en";
     document.documentElement.setAttribute("lang", HTML_LANG[lang]);
     document.title = TITLE[lang];
+    document.documentElement.setAttribute("dir", lang === "ar" ? "rtl" : "ltr");
+    var links = document.querySelectorAll("[data-ar]");
+    for (var k = 0; k < links.length; k++) {
+      if (!links[k].fxOrig) links[k].fxOrig = links[k].textContent;
+      links[k].textContent = lang === "ar" ? links[k].getAttribute("data-ar") : links[k].fxOrig;
+    }
     var blocks = document.querySelectorAll(".lblock");
     for (var i = 0; i < blocks.length; i++) {
       var on = blocks[i].getAttribute("data-l") === lang;

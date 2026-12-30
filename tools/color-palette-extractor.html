@@ -362,14 +362,14 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <h1 data-i18n="h1">Image Color Palette Extractor</h1>
     <p class="sub" data-i18n="sub">Pull the six most common colors from a photo as HEX codes.</p>
   </div>
-  <section class="card"><label class="lbl" for="file" data-i18n="lFile"></label><input type="file" id="file" accept="image/*"><div class="lbl" data-i18n="lOut" style="margin-top:12px"></div><div id="out" style="display:flex;flex-wrap:wrap;gap:8px"></div><canvas id="cv" style="max-width:100%;margin-top:12px;border-radius:10px"></canvas><p id="err" role="alert" style="color:var(--red)"></p></section>
+  <section class="card"><label class="lbl" for="file" data-i18n="lFile"></label><input type="file" id="file" accept="image/*"><div class="lbl" data-i18n="lOut" style="margin-top:12px"></div><div id="out" dir="ltr" style="display:flex;flex-wrap:wrap;gap:8px"></div><canvas id="cv" style="max-width:100%;margin-top:12px;border-radius:10px"></canvas><p id="err" role="alert" style="color:var(--red)"></p></section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-in">
     <p class="fine" data-i18n="disclaimer">Reference tool only. Always double-check the converted result.</p>
     <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
-    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><!-- AD_SLOT_TOOL_BOTTOM --></div>
     <p class="copy">© 2026 Fix · © fix_c</p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
   </div>
@@ -379,8 +379,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "مستخرج لوحة ألوان الصور — Fix", "metaDesc": "استخرج أكثر ستة ألوان شيوعًا في صورة على هيئة رموز HEX.", "h1": "مستخرج لوحة ألوان الصور", "sub": "استخرج أكثر ستة ألوان شيوعًا في صورتك على هيئة رموز HEX.", "lFile": "اختر صورة", "lOut": "اضغط على لون لنسخه", "errImg": "تعذّرت قراءة هذه الصورة."},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -490,7 +491,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
   function fmt(n, dec) {
-    try { return new Intl.NumberFormat(HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
+    try { return new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
     catch (e) { return n.toFixed(dec); }
   }
   function detectLang() {
@@ -504,6 +505,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
     if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {

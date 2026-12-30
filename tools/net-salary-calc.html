@@ -332,6 +332,16 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-save.js" defer></script>
 <script src="/fx-guide.js" defer></script>
+<style id="fx-ar-css">
+  html[dir="rtl"] input[type="number"],html[dir="rtl"] input[inputmode="decimal"],html[dir="rtl"] input[inputmode="numeric"],html[dir="rtl"] input[type="url"],html[dir="rtl"] input[type="email"],html[dir="rtl"] input[type="password"],html[dir="rtl"] input.mono,html[dir="rtl"] #rg{direction:ltr;text-align:right}
+  html[dir="rtl"] .affix .pre{border-right:0;border-left:1px solid var(--border)}
+  html[dir="rtl"] .affix .suf{border-left:0;border-right:1px solid var(--border)}
+  html[dir="rtl"] .privacy-block{text-align:right}
+  html[dir="rtl"] .result-main .v,html[dir="rtl"] .box .v{unicode-bidi:plaintext;text-align:right}
+  html[dir="rtl"] .tbl th:first-child,html[dir="rtl"] .tbl td:first-child{text-align:right}
+  html[dir="rtl"] .tbl th:not(:first-child),html[dir="rtl"] .tbl td:not(:first-child){text-align:left}
+  html[dir="rtl"] .tbl td{unicode-bidi:plaintext}
+</style>
 </head>
 <body>
 
@@ -353,6 +363,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -535,7 +546,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
@@ -836,13 +847,73 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     "note1": "2026 कोरिया कर्मचारी दरें (डिफ़ॉल्ट): राष्ट्रीय पेंशन 4.75%, स्वास्थ्य बीमा 3.595%, दीर्घकालिक देखभाल 13.14% (स्वास्थ्य प्रीमियम का), रोज़गार बीमा 0.9% (स्रोत: 2026 NPS / NHIS प्रकाशित दरें)। दरें बदल सकती हैं — इन्हें स्वतंत्र रूप से संपादित करें।",
     "note2": "पूरी सैलरी कर योग्य, कोई आश्रित नहीं, कोई कर-मुक्त भत्ता नहीं, और सपाट आयकर अनुमान मानकर गणना। वास्तविक विदहोल्डिंग प्रगतिशील तालिका, व्यक्तिगत कटौती, टैक्स क्रेडिट और कर-मुक्त भुगतान पर निर्भर करती है।",
     "disclaimer": "केवल संदर्भ के लिए अनुमान — सटीक आँकड़ों के लिए सैलरी स्लिप, पेरोल विभाग या आधिकारिक NTS/सामाजिक बीमा जानकारी देखें। यह टूल पूरी तरह ब्राउज़र में चलता है।"
+  },
+  "ar": {
+"brandTagline": "أدوات ويب مجانية · دون تسجيل",
+"backAll": "→ كل الأدوات",
+"themeToggle": "تبديل المظهر الفاتح / الداكن",
+"langLabel": "اللغة",
+"currencyLabel": "العملة",
+"privacyPromise": "تتم المعالجة 100% محليًا في متصفحك — لا يغادر أي ملف جهازك",
+"aiDisclosure": "أُنشئت أدوات هذا الموقع بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.",
+"unofficialDisclaimer": "أدوات غير رسمية — لا ترتبط بأي منصة أو علامة تجارية مذكورة ولا تحظى بتأييدها. النتائج تقديرية وللاسترشاد فقط.",
+"footerCopy": "© 2026 Fix · أدوات مجانية على الإنترنت",
+"metaTitle": "حاسبة صافي الراتب (نسب كوريا 2026، قابلة للتعديل) · Fix",
+"metaDesc": "قدّر صافي راتبك الشهري والسنوي من الراتب الإجمالي. نسب تأمينات الموظف في كوريا لعام 2026 معبأة مسبقًا وقابلة للتعديل، مع التبديل بين الشهري والسنوي. تعمل بالكامل داخل المتصفح.",
+"eyebrow": "الرواتب · الضرائب",
+"h1": "حاسبة صافي الراتب",
+"lede": "أدخل راتبك الإجمالي الشهري (أو السنوي) لمعرفة صافي الراتب التقديري بعد خصم التأمينات وضريبة الدخل. جميع نسب الخصم قابلة للتعديل.",
+"inputTitle": "1. الراتب ونسب الخصم",
+"periodLabel": "أساس الراتب",
+"periodMonthly": "شهري",
+"periodAnnual": "سنوي",
+"salaryLabelMonthly": "الراتب الإجمالي الشهري",
+"salaryLabelAnnual": "الراتب الإجمالي السنوي",
+"salaryPh": "مثال: 3,000,000",
+"rateBlockTitle": "نسب الخصم — القيم الافتراضية لموظف في كوريا 2026 (قابلة للتعديل)",
+"rPension": "التقاعد الوطني (حصة الموظف)",
+"rHealth": "التأمين الصحي (حصة الموظف)",
+"rLtc": "الرعاية طويلة الأمد (% من قسط التأمين الصحي)",
+"rEmp": "تأمين التوظيف (حصة الموظف)",
+"rIncome": "ضريبة الدخل (النسبة الفعلية التقديرية %)",
+"rLocal": "ضريبة الدخل المحلية (% من ضريبة الدخل)",
+"resetBtn": "استعادة قيم كوريا 2026 الافتراضية",
+"ltcHint": "قسط الرعاية طويلة الأمد = قسط التأمين الصحي × 13.14% (حصة الموظف).",
+"rateWarn": "نسبة ضريبة الدخل تقدير تقريبي. يعتمد الاستقطاع الفعلي على عدد المعالين والخصومات الضريبية وجدول الشرائح التصاعدي المعتمد — استبدل بها النسبة الفعلية المذكورة في قسيمة راتبك.",
+"resultTitle": "2. صافي الراتب التقديري",
+"resMainLabel": "صافي الراتب الشهري (تقديري)",
+"resMainSub": "صافي الراتب السنوي {v}",
+"resMonthlyGross": "الإجمالي الشهري",
+"resDeduction": "الخصومات الشهرية",
+"resAnnualGross": "الإجمالي السنوي",
+"resAnnualNet": "صافي الراتب السنوي",
+"resEffRate": "نسبة الخصم الفعلية",
+"breakdownTitle": "تفصيل الخصومات الشهرية",
+"colItem": "البند",
+"colRate": "النسبة",
+"colMonthly": "المبلغ الشهري",
+"rowPension": "التقاعد الوطني",
+"rowHealth": "التأمين الصحي",
+"rowLtc": "الرعاية طويلة الأمد",
+"rowEmp": "تأمين التوظيف",
+"rowIncome": "ضريبة الدخل (تقديرية)",
+"rowLocal": "ضريبة الدخل المحلية",
+"rowTotal": "إجمالي الخصومات",
+"rateTextPct": "{v}%",
+"rateTextOfHealth": "{v}% من التأمين الصحي",
+"rateTextOfIncome": "{v}% من ضريبة الدخل",
+"howTitle": "طريقة الحساب",
+"howText": "كل خصم = الراتب الإجمالي الشهري × النسبة. الرعاية طويلة الأمد = قسط التأمين الصحي × النسبة، وضريبة الدخل المحلية = ضريبة الدخل × النسبة. الصافي = الإجمالي − مجموع الخصومات.",
+"note1": "نسب موظفي كوريا لعام 2026 (الافتراضية): التقاعد الوطني 4.75%، التأمين الصحي 3.595%، الرعاية طويلة الأمد 13.14% من قسط التأمين الصحي، تأمين التوظيف 0.9% (المصدر: النسب المنشورة لعام 2026 من هيئة التقاعد الوطني NPS وهيئة التأمين الصحي NHIS). قد تتغير النسب — عدّلها كما تشاء.",
+"note2": "يفترض الحساب أن كامل الراتب خاضع للضريبة، دون معالين أو بدلات معفاة، مع تقدير ثابت لضريبة الدخل. أما الاستقطاع الفعلي فيعتمد على الجدول التصاعدي والإعفاءات الشخصية والخصومات الضريبية والدخل غير الخاضع للضريبة.",
+"disclaimer": "تقدير استرشادي فقط — للأرقام الدقيقة راجع قسيمة راتبك أو قسم الرواتب أو الإرشادات الرسمية لدائرة الضرائب الوطنية (NTS) وهيئات التأمين الاجتماعي. تعمل هذه الأداة بالكامل داخل متصفحك."
   }
 };
   var currentLang = "en";
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var DEFAULT_CUR = { ar: "USD", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -859,6 +930,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 
@@ -1082,5 +1154,6 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<script id="fx-ar-labels">(function(){var m={".fx-visitors": "المشاهدات", ".ad-slot[aria-label]": "إعلان", "#periodSeg": "أساس الراتب"},h=document.documentElement,list=[];Object.keys(m).forEach(function(k){Array.prototype.forEach.call(document.querySelectorAll(k),function(e){list.push([e,e.getAttribute("aria-label"),m[k]]);});});function f(){var ar=h.getAttribute("lang")==="ar";list.forEach(function(x){x[0].setAttribute("aria-label",ar?x[2]:x[1]);});}f();new MutationObserver(f).observe(h,{attributes:true,attributeFilter:["lang"]});})();</script>
 </body>
 </html>

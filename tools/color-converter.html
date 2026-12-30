@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -361,18 +362,18 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <p class="sub" data-i18n="sub">Type in any field and the other formats update together.</p>
   </div>
   <section class="card">
-  <div class="grid2"><div><label class="lbl" for="hex" data-i18n="lHex">HEX</label><div class="copyrow" style="margin:0"><input class="fld" id="hex" value="#2563eb" autocomplete="off"><button class="btn small" id="cHex" type="button" data-i18n="copyBtn">Copy</button></div></div><div><label class="lbl" for="rgb" data-i18n="lRgb">RGB</label><div class="copyrow" style="margin:0"><input class="fld" id="rgb" value="rgb(37, 99, 235)" autocomplete="off"><button class="btn small" id="cRgb" type="button" data-i18n="copyBtn">Copy</button></div></div><div><label class="lbl" for="hsl" data-i18n="lHsl">HSL</label><div class="copyrow" style="margin:0"><input class="fld" id="hsl" value="hsl(221, 83%, 53%)" autocomplete="off"><button class="btn small" id="cHsl" type="button" data-i18n="copyBtn">Copy</button></div></div></div>
+  <div class="grid2"><div><label class="lbl" for="hex" data-i18n="lHex">HEX</label><div class="copyrow" style="margin:0"><input class="fld" id="hex" dir="ltr" value="#2563eb" autocomplete="off"><button class="btn small" id="cHex" type="button" data-i18n="copyBtn">Copy</button></div></div><div><label class="lbl" for="rgb" data-i18n="lRgb">RGB</label><div class="copyrow" style="margin:0"><input class="fld" id="rgb" dir="ltr" value="rgb(37, 99, 235)" autocomplete="off"><button class="btn small" id="cRgb" type="button" data-i18n="copyBtn">Copy</button></div></div><div><label class="lbl" for="hsl" data-i18n="lHsl">HSL</label><div class="copyrow" style="margin:0"><input class="fld" id="hsl" dir="ltr" value="hsl(221, 83%, 53%)" autocomplete="off"><button class="btn small" id="cHsl" type="button" data-i18n="copyBtn">Copy</button></div></div></div>
   <div class="row"><label class="lbl" for="pick" data-i18n="lPick" style="margin:0">Pick a color</label><input type="color" id="pick" value="#2563eb"></div>
   <div class="swatch" id="sw"></div>
   <p class="note" id="msg" aria-live="polite"></p>
-  <p class="note"><span data-i18n="lCont">Contrast</span>: <b id="oCon">—</b></p></section>
+  <p class="note"><span data-i18n="lCont">Contrast</span>: <b id="oCon" dir="ltr">—</b></p></section>
 </main>
 
 <footer class="site-footer">
   <div class="container footer-in">
     <p class="fine" data-i18n="disclaimer">Reference tool only. Always double-check the converted result.</p>
     <p class="fine" data-i18n="aiDisc">Built with AI assistance and reviewed for accuracy.</p>
-    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement"><!-- AD_SLOT_TOOL_BOTTOM --></div>
+    <div class="ad-slot" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><!-- AD_SLOT_TOOL_BOTTOM --></div>
     <p class="copy">© 2026 Fix · © fix_c</p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer">☕ PayPal 후원</a></p>
   </div>
@@ -382,8 +383,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "محوّل الألوان HEX · RGB · HSL — Fix", "metaDesc": "حوّل بين رموز الألوان HEX وRGB وHSL مع معاينة مباشرة ومنتقي ألوان. كل شيء داخل متصفحك.", "h1": "محوّل الألوان (HEX · RGB · HSL)", "sub": "اكتب في أي حقل وستتحدّث الصيغ الأخرى معه.", "lPick": "اختر لونًا", "bad": "رمز اللون غير صالح.", "lCont": "التباين مع النص الأبيض / الأسود", "lHex": "HEX", "lRgb": "RGB", "lHsl": "HSL"},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -492,7 +494,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
   function num(id) { var v = parseFloat($(id).value); return isFinite(v) ? v : 0; }
   function fmt(n, dec) {
-    try { return new Intl.NumberFormat(HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
+    try { return new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : HTML_LANG[lang], { minimumFractionDigits: dec, maximumFractionDigits: dec }).format(n); }
     catch (e) { return n.toFixed(dec); }
   }
   function detectLang() {
@@ -505,6 +507,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {

@@ -353,6 +353,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -576,7 +577,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
@@ -847,13 +848,67 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     "note1": "ब्याज हर महीने बाकी राशि पर मासिक दर से लगता है। वास्तविक बैंक दिन-गणना, फ़ीस, प्रीपेमेंट पेनल्टी या ग्रेस पीरियड के कारण अलग राशि निकाल सकते हैं।",
     "note2": "किस्त योजना या लोन की असली लागत के लिए उत्पाद विवरण और अनुबंध देखें। यह कैलकुलेटर केवल संदर्भ के लिए है।",
     "disclaimer": "केवल संदर्भ के लिए अनुमान — वास्तविक शर्तों के लिए बैंक के अनुबंध देखें। यह टूल पूरी तरह ब्राउज़र में चलता है।"
+  },
+  "ar": {
+    "brandTagline": "أدوات ويب مجانية · دون تسجيل",
+    "backAll": "← جميع الأدوات",
+    "themeToggle": "تبديل المظهر الفاتح / الداكن",
+    "langLabel": "اللغة",
+    "currencyLabel": "العملة",
+    "privacyPromise": "تتم المعالجة بالكامل داخل متصفحك — لا يغادر أي ملف أو بيانات جهازك",
+    "aiDisclosure": "أُنشئت أدوات هذا الموقع بمساعدة الذكاء الاصطناعي وتمت مراجعتها للتأكد من دقتها.",
+    "unofficialDisclaimer": "أدوات غير رسمية — لا ترتبط بأي منصة أو علامة تجارية مذكورة ولا تحظى بتأييدها. النتائج تقديرات للاسترشاد فقط.",
+    "footerCopy": "© 2026 Fix · أدوات مجانية على الإنترنت",
+    "metaTitle": "حاسبة أقساط القروض (قسط ثابت مقابل أصل ثابت) · Fix",
+    "metaDesc": "قدّر القسط الشهري وإجمالي الفوائد لقرض أو خطة تقسيط. قارن بين القسط الثابت والأصل الثابت واعرض جدول السداد. الحساب كله داخل المتصفح.",
+    "eyebrow": "القروض · الائتمان",
+    "h1": "حاسبة أقساط القروض والتقسيط",
+    "lede": "أدخل مبلغ القرض ونسبة الفائدة السنوية والمدة لمعرفة القسط الشهري وإجمالي الفوائد، وقارن بين القسط الثابت والأصل الثابت.",
+    "inputTitle": "1. بيانات القرض",
+    "principalLabel": "مبلغ القرض",
+    "principalPh": "مثال: 10,000,000",
+    "rateLabel": "نسبة الفائدة السنوية (%)",
+    "termLabel": "المدة",
+    "termPh": "مثال: 36",
+    "termUnitLabel": "وحدة المدة",
+    "unitMonths": "شهرًا",
+    "unitYears": "سنة",
+    "typeLabel": "طريقة السداد",
+    "typeEqualPi": "قسط ثابت (أصل + فائدة)",
+    "typeEqualPrincipal": "أصل ثابت (الأصل ثابت والفائدة تتناقص)",
+    "resultTitle": "2. النتيجة",
+    "resMainLabel": "القسط الشهري (الشهر الأول)",
+    "resTotalInterest": "إجمالي الفوائد",
+    "resTotalPayment": "إجمالي السداد",
+    "resFirstPayment": "القسط الأول",
+    "resLastPayment": "القسط الأخير",
+    "compareTitle": "مقارنة طرق السداد",
+    "colMethod": "الطريقة",
+    "colFirst": "القسط الأول",
+    "colLast": "القسط الأخير",
+    "colInterest": "الفائدة",
+    "colTotal": "إجمالي السداد",
+    "saveHint": "الأصل الثابت يوفّر ⁦{amt}⁩ من الفوائد مقارنةً بالقسط الثابت.",
+    "saveHintZero": "عند فائدة 0% تكون الفوائد صفرًا في الطريقتين.",
+    "scheduleTitle": "معاينة جدول السداد",
+    "colNo": "رقم",
+    "colPayment": "القسط",
+    "colPrincipal": "الأصل",
+    "colBalance": "الرصيد",
+    "showAll": "عرض كل الأقساط ({n})",
+    "showLess": "عرض أول 12 فقط",
+    "howTitle": "طريقة الحساب",
+    "howText": "الفائدة الشهرية = الفائدة السنوية ÷ 12. القسط الثابت: القسط = ⁦P × r × (1+r)^n ÷ ((1+r)^n − 1)⁩. الأصل الثابت: أصل كل شهر = ⁦P ÷ n⁩، والفائدة = الرصيد المتبقي × ⁦r⁩. حيث ⁦P⁩ مبلغ القرض و⁦r⁩ الفائدة الشهرية و⁦n⁩ عدد الأشهر.",
+    "note1": "تُحسب الفائدة على الرصيد المتبقي بالمعدل الشهري. قد تطبّق الجهات المقرضة حسابًا يوميًا أو رسومًا أو غرامات سداد مبكر أو فترات سماح، لذا قد تختلف المبالغ الفعلية.",
+    "note2": "راجع نشرة المنتج وعقدك لمعرفة التكلفة الحقيقية للتقسيط أو القرض. هذه الحاسبة للاسترشاد فقط.",
+    "disclaimer": "تقدير للاسترشاد فقط — راجع عقد الجهة المقرضة لمعرفة الشروط الفعلية. تعمل هذه الأداة بالكامل داخل متصفحك."
   }
 };
   var currentLang = "en";
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR", ar: "USD" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -870,6 +925,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 
@@ -1101,5 +1157,20 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
 <script src="/fx-comment.js" defer></script>
+<style id="fx-ar-css">
+html[dir=rtl] #principal,html[dir=rtl] #rate,html[dir=rtl] #term{direction:ltr;text-align:right}
+html[dir=rtl] .affix .pre{border-right:0;border-left:1px solid var(--border)}
+html[dir=rtl] .affix .suf{border-left:0;border-right:1px solid var(--border)}
+html[dir=rtl] .result-card .v,html[dir=rtl] #schedBody td,html[dir=rtl] #cmpBody td+td{direction:ltr;unicode-bidi:isolate}
+html[dir=rtl] .tbl th{text-align:right}
+html[dir=rtl] .tbl th:not(:first-child),html[dir=rtl] .tbl td:not(:first-child){text-align:left}
+html[dir=rtl] .extra ul{padding-left:0;padding-right:18px}
+html[dir=rtl] .privacy-block{text-align:right}
+</style>
+<script id="fx-ar-attrs">(function(){
+  var M=[["[data-ad-slot]", "aria-label", "إعلان"], ["#typeSeg", "aria-label", "طريقة السداد"]],h=document.documentElement;
+  function run(){var ar=h.lang==="ar";M.forEach(function(m){Array.prototype.forEach.call(document.querySelectorAll(m[0]),function(el){var k="data-o-"+m[1],txt=m[1]==="text";if(ar){if(!el.hasAttribute(k))el.setAttribute(k,(txt?el.textContent:el.getAttribute(m[1]))||"");if(txt)el.textContent=m[2];else el.setAttribute(m[1],m[2]);}else if(el.hasAttribute(k)){if(txt)el.textContent=el.getAttribute(k);else el.setAttribute(m[1],el.getAttribute(k));el.removeAttribute(k);}});});}
+  new MutationObserver(run).observe(h,{attributes:true,attributeFilter:["lang"]});run();
+})();</script>
 </body>
 </html>

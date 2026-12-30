@@ -336,6 +336,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -367,22 +368,22 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       </div>
       <div>
         <label class="lbl" for="dateIn" data-i18n="dateLabel">Date</label>
-        <input type="date" id="dateIn">
+        <input type="date" id="dateIn" dir="ltr">
       </div>
       <div>
         <label class="lbl" for="timeIn" data-i18n="timeLabel">Time</label>
-        <input type="time" id="timeIn">
+        <input type="time" id="timeIn" dir="ltr">
       </div>
     </div>
     <div class="row">
       <button type="button" class="btn primary" id="nowBtn" data-i18n="nowBtn">Now</button>
-      <button type="button" class="btn small" id="minusHour" aria-label="-1 hour">−1h</button>
-      <button type="button" class="btn small" id="plusHour" aria-label="+1 hour">+1h</button>
+      <button type="button" class="btn small" id="minusHour" dir="ltr" aria-label="-1 hour">−1h</button>
+      <button type="button" class="btn small" id="plusHour" dir="ltr" aria-label="+1 hour">+1h</button>
     </div>
     <div class="slider-row">
       <label class="slider-label" for="timeSlider">
         <span data-i18n="sliderLabel">Time of day slider (0–24h)</span>
-        <b id="sliderVal">00:00</b>
+        <b id="sliderVal" dir="ltr">00:00</b>
       </label>
       <input type="range" id="timeSlider" min="0" max="1435" step="5" value="0">
     </div>
@@ -397,7 +398,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <h2 class="card-title" data-i18n="planTitle">3. Best meeting hours</h2>
     <p class="note" data-i18n="planSub" style="margin-top:0">Rows = cities, columns = hour in the base city (0–23). Green = working hours (9–18), amber = early morning or evening (7–9, 18–22), gray = night.</p>
     <div class="plan-summary" id="planSummary"></div>
-    <div class="plan-wrap"><table class="plan" id="planTable"></table></div>
+    <div class="plan-wrap"><table class="plan" id="planTable" dir="ltr"></table></div>
   </section>
 
   <section class="card">
@@ -426,23 +427,24 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
-  var LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "ar-u-nu-latn" };
 
   var CITIES = [
-    { id: "seoul", tz: "Asia/Seoul", flag: "🇰🇷", name: { ko: "서울", en: "Seoul", ja: "ソウル", zh: "首尔", hi: "सियोल" } },
-    { id: "tokyo", tz: "Asia/Tokyo", flag: "🇯🇵", name: { ko: "도쿄", en: "Tokyo", ja: "東京", zh: "东京", hi: "टोक्यो" } },
-    { id: "shanghai", tz: "Asia/Shanghai", flag: "🇨🇳", name: { ko: "상하이", en: "Shanghai", ja: "上海", zh: "上海", hi: "शंघाई" } },
-    { id: "mumbai", tz: "Asia/Kolkata", flag: "🇮🇳", name: { ko: "뭄바이", en: "Mumbai", ja: "ムンバイ", zh: "孟买", hi: "मुंबई" } },
-    { id: "london", tz: "Europe/London", flag: "🇬🇧", name: { ko: "런던", en: "London", ja: "ロンドン", zh: "伦敦", hi: "लंदन" } },
-    { id: "paris", tz: "Europe/Paris", flag: "🇫🇷", name: { ko: "파리", en: "Paris", ja: "パリ", zh: "巴黎", hi: "पेरिस" } },
-    { id: "berlin", tz: "Europe/Berlin", flag: "🇩🇪", name: { ko: "베를린", en: "Berlin", ja: "ベルリン", zh: "柏林", hi: "बर्लिन" } },
-    { id: "newyork", tz: "America/New_York", flag: "🇺🇸", name: { ko: "뉴욕", en: "New York", ja: "ニューヨーク", zh: "纽约", hi: "न्यूयॉर्क" } },
-    { id: "losangeles", tz: "America/Los_Angeles", flag: "🇺🇸", name: { ko: "로스앤젤레스", en: "Los Angeles", ja: "ロサンゼルス", zh: "洛杉矶", hi: "लॉस एंजिल्स" } },
-    { id: "sydney", tz: "Australia/Sydney", flag: "🇦🇺", name: { ko: "시드니", en: "Sydney", ja: "シドニー", zh: "悉尼", hi: "सिडनी" } }
+    { id: "seoul", tz: "Asia/Seoul", flag: "🇰🇷", name: { ko: "서울", en: "Seoul", ja: "ソウル", zh: "首尔", hi: "सियोल", ar: "سيول" } },
+    { id: "tokyo", tz: "Asia/Tokyo", flag: "🇯🇵", name: { ko: "도쿄", en: "Tokyo", ja: "東京", zh: "东京", hi: "टोक्यो", ar: "طوكيو" } },
+    { id: "shanghai", tz: "Asia/Shanghai", flag: "🇨🇳", name: { ko: "상하이", en: "Shanghai", ja: "上海", zh: "上海", hi: "शंघाई", ar: "شنغهاي" } },
+    { id: "mumbai", tz: "Asia/Kolkata", flag: "🇮🇳", name: { ko: "뭄바이", en: "Mumbai", ja: "ムンバイ", zh: "孟买", hi: "मुंबई", ar: "مومباي" } },
+    { id: "london", tz: "Europe/London", flag: "🇬🇧", name: { ko: "런던", en: "London", ja: "ロンドン", zh: "伦敦", hi: "लंदन", ar: "لندن" } },
+    { id: "paris", tz: "Europe/Paris", flag: "🇫🇷", name: { ko: "파리", en: "Paris", ja: "パリ", zh: "巴黎", hi: "पेरिस", ar: "باريس" } },
+    { id: "berlin", tz: "Europe/Berlin", flag: "🇩🇪", name: { ko: "베를린", en: "Berlin", ja: "ベルリン", zh: "柏林", hi: "बर्लिन", ar: "برلين" } },
+    { id: "newyork", tz: "America/New_York", flag: "🇺🇸", name: { ko: "뉴욕", en: "New York", ja: "ニューヨーク", zh: "纽约", hi: "न्यूयॉर्क", ar: "نيويورك" } },
+    { id: "losangeles", tz: "America/Los_Angeles", flag: "🇺🇸", name: { ko: "로스앤젤레스", en: "Los Angeles", ja: "ロサンゼルス", zh: "洛杉矶", hi: "लॉस एंजिल्स", ar: "لوس أنجلوس" } },
+    { id: "sydney", tz: "Australia/Sydney", flag: "🇦🇺", name: { ko: "시드니", en: "Sydney", ja: "シドニー", zh: "悉尼", hi: "सिडनी", ar: "سيدني" } }
   ];
 
   var I18N = {
+    "ar": {"metaTitle": "محوّل التوقيت العالمي ومخطط مواعيد الاجتماعات — Fix", "metaDesc": "حوّل الأوقات بين سيول وطوكيو وشنغهاي ومومباي ولندن وباريس وبرلين ونيويورك ولوس أنجلوس وسيدني، واعثر على أنسب ساعات الاجتماع المشتركة. يراعي التوقيت الصيفي ويعمل داخل المتصفح.", "back": "→ كل الأدوات", "h1": "محوّل التوقيت العالمي ومخطط الاجتماعات", "sub": "حوّل الأوقات بين 10 مدن كبرى فورًا، واعثر على ساعات للاجتماع تقع ضمن دوام الجميع. يُطبَّق التوقيت الصيفي تلقائيًا.", "baseTitle": "1. المدينة المرجعية والوقت", "baseCity": "المدينة المرجعية", "dateLabel": "التاريخ", "timeLabel": "الوقت", "nowBtn": "الآن", "sliderLabel": "شريط تحديد الوقت من اليوم (0–24 ساعة)", "citiesTitle": "2. الوقت في كل مدينة", "baseTag": "المرجع", "dayPlus": "اليوم التالي", "dayMinus": "اليوم السابق", "stWork": "ساعات العمل", "stEve": "صباح باكر / مساء", "stNight": "ليل", "planTitle": "3. أفضل ساعات الاجتماع", "planSub": "الصفوف = المدن، والأعمدة = الساعة في المدينة المرجعية (0–23). الأخضر = ساعات العمل (9–18)، والكهرماني = الصباح الباكر أو المساء (7–9، 18–22)، والرمادي = الليل.", "planCityCol": "المدينة", "planBest": "أفضل تقاطع: {time} (عدد المدن ضمن ساعات العمل: {n})", "planNone": "لا توجد ساعات عمل مشتركة في هذا التاريخ؛ راجع الخانات الكهرمانية.", "noteTitle": "ملاحظات", "note1": "يُطبَّق التوقيت الصيفي تلقائيًا اعتمادًا على بيانات المناطق الزمنية IANA المدمجة في المتصفح.", "note2": "تفترض ساعات العمل دوامًا معتادًا من 9 إلى 18، ويختلف ذلك حسب الدولة وجهة العمل.", "disclaimer": "للاسترشاد فقط. تختلف العطلات الرسمية وساعات العمل حسب الدولة والمؤسسة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "footNote": "Fix — أدوات مجانية على الإنترنت", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة"},
     ko: {
       metaTitle: "세계 시간 변환기 · 시간대 회의 플래너 — Fix 무료 도구",
       metaDesc: "서울·도쿄·상하이·뭄바이·런던·파리·베를린·뉴욕·LA·시드니 시간을 한눈에 변환하고, 회의하기 좋은 겹치는 시간대를 찾으세요. 서머타임 자동 반영, 100% 브라우저 로컬.",
@@ -604,6 +606,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
   function currentTheme() {
@@ -912,7 +915,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     var tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
     for (var i = 0; i < CITIES.length; i++) if (CITIES[i].tz === tz) return CITIES[i].id;
-    var byLang = { ko: "seoul", ja: "tokyo", zh: "shanghai", hi: "mumbai", en: "newyork" };
+    var byLang = { ko: "seoul", ja: "tokyo", zh: "shanghai", hi: "mumbai", en: "newyork", ar: "london" };
     return byLang[lang] || "seoul";
   }
 

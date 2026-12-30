@@ -353,6 +353,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
       <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle light / dark theme">
@@ -393,7 +394,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
           <label for="amount" id="amountLabel">Amount (VAT excluded)</label>
           <div class="affix">
             <span class="pre cur-sym">$</span>
-            <input type="text" id="amount" inputmode="decimal" autocomplete="off" placeholder="1,000,000" data-i18n-ph="amountPh">
+            <input type="text" id="amount" dir="ltr" inputmode="decimal" autocomplete="off" placeholder="1,000,000" data-i18n-ph="amountPh">
           </div>
         </div>
 
@@ -420,7 +421,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
           </select>
           <div id="customWrap" class="field" hidden>
             <div class="affix">
-              <input type="text" id="rateCustom" inputmode="decimal" autocomplete="off" value="10" aria-label="Custom rate" data-i18n-aria="customRateAria">
+              <input type="text" id="rateCustom" dir="ltr" inputmode="decimal" autocomplete="off" value="10" aria-label="Custom rate" data-i18n-aria="customRateAria">
               <span class="suf">%</span>
             </div>
           </div>
@@ -432,11 +433,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         <h2 id="outTitle" data-i18n="resultTitle">2. Result</h2>
         <div class="result-main">
           <div class="l" id="mainLabel">Total incl. VAT</div>
-          <div class="v" id="mainValue">—</div>
+          <div class="v" id="mainValue" dir="ltr">—</div>
         </div>
-        <div class="kv"><span class="l" data-i18n="rSupply">Supply (excl. VAT)</span><span class="v" id="vSupply">—</span></div>
-        <div class="kv"><span class="l" data-i18n="rVat">VAT amount</span><span class="v" id="vVat">—</span></div>
-        <div class="kv strong"><span class="l" data-i18n="rTotal">Total (incl. VAT)</span><span class="v" id="vTotal">—</span></div>
+        <div class="kv"><span class="l" data-i18n="rSupply">Supply (excl. VAT)</span><span class="v" id="vSupply" dir="ltr">—</span></div>
+        <div class="kv"><span class="l" data-i18n="rVat">VAT amount</span><span class="v" id="vVat" dir="ltr">—</span></div>
+        <div class="kv strong"><span class="l" data-i18n="rTotal">Total (incl. VAT)</span><span class="v" id="vTotal" dir="ltr">—</span></div>
         <p class="note" id="rateInfo"></p>
       </section>
     </div>
@@ -496,8 +497,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi" };
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "ar": {"brandTagline": "أدوات ويب مجانية · دون تسجيل", "backAll": "→ كل الأدوات", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "currencyLabel": "العملة", "privacyPromise": "تتم المعالجة بالكامل داخل متصفحك، ولا يغادر جهازك أي ملف", "aiDisclosure": "أُنشئت أدوات هذا الموقع بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "unofficialDisclaimer": "أدوات غير رسمية، لا تتبع أي منصة أو علامة تجارية مذكورة ولا تحظى بتأييدها. النتائج تقديرية للاسترشاد فقط.", "footerCopy": "© 2026 Fix · أدوات مجانية على الإنترنت", "metaTitle": "حاسبة ضريبة القيمة المضافة — إضافتها أو استخراجها · Fix", "metaDesc": "أضف ضريبة القيمة المضافة إلى سعر، أو افصلها عن إجمالي يشملها. نسب جاهزة لكوريا واليابان 10%، والمملكة المتحدة والاتحاد الأوروبي 20%، والصين 13%، والهند 18%، أو أي نسبة مخصصة. مجانية وتعمل داخل المتصفح.", "eyebrow": "المالية · الضرائب", "h1": "حاسبة ضريبة القيمة المضافة", "lede": "أضف ضريبة القيمة المضافة إلى سعر، أو قسّم إجماليًا شاملًا للضريبة إلى المبلغ الأصلي والضريبة. استخدم نسبة شائعة لإحدى الدول أو أدخل نسبتك.", "inputTitle": "1. أدخل المبلغ", "modeLabel": "طريقة الحساب", "modeAdd": "إضافة الضريبة (غير شامل ← شامل)", "modeExtract": "استخراج الضريبة (شامل ← غير شامل)", "amountLabelAdd": "المبلغ (غير شامل الضريبة)", "amountLabelExtract": "المبلغ (شامل الضريبة)", "amountPh": "مثال: 1,000,000", "rateLabel": "نسبة ضريبة القيمة المضافة", "ratePreset10": "10% — النسبة الأساسية في كوريا / اليابان", "ratePreset20": "20% — النسبة الأساسية في بريطانيا / أوروبا", "ratePreset13": "13% — النسبة الأساسية في الصين", "ratePreset18": "18% — النسبة الأساسية في الهند (GST)", "ratePresetCustom": "نسبة مخصصة…", "customRateAria": "نسبة ضريبة مخصصة", "rateNote": "النسب الأساسية الشائعة فقط. تختلف النسب المخفضة حسب الدولة والسلعة (تتراوح النسب الأساسية في الاتحاد الأوروبي بين 17 و27% تقريبًا). تحقّق دائمًا من النسبة التي تنطبق عليك.", "resultTitle": "2. النتيجة", "resMainAddLabel": "الإجمالي شامل الضريبة", "resMainExtractLabel": "المبلغ الأصلي (غير شامل الضريبة)", "rSupply": "المبلغ الأصلي (دون الضريبة)", "rVat": "مبلغ الضريبة", "rTotal": "الإجمالي (شامل الضريبة)", "rateInfoLine": "النسبة المطبقة {r}% · حصة الضريبة من الإجمالي {share}%", "howTitle": "طريقة الحساب", "howText": "إضافة الضريبة: الضريبة = المبلغ الأصلي × النسبة، والإجمالي = المبلغ الأصلي + الضريبة. استخراج الضريبة: المبلغ الأصلي = الإجمالي ÷ (1 + النسبة)، والضريبة = الإجمالي − المبلغ الأصلي. تُقرَّب النتائج إلى أصغر وحدة في العملة المختارة (الوون والين دون كسور، وبقية العملات بمنزلتين عشريتين).", "note1": "النسب الأساسية الشائعة: كوريا 10%، اليابان 10% (المخفضة 8%)، الصين 13%، الهند شريحة GST بنسبة 18%، المملكة المتحدة 20%.", "note2": "تُعامَل السلع ذات النسبة الصفرية والمعفاة والمخفضة معاملة مختلفة. إذا اختلفت الفاتورة الضريبية بوحدة واحدة فالسبب عادةً طريقة التقريب.", "disclaimer": "تقدير للاسترشاد فقط؛ تحقّق من القواعد الضريبية الرسمية قبل تقديم الإقرار أو إصدار الفاتورة. تعمل هذه الأداة بالكامل داخل متصفحك ولا ترسل أي بيانات إلى خادم."},
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
     "backAll": "← 모든 도구",
@@ -718,7 +720,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR", ar: "USD" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -735,6 +737,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
 
@@ -826,7 +829,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   function toggleTheme() { setTheme(currentTheme() === "dark" ? "light" : "dark"); }
 
   var vatMode = "add";
-  var DEF_RATE_BY_LANG = { ko: "10", en: "20", ja: "10", zh: "13", hi: "18" };
+  var DEF_RATE_BY_LANG = { ko: "10", en: "20", ja: "10", zh: "13", hi: "18", ar: "20" };
 
   function currentRate() {
     var sel = document.getElementById("rateSel");
