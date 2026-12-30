@@ -127,11 +127,11 @@ export async function onRequest({ request, env }) {
     } catch { sheet = null; }
     if (!sheet || !Array.isArray(sheet.rows) || !sheet.rows.every(Array.isArray)) return json({ error: "sheet_failed" }, 502);
     // Blank rows are kept (merged cells depend on positions); only trailing ones are dropped.
-    const rows = sheet.rows.slice(0, 1000).map(r => r.slice(0, 100).map(c => String(c).slice(0, 200)));
+    const rows = sheet.rows.slice(0, 1000).map(r => r.slice(0, 1500).map(c => String(c).slice(0, 200)));
     while (rows.length && !rows[rows.length - 1].some(c => c.trim())) rows.pop();
     const int = (v, max) => Math.min(Math.max(parseInt(v, 10) || 0, 0), max);
     const merges = (Array.isArray(sheet.merges) ? sheet.merges : []).slice(0, 3000).filter(Array.isArray)
-      .map(m => [int(m[0], 999), int(m[1], 99), int(m[2], 1000), int(m[3], 100)]);
+      .map(m => [int(m[0], 999), int(m[1], 1499), int(m[2], 1000), int(m[3], 1500)]);
     const data = { rows, merges, frozenRows: int(sheet.frozenRows, 10), frozenCols: int(sheet.frozenCols, 10) };
     const t = Date.now();
     await kv.put("roster:data", JSON.stringify({ ...data, t }));

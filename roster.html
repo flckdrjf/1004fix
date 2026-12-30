@@ -25,21 +25,31 @@ var shown=null;
 // today in Korea, written like the sheet's date header ("12/30")
 function today(){return new Date().toLocaleDateString("en-US",{timeZone:"Asia/Seoul",month:"numeric",day:"numeric"})}
 var COLORS=["#e3f0ff","#e6f6e3","#fff0dd","#f3e8ff","#ffe6ee","#e0f6f5","#fbf6d5","#ececec"];
-// days from today (Korea) to a "12/30" header, taking the nearest year; null if it is not a date
-function fromToday(v){var m=/^(\d{1,2})\/(\d{1,2})$/.exec(v.trim());if(!m)return null;
-  var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date()).split("-"),now=Date.UTC(p[0],p[1]-1,p[2]),best=null;
-  [-1,0,1].forEach(function(k){var d=Math.round((Date.UTC(+p[0]+k,m[1]-1,+m[2])-now)/864e5);if(best===null||Math.abs(d)<Math.abs(best))best=d});return best}
+// days from today (Korea) for each "M/D" header cell -> {column: days}. Columns run left to right in time, so a big
+// step backwards (12/31 -> 1/1) starts a new year; the first year is the one that puts today inside the dates.
+function dayOffsets(row){
+  var p=new Intl.DateTimeFormat("en-CA",{timeZone:"Asia/Seoul"}).format(new Date()).split("-"),year=+p[0],now=Date.UTC(year,p[1]-1,p[2]);
+  var list=[],add=0,prev=null;
+  row.forEach(function(v,c){var m=/^(\d{1,2})\/(\d{1,2})$/.exec(v.trim());if(!m)return;
+    var x=Date.UTC(2000,m[1]-1,+m[2]);if(prev!==null&&prev-x>180*864e5)add++;prev=x;list.push([c,add,m[1]-1,+m[2]])});
+  var best=null,bestScore=Infinity,out={};
+  for(var base=year-add-1;list.length&&base<=year+1;base++){
+    var days=list.map(function(e){return Math.round((Date.UTC(base+e[1],e[2],e[3])-now)/864e5)}),first=days[0],last=days[days.length-1];
+    var score=first<=0&&last>=0?last:1e6+Math.min(Math.abs(first),Math.abs(last));
+    if(score<bestScore){bestScore=score;best=days}}
+  list.forEach(function(e,i){out[e[0]]=best[i]});return out}
 function draw(d,head){
   shown={d:d,head:head,day:today()};
   var t=$("t");t.textContent="";
   var rows=d.rows,merges=d.merges||[],fr=d.frozenRows||1,fc=d.frozenCols||0,width=0,used=[],span={},hidden={};
   rows.forEach(function(r){width=Math.max(width,r.length);r.forEach(function(v,c){if(v.trim())used[c]=true})});
+  var kindCol=-1,todayCol=-1,days={},dates=0;
+  rows.slice(0,fr).forEach(function(r){r.forEach(function(v,c){if(v.trim()==="구분")kindCol=c});var o=dayOffsets(r),k=Object.keys(o).length;if(k>dates){dates=k;days=o}});
   // on screen only: the last 3 days stay as plain numbers, older date columns are left out
   var past={};
-  rows.slice(0,fr).forEach(function(r){r.forEach(function(v,c){var n=fromToday(v);if(n===null||c<fc||n>=0)return;if(n<-3)used[c]=false;else{past[c]=true;used[c]=true}})});
+  Object.keys(days).forEach(function(k){var c=+k,n=days[k];if(c<fc)return;if(n===0)todayCol=c;else if(n<0){if(n<-3)used[c]=false;else{past[c]=true;used[c]=true}}});
   merges.forEach(function(m){var at=m[1];while(at<m[1]+m[3]-1&&!used[at])at++;span[m[0]+","+at]=m;if(at!==m[1])hidden[m[0]+","+m[1]]=true;for(var r=m[0];r<m[0]+m[2];r++)for(var c=m[1];c<m[1]+m[3];c++)if(r!==m[0]||c!==at)hidden[r+","+c]=true});
-  var day=shown.day,todayCol=-1,kindCol=-1,todayCell=null,lefts=[];
-  rows.slice(0,fr).forEach(function(r){r.forEach(function(v,c){if(v.trim()===day)todayCol=c;if(v.trim()==="구분")kindCol=c})});
+  var day=shown.day,todayCell=null,lefts=[];
   // one block of rows per car type: the merged cells of the first column; colour follows the supplier name in it
   var start={},color=[],seen={},n=0,cur="";
   for(var i=fr;i<rows.length;i++){var name=(rows[i][0]||"").trim();
