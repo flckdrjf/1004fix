@@ -4,7 +4,7 @@
 .w{overflow:auto;max-height:82vh;max-height:82dvh;-webkit-overflow-scrolling:touch}table{border-collapse:separate;border-spacing:0;font-size:12px;line-height:1.35}
 td,th{border:solid #8886;border-width:0 1px 1px 0;padding:3px 5px;white-space:nowrap;text-align:center;background:Canvas;height:18px}tr:first-child>*{border-top-width:1px}tr>:first-child{border-left-width:1px}
 th{font-weight:600}.fc{position:sticky;z-index:1}.fc>div{width:max-content;max-width:22vw;margin:auto;white-space:normal;word-break:keep-all;overflow-wrap:break-word}.fr{position:sticky;z-index:2}.fr.fc{z-index:3}.g{color:#111}td.gs{border-top:2px solid #444}.today{background:#fe8;color:#000}td.now,th.now{box-shadow:inset 2px 0 #e00,inset -2px 0 #e00}td.neg{background:#d00!important;color:#fff;font-weight:700}</style></head>
-<body><h1>비공개</h1>
+<body><h1 id="title">비공개</h1>
 <div id="login"></div>
 <p id="admin" hidden><button id="sync">시트 반영</button> <a href="/roster-admin.html">허용 메일 관리</a></p>
 <p id="m" role="status"></p><div class="w"><table id="t"></table></div>
@@ -13,7 +13,7 @@ var key="",$=function(i){return document.getElementById(i)};
 function say(s){$("m").textContent=s}
 function api(action){return fetch("/api/roster",{method:"POST",headers:{"content-type":"application/json",authorization:"Bearer "+key},body:JSON.stringify({action:action})}).then(function(r){return r.json()}).catch(function(){return{error:"net"}})}
 function fail(d){
-  if(d.error!=="sheet_off"&&d.error!=="sheet_failed"&&d.error!=="net"){$("t").textContent="";$("admin").hidden=true;$("login").hidden=false}
+  if(d.error!=="sheet_off"&&d.error!=="sheet_failed"&&d.error!=="net"){$("t").textContent="";$("admin").hidden=true;$("login").hidden=false;$("title").textContent="비공개"}
   say(d.error==="auth"?"볼 수 없는 계정입니다":
       d.error==="expired"?"로그인 시간이 지났습니다. 다시 로그인해 주세요":
       d.error==="locked"?"잠겼습니다. "+d.minutes+"분 뒤에 다시 해주세요":
@@ -90,7 +90,7 @@ function refresh(){if(!shown||!$("t").rows.length||document.hidden)return;
 setInterval(newDay,60000);setInterval(refresh,300000);
 document.addEventListener("visibilitychange",function(){newDay();refresh()});
 function signedIn(r){key=r.credential;say("확인 중...");
-  api("view").then(function(d){if(d.error)return fail(d);$("login").hidden=true;$("admin").hidden=!d.admin;draw(d,"마지막 반영 ")})}
+  api("view").then(function(d){if(d.error)return fail(d);$("login").hidden=true;$("title").textContent="팬라인생산출고서열";$("admin").hidden=!d.admin;draw(d,"마지막 반영 ")})}
 $("sync").onclick=function(){say("반영 중...");api("sync").then(function(d){if(d.error)return fail(d);draw(d,"반영 완료 ")})};
 fetch("/api/roster").then(function(r){return r.json()}).then(function(c){
   if(!c.clientId)return fail({error:"off"});
