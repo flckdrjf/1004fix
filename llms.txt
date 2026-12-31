@@ -1,6 +1,6 @@
 # 1004fix — Fix · 무료 브라우저 도구 (Free browser-local tools)
 
-> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 34 online tools, 5 mini games and 100 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
+> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 37 online tools, 10 mini games and 100 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
 
 - Canonical site: https://1004fix.pages.dev/
 - Languages: 한국어 (ko) · English (en) · 日本語 (ja) · 中文 (zh) · हिन्दी (hi) · Español (es, portal & info pages)
@@ -15,12 +15,12 @@
 
 - **Free**: every tool is free to use; no account, no signup, no install required.
 - **Browser-local**: all processing happens in the browser (client-side JavaScript / canvas / WebCrypto). No uploads, no server-side storage of user input.
-- **No server saves**: input values, text, images and save files never leave the device. Tools offer an optional local JSON save/load file (fx-save.js) that is created and read on the device only.
+- **No server saves**: input values, text, images and save files used by the tools never leave the device (exceptions: tool requests and game ranking entries you submit, anonymous counters, and web search or translator shortcuts that open external services). Tools offer an optional local JSON save/load file (fx-save.js) that is created and read on the device only.
 - **No tracking ads**: no Monetag ad tags; no third-party ad networks loaded.
 - **Offline**: installable PWA; pages open from cache when offline.
 - **Honest**: AI-assisted build, reviewed for accuracy; results are estimates for reference only. Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned.
 
-## Tools (34)
+## Tools (37)
 
 ### Finance & Tax
 
@@ -84,7 +84,7 @@
 
 ## Site pages
 
-- [Home / 도구함](https://1004fix.pages.dev/) — all 34 tools in one page, with built-in search and a search-engine portal bar.
+- [Home / 도구함](https://1004fix.pages.dev/) — all 37 tools in one page, with built-in search and a search-engine portal bar.
 - [About / 소개](https://1004fix.pages.dev/about)
 - [Privacy / 개인정보처리방침](https://1004fix.pages.dev/privacy)
 - [Contact / 문의](https://1004fix.pages.dev/contact)

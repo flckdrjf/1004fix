@@ -23,13 +23,13 @@
     ".fxt-card a{display:flex;justify-content:space-between;gap:8px;padding:10px 14px;font-weight:900;font-size:18px;text-decoration:none;color:inherit;background:rgba(245,179,1,.18)}" +
     ".fxt-card iframe{display:block;width:100%;height:520px;border:0}.fxt-rank{max-width:900px;margin:14px auto;text-align:center}" +
     ".fxt-rank h3{margin:0 0 4px;font-size:22px}.fxt-rank p{margin:0 0 10px;font-size:12.5px;opacity:.7}" +
-    ".fxt-list{columns:3;column-gap:22px;text-align:start}.fxt-list a{display:flex;gap:8px;break-inside:avoid;padding:8px 4px;font-size:17px;font-weight:700;text-decoration:none;color:inherit;border-bottom:1px solid rgba(128,128,128,.25)}" +
-    ".fxt-list a span:first-child{min-width:2.2em}.fxt-list a span:last-child{margin-inline-start:auto;white-space:nowrap;font-weight:900}" +
+    ".fxt-list{display:grid;grid-auto-flow:column;grid-template-columns:repeat(3,minmax(0,1fr));grid-template-rows:repeat(var(--r,13),auto);column-gap:22px;text-align:start}.fxt-list a{display:grid;grid-template-columns:2.2em 1.6em minmax(0,1fr) auto;align-items:center;gap:6px;padding:8px 4px;font-size:17px;font-weight:700;text-decoration:none;color:inherit;border-bottom:1px solid rgba(128,128,128,.25)}" +
+    ".fxt-list a span:last-child{white-space:nowrap;font-weight:900;text-align:end}.fxt-list .fxt-cup{margin:0}" +
     ".fxt-more{margin-top:10px;font:inherit;font-weight:800;padding:9px 16px;border-radius:999px;border:1px solid var(--accent,#2563eb);background:transparent;color:var(--accent,#2563eb);cursor:pointer;display:none}" +
     ".fxt-cup{position:relative;display:inline-block;font-size:1.25em;line-height:1;margin-inline-end:4px}.fxt-cup.c2{filter:grayscale(1) brightness(1.35)}.fxt-cup.c3{filter:sepia(.7) saturate(2) hue-rotate(-20deg) brightness(.85)}" +
     ".fxt-cup::after{content:'✦';position:absolute;top:-6px;right:-5px;font-size:.6em;color:#fff;text-shadow:0 0 4px #f5b301,0 0 8px #fff;animation:fxtShine 1.3s ease-in-out infinite}.fxt-cup.c2::after{animation-delay:.45s}.fxt-cup.c3::after{animation-delay:.9s}" +
     "@keyframes fxtShine{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}@media (prefers-reduced-motion:reduce){.fxt-cup::after{animation:none;opacity:.8}}" +
-    "@media (max-width:760px){.fxt-list{columns:1}.fxt-list:not(.all) a:nth-child(n+11){display:none}.fxt-more{display:inline-block}}";
+    "@media (max-width:760px){.fxt-list{grid-auto-flow:row;grid-template-columns:minmax(0,1fr);grid-template-rows:none}.fxt-list:not(.all) a:nth-child(n+11){display:none}.fxt-more{display:inline-block}}";
   document.head.appendChild(css);
 
   var top = el("div", "fxt-top"), rank = el("div", "fxt-rank"), head = el("h3"), note = el("p"), list = el("div", "fxt-list"), more = el("button", "fxt-more");
@@ -60,7 +60,7 @@
     });
   }
   function ids() {
-    var all = ["calculator"];
+    var all = [];
     tools.querySelectorAll("a.tool-card[data-tool]").forEach(function (a) { var id = a.getAttribute("data-tool"); if (all.indexOf(id) < 0) all.push(id); });
     var first = order.filter(function (id) { return all.indexOf(id) >= 0 && counts[id]; });
     return first.concat(all.filter(function (id) { return first.indexOf(id) < 0; }).sort(function (a, b) { return (counts[b] || 0) - (counts[a] || 0) || byName(a, b); }));
@@ -111,6 +111,12 @@
   }
   function label() {
     var d = t(), all = ids(), best = all.filter(function (id) { return counts[id]; }).slice(0, 3);
+    /* 제목의 도구 수는 실제 카드 수로 맞춤 */
+    var n = tools.querySelectorAll("a.tool-card[data-tool]").length;
+    document.querySelectorAll('[data-i18n="gridTitle"], [data-i18n="gridEyebrow"]').forEach(function (h) {
+      var next = h.textContent.replace(/\d+/, n); if (next !== h.textContent) h.textContent = next;
+    });
+    list.style.setProperty("--r", Math.ceil((all.length - best.length) / 3));
     head.textContent = d[0]; note.textContent = d[6]; more.textContent = list.classList.contains("all") ? d[4] : d[3];
     if (top.getAttribute("data-ids") !== best.join(",")) {
       top.setAttribute("data-ids", best.join(",")); top.textContent = "";
@@ -123,7 +129,7 @@
       if (i < best.length) return;
       var a = el("a"); a.href = id === "calculator" ? "#" : "/tools/" + id;
       if (id === "calculator") a.addEventListener("click", function (ev) { ev.preventDefault(); calc.scrollIntoView({ behavior: "smooth" }); });
-      a.appendChild(el("span", "", (i + 1) + ".")); if (i < 3) a.appendChild(cup(i)); a.appendChild(el("span", "", name(id))); a.appendChild(el("span", "", num(id)));
+      a.appendChild(el("span", "", (i + 1) + ".")); a.appendChild(i < 3 ? cup(i) : el("i")); a.appendChild(el("span", "", name(id))); a.appendChild(el("span", "", num(id)));
       list.appendChild(a);
     });
   }
