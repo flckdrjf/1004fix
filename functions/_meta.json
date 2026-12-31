@@ -1774,5 +1774,5666 @@
 "محوّل التوقيت العالمي ومخطط مواعيد الاجتماعات — Fix",
 "حوّل الأوقات بين سيول وطوكيو وشنغهاي ومومباي ولندن وباريس وبرلين ونيويورك ولوس أنجلوس وسيدني، واعثر على أنسب ساعات الاجتماع المشتركة. يراعي التوقيت الصيفي ويعمل داخل المتصفح."
 ]
+},
+"/games/brick-breaker": {
+"ko": [
+"ko",
+"벽돌깨기 — Fix 미니게임",
+"막대를 좌우로 끌어 공을 받아 벽돌을 모두 깨세요. 화면을 누르면 공이 출발해요."
+],
+"en": [
+"en",
+"Brick Breaker — Fix Mini Games",
+"Drag the paddle to keep the ball up and break every brick. Tap to launch."
+],
+"ja": [
+"ja",
+"ブロック崩し — Fix ミニゲーム",
+"バーを動かしてボールを返し、ブロックを全部壊そう。タップで発射。"
+],
+"zh": [
+"zh-CN",
+"打砖块 — Fix 小游戏",
+"拖动挡板接球，打掉所有砖块。点击发球。"
+],
+"hi": [
+"hi",
+"ईंट तोड़ो — Fix मिनी गेम्स",
+"पैडल खिसकाकर गेंद बचाएँ और सारी ईंटें तोड़ें। शुरू करने के लिए टैप करें।"
+],
+"es": [
+"es",
+"Rompeladrillos — Fix Minijuegos",
+"Mueve la barra, no dejes caer la bola y rompe todos los ladrillos. Toca para lanzar."
+],
+"ar": [
+"ar",
+"كسر الطوب — ألعاب Fix",
+"حرّك المضرب لصد الكرة وكسر كل الطوب. المس للإطلاق."
+]
+},
+"/games/mine-field": {
+"ko": [
+"ko",
+"지뢰찾기 — Fix 미니게임",
+"숫자는 둘레의 지뢰 수예요. 지뢰가 없는 칸을 모두 여세요. ⛏️ 버튼으로 깃발 모드."
+],
+"en": [
+"en",
+"Mine Field — Fix Mini Games",
+"Numbers show nearby mines. Open every safe square. Use ⛏️ to switch to flags."
+],
+"ja": [
+"ja",
+"地雷さがし — Fix ミニゲーム",
+"数字は周りの地雷の数。安全なマスを全部開けよう。⛏️で旗モード。"
+],
+"zh": [
+"zh-CN",
+"扫雷 — Fix 小游戏",
+"数字表示周围地雷数。打开所有安全格。点⛏️切换插旗。"
+],
+"hi": [
+"hi",
+"बारूदी मैदान — Fix मिनी गेम्स",
+"संख्या पास के बम बताती है। सभी सुरक्षित खाने खोलें। झंडे के लिए ⛏️ दबाएँ।"
+],
+"es": [
+"es",
+"Buscaminas — Fix Minijuegos",
+"Los números indican minas cercanas. Abre todas las casillas seguras. ⛏️ cambia a banderas."
+],
+"ar": [
+"ar",
+"كاسحة الألغام — ألعاب Fix",
+"الأرقام تدل على الألغام المجاورة. افتح كل المربعات الآمنة. زر ⛏️ للأعلام."
+]
+},
+"/games/gem-match": {
+"ko": [
+"ko",
+"보석 3개 맞추기 — Fix 미니게임",
+"옆 칸과 바꿔 같은 모양 3개를 한 줄로 만드세요. 25번 안에 최고 점수!"
+],
+"en": [
+"en",
+"Gem Match 3 — Fix Mini Games",
+"Swap neighbours to line up 3 of a kind. Score as much as you can in 25 moves."
+],
+"ja": [
+"ja",
+"ジェム3マッチ — Fix ミニゲーム",
+"隣と入れ替えて同じ形を3つ並べよう。25手で高得点を。"
+],
+"zh": [
+"zh-CN",
+"宝石三消 — Fix 小游戏",
+"交换相邻宝石，三个相同连成线。25步内争高分。"
+],
+"hi": [
+"hi",
+"रत्न मिलाओ — Fix मिनी गेम्स",
+"पड़ोसी से बदलकर एक जैसे 3 की कतार बनाएँ। 25 चालों में अधिक अंक।"
+],
+"es": [
+"es",
+"Une 3 gemas — Fix Minijuegos",
+"Intercambia vecinas para alinear 3 iguales. Máxima puntuación en 25 jugadas."
+],
+"ar": [
+"ar",
+"طابق الجواهر — ألعاب Fix",
+"بدّل الجارتين لتكوين 3 متشابهة. اجمع أكبر نقاط في 25 حركة."
+]
+},
+"/games/number-grid": {
+"ko": [
+"ko",
+"숫자 칸 채우기 9×9 — Fix 미니게임",
+"가로·세로·3×3 칸에 1~9가 한 번씩 들어가게 채우세요. 문제는 매번 새로 나와요."
+],
+"en": [
+"en",
+"Number Grid 9×9 — Fix Mini Games",
+"Fill 1–9 once in every row, column and 3×3 box. A new puzzle each time."
+],
+"ja": [
+"ja",
+"ナンバープレース 9×9 — Fix ミニゲーム",
+"各行・列・3×3に1〜9を1つずつ。毎回新しい問題。"
+],
+"zh": [
+"zh-CN",
+"九宫数字 — Fix 小游戏",
+"每行、每列、每宫填入1-9且不重复。每次新题。"
+],
+"hi": [
+"hi",
+"अंक पहेली 9×9 — Fix मिनी गेम्स",
+"हर पंक्ति, स्तंभ और 3×3 में 1–9 एक बार भरें। हर बार नई पहेली।"
+],
+"es": [
+"es",
+"Cuadrícula 9×9 — Fix Minijuegos",
+"Pon 1–9 una vez en cada fila, columna y bloque. Puzle nuevo cada vez."
+],
+"ar": [
+"ar",
+"شبكة الأرقام 9×9 — ألعاب Fix",
+"ضع 1–9 مرة في كل صف وعمود ومربع 3×3. لغز جديد كل مرة."
+]
+},
+"/games/balloon-hop": {
+"ko": [
+"ko",
+"풍선 통통 — Fix 미니게임",
+"화면을 누르면 풍선이 떠올라요. 기둥 사이를 빠져나가세요."
+],
+"en": [
+"en",
+"Balloon Hop — Fix Mini Games",
+"Tap to lift the balloon and slip between the pillars."
+],
+"ja": [
+"ja",
+"ふうせんジャンプ — Fix ミニゲーム",
+"タップで風船が浮くよ。柱のすき間を通ろう。"
+],
+"zh": [
+"zh-CN",
+"气球跳跳 — Fix 小游戏",
+"点击让气球上升，穿过柱子缝隙。"
+],
+"hi": [
+"hi",
+"गुब्बारा उछाल — Fix मिनी गेम्स",
+"टैप करके गुब्बारा उठाएँ और खंभों के बीच से निकलें।"
+],
+"es": [
+"es",
+"Globo saltarín — Fix Minijuegos",
+"Toca para subir el globo y pasa entre los pilares."
+],
+"ar": [
+"ar",
+"قفزة البالون — ألعاب Fix",
+"المس لرفع البالون ومرّ بين الأعمدة."
+]
+},
+"/games/block-stack": {
+"ko": [
+"ko",
+"탑 쌓기 — Fix 미니게임",
+"움직이는 블록을 눌러 딱 맞춰 쌓으세요. 어긋난 만큼 잘려요."
+],
+"en": [
+"en",
+"Tower Stack — Fix Mini Games",
+"Tap to drop the sliding block. Whatever hangs over is cut off."
+],
+"ja": [
+"ja",
+"タワー積み — Fix ミニゲーム",
+"動くブロックをタップで積もう。はみ出た分は切れるよ。"
+],
+"zh": [
+"zh-CN",
+"叠高塔 — Fix 小游戏",
+"点击放下移动的方块，超出部分会被切掉。"
+],
+"hi": [
+"hi",
+"टावर बनाओ — Fix मिनी गेम्स",
+"चलते ब्लॉक को टैप करके रखें। बाहर निकला हिस्सा कट जाता है।"
+],
+"es": [
+"es",
+"Apila la torre — Fix Minijuegos",
+"Toca para soltar el bloque. Lo que sobresale se corta."
+],
+"ar": [
+"ar",
+"برج المكعبات — ألعاب Fix",
+"المس لإسقاط القطعة المتحركة، ويُقص الجزء الزائد."
+]
+},
+"/games/mole-tap": {
+"ko": [
+"ko",
+"두더지 잡기 — Fix 미니게임",
+"30초 동안 🐹를 누르세요. 🐰를 누르면 3점 감점."
+],
+"en": [
+"en",
+"Mole Tap — Fix Mini Games",
+"Tap the 🐹 for 30 seconds. Tapping a 🐰 costs 3 points."
+],
+"ja": [
+"ja",
+"もぐらたたき — Fix ミニゲーム",
+"30秒間🐹をタップ。🐰は3点減点。"
+],
+"zh": [
+"zh-CN",
+"打地鼠 — Fix 小游戏",
+"30秒内点击🐹，点到🐰扣3分。"
+],
+"hi": [
+"hi",
+"चूहा पकड़ो — Fix मिनी गेम्स",
+"30 सेकंड तक 🐹 दबाएँ। 🐰 दबाने पर 3 अंक कटेंगे।"
+],
+"es": [
+"es",
+"Atrapa al topo — Fix Minijuegos",
+"Toca los 🐹 durante 30 s. Tocar un 🐰 resta 3."
+],
+"ar": [
+"ar",
+"اضرب الخلد — ألعاب Fix",
+"اضغط 🐹 لمدة 30 ثانية. ضغط 🐰 يخصم 3 نقاط."
+]
+},
+"/games/four-row": {
+"ko": [
+"ko",
+"4목 놓기 — Fix 미니게임",
+"컴퓨터와 번갈아 돌을 떨어뜨려 먼저 4개를 이으세요."
+],
+"en": [
+"en",
+"Four in a Row — Fix Mini Games",
+"Take turns with the computer dropping discs. Connect four first."
+],
+"ja": [
+"ja",
+"4目ならべ — Fix ミニゲーム",
+"コンピューターと交互に落として先に4つ並べよう。"
+],
+"zh": [
+"zh-CN",
+"四子连线 — Fix 小游戏",
+"与电脑轮流落子，先连成四个获胜。"
+],
+"hi": [
+"hi",
+"चार की कतार — Fix मिनी गेम्स",
+"कंप्यूटर के साथ बारी-बारी गोटी डालें, पहले 4 जोड़ें।"
+],
+"es": [
+"es",
+"Cuatro en línea — Fix Minijuegos",
+"Turnaos con la máquina y conecta cuatro primero."
+],
+"ar": [
+"ar",
+"أربعة على صف — ألعاب Fix",
+"تناوب مع الحاسوب وصِل أربعة أولًا."
+]
+},
+"/games/flip-discs": {
+"ko": [
+"ko",
+"뒤집기 돌 (리버시) — Fix 미니게임",
+"상대 돌을 사이에 끼워 뒤집으세요. 끝날 때 돌이 많으면 이겨요. 당신은 검은 돌."
+],
+"en": [
+"en",
+"Reversi — Fix Mini Games",
+"Trap the opponent's discs to flip them. Most discs wins. You play black."
+],
+"ja": [
+"ja",
+"リバーシ — Fix ミニゲーム",
+"相手の石をはさんで裏返そう。多い方が勝ち。あなたは黒。"
+],
+"zh": [
+"zh-CN",
+"黑白翻转棋 — Fix 小游戏",
+"夹住对方棋子翻转，子多者胜。你执黑。"
+],
+"hi": [
+"hi",
+"रिवर्सी — Fix मिनी गेम्स",
+"विरोधी गोटियाँ घेरकर पलटें। अधिक गोटियाँ जीतती हैं। आप काले हैं।"
+],
+"es": [
+"es",
+"Reversi — Fix Minijuegos",
+"Encierra fichas rivales para voltearlas. Gana quien tenga más. Juegas con negras."
+],
+"ar": [
+"ar",
+"ريفيرسي — ألعاب Fix",
+"حاصر أقراص الخصم لقلبها. الأكثر يفوز. أنت الأسود."
+]
+},
+"/games/five-stones": {
+"ko": [
+"ko",
+"오목 — Fix 미니게임",
+"컴퓨터보다 먼저 돌 5개를 한 줄로 놓으세요. 당신은 검은 돌."
+],
+"en": [
+"en",
+"Gomoku (Five in a Row) — Fix Mini Games",
+"Line up five stones before the computer does. You play black."
+],
+"ja": [
+"ja",
+"五目並べ — Fix ミニゲーム",
+"コンピューターより先に5つ並べよう。あなたは黒。"
+],
+"zh": [
+"zh-CN",
+"五子棋 — Fix 小游戏",
+"比电脑先连成五子。你执黑。"
+],
+"hi": [
+"hi",
+"गोमोकू — Fix मिनी गेम्स",
+"कंप्यूटर से पहले 5 गोटियाँ एक कतार में रखें। आप काले हैं।"
+],
+"es": [
+"es",
+"Gomoku — Fix Minijuegos",
+"Alinea cinco piedras antes que la máquina. Juegas con negras."
+],
+"ar": [
+"ar",
+"خمسة على صف — ألعاب Fix",
+"صُفّ خمسة أحجار قبل الحاسوب. أنت الأسود."
+]
+},
+"/games/paddle-duel": {
+"ko": [
+"ko",
+"탁구 대결 — Fix 미니게임",
+"좌우로 끌어 공을 받아 넘기세요. 7점을 먼저 내면 승리."
+],
+"en": [
+"en",
+"Paddle Duel — Fix Mini Games",
+"Drag to return the ball. First to 7 wins."
+],
+"ja": [
+"ja",
+"ピンポン対決 — Fix ミニゲーム",
+"バーを動かして打ち返そう。7点先取。"
+],
+"zh": [
+"zh-CN",
+"乒乓对决 — Fix 小游戏",
+"拖动球拍回球，先得7分获胜。"
+],
+"hi": [
+"hi",
+"पैडल मुकाबला — Fix मिनी गेम्स",
+"पैडल खिसकाकर गेंद लौटाएँ। पहले 7 अंक पाने वाला जीतेगा।"
+],
+"es": [
+"es",
+"Duelo de palas — Fix Minijuegos",
+"Arrastra para devolver la bola. Gana quien llegue a 7."
+],
+"ar": [
+"ar",
+"مبارزة المضرب — ألعاب Fix",
+"اسحب لرد الكرة. أول من يصل إلى 7 يفوز."
+]
+},
+"/games/star-guard": {
+"ko": [
+"ko",
+"우주 지킴이 — Fix 미니게임",
+"좌우로 끌어 내려오는 적을 막으세요. 총알은 자동 발사."
+],
+"en": [
+"en",
+"Star Guard — Fix Mini Games",
+"Drag to steer. Your ship fires by itself; stop the invaders getting through."
+],
+"ja": [
+"ja",
+"スターガード — Fix ミニゲーム",
+"左右に動かして敵を防ごう。弾は自動発射。"
+],
+"zh": [
+"zh-CN",
+"星空守卫 — Fix 小游戏",
+"左右拖动飞船，自动开火，拦住来敌。"
+],
+"hi": [
+"hi",
+"तारा रक्षक — Fix मिनी गेम्स",
+"जहाज़ खिसकाएँ, गोलियाँ अपने-आप चलती हैं। दुश्मनों को रोकें।"
+],
+"es": [
+"es",
+"Guardián estelar — Fix Minijuegos",
+"Arrastra la nave; dispara sola. No dejes pasar a los enemigos."
+],
+"ar": [
+"ar",
+"حارس النجوم — ألعاب Fix",
+"حرّك السفينة؛ تطلق تلقائيًا. امنع الأعداء من العبور."
+]
+},
+"/games/meteor-dodge": {
+"ko": [
+"ko",
+"별똥별 피하기 — Fix 미니게임",
+"손가락으로 끌어 떨어지는 돌을 오래 피하세요."
+],
+"en": [
+"en",
+"Meteor Dodge — Fix Mini Games",
+"Drag your ship and dodge the falling rocks as long as you can."
+],
+"ja": [
+"ja",
+"いん石よけ — Fix ミニゲーム",
+"指で動かして落ちてくる岩をよけ続けよう。"
+],
+"zh": [
+"zh-CN",
+"躲避流星 — Fix 小游戏",
+"拖动飞船，尽量长时间躲开落石。"
+],
+"hi": [
+"hi",
+"उल्का से बचो — Fix मिनी गेम्स",
+"खिसकाकर गिरती चट्टानों से देर तक बचें।"
+],
+"es": [
+"es",
+"Esquiva meteoros — Fix Minijuegos",
+"Arrastra y esquiva las rocas todo lo posible."
+],
+"ar": [
+"ar",
+"تفادَ النيازك — ألعاب Fix",
+"اسحب وتفادَ الصخور أطول وقت ممكن."
+]
+},
+"/games/lane-drive": {
+"ko": [
+"ko",
+"차선 피하기 운전 — Fix 미니게임",
+"화면 왼쪽·오른쪽을 눌러 차선을 바꿔 앞차를 피하세요."
+],
+"en": [
+"en",
+"Lane Drive — Fix Mini Games",
+"Tap left or right to change lanes and avoid traffic."
+],
+"ja": [
+"ja",
+"車線チェンジ — Fix ミニゲーム",
+"左右をタップして車線を変え、車をよけよう。"
+],
+"zh": [
+"zh-CN",
+"车道躲避 — Fix 小游戏",
+"点左右换道，避开车辆。"
+],
+"hi": [
+"hi",
+"लेन ड्राइव — Fix मिनी गेम्स",
+"बाएँ या दाएँ टैप करके लेन बदलें और गाड़ियों से बचें।"
+],
+"es": [
+"es",
+"Cambio de carril — Fix Minijuegos",
+"Toca a izquierda o derecha para cambiar de carril y esquivar coches."
+],
+"ar": [
+"ar",
+"قيادة المسارات — ألعاب Fix",
+"المس يمينًا أو يسارًا لتغيير المسار وتفادي السيارات."
+]
+},
+"/games/roof-runner": {
+"ko": [
+"ko",
+"밤길 달리기 — Fix 미니게임",
+"화면을 눌러 장애물을 뛰어넘으세요. 공중에서 한 번 더 점프."
+],
+"en": [
+"en",
+"Night Runner — Fix Mini Games",
+"Tap to jump over blocks. Tap again in mid-air to double jump."
+],
+"ja": [
+"ja",
+"夜道ランナー — Fix ミニゲーム",
+"タップで障害物を飛び越そう。空中でもう一回。"
+],
+"zh": [
+"zh-CN",
+"夜间跑酷 — Fix 小游戏",
+"点击跳过障碍，空中可再跳一次。"
+],
+"hi": [
+"hi",
+"रात की दौड़ — Fix मिनी गेम्स",
+"टैप करके रुकावटें लाँघें। हवा में दोबारा कूदें।"
+],
+"es": [
+"es",
+"Corredor nocturno — Fix Minijuegos",
+"Toca para saltar los bloques; en el aire, salta otra vez."
+],
+"ar": [
+"ar",
+"عدّاء الليل — ألعاب Fix",
+"المس للقفز فوق العوائق، واقفز مرة ثانية في الهواء."
+]
+},
+"/games/fruit-basket": {
+"ko": [
+"ko",
+"과일 받기 — Fix 미니게임",
+"바구니를 끌어 과일을 받고 돌은 피하세요."
+],
+"en": [
+"en",
+"Fruit Basket — Fix Mini Games",
+"Drag the basket to catch fruit and avoid rocks."
+],
+"ja": [
+"ja",
+"くだものキャッチ — Fix ミニゲーム",
+"かごを動かして果物を受け、岩はよけよう。"
+],
+"zh": [
+"zh-CN",
+"接水果 — Fix 小游戏",
+"拖动篮子接水果，避开石头。"
+],
+"hi": [
+"hi",
+"फल पकड़ो — Fix मिनी गेम्स",
+"टोकरी खिसकाकर फल पकड़ें, पत्थर से बचें।"
+],
+"es": [
+"es",
+"Cesta de fruta — Fix Minijuegos",
+"Arrastra la cesta: atrapa fruta y evita piedras."
+],
+"ar": [
+"ar",
+"سلة الفاكهة — ألعاب Fix",
+"حرّك السلة لالتقاط الفاكهة وتجنب الحجارة."
+]
+},
+"/games/all-off": {
+"ko": [
+"ko",
+"전등 모두 끄기 — Fix 미니게임",
+"누르면 그 칸과 둘레가 바뀌어요. 모든 불을 끄세요."
+],
+"en": [
+"en",
+"All Lights Off — Fix Mini Games",
+"A tap flips that square and its neighbours. Turn every light off."
+],
+"ja": [
+"ja",
+"全部消灯 — Fix ミニゲーム",
+"押すとそのマスと周りが切り替わる。全部消そう。"
+],
+"zh": [
+"zh-CN",
+"全部关灯 — Fix 小游戏",
+"点击会翻转自身和相邻格。把灯全部关掉。"
+],
+"hi": [
+"hi",
+"सारी बत्तियाँ बुझाओ — Fix मिनी गेम्स",
+"टैप से वह खाना और पड़ोसी पलटते हैं। सारी बत्तियाँ बुझाएँ।"
+],
+"es": [
+"es",
+"Apaga todo — Fix Minijuegos",
+"Cada toque cambia la casilla y sus vecinas. Apaga todas las luces."
+],
+"ar": [
+"ar",
+"أطفئ الأنوار — ألعاب Fix",
+"اللمس يقلب المربع وجيرانه. أطفئ كل الأنوار."
+]
+},
+"/games/box-push": {
+"ko": [
+"ko",
+"창고 상자 밀기 — Fix 미니게임",
+"상자를 밀어 빨간 점에 모두 놓으세요. 8단계, ↺는 다시."
+],
+"en": [
+"en",
+"Warehouse Push — Fix Mini Games",
+"Push every crate onto a red dot. 8 levels; ↺ restarts one."
+],
+"ja": [
+"ja",
+"倉庫の荷物押し — Fix ミニゲーム",
+"箱を押して赤い点に置こう。全8面、↺でやり直し。"
+],
+"zh": [
+"zh-CN",
+"仓库推箱 — Fix 小游戏",
+"把箱子推到红点上。共8关，↺重来。"
+],
+"hi": [
+"hi",
+"गोदाम के डिब्बे — Fix मिनी गेम्स",
+"सभी डिब्बे लाल निशान पर धकेलें। 8 स्तर; ↺ से दोबारा।"
+],
+"es": [
+"es",
+"Empuja cajas — Fix Minijuegos",
+"Lleva cada caja a un punto rojo. 8 niveles; ↺ reinicia."
+],
+"ar": [
+"ar",
+"دفع الصناديق — ألعاب Fix",
+"ادفع كل صندوق إلى نقطة حمراء. 8 مراحل، و↺ للإعادة."
+]
+},
+"/games/maze-run": {
+"ko": [
+"ko",
+"미로 탈출 — Fix 미니게임",
+"화면을 밀거나 화살표로 깃발까지 가세요. 미로는 매번 새로워요."
+],
+"en": [
+"en",
+"Maze Run — Fix Mini Games",
+"Swipe or use the arrows to reach the flag. A new maze every time."
+],
+"ja": [
+"ja",
+"迷路脱出 — Fix ミニゲーム",
+"スワイプか矢印でゴールへ。迷路は毎回変わる。"
+],
+"zh": [
+"zh-CN",
+"走迷宫 — Fix 小游戏",
+"滑动或按箭头走到终点，每次都是新迷宫。"
+],
+"hi": [
+"hi",
+"भूलभुलैया — Fix मिनी गेम्स",
+"स्वाइप या तीर से झंडे तक पहुँचें। हर बार नई भूलभुलैया।"
+],
+"es": [
+"es",
+"Laberinto — Fix Minijuegos",
+"Desliza o usa las flechas hasta la meta. Cada vez es distinto."
+],
+"ar": [
+"ar",
+"المتاهة — ألعاب Fix",
+"اسحب أو استخدم الأسهم للوصول إلى العلم. متاهة جديدة كل مرة."
+]
+},
+"/games/light-echo": {
+"ko": [
+"ko",
+"불빛 따라 누르기 — Fix 미니게임",
+"반짝이는 순서를 기억해 똑같이 누르세요."
+],
+"en": [
+"en",
+"Light Echo — Fix Mini Games",
+"Watch the flashes, then tap them back in the same order."
+],
+"ja": [
+"ja",
+"光のまねっこ — Fix ミニゲーム",
+"光った順番を覚えて同じように押そう。"
+],
+"zh": [
+"zh-CN",
+"灯光记忆 — Fix 小游戏",
+"记住闪烁顺序，照样点击。"
+],
+"hi": [
+"hi",
+"रोशनी दोहराओ — Fix मिनी गेम्स",
+"चमकने का क्रम याद रखें और वैसे ही दबाएँ।"
+],
+"es": [
+"es",
+"Eco de luces — Fix Minijuegos",
+"Observa los destellos y repítelos en orden."
+],
+"ar": [
+"ar",
+"صدى الأضواء — ألعاب Fix",
+"تابع الومضات ثم أعدها بالترتيب نفسه."
+]
+},
+"/games/number-guess": {
+"ko": [
+"ko",
+"숫자 야구 — Fix 미니게임",
+"서로 다른 숫자 3개를 10번 안에 맞히세요. S는 자리까지, B는 숫자만 맞음."
+],
+"en": [
+"en",
+"Number Code Breaker — Fix Mini Games",
+"Find 3 different digits in 10 tries. S: right place. B: wrong place."
+],
+"ja": [
+"ja",
+"数字あて — Fix ミニゲーム",
+"違う数字3つを10回以内で当てよう。Sは位置も一致、Bは数字のみ。"
+],
+"zh": [
+"zh-CN",
+"猜数字 — Fix 小游戏",
+"10次内猜出3个不同数字。S位置对，B只有数字对。"
+],
+"hi": [
+"hi",
+"अंक बूझो — Fix मिनी गेम्स",
+"10 कोशिशों में 3 अलग अंक पहचानें। S: सही जगह, B: गलत जगह।"
+],
+"es": [
+"es",
+"Adivina el código — Fix Minijuegos",
+"Halla 3 cifras distintas en 10 intentos. S: en su sitio. B: en otro."
+],
+"ar": [
+"ar",
+"خمّن الرقم — ألعاب Fix",
+"اكتشف 3 أرقام مختلفة في 10 محاولات. S في مكانه، B في مكان آخر."
+]
+},
+"/games/three-row": {
+"ko": [
+"ko",
+"삼목 (틱택토) — Fix 미니게임",
+"컴퓨터보다 먼저 ✕ 3개를 이으세요."
+],
+"en": [
+"en",
+"Tic-Tac-Toe — Fix Mini Games",
+"Get three ✕ in a row before the computer."
+],
+"ja": [
+"ja",
+"まるばつゲーム — Fix ミニゲーム",
+"コンピューターより先に✕を3つ並べよう。"
+],
+"zh": [
+"zh-CN",
+"井字棋 — Fix 小游戏",
+"抢在电脑前把三个✕连成线。"
+],
+"hi": [
+"hi",
+"टिक-टैक-टो — Fix मिनी गेम्स",
+"कंप्यूटर से पहले तीन ✕ एक कतार में लाएँ।"
+],
+"es": [
+"es",
+"Tres en raya — Fix Minijuegos",
+"Alinea tres ✕ antes que la máquina."
+],
+"ar": [
+"ar",
+"إكس أو — ألعاب Fix",
+"صُفّ ثلاث ✕ قبل الحاسوب."
+]
+},
+"/games/dot-boxes": {
+"ko": [
+"ko",
+"점 잇기 땅따먹기 — Fix 미니게임",
+"점 사이 선을 그어 네모를 닫으면 내 땅. 한 번 더 둘 수 있어요."
+],
+"en": [
+"en",
+"Dots and Boxes — Fix Mini Games",
+"Draw lines between dots. Close a box to claim it and move again."
+],
+"ja": [
+"ja",
+"点つなぎ陣取り — Fix ミニゲーム",
+"線を引いて四角を閉じると自分の陣地。もう一手。"
+],
+"zh": [
+"zh-CN",
+"点格棋 — Fix 小游戏",
+"连点画线，围成方格即占领并可再走一步。"
+],
+"hi": [
+"hi",
+"बिंदु और डिब्बे — Fix मिनी गेम्स",
+"बिंदु जोड़ें। डिब्बा बंद करने पर वह आपका, फिर चाल।"
+],
+"es": [
+"es",
+"Puntos y cajas — Fix Minijuegos",
+"Une puntos. Cierra una caja para ganarla y vuelve a jugar."
+],
+"ar": [
+"ar",
+"النقاط والمربعات — ألعاب Fix",
+"صِل النقاط. أغلق مربعًا لتملكه وتلعب ثانية."
+]
+},
+"/games/picture-logic": {
+"ko": [
+"ko",
+"네모 그림 맞추기 5×5 — Fix 미니게임",
+"바깥 숫자만큼 이어진 칸을 칠하세요. 두 번 누르면 ✕ 표시."
+],
+"en": [
+"en",
+"Picture Logic 5×5 — Fix Mini Games",
+"Fill squares to match the number clues. Tap twice to mark ✕."
+],
+"ja": [
+"ja",
+"お絵かきロジック5×5 — Fix ミニゲーム",
+"数字のヒントどおりに塗ろう。2回タップで✕。"
+],
+"zh": [
+"zh-CN",
+"数织 5×5 — Fix 小游戏",
+"按数字提示涂格子。点两次标✕。"
+],
+"hi": [
+"hi",
+"चित्र पहेली 5×5 — Fix मिनी गेम्स",
+"अंकों के संकेत के अनुसार खाने भरें। दो बार टैप से ✕।"
+],
+"es": [
+"es",
+"Nonograma 5×5 — Fix Minijuegos",
+"Rellena según las pistas numéricas. Dos toques marcan ✕."
+],
+"ar": [
+"ar",
+"لغز الصورة 5×5 — ألعاب Fix",
+"لوّن المربعات حسب الأرقام. لمستان لوضع ✕."
+]
+},
+"/games/color-flood": {
+"ko": [
+"ko",
+"색 번지기 — Fix 미니게임",
+"왼쪽 위에서부터 색을 바꿔 25번 안에 전체를 한 색으로 만드세요."
+],
+"en": [
+"en",
+"Color Flood — Fix Mini Games",
+"Starting top-left, change colors until the board is one color, within 25 moves."
+],
+"ja": [
+"ja",
+"色ぬり広げ — Fix ミニゲーム",
+"左上から色を変えて25手以内に1色にしよう。"
+],
+"zh": [
+"zh-CN",
+"色彩蔓延 — Fix 小游戏",
+"从左上角换色，25步内让全盘同色。"
+],
+"hi": [
+"hi",
+"रंग भरो — Fix मिनी गेम्स",
+"ऊपर-बाएँ से रंग बदलकर 25 चालों में पूरा बोर्ड एक रंग करें।"
+],
+"es": [
+"es",
+"Inunda de color — Fix Minijuegos",
+"Desde arriba a la izquierda, deja todo de un color en 25 jugadas."
+],
+"ar": [
+"ar",
+"غمر الألوان — ألعاب Fix",
+"بدءًا من أعلى اليسار، اجعل اللوحة لونًا واحدًا خلال 25 حركة."
+]
+},
+"/games/peg-jump": {
+"ko": [
+"ko",
+"말 뛰어넘기 (페그) — Fix 미니게임",
+"말을 뛰어넘어 없애세요. 1개만 남기면 성공."
+],
+"en": [
+"en",
+"Peg Solitaire — Fix Mini Games",
+"Jump pegs over each other to remove them. Leave just one."
+],
+"ja": [
+"ja",
+"ペグソリティア — Fix ミニゲーム",
+"ペグを飛び越えて取り除き、1本だけ残そう。"
+],
+"zh": [
+"zh-CN",
+"孔明棋 — Fix 小游戏",
+"跳过棋子将其移除，最后只剩一个。"
+],
+"hi": [
+"hi",
+"पेग सॉलिटेयर — Fix मिनी गेम्स",
+"एक गोटी दूसरी पर से कूदाकर हटाएँ। सिर्फ़ एक छोड़ें।"
+],
+"es": [
+"es",
+"Solitario de fichas — Fix Minijuegos",
+"Salta fichas para retirarlas hasta dejar solo una."
+],
+"ar": [
+"ar",
+"سوليتير الأوتاد — ألعاب Fix",
+"اقفز فوق الأوتاد لإزالتها حتى يبقى واحد."
+]
+},
+"/games/ring-tower": {
+"ko": [
+"ko",
+"원반 옮기기 (하노이) — Fix 미니게임",
+"원반을 모두 오른쪽 기둥으로. 큰 것을 작은 것 위에 못 올려요."
+],
+"en": [
+"en",
+"Tower of Hanoi — Fix Mini Games",
+"Move all discs to the right peg. Never put a bigger disc on a smaller one."
+],
+"ja": [
+"ja",
+"ハノイの塔 — Fix ミニゲーム",
+"全部を右の柱へ。大きい円盤は小さい上に置けない。"
+],
+"zh": [
+"zh-CN",
+"汉诺塔 — Fix 小游戏",
+"把圆盘移到右柱，大盘不能压小盘。"
+],
+"hi": [
+"hi",
+"हनोई टावर — Fix मिनी गेम्स",
+"सभी चकतियाँ दाएँ खंभे पर ले जाएँ। बड़ी को छोटी पर न रखें।"
+],
+"es": [
+"es",
+"Torre de Hanói — Fix Minijuegos",
+"Pasa todos los discos a la derecha sin poner uno grande sobre uno pequeño."
+],
+"ar": [
+"ar",
+"برج هانوي — ألعاب Fix",
+"انقل كل الأقراص إلى اليمين دون وضع الأكبر فوق الأصغر."
+]
+},
+"/games/quick-math": {
+"ko": [
+"ko",
+"45초 암산 — Fix 미니게임",
+"45초 동안 정답을 고르세요. 틀리면 3초가 줄어요."
+],
+"en": [
+"en",
+"45-Second Math — Fix Mini Games",
+"Pick the right answer for 45 seconds. A miss costs 3 seconds."
+],
+"ja": [
+"ja",
+"45秒暗算 — Fix ミニゲーム",
+"45秒間、正しい答えを選ぼう。ミスは-3秒。"
+],
+"zh": [
+"zh-CN",
+"45秒心算 — Fix 小游戏",
+"45秒内选正确答案，答错扣3秒。"
+],
+"hi": [
+"hi",
+"45 सेकंड गणित — Fix मिनी गेम्स",
+"45 सेकंड तक सही उत्तर चुनें। गलती पर 3 सेकंड कम।"
+],
+"es": [
+"es",
+"Cálculo en 45 s — Fix Minijuegos",
+"Elige la respuesta correcta durante 45 s. Fallar resta 3 s."
+],
+"ar": [
+"ar",
+"حساب 45 ثانية — ألعاب Fix",
+"اختر الإجابة الصحيحة لمدة 45 ثانية. الخطأ يخصم 3 ثوانٍ."
+]
+},
+"/games/odd-shade": {
+"ko": [
+"ko",
+"다른 색 찾기 — Fix 미니게임",
+"색이 살짝 다른 한 칸을 30초 동안 계속 찾으세요."
+],
+"en": [
+"en",
+"Odd Shade Out — Fix Mini Games",
+"Find the one square with a different shade, again and again for 30 seconds."
+],
+"ja": [
+"ja",
+"違う色さがし — Fix ミニゲーム",
+"色が少し違うマスを30秒間さがそう。"
+],
+"zh": [
+"zh-CN",
+"找不同色 — Fix 小游戏",
+"30秒内不断找出颜色略不同的方块。"
+],
+"hi": [
+"hi",
+"अलग रंग खोजो — Fix मिनी गेम्स",
+"30 सेकंड तक थोड़ा अलग रंग वाला खाना ढूँढें।"
+],
+"es": [
+"es",
+"Tono distinto — Fix Minijuegos",
+"Encuentra la casilla de tono diferente durante 30 s."
+],
+"ar": [
+"ar",
+"اللون المختلف — ألعاب Fix",
+"اعثر على المربع ذي الدرجة المختلفة خلال 30 ثانية."
+]
+},
+"/games/bubble-clear": {
+"ko": [
+"ko",
+"방울 터뜨리기 — Fix 미니게임",
+"붙어 있는 같은 색 2개 이상을 눌러 터뜨리세요. 클수록 점수가 커요."
+],
+"en": [
+"en",
+"Bubble Clear — Fix Mini Games",
+"Tap groups of 2+ same-colored bubbles. Bigger groups score far more."
+],
+"ja": [
+"ja",
+"バブル消し — Fix ミニゲーム",
+"同じ色が2個以上つながった所をタップ。大きいほど高得点。"
+],
+"zh": [
+"zh-CN",
+"消消泡泡 — Fix 小游戏",
+"点击两个以上相连同色泡泡，越多分越高。"
+],
+"hi": [
+"hi",
+"बुलबुले फोड़ो — Fix मिनी गेम्स",
+"जुड़े हुए 2+ एक रंग के बुलबुले दबाएँ। बड़ा समूह, ज़्यादा अंक।"
+],
+"es": [
+"es",
+"Explota burbujas — Fix Minijuegos",
+"Toca grupos de 2 o más del mismo color. Cuanto mayores, más puntos."
+],
+"ar": [
+"ar",
+"فرقعة الفقاعات — ألعاب Fix",
+"المس مجموعة من لونين متطابقين أو أكثر. الأكبر يعطي نقاطًا أكثر."
+]
+},
+"/games/rock-field": {
+"ko": [
+"ko",
+"운석 부수기 — Fix 미니게임",
+"화면을 누르고 있으면 그쪽을 보고 날아가며 자동 발사해요. 운석을 모두 부수세요."
+],
+"en": [
+"en",
+"Rock Breaker — Fix Mini Games",
+"Hold to turn and thrust toward your finger; your ship fires by itself. Smash the rocks."
+],
+"ja": [
+"ja",
+"いん石くだき — Fix ミニゲーム",
+"押した方向へ向いて進み、自動で撃つ。岩を全部壊そう。"
+],
+"zh": [
+"zh-CN",
+"击碎陨石 — Fix 小游戏",
+"按住屏幕飞向手指方向，自动开火，打碎陨石。"
+],
+"hi": [
+"hi",
+"चट्टान तोड़ो — Fix मिनी गेम्स",
+"दबाकर रखें, जहाज़ उधर मुड़कर उड़ेगा और खुद गोली चलाएगा।"
+],
+"es": [
+"es",
+"Rompe rocas — Fix Minijuegos",
+"Mantén pulsado para girar y avanzar; dispara sola. Destruye las rocas."
+],
+"ar": [
+"ar",
+"محطم الصخور — ألعاب Fix",
+"اضغط للتوجه نحو إصبعك؛ السفينة تطلق تلقائيًا. حطم الصخور."
+]
+},
+"/games/road-cross": {
+"ko": [
+"ko",
+"병아리 길 건너기 — Fix 미니게임",
+"누르면 앞으로, 밀면 옆으로. 차를 피해 위까지 건너세요."
+],
+"en": [
+"en",
+"Chick Crossing — Fix Mini Games",
+"Tap to step forward, swipe to move sideways. Get the chick across the road."
+],
+"ja": [
+"ja",
+"ひよこの道渡り — Fix ミニゲーム",
+"タップで前へ、スワイプで横へ。車をよけて渡ろう。"
+],
+"zh": [
+"zh-CN",
+"小鸡过马路 — Fix 小游戏",
+"点击前进，滑动左右移。避开车辆过马路。"
+],
+"hi": [
+"hi",
+"चूज़ा सड़क पार — Fix मिनी गेम्स",
+"टैप से आगे, स्वाइप से बगल में। गाड़ियों से बचकर पार करें।"
+],
+"es": [
+"es",
+"Cruza el pollito — Fix Minijuegos",
+"Toca para avanzar, desliza para moverte. Cruza evitando coches."
+],
+"ar": [
+"ar",
+"عبور الكتكوت — ألعاب Fix",
+"المس للتقدم واسحب للتحرك جانبًا. اعبر متجنبًا السيارات."
+]
+},
+"/games/cloud-jump": {
+"ko": [
+"ko",
+"구름 점프 — Fix 미니게임",
+"좌우로 끌어 구름을 밟고 높이 올라가세요."
+],
+"en": [
+"en",
+"Cloud Jump — Fix Mini Games",
+"Drag left and right to bounce from cloud to cloud, as high as you can."
+],
+"ja": [
+"ja",
+"雲ジャンプ — Fix ミニゲーム",
+"左右に動かして雲を踏み、高く登ろう。"
+],
+"zh": [
+"zh-CN",
+"云端跳跃 — Fix 小游戏",
+"左右拖动，踩着云朵越跳越高。"
+],
+"hi": [
+"hi",
+"बादल कूद — Fix मिनी गेम्स",
+"बाएँ-दाएँ खिसकाकर बादलों पर कूदें और ऊँचा जाएँ।"
+],
+"es": [
+"es",
+"Salto en las nubes — Fix Minijuegos",
+"Arrastra a los lados y rebota de nube en nube lo más alto posible."
+],
+"ar": [
+"ar",
+"قفز الغيوم — ألعاب Fix",
+"اسحب يمينًا ويسارًا واقفز من غيمة إلى أخرى للأعلى."
+]
+},
+"/games/cave-flight": {
+"ko": [
+"ko",
+"동굴 비행 — Fix 미니게임",
+"누르면 올라가고 떼면 내려가요. 벽에 닿지 마세요."
+],
+"en": [
+"en",
+"Cave Flight — Fix Mini Games",
+"Hold to rise, release to sink. Do not touch the walls."
+],
+"ja": [
+"ja",
+"どうくつ飛行 — Fix ミニゲーム",
+"押すと上昇、離すと下降。壁に触れないで。"
+],
+"zh": [
+"zh-CN",
+"洞穴飞行 — Fix 小游戏",
+"按住上升，松开下降，别碰墙壁。"
+],
+"hi": [
+"hi",
+"गुफा उड़ान — Fix मिनी गेम्स",
+"दबाने पर ऊपर, छोड़ने पर नीचे। दीवार न छुएँ।"
+],
+"es": [
+"es",
+"Vuelo en la cueva — Fix Minijuegos",
+"Mantén para subir, suelta para bajar. No toques las paredes."
+],
+"ar": [
+"ar",
+"طيران الكهف — ألعاب Fix",
+"اضغط للصعود واترك للهبوط. لا تلمس الجدران."
+]
+},
+"/games/gravity-flip": {
+"ko": [
+"ko",
+"중력 뒤집기 — Fix 미니게임",
+"바닥이나 천장에 있을 때 누르면 반대로 붙어요. 막대를 피하세요."
+],
+"en": [
+"en",
+"Gravity Flip — Fix Mini Games",
+"Tap to switch between floor and ceiling and dodge the bars."
+],
+"ja": [
+"ja",
+"重力反転 — Fix ミニゲーム",
+"タップで床と天井を入れ替え、障害物をよけよう。"
+],
+"zh": [
+"zh-CN",
+"重力翻转 — Fix 小游戏",
+"点击在地面和天花板间切换，躲开障碍。"
+],
+"hi": [
+"hi",
+"गुरुत्व पलटो — Fix मिनी गेम्स",
+"टैप से फ़र्श और छत के बीच बदलें और रुकावटों से बचें।"
+],
+"es": [
+"es",
+"Gravedad invertida — Fix Minijuegos",
+"Toca para pasar del suelo al techo y esquiva las barras."
+],
+"ar": [
+"ar",
+"قلب الجاذبية — ألعاب Fix",
+"المس للتبديل بين الأرض والسقف وتفادَ الحواجز."
+]
+},
+"/games/zigzag-road": {
+"ko": [
+"ko",
+"지그재그 길 — Fix 미니게임",
+"누를 때마다 방향이 바뀌어요. 길에서 떨어지지 마세요."
+],
+"en": [
+"en",
+"Zigzag Road — Fix Mini Games",
+"Each tap switches direction. Stay on the path."
+],
+"ja": [
+"ja",
+"ジグザグ道 — Fix ミニゲーム",
+"タップで方向転換。道から落ちないで。"
+],
+"zh": [
+"zh-CN",
+"之字路 — Fix 小游戏",
+"每点一次换方向，别掉出路面。"
+],
+"hi": [
+"hi",
+"टेढ़ा-मेढ़ा रास्ता — Fix मिनी गेम्स",
+"हर टैप पर दिशा बदलती है। रास्ते से न गिरें।"
+],
+"es": [
+"es",
+"Camino en zigzag — Fix Minijuegos",
+"Cada toque cambia de dirección. No te salgas."
+],
+"ar": [
+"ar",
+"الطريق المتعرج — ألعاب Fix",
+"كل لمسة تغير الاتجاه. ابقَ على الطريق."
+]
+},
+"/games/stick-bridge": {
+"ko": [
+"ko",
+"막대 다리 놓기 — Fix 미니게임",
+"누르고 있으면 막대가 자라요. 다음 기둥에 딱 걸치게 놓으세요."
+],
+"en": [
+"en",
+"Stick Bridge — Fix Mini Games",
+"Hold to grow the stick, release to drop it onto the next pillar."
+],
+"ja": [
+"ja",
+"棒の橋わたし — Fix ミニゲーム",
+"長押しで棒を伸ばし、次の柱に橋をかけよう。"
+],
+"zh": [
+"zh-CN",
+"伸棒过桥 — Fix 小游戏",
+"按住让棍子变长，松手搭到下一根柱子。"
+],
+"hi": [
+"hi",
+"डंडा पुल — Fix मिनी गेम्स",
+"दबाकर डंडा बढ़ाएँ, छोड़कर अगले खंभे पर गिराएँ।"
+],
+"es": [
+"es",
+"Puente de palo — Fix Minijuegos",
+"Mantén para alargar el palo y suéltalo hasta el siguiente pilar."
+],
+"ar": [
+"ar",
+"جسر العصا — ألعاب Fix",
+"اضغط لتطويل العصا ثم اترك لتصل إلى العمود التالي."
+]
+},
+"/games/hoop-shot": {
+"ko": [
+"ko",
+"농구 슛 — Fix 미니게임",
+"위로 밀어 던지세요. 15번 중 몇 골을 넣을까요?"
+],
+"en": [
+"en",
+"Hoop Shot — Fix Mini Games",
+"Swipe up to shoot. How many of 15 can you sink?"
+],
+"ja": [
+"ja",
+"バスケシュート — Fix ミニゲーム",
+"上にスワイプしてシュート。15本中何本入る？"
+],
+"zh": [
+"zh-CN",
+"投篮 — Fix 小游戏",
+"上滑投篮，15次能进几个？"
+],
+"hi": [
+"hi",
+"बास्केट शॉट — Fix मिनी गेम्स",
+"ऊपर स्वाइप करके गेंद फेंकें। 15 में कितने डालेंगे?"
+],
+"es": [
+"es",
+"Tiro a canasta — Fix Minijuegos",
+"Desliza hacia arriba para tirar. ¿Cuántas de 15 metes?"
+],
+"ar": [
+"ar",
+"رمية السلة — ألعاب Fix",
+"اسحب للأعلى للتسديد. كم تسجل من 15؟"
+]
+},
+"/games/bow-aim": {
+"ko": [
+"ko",
+"양궁 과녁 맞히기 — Fix 미니게임",
+"조준선이 움직일 때 눌러 쏘세요. 바람을 읽어야 해요. 10발."
+],
+"en": [
+"en",
+"Archery — Fix Mini Games",
+"Tap to loose as the arrow sways. Watch the wind. 10 arrows."
+],
+"ja": [
+"ja",
+"アーチェリー — Fix ミニゲーム",
+"揺れる矢をタップで放つ。風に注意。10本。"
+],
+"zh": [
+"zh-CN",
+"射箭 — Fix 小游戏",
+"看准摆动时点击放箭，注意风向。共10箭。"
+],
+"hi": [
+"hi",
+"तीरंदाज़ी — Fix मिनी गेम्स",
+"हिलते तीर को सही समय पर छोड़ें। हवा देखें। 10 तीर।"
+],
+"es": [
+"es",
+"Tiro con arco — Fix Minijuegos",
+"Toca para disparar mientras se mueve. Atento al viento. 10 flechas."
+],
+"ar": [
+"ar",
+"الرماية — ألعاب Fix",
+"المس للإطلاق أثناء تأرجح السهم وانتبه للريح. 10 سهام."
+]
+},
+"/games/putt-golf": {
+"ko": [
+"ko",
+"미니 골프 — Fix 미니게임",
+"뒤로 당겼다 놓아 치세요. 6홀을 적은 타수로."
+],
+"en": [
+"en",
+"Mini Golf — Fix Mini Games",
+"Pull back and release to putt. Finish 6 holes in as few strokes as you can."
+],
+"ja": [
+"ja",
+"ミニゴルフ — Fix ミニゲーム",
+"引いて離して打つ。6ホールを少ない打数で。"
+],
+"zh": [
+"zh-CN",
+"迷你高尔夫 — Fix 小游戏",
+"向后拉再松开击球，用最少杆数打完6洞。"
+],
+"hi": [
+"hi",
+"मिनी गोल्फ़ — Fix मिनी गेम्स",
+"पीछे खींचकर छोड़ें। कम से कम शॉट में 6 होल।"
+],
+"es": [
+"es",
+"Minigolf — Fix Minijuegos",
+"Tira hacia atrás y suelta. Completa 6 hoyos con pocos golpes."
+],
+"ar": [
+"ar",
+"غولف مصغر — ألعاب Fix",
+"اسحب للخلف واترك. أنهِ 6 حفر بأقل ضربات."
+]
+},
+"/games/spot-kick": {
+"ko": [
+"ko",
+"승부차기 — Fix 미니게임",
+"골대 안 원하는 곳을 눌러 차세요. 10번."
+],
+"en": [
+"en",
+"Penalty Kicks — Fix Mini Games",
+"Tap where you want to shoot. 10 kicks against the keeper."
+],
+"ja": [
+"ja",
+"PK戦 — Fix ミニゲーム",
+"ゴール内のねらう場所をタップ。10本。"
+],
+"zh": [
+"zh-CN",
+"点球大战 — Fix 小游戏",
+"点击球门内想射的位置，共10球。"
+],
+"hi": [
+"hi",
+"पेनल्टी शूट — Fix मिनी गेम्स",
+"गोल में जहाँ मारना हो वहाँ टैप करें। 10 किक।"
+],
+"es": [
+"es",
+"Penaltis — Fix Minijuegos",
+"Toca donde quieras chutar. 10 lanzamientos."
+],
+"ar": [
+"ar",
+"ركلات الترجيح — ألعاب Fix",
+"المس المكان الذي تريد التسديد إليه. 10 ركلات."
+]
+},
+"/games/ten-pins": {
+"ko": [
+"ko",
+"볼링 5프레임 — Fix 미니게임",
+"공을 끌어 위치를 잡고 손을 떼면 굴러가요."
+],
+"en": [
+"en",
+"Bowling, 5 Frames — Fix Mini Games",
+"Drag to line up, release to roll."
+],
+"ja": [
+"ja",
+"ボウリング5フレーム — Fix ミニゲーム",
+"位置を合わせて指を離すと転がる。"
+],
+"zh": [
+"zh-CN",
+"保龄球5局 — Fix 小游戏",
+"拖动对准，松手出球。"
+],
+"hi": [
+"hi",
+"बॉलिंग 5 फ्रेम — Fix मिनी गेम्स",
+"खिसकाकर निशाना लगाएँ, छोड़ते ही गेंद लुढ़केगी।"
+],
+"es": [
+"es",
+"Bolos, 5 turnos — Fix Minijuegos",
+"Arrastra para apuntar y suelta para lanzar."
+],
+"ar": [
+"ar",
+"البولينغ 5 جولات — ألعاب Fix",
+"اسحب للتصويب واترك لدحرجة الكرة."
+]
+},
+"/games/air-puck": {
+"ko": [
+"ko",
+"에어 퍽 대결 — Fix 미니게임",
+"내 판을 끌어 상대 골에 넣으세요. 5점 먼저."
+],
+"en": [
+"en",
+"Air Puck — Fix Mini Games",
+"Drag your mallet and score in the far goal. First to 5."
+],
+"ja": [
+"ja",
+"エアホッケー対戦 — Fix ミニゲーム",
+"マレットを動かして相手ゴールへ。5点先取。"
+],
+"zh": [
+"zh-CN",
+"气垫球对战 — Fix 小游戏",
+"拖动球拍把球打进对方球门，先得5分胜。"
+],
+"hi": [
+"hi",
+"एयर पक — Fix मिनी गेम्स",
+"अपना मैलेट खिसकाकर गोल करें। पहले 5 अंक।"
+],
+"es": [
+"es",
+"Disco de aire — Fix Minijuegos",
+"Arrastra tu mazo y marca en la portería rival. A 5 goles."
+],
+"ar": [
+"ar",
+"قرص الهواء — ألعاب Fix",
+"حرّك مضربك وسجل في مرمى الخصم. أول من يصل 5."
+]
+},
+"/games/trail-duel": {
+"ko": [
+"ko",
+"궤적 대결 — Fix 미니게임",
+"밀어서 방향을 바꾸세요. 벽과 선에 먼저 부딪히면 져요. 5판 중 3승."
+],
+"en": [
+"en",
+"Trail Duel — Fix Mini Games",
+"Swipe to steer. First to hit a wall or line loses. Win 3 of 5."
+],
+"ja": [
+"ja",
+"軌跡バトル — Fix ミニゲーム",
+"スワイプで方向転換。壁や線に当たると負け。5戦3勝。"
+],
+"zh": [
+"zh-CN",
+"轨迹对决 — Fix 小游戏",
+"滑动转向，先撞墙或线者输。五局三胜。"
+],
+"hi": [
+"hi",
+"लकीर मुकाबला — Fix मिनी गेम्स",
+"स्वाइप से मोड़ें। दीवार या लकीर से टकराने वाला हारेगा। 5 में 3 जीतें।"
+],
+"es": [
+"es",
+"Duelo de estelas — Fix Minijuegos",
+"Desliza para girar. Pierde quien choque primero. Gana 3 de 5."
+],
+"ar": [
+"ar",
+"مبارزة الأثر — ألعاب Fix",
+"اسحب للتوجيه. من يصطدم أولًا يخسر. اربح 3 من 5."
+]
+},
+"/games/land-claim": {
+"ko": [
+"ko",
+"땅따먹기 — Fix 미니게임",
+"밀어서 움직이며 선으로 둘러 땅을 65% 차지하세요. 빨간 점을 조심."
+],
+"en": [
+"en",
+"Land Claim — Fix Mini Games",
+"Swipe to draw loops and claim 65% of the field. Watch the red balls."
+],
+"ja": [
+"ja",
+"陣取り — Fix ミニゲーム",
+"スワイプで線を引き、65%を囲もう。赤い球に注意。"
+],
+"zh": [
+"zh-CN",
+"圈地 — Fix 小游戏",
+"滑动画线圈地，占领65%。小心红球。"
+],
+"hi": [
+"hi",
+"ज़मीन घेरो — Fix मिनी गेम्स",
+"स्वाइप से घेरा बनाकर 65% ज़मीन लें। लाल गेंद से बचें।"
+],
+"es": [
+"es",
+"Conquista terreno — Fix Minijuegos",
+"Desliza para cercar el 65 % del campo. Cuidado con las bolas rojas."
+],
+"ar": [
+"ar",
+"احتلال الأرض — ألعاب Fix",
+"اسحب لرسم حدود وامتلك 65% من الساحة. احذر الكرات الحمراء."
+]
+},
+"/games/drop-merge": {
+"ko": [
+"ko",
+"숫자 떨어뜨려 합치기 — Fix 미니게임",
+"줄을 눌러 숫자를 떨어뜨리고 같은 숫자를 붙여 키우세요."
+],
+"en": [
+"en",
+"Drop and Merge — Fix Mini Games",
+"Tap a column to drop a number. Matching neighbours merge and grow."
+],
+"ja": [
+"ja",
+"落として合体 — Fix ミニゲーム",
+"列をタップして数字を落とし、同じ数字を合体。"
+],
+"zh": [
+"zh-CN",
+"下落合成 — Fix 小游戏",
+"点击列投下数字，相同数字合并变大。"
+],
+"hi": [
+"hi",
+"गिराओ और जोड़ो — Fix मिनी गेम्स",
+"कॉलम दबाकर अंक गिराएँ। एक जैसे अंक मिलकर बढ़ते हैं।"
+],
+"es": [
+"es",
+"Suelta y fusiona — Fix Minijuegos",
+"Toca una columna para soltar un número. Los iguales se unen."
+],
+"ar": [
+"ar",
+"أسقط وادمج — ألعاب Fix",
+"المس عمودًا لإسقاط رقم. المتشابهة تندمج وتكبر."
+]
+},
+"/games/color-pour": {
+"ko": [
+"ko",
+"색물 나눠 담기 — Fix 미니게임",
+"병을 눌러 옮겨 담아 같은 색끼리 모으세요. 5단계."
+],
+"en": [
+"en",
+"Color Pour — Fix Mini Games",
+"Pour between tubes until each holds one color. 5 levels."
+],
+"ja": [
+"ja",
+"色水ソート — Fix ミニゲーム",
+"試験管を選んで移し、色ごとにそろえよう。全5面。"
+],
+"zh": [
+"zh-CN",
+"倒水分色 — Fix 小游戏",
+"在试管间倒液，让每管只有一种颜色。共5关。"
+],
+"hi": [
+"hi",
+"रंग छाँटो — Fix मिनी गेम्स",
+"ट्यूब में रंग उड़ेलकर हर ट्यूब एक रंग की करें। 5 स्तर।"
+],
+"es": [
+"es",
+"Trasvasa colores — Fix Minijuegos",
+"Vierte entre tubos hasta que cada uno tenga un color. 5 niveles."
+],
+"ar": [
+"ar",
+"فرز الألوان — ألعاب Fix",
+"اسكب بين الأنابيب حتى يضم كل أنبوب لونًا واحدًا. 5 مراحل."
+]
+},
+"/games/block-fit": {
+"ko": [
+"ko",
+"블록 채우기 8×8 — Fix 미니게임",
+"아래 조각을 고르고 판을 눌러 놓으세요. 줄을 채우면 사라져요."
+],
+"en": [
+"en",
+"Block Fit 8×8 — Fix Mini Games",
+"Pick a piece, tap the board to place it. Full rows and columns clear."
+],
+"ja": [
+"ja",
+"ブロックはめ8×8 — Fix ミニゲーム",
+"下の形を選んで盤に置く。列がそろうと消える。"
+],
+"zh": [
+"zh-CN",
+"方块填格 8×8 — Fix 小游戏",
+"选下方方块点棋盘放置，填满行列即消除。"
+],
+"hi": [
+"hi",
+"ब्लॉक भरो 8×8 — Fix मिनी गेम्स",
+"टुकड़ा चुनें, बोर्ड पर रखें। पूरी कतार साफ़ होती है।"
+],
+"es": [
+"es",
+"Encaja bloques 8×8 — Fix Minijuegos",
+"Elige una pieza y colócala. Las filas llenas desaparecen."
+],
+"ar": [
+"ar",
+"تركيب القطع 8×8 — ألعاب Fix",
+"اختر قطعة وضعها على اللوحة. الصفوف الممتلئة تختفي."
+]
+},
+"/games/pipe-link": {
+"ko": [
+"ko",
+"파이프 연결 — Fix 미니게임",
+"타일을 눌러 돌려 모든 파이프를 초록 물탱크에 이으세요."
+],
+"en": [
+"en",
+"Pipe Link — Fix Mini Games",
+"Tap to rotate tiles until every pipe connects to the green source."
+],
+"ja": [
+"ja",
+"パイプつなぎ — Fix ミニゲーム",
+"タイルを回して全部を緑の水源につなごう。"
+],
+"zh": [
+"zh-CN",
+"接水管 — Fix 小游戏",
+"点击旋转方块，让所有水管连到绿色水源。"
+],
+"hi": [
+"hi",
+"पाइप जोड़ो — Fix मिनी गेम्स",
+"टाइल घुमाकर हर पाइप हरे स्रोत से जोड़ें।"
+],
+"es": [
+"es",
+"Conecta tuberías — Fix Minijuegos",
+"Gira las piezas hasta unir todas con la fuente verde."
+],
+"ar": [
+"ar",
+"وصل الأنابيب — ألعاب Fix",
+"أدر القطع حتى تتصل كل الأنابيب بالمصدر الأخضر."
+]
+},
+"/games/car-exit": {
+"ko": [
+"ko",
+"주차장 빠져나가기 — Fix 미니게임",
+"다른 차를 밀어 빨간 차를 오른쪽 출구로. 5단계."
+],
+"en": [
+"en",
+"Parking Escape — Fix Mini Games",
+"Slide other cars aside and drive the red one out on the right. 5 levels."
+],
+"ja": [
+"ja",
+"駐車場から脱出 — Fix ミニゲーム",
+"他の車をずらして赤い車を右の出口へ。全5面。"
+],
+"zh": [
+"zh-CN",
+"停车场突围 — Fix 小游戏",
+"挪开其他车辆，让红车从右侧出口开出。共5关。"
+],
+"hi": [
+"hi",
+"पार्किंग से निकलो — Fix मिनी गेम्स",
+"दूसरी गाड़ियाँ खिसकाकर लाल कार दाएँ निकालें। 5 स्तर।"
+],
+"es": [
+"es",
+"Sal del aparcamiento — Fix Minijuegos",
+"Aparta los coches y saca el rojo por la derecha. 5 niveles."
+],
+"ar": [
+"ar",
+"الخروج من الموقف — ألعاب Fix",
+"حرّك السيارات وأخرج الحمراء من اليمين. 5 مراحل."
+]
+},
+"/games/draughts": {
+"ko": [
+"ko",
+"체커 — Fix 미니게임",
+"대각선으로 움직이고 뛰어넘어 잡으세요. 잡을 수 있으면 꼭 잡아야 해요."
+],
+"en": [
+"en",
+"Checkers — Fix Mini Games",
+"Move diagonally and jump to capture. Captures are mandatory."
+],
+"ja": [
+"ja",
+"チェッカー — Fix ミニゲーム",
+"斜めに進み、飛び越えて取る。取れるときは必ず取る。"
+],
+"zh": [
+"zh-CN",
+"西洋跳棋 — Fix 小游戏",
+"斜走跳吃，能吃必须吃。"
+],
+"hi": [
+"hi",
+"चेकर्स — Fix मिनी गेम्स",
+"तिरछा चलें और कूदकर मारें। मारना ज़रूरी है।"
+],
+"es": [
+"es",
+"Damas — Fix Minijuegos",
+"Mueve en diagonal y salta para capturar. Capturar es obligatorio."
+],
+"ar": [
+"ar",
+"الداما — ألعاب Fix",
+"تحرك قطريًا واقفز للأسر. الأسر إلزامي."
+]
+},
+"/games/cell-spread": {
+"ko": [
+"ko",
+"세포 번식 대결 — Fix 미니게임",
+"옆이나 두 칸 뛰어 옮기면 닿은 상대 세포가 내 편이 돼요."
+],
+"en": [
+"en",
+"Cell Spread — Fix Mini Games",
+"Grow one step or jump two; touching enemy cells turn yours."
+],
+"ja": [
+"ja",
+"細胞ふやし対戦 — Fix ミニゲーム",
+"1マス増殖か2マス跳び。隣の敵が味方に。"
+],
+"zh": [
+"zh-CN",
+"细胞扩张 — Fix 小游戏",
+"邻格复制或跳两格，相邻敌子变己方。"
+],
+"hi": [
+"hi",
+"कोशिका फैलाओ — Fix मिनी गेम्स",
+"एक कदम बढ़ें या दो कूदें; सटी विरोधी कोशिकाएँ आपकी।"
+],
+"es": [
+"es",
+"Expansión celular — Fix Minijuegos",
+"Crece un paso o salta dos; las rivales vecinas pasan a ser tuyas."
+],
+"ar": [
+"ar",
+"انتشار الخلايا — ألعاب Fix",
+"انمُ خطوة أو اقفز خطوتين؛ خلايا الخصم المجاورة تصير لك."
+]
+},
+"/games/seed-pits": {
+"ko": [
+"ko",
+"구슬 옮기기 (만칼라) — Fix 미니게임",
+"아래 구멍을 골라 씨앗을 뿌려 내 창고(오른쪽)에 더 많이 모으세요."
+],
+"en": [
+"en",
+"Mancala — Fix Mini Games",
+"Pick a pit on your row and sow. Collect the most in your store on the right."
+],
+"ja": [
+"ja",
+"マンカラ — Fix ミニゲーム",
+"下の穴を選んで種をまき、右の自分の倉に多く集めよう。"
+],
+"zh": [
+"zh-CN",
+"播棋 — Fix 小游戏",
+"选下排的坑播种，右侧仓库多者胜。"
+],
+"hi": [
+"hi",
+"मनकला — Fix मिनी गेम्स",
+"अपनी कतार का गड्ढा चुनकर बीज बाँटें। दाएँ भंडार में अधिक जमा करें।"
+],
+"es": [
+"es",
+"Mancala — Fix Minijuegos",
+"Elige un hoyo de tu fila y siembra. Junta más en tu almacén derecho."
+],
+"ar": [
+"ar",
+"المنقلة — ألعاب Fix",
+"اختر حفرة من صفك ووزّع البذور. اجمع الأكثر في مخزنك الأيمن."
+]
+},
+"/games/last-stick": {
+"ko": [
+"ko",
+"마지막 막대 안 가져가기 — Fix 미니게임",
+"한 줄에서 원하는 만큼 가져가고 ✔. 마지막 막대를 가져가면 져요."
+],
+"en": [
+"en",
+"Last Stick Loses — Fix Mini Games",
+"Take any number from one row, then ✔. Whoever takes the last stick loses."
+],
+"ja": [
+"ja",
+"最後の棒は負け — Fix ミニゲーム",
+"1列から好きな数を取って✔。最後の1本を取ると負け。"
+],
+"zh": [
+"zh-CN",
+"取火柴 — Fix 小游戏",
+"从一行取任意根后按✔，拿到最后一根者输。"
+],
+"hi": [
+"hi",
+"आखिरी तीली हारे — Fix मिनी गेम्स",
+"एक कतार से जितनी चाहें लें, फिर ✔। आखिरी लेने वाला हारता है।"
+],
+"es": [
+"es",
+"El último pierde — Fix Minijuegos",
+"Quita los que quieras de una fila y pulsa ✔. Quien coge el último pierde."
+],
+"ar": [
+"ar",
+"آخر عود يخسر — ألعاب Fix",
+"خذ ما تشاء من صف واحد ثم ✔. من يأخذ الأخير يخسر."
+]
+},
+"/games/fleet-hunt": {
+"ko": [
+"ko",
+"숨은 함대 찾기 — Fix 미니게임",
+"칸을 눌러 숨은 배 5척을 가장 적은 발사로 찾으세요."
+],
+"en": [
+"en",
+"Hidden Fleet — Fix Mini Games",
+"Tap squares to find five hidden ships in as few shots as possible."
+],
+"ja": [
+"ja",
+"かくれ艦隊さがし — Fix ミニゲーム",
+"マスをタップして隠れた5隻を少ない手数で見つけよう。"
+],
+"zh": [
+"zh-CN",
+"寻找舰队 — Fix 小游戏",
+"点击格子，用最少次数找出5艘船。"
+],
+"hi": [
+"hi",
+"छिपा बेड़ा — Fix मिनी गेम्स",
+"खाने दबाकर कम से कम बार में 5 जहाज़ खोजें।"
+],
+"es": [
+"es",
+"Flota oculta — Fix Minijuegos",
+"Toca casillas y halla 5 barcos con los menos disparos."
+],
+"ar": [
+"ar",
+"الأسطول المخفي — ألعاب Fix",
+"المس المربعات واعثر على 5 سفن بأقل عدد من الطلقات."
+]
+},
+"/games/card-tidy": {
+"ko": [
+"ko",
+"카드 정리 (클론다이크) — Fix 미니게임",
+"색을 번갈아 큰 수부터 쌓고, 무늬별로 A부터 K까지 올리세요. 누른 뒤 옮길 곳을 누르세요."
+],
+"en": [
+"en",
+"Klondike Solitaire — Fix Mini Games",
+"Stack in alternating colours, then build each suit A to K. Tap a card, then its target."
+],
+"ja": [
+"ja",
+"クロンダイク — Fix ミニゲーム",
+"色を交互に重ね、マークごとにAからKへ。カード→置き場所の順にタップ。"
+],
+"zh": [
+"zh-CN",
+"经典接龙 — Fix 小游戏",
+"红黑交替叠放，按花色从A收到K。先点牌再点目标。"
+],
+"hi": [
+"hi",
+"क्लोनडाइक — Fix मिनी गेम्स",
+"रंग बदलते हुए सजाएँ, फिर हर सूट A से K तक। पत्ता दबाएँ, फिर जगह।"
+],
+"es": [
+"es",
+"Solitario clásico — Fix Minijuegos",
+"Apila alternando colores y sube cada palo de A a K. Toca carta y destino."
+],
+"ar": [
+"ar",
+"سوليتير كلاسيكي — ألعاب Fix",
+"رتب بألوان متناوبة ثم ابنِ كل نوع من A إلى K. المس الورقة ثم الهدف."
+]
+},
+"/games/sum-thirteen": {
+"ko": [
+"ko",
+"13 만들기 카드 — Fix 미니게임",
+"덮이지 않은 카드 두 장의 합이 13이면 없어져요. K는 혼자 없어져요."
+],
+"en": [
+"en",
+"Pyramid Thirteen — Fix Mini Games",
+"Remove uncovered pairs adding to 13. Kings go alone."
+],
+"ja": [
+"ja",
+"13ピラミッド — Fix ミニゲーム",
+"重なっていない2枚の和が13なら消える。Kは1枚で消える。"
+],
+"zh": [
+"zh-CN",
+"金字塔13 — Fix 小游戏",
+"移走相加为13的两张明牌，K可单独移走。"
+],
+"hi": [
+"hi",
+"पिरामिड 13 — Fix मिनी गेम्स",
+"खुले दो पत्ते जिनका जोड़ 13 हो हटाएँ। K अकेला हटता है।"
+],
+"es": [
+"es",
+"Pirámide 13 — Fix Minijuegos",
+"Quita parejas libres que sumen 13. El rey sale solo."
+],
+"ar": [
+"ar",
+"هرم 13 — ألعاب Fix",
+"أزل أزواجًا مكشوفة مجموعها 13. الملك يُزال وحده."
+]
+},
+"/games/card-chain": {
+"ko": [
+"ko",
+"카드 줄줄이 잇기 — Fix 미니게임",
+"펼친 카드보다 1 크거나 작은 맨 아래 카드를 이어 가져가세요."
+],
+"en": [
+"en",
+"Card Chain — Fix Mini Games",
+"Take any front card one higher or lower than the open card."
+],
+"ja": [
+"ja",
+"カードつなぎ — Fix ミニゲーム",
+"場の札より1大きいか小さい手前の札を取ろう。"
+],
+"zh": [
+"zh-CN",
+"纸牌接龙链 — Fix 小游戏",
+"取走比明牌大1或小1的末张牌。"
+],
+"hi": [
+"hi",
+"पत्तों की लड़ी — Fix मिनी गेम्स",
+"खुले पत्ते से 1 बड़ा या छोटा आगे का पत्ता उठाएँ।"
+],
+"es": [
+"es",
+"Cadena de cartas — Fix Minijuegos",
+"Toma la carta delantera que sea uno más o menos que la abierta."
+],
+"ar": [
+"ar",
+"سلسلة الورق — ألعاب Fix",
+"خذ ورقة أمامية أعلى أو أقل بواحد من المكشوفة."
+]
+},
+"/games/seat-memory": {
+"ko": [
+"ko",
+"숫자 자리 기억 — Fix 미니게임",
+"숫자 위치를 외운 뒤 1부터 차례로 누르세요. 첫 번째를 누르면 숫자가 가려져요."
+],
+"en": [
+"en",
+"Number Spots — Fix Mini Games",
+"Memorise the spots, then tap 1, 2, 3… The numbers hide after your first tap."
+],
+"ja": [
+"ja",
+"数字の場所記憶 — Fix ミニゲーム",
+"場所を覚えて1から順にタップ。最初のタップで数字が隠れる。"
+],
+"zh": [
+"zh-CN",
+"数字位置记忆 — Fix 小游戏",
+"记住位置后按1、2、3点击，首次点击后数字隐藏。"
+],
+"hi": [
+"hi",
+"अंक स्थान याद — Fix मिनी गेम्स",
+"जगह याद करें, 1 से क्रम में दबाएँ। पहले टैप के बाद अंक छिपेंगे।"
+],
+"es": [
+"es",
+"Posición de números — Fix Minijuegos",
+"Memoriza y toca en orden. Tras el primer toque se ocultan."
+],
+"ar": [
+"ar",
+"أماكن الأرقام — ألعاب Fix",
+"احفظ الأماكن ثم المس بالترتيب. تختفي الأرقام بعد أول لمسة."
+]
+},
+"/games/tile-recall": {
+"ko": [
+"ko",
+"칠한 칸 기억하기 — Fix 미니게임",
+"잠깐 보이는 칸을 외워 똑같이 누르세요."
+],
+"en": [
+"en",
+"Tile Recall — Fix Mini Games",
+"Remember which tiles lit up, then tap them."
+],
+"ja": [
+"ja",
+"光ったマス記憶 — Fix ミニゲーム",
+"光ったマスを覚えてタップしよう。"
+],
+"zh": [
+"zh-CN",
+"方格记忆 — Fix 小游戏",
+"记住亮起的格子再点出来。"
+],
+"hi": [
+"hi",
+"टाइल याद करो — Fix मिनी गेम्स",
+"जो खाने चमके उन्हें याद करके दबाएँ।"
+],
+"es": [
+"es",
+"Memoria de casillas — Fix Minijuegos",
+"Recuerda las casillas iluminadas y tócalas."
+],
+"ar": [
+"ar",
+"تذكر المربعات — ألعاب Fix",
+"تذكر المربعات المضيئة ثم المسها."
+]
+},
+"/games/number-rain": {
+"ko": [
+"ko",
+"숫자 비 막기 — Fix 미니게임",
+"떨어지는 숫자를 아래 버튼으로 입력해 없애세요."
+],
+"en": [
+"en",
+"Number Rain — Fix Mini Games",
+"Type the falling numbers before they land."
+],
+"ja": [
+"ja",
+"数字の雨 — Fix ミニゲーム",
+"落ちる数字を着地前に入力しよう。"
+],
+"zh": [
+"zh-CN",
+"数字雨 — Fix 小游戏",
+"在数字落地前输入它。"
+],
+"hi": [
+"hi",
+"अंकों की बारिश — Fix मिनी गेम्स",
+"गिरने से पहले अंक टाइप करें।"
+],
+"es": [
+"es",
+"Lluvia de números — Fix Minijuegos",
+"Escribe los números antes de que caigan."
+],
+"ar": [
+"ar",
+"مطر الأرقام — ألعاب Fix",
+"اكتب الأرقام قبل أن تسقط."
+]
+},
+"/games/aim-thirty": {
+"ko": [
+"ko",
+"과녁 30개 빨리 누르기 — Fix 미니게임",
+"과녁 30개를 최대한 빨리. 빗나가면 0.5초 추가."
+],
+"en": [
+"en",
+"Aim 30 — Fix Mini Games",
+"Hit 30 targets as fast as you can. Each miss adds 0.5 s."
+],
+"ja": [
+"ja",
+"まと30個 — Fix ミニゲーム",
+"30個の的を最速で。ミスは+0.5秒。"
+],
+"zh": [
+"zh-CN",
+"速点30靶 — Fix 小游戏",
+"尽快点中30个靶，失误加0.5秒。"
+],
+"hi": [
+"hi",
+"30 निशाने — Fix मिनी गेम्स",
+"30 निशाने जल्दी लगाएँ। चूक पर +0.5 सेकंड।"
+],
+"es": [
+"es",
+"Puntería 30 — Fix Minijuegos",
+"Acierta 30 dianas rápido. Cada fallo suma 0,5 s."
+],
+"ar": [
+"ar",
+"30 هدفًا — ألعاب Fix",
+"أصب 30 هدفًا بأسرع وقت. كل خطأ يضيف 0.5 ثانية."
+]
+},
+"/games/big-pick": {
+"ko": [
+"ko",
+"더 큰 쪽 고르기 — Fix 미니게임",
+"두 수나 식 중 값이 큰 쪽을 30초 동안 고르세요."
+],
+"en": [
+"en",
+"Which Is Bigger — Fix Mini Games",
+"Pick the larger number or expression for 30 seconds."
+],
+"ja": [
+"ja",
+"大きいのはどっち — Fix ミニゲーム",
+"30秒間、値の大きい方を選ぼう。"
+],
+"zh": [
+"zh-CN",
+"比大小 — Fix 小游戏",
+"30秒内选值更大的一边。"
+],
+"hi": [
+"hi",
+"बड़ा कौन — Fix मिनी गेम्स",
+"30 सेकंड तक बड़ी संख्या चुनें।"
+],
+"es": [
+"es",
+"¿Cuál es mayor? — Fix Minijuegos",
+"Elige el valor más grande durante 30 s."
+],
+"ar": [
+"ar",
+"أيهما أكبر — ألعاب Fix",
+"اختر القيمة الأكبر لمدة 30 ثانية."
+]
+},
+"/games/flash-count": {
+"ko": [
+"ko",
+"반짝 개수 세기 — Fix 미니게임",
+"잠깐 보인 점이 몇 개였는지 고르세요. 10문제."
+],
+"en": [
+"en",
+"Flash Count — Fix Mini Games",
+"How many dots flashed by? 10 rounds."
+],
+"ja": [
+"ja",
+"一瞬かぞえ — Fix ミニゲーム",
+"一瞬見えた点はいくつ？全10問。"
+],
+"zh": [
+"zh-CN",
+"闪现数点 — Fix 小游戏",
+"刚才闪过几个点？共10题。"
+],
+"hi": [
+"hi",
+"झलक गिनती — Fix मिनी गेम्स",
+"पल भर दिखे बिंदु कितने थे? 10 दौर।"
+],
+"es": [
+"es",
+"Cuenta rápida — Fix Minijuegos",
+"¿Cuántos puntos viste? 10 rondas."
+],
+"ar": [
+"ar",
+"عدّ سريع — ألعاب Fix",
+"كم نقطة ومضت؟ 10 جولات."
+]
+},
+"/games/arrow-swipe": {
+"ko": [
+"ko",
+"화살표 따라 밀기 — Fix 미니게임",
+"화살표 방향으로 밀고, 빨간 화면이면 반대로! 30초."
+],
+"en": [
+"en",
+"Arrow Swipe — Fix Mini Games",
+"Swipe the arrow's way, but the opposite way on red. 30 seconds."
+],
+"ja": [
+"ja",
+"矢印スワイプ — Fix ミニゲーム",
+"矢印の方向へ。赤い画面は逆へ。30秒。"
+],
+"zh": [
+"zh-CN",
+"箭头滑动 — Fix 小游戏",
+"按箭头方向滑，红色画面则反向。30秒。"
+],
+"hi": [
+"hi",
+"तीर स्वाइप — Fix मिनी गेम्स",
+"तीर की दिशा में स्वाइप करें, लाल पर उल्टा। 30 सेकंड।"
+],
+"es": [
+"es",
+"Desliza flechas — Fix Minijuegos",
+"Desliza según la flecha; en rojo, al revés. 30 s."
+],
+"ar": [
+"ar",
+"اسحب مع السهم — ألعاب Fix",
+"اسحب باتجاه السهم، وبالعكس على الأحمر. 30 ثانية."
+]
+},
+"/games/lane-tiles": {
+"ko": [
+"ko",
+"내려오는 칸 누르기 — Fix 미니게임",
+"맨 아래의 보라색 칸부터 차례로 누르세요. 빗누르면 끝."
+],
+"en": [
+"en",
+"Falling Tiles — Fix Mini Games",
+"Tap the lowest tile in its lane, in order. One wrong tap ends it."
+],
+"ja": [
+"ja",
+"落ちるタイル — Fix ミニゲーム",
+"一番下のタイルから順にタップ。ミスで終了。"
+],
+"zh": [
+"zh-CN",
+"下落方块 — Fix 小游戏",
+"按顺序点最下面的方块，点错结束。"
+],
+"hi": [
+"hi",
+"गिरती टाइलें — Fix मिनी गेम्स",
+"सबसे नीचे वाली टाइल क्रम से दबाएँ। एक गलती पर खेल खत्म।"
+],
+"es": [
+"es",
+"Fichas que caen — Fix Minijuegos",
+"Toca en orden la ficha más baja. Un fallo termina."
+],
+"ar": [
+"ar",
+"المربعات الساقطة — ألعاب Fix",
+"المس أدنى مربع بالترتيب. خطأ واحد ينهي اللعبة."
+]
+},
+"/games/make-target": {
+"ko": [
+"ko",
+"네 수 계산 퍼즐 — Fix 미니게임",
+"숫자 → 기호 → 숫자 순서로 눌러 네 수로 24를 만드세요."
+],
+"en": [
+"en",
+"Four-Number Math — Fix Mini Games",
+"Tap number, operator, number until the four numbers make 24."
+],
+"ja": [
+"ja",
+"4つの数の計算 — Fix ミニゲーム",
+"数字→記号→数字の順にタップして24に。"
+],
+"zh": [
+"zh-CN",
+"四数计算 — Fix 小游戏",
+"依次点数字、符号、数字，用四个数算出24。"
+],
+"hi": [
+"hi",
+"चार अंक गणित — Fix मिनी गेम्स",
+"अंक, चिह्न, अंक दबाकर चारों से 24 बनाएँ।"
+],
+"es": [
+"es",
+"Cálculo con cuatro — Fix Minijuegos",
+"Toca número, signo y número hasta obtener 24."
+],
+"ar": [
+"ar",
+"حساب الأربعة أرقام — ألعاب Fix",
+"المس رقمًا ثم عملية ثم رقمًا حتى تحصل على 24."
+]
+},
+"/games/magic-square": {
+"ko": [
+"ko",
+"마방진 맞추기 — Fix 미니게임",
+"두 칸을 눌러 바꿔 가로·세로·대각선 합이 모두 15가 되게 하세요."
+],
+"en": [
+"en",
+"Magic Square — Fix Mini Games",
+"Swap cells until every row, column and diagonal makes 15."
+],
+"ja": [
+"ja",
+"魔方陣 — Fix ミニゲーム",
+"2マスを入れ替えて縦横斜めの合計を15に。"
+],
+"zh": [
+"zh-CN",
+"幻方 — Fix 小游戏",
+"交换格子使每行、列、对角线和为15。"
+],
+"hi": [
+"hi",
+"जादुई वर्ग — Fix मिनी गेम्स",
+"खाने बदलें ताकि हर कतार, स्तंभ, विकर्ण 15 हो।"
+],
+"es": [
+"es",
+"Cuadrado mágico — Fix Minijuegos",
+"Intercambia hasta que filas, columnas y diagonales sumen 15."
+],
+"ar": [
+"ar",
+"المربع السحري — ألعاب Fix",
+"بدّل الخانات حتى يساوي كل صف وعمود وقطر 15."
+]
+},
+"/games/zero-one": {
+"ko": [
+"ko",
+"0·1 채우기 퍼즐 — Fix 미니게임",
+"각 줄에 0과 1이 3개씩, 같은 수는 3개 연속 금지, 같은 줄 금지."
+],
+"en": [
+"en",
+"Zeros and Ones — Fix Mini Games",
+"Three 0s and three 1s per line, never three in a row, no two rows alike."
+],
+"ja": [
+"ja",
+"0と1のパズル — Fix ミニゲーム",
+"各列に0と1が3つずつ。3連続と同じ行は禁止。"
+],
+"zh": [
+"zh-CN",
+"01填格 — Fix 小游戏",
+"每行0和1各三个，不得三连，行不重复。"
+],
+"hi": [
+"hi",
+"0-1 पहेली — Fix मिनी गेम्स",
+"हर कतार में तीन 0, तीन 1; लगातार तीन नहीं, कतारें अलग।"
+],
+"es": [
+"es",
+"Ceros y unos — Fix Minijuegos",
+"Tres 0 y tres 1 por línea, sin tres seguidos ni filas iguales."
+],
+"ar": [
+"ar",
+"أصفار وآحاد — ألعاب Fix",
+"ثلاثة 0 وثلاثة 1 في كل خط، دون ثلاثة متتالية أو صفين متماثلين."
+]
+},
+"/games/tower-view": {
+"ko": [
+"ko",
+"건물 높이 퍼즐 — Fix 미니게임",
+"1~4층을 줄마다 한 번씩. 바깥 숫자는 그쪽에서 보이는 건물 수예요."
+],
+"en": [
+"en",
+"Building Heights Puzzle — Fix Mini Games",
+"Heights 1–4 once per line. Edge numbers say how many towers you can see."
+],
+"ja": [
+"ja",
+"ビル高さパズル — Fix ミニゲーム",
+"各列に1〜4階を1つずつ。外の数字は見えるビルの数。"
+],
+"zh": [
+"zh-CN",
+"楼高谜题 — Fix 小游戏",
+"每行列1-4层各一次，边上数字是能看到的楼数。"
+],
+"hi": [
+"hi",
+"इमारत पहेली — Fix मिनी गेम्स",
+"हर कतार में 1–4 ऊँचाई एक बार। किनारे का अंक दिखने वाली इमारतें।"
+],
+"es": [
+"es",
+"Puzle de alturas — Fix Minijuegos",
+"Alturas 1–4 sin repetir. El borde indica cuántas torres se ven."
+],
+"ar": [
+"ar",
+"لغز ارتفاع المباني — ألعاب Fix",
+"الارتفاعات 1–4 مرة في كل خط. أرقام الحافة عدد الأبراج المرئية."
+]
+},
+"/games/mirror-light": {
+"ko": [
+"ko",
+"거울로 빛 보내기 — Fix 미니게임",
+"거울을 눌러 돌려 빛이 오른쪽 빨간 점에 닿게 하세요. 5단계."
+],
+"en": [
+"en",
+"Mirror Beam — Fix Mini Games",
+"Tap mirrors to turn them until the beam hits the red target. 5 levels."
+],
+"ja": [
+"ja",
+"ミラーで光を送る — Fix ミニゲーム",
+"鏡を回して光を赤い的へ。全5面。"
+],
+"zh": [
+"zh-CN",
+"镜面引光 — Fix 小游戏",
+"旋转镜子让光到达红点。共5关。"
+],
+"hi": [
+"hi",
+"दर्पण किरण — Fix मिनी गेम्स",
+"दर्पण घुमाकर रोशनी लाल निशान तक पहुँचाएँ। 5 स्तर।"
+],
+"es": [
+"es",
+"Rayo y espejos — Fix Minijuegos",
+"Gira espejos hasta que el rayo llegue al punto rojo. 5 niveles."
+],
+"ar": [
+"ar",
+"شعاع المرايا — ألعاب Fix",
+"أدر المرايا حتى يصل الشعاع إلى الهدف الأحمر. 5 مراحل."
+]
+},
+"/games/ice-slide": {
+"ko": [
+"ko",
+"펭귄 얼음 미끄럼 — Fix 미니게임",
+"펭귄은 벽이나 바위까지 미끄러져요. 깃발에 멈추게 하세요."
+],
+"en": [
+"en",
+"Penguin Slide — Fix Mini Games",
+"The penguin slides until it hits something. Stop on the flag."
+],
+"ja": [
+"ja",
+"ペンギン氷すべり — Fix ミニゲーム",
+"何かに当たるまで滑る。旗で止まろう。"
+],
+"zh": [
+"zh-CN",
+"企鹅滑冰 — Fix 小游戏",
+"企鹅会一直滑到障碍，让它停在旗上。"
+],
+"hi": [
+"hi",
+"पेंगुइन फिसलन — Fix मिनी गेम्स",
+"पेंगुइन रुकावट तक फिसलता है। झंडे पर रोकें।"
+],
+"es": [
+"es",
+"Pingüino en hielo — Fix Minijuegos",
+"Se desliza hasta chocar. Detenlo en la bandera."
+],
+"ar": [
+"ar",
+"انزلاق البطريق — ألعاب Fix",
+"ينزلق البطريق حتى يصطدم. أوقفه على العلم."
+]
+},
+"/games/color-link": {
+"ko": [
+"ko",
+"같은 색 잇기 — Fix 미니게임",
+"같은 색 점을 끌어 잇고, 선이 겹치지 않게 모든 칸을 채우세요."
+],
+"en": [
+"en",
+"Color Link — Fix Mini Games",
+"Drag to join matching dots without crossing, filling every square."
+],
+"ja": [
+"ja",
+"色つなぎ — Fix ミニゲーム",
+"同じ色を線で結び、交差せず全マスを埋めよう。"
+],
+"zh": [
+"zh-CN",
+"连线配色 — Fix 小游戏",
+"连接同色点，不交叉并填满所有格。"
+],
+"hi": [
+"hi",
+"रंग जोड़ो — Fix मिनी गेम्स",
+"एक रंग के बिंदु जोड़ें, लकीरें न कटें, सब खाने भरें।"
+],
+"es": [
+"es",
+"Une colores — Fix Minijuegos",
+"Une puntos iguales sin cruzar y llena todas las casillas."
+],
+"ar": [
+"ar",
+"وصل الألوان — ألعاب Fix",
+"صِل النقاط المتماثلة دون تقاطع واملأ كل المربعات."
+]
+},
+"/games/turn-tiles": {
+"ko": [
+"ko",
+"그림 조각 돌리기 — Fix 미니게임",
+"조각을 눌러 돌려 그림을 완성하세요. 그림은 매번 달라져요."
+],
+"en": [
+"en",
+"Turn the Tiles — Fix Mini Games",
+"Rotate pieces until the picture is whole. A new picture each time."
+],
+"ja": [
+"ja",
+"絵の回転パズル — Fix ミニゲーム",
+"ピースを回して絵を完成。毎回違う絵。"
+],
+"zh": [
+"zh-CN",
+"旋转拼图 — Fix 小游戏",
+"旋转碎片还原图画，每次都不同。"
+],
+"hi": [
+"hi",
+"टुकड़े घुमाओ — Fix मिनी गेम्स",
+"टुकड़े घुमाकर तस्वीर पूरी करें। हर बार नई।"
+],
+"es": [
+"es",
+"Gira las piezas — Fix Minijuegos",
+"Rota las piezas hasta completar la imagen."
+],
+"ar": [
+"ar",
+"أدر القطع — ألعاب Fix",
+"أدر القطع حتى تكتمل الصورة."
+]
+},
+"/games/queen-place": {
+"ko": [
+"ko",
+"퀸 안 부딪히게 놓기 — Fix 미니게임",
+"같은 줄·대각선에 겹치지 않게 퀸을 놓으세요. 4단계."
+],
+"en": [
+"en",
+"Queens Apart — Fix Mini Games",
+"Place queens so none share a row, column or diagonal. 4 levels."
+],
+"ja": [
+"ja",
+"クイーン配置 — Fix ミニゲーム",
+"縦横斜めが重ならないように置こう。全4面。"
+],
+"zh": [
+"zh-CN",
+"皇后问题 — Fix 小游戏",
+"摆放皇后使其互不在同行列斜线。共4关。"
+],
+"hi": [
+"hi",
+"रानियाँ रखो — Fix मिनी गेम्स",
+"कोई रानी एक कतार या विकर्ण में न हो। 4 स्तर।"
+],
+"es": [
+"es",
+"Reinas sin atacarse — Fix Minijuegos",
+"Colócalas sin compartir fila, columna ni diagonal. 4 niveles."
+],
+"ar": [
+"ar",
+"ملكات متباعدة — ألعاب Fix",
+"ضع الملكات دون تشارك صف أو عمود أو قطر. 4 مراحل."
+]
+},
+"/games/knight-walk": {
+"ko": [
+"ko",
+"기사 말 여행 — Fix 미니게임",
+"말이 ㄱ자로 뛰어 25칸을 한 번씩 모두 밟아 보세요."
+],
+"en": [
+"en",
+"Knight's Tour — Fix Mini Games",
+"Jump like a chess knight and visit all 25 squares once."
+],
+"ja": [
+"ja",
+"ナイトの旅 — Fix ミニゲーム",
+"桂馬飛びで25マスを一度ずつ回ろう。"
+],
+"zh": [
+"zh-CN",
+"骑士巡游 — Fix 小游戏",
+"按马步走遍25格，每格一次。"
+],
+"hi": [
+"hi",
+"घोड़े की यात्रा — Fix मिनी गेम्स",
+"घोड़े की चाल से 25 खाने एक-एक बार घूमें।"
+],
+"es": [
+"es",
+"Paseo del caballo — Fix Minijuegos",
+"Salta como un caballo y visita las 25 casillas una vez."
+],
+"ar": [
+"ar",
+"جولة الحصان — ألعاب Fix",
+"اقفز كحصان الشطرنج وزر 25 مربعًا مرة واحدة."
+]
+},
+"/games/sum-ten": {
+"ko": [
+"ko",
+"더해서 10 만들기 — Fix 미니게임",
+"네모로 끌어 안의 합이 10이면 사라져요. 90초."
+],
+"en": [
+"en",
+"Sum to Ten — Fix Mini Games",
+"Drag a box whose numbers add to 10 to clear them. 90 seconds."
+],
+"ja": [
+"ja",
+"合わせて10 — Fix ミニゲーム",
+"四角く囲んで合計10なら消える。90秒。"
+],
+"zh": [
+"zh-CN",
+"凑十消除 — Fix 小游戏",
+"框选和为10的数字即可消除。90秒。"
+],
+"hi": [
+"hi",
+"जोड़ 10 — Fix मिनी गेम्स",
+"डिब्बा खींचें; जोड़ 10 हो तो हटेंगे। 90 सेकंड।"
+],
+"es": [
+"es",
+"Suma diez — Fix Minijuegos",
+"Arrastra un recuadro que sume 10 para borrarlo. 90 s."
+],
+"ar": [
+"ar",
+"المجموع عشرة — ألعاب Fix",
+"اسحب مربعًا مجموعه 10 لإزالته. 90 ثانية."
+]
+},
+"/games/tile-pairs": {
+"ko": [
+"ko",
+"짝 잇기 — Fix 미니게임",
+"같은 그림을 두 번 이하로 꺾이는 길로 이어 모두 없애세요."
+],
+"en": [
+"en",
+"Pair Link — Fix Mini Games",
+"Clear matching pictures that a path with at most two turns can join."
+],
+"ja": [
+"ja",
+"ペアつなぎ — Fix ミニゲーム",
+"2回以内の曲がりで結べる同じ絵を消そう。"
+],
+"zh": [
+"zh-CN",
+"连连看配对 — Fix 小游戏",
+"消除可用不超过两个拐角连接的相同图案。"
+],
+"hi": [
+"hi",
+"जोड़ी मिलाओ — Fix मिनी गेम्स",
+"अधिकतम दो मोड़ वाले रास्ते से जुड़ी जोड़ी हटाएँ।"
+],
+"es": [
+"es",
+"Une parejas — Fix Minijuegos",
+"Elimina figuras iguales unibles con dos giros como máximo."
+],
+"ar": [
+"ar",
+"وصل الأزواج — ألعاب Fix",
+"أزل الصور المتماثلة التي يصلها مسار بمنعطفين على الأكثر."
+]
+},
+"/games/clock-read": {
+"ko": [
+"ko",
+"시계 읽기 — Fix 미니게임",
+"바늘 시계를 보고 45초 동안 시각을 맞히세요."
+],
+"en": [
+"en",
+"Read the Clock — Fix Mini Games",
+"Read the clock face as many times as you can in 45 seconds."
+],
+"ja": [
+"ja",
+"時計よみ — Fix ミニゲーム",
+"45秒間、時計の時刻を当てよう。"
+],
+"zh": [
+"zh-CN",
+"认时钟 — Fix 小游戏",
+"45秒内尽量多地读出时间。"
+],
+"hi": [
+"hi",
+"घड़ी पढ़ो — Fix मिनी गेम्स",
+"45 सेकंड में घड़ी का समय बताएँ।"
+],
+"es": [
+"es",
+"Lee el reloj — Fix Minijuegos",
+"Lee la hora las veces que puedas en 45 s."
+],
+"ar": [
+"ar",
+"قراءة الساعة — ألعاب Fix",
+"اقرأ الوقت أكبر عدد من المرات في 45 ثانية."
+]
+},
+"/games/cup-track": {
+"ko": [
+"ko",
+"컵 속 구슬 찾기 — Fix 미니게임",
+"컵이 섞여요. 구슬이 든 컵을 눈으로 따라가세요."
+],
+"en": [
+"en",
+"Follow the Cup — Fix Mini Games",
+"The cups shuffle. Track the one hiding the ball."
+],
+"ja": [
+"ja",
+"カップの玉さがし — Fix ミニゲーム",
+"シャッフルを目で追って玉を当てよう。"
+],
+"zh": [
+"zh-CN",
+"猜杯找球 — Fix 小游戏",
+"杯子会交换，盯住藏球的那个。"
+],
+"hi": [
+"hi",
+"कप में गेंद — Fix मिनी गेम्स",
+"कप अदलते-बदलते हैं। गेंद वाले पर नज़र रखें।"
+],
+"es": [
+"es",
+"Sigue el vaso — Fix Minijuegos",
+"Los vasos se mezclan. Sigue el que esconde la bola."
+],
+"ar": [
+"ar",
+"تتبع الكوب — ألعاب Fix",
+"تتبدل الأكواب. تابع الكوب الذي يخفي الكرة."
+]
+},
+"/games/gauge-stop": {
+"ko": [
+"ko",
+"게이지 딱 멈추기 — Fix 미니게임",
+"움직이는 막대가 초록 칸에 올 때 누르세요. 점점 빨라져요."
+],
+"en": [
+"en",
+"Stop the Gauge — Fix Mini Games",
+"Tap when the marker is in the green zone. It keeps speeding up."
+],
+"ja": [
+"ja",
+"ゲージ止め — Fix ミニゲーム",
+"緑の範囲でタップ。どんどん速くなる。"
+],
+"zh": [
+"zh-CN",
+"指针定格 — Fix 小游戏",
+"指针进入绿区时点击，速度越来越快。"
+],
+"hi": [
+"hi",
+"गेज रोको — Fix मिनी गेम्स",
+"निशान हरे हिस्से में हो तब टैप करें। रफ़्तार बढ़ती है।"
+],
+"es": [
+"es",
+"Detén la barra — Fix Minijuegos",
+"Toca cuando la marca esté en verde. Cada vez más rápido."
+],
+"ar": [
+"ar",
+"أوقف المؤشر — ألعاب Fix",
+"المس عندما يكون المؤشر في الأخضر. السرعة تزداد."
+]
+},
+"/games/color-gate": {
+"ko": [
+"ko",
+"색 문 통과 — Fix 미니게임",
+"눌러서 내 색을 바꿔 다가오는 문과 맞추세요."
+],
+"en": [
+"en",
+"Color Gate — Fix Mini Games",
+"Tap to change your color to match each gate."
+],
+"ja": [
+"ja",
+"カラーゲート — Fix ミニゲーム",
+"タップで色を変え、門の色に合わせよう。"
+],
+"zh": [
+"zh-CN",
+"颜色之门 — Fix 小游戏",
+"点击换色，与来门一致。"
+],
+"hi": [
+"hi",
+"रंग द्वार — Fix मिनी गेम्स",
+"टैप करके अपना रंग आने वाले द्वार से मिलाएँ।"
+],
+"es": [
+"es",
+"Puerta de color — Fix Minijuegos",
+"Toca para cambiar de color y coincidir con la puerta."
+],
+"ar": [
+"ar",
+"بوابة اللون — ألعاب Fix",
+"المس لتغيير لونك ليطابق البوابة."
+]
+},
+"/games/ring-guard": {
+"ko": [
+"ko",
+"가운데 지키기 — Fix 미니게임",
+"방패를 돌려 날아오는 구슬을 막으세요."
+],
+"en": [
+"en",
+"Core Shield — Fix Mini Games",
+"Swing the shield around to block incoming orbs."
+],
+"ja": [
+"ja",
+"中心を守れ — Fix ミニゲーム",
+"盾を回して飛んでくる玉を防ごう。"
+],
+"zh": [
+"zh-CN",
+"守护核心 — Fix 小游戏",
+"转动护盾挡住飞来的球。"
+],
+"hi": [
+"hi",
+"केंद्र बचाओ — Fix मिनी गेम्स",
+"ढाल घुमाकर आती गेंदें रोकें।"
+],
+"es": [
+"es",
+"Escudo central — Fix Minijuegos",
+"Gira el escudo para bloquear las esferas."
+],
+"ar": [
+"ar",
+"درع المركز — ألعاب Fix",
+"أدر الدرع لصد الكرات القادمة."
+]
+},
+"/games/line-fishing": {
+"ko": [
+"ko",
+"낚시 — Fix 미니게임",
+"물속을 눌러 낚싯줄을 내려 물고기를 잡으세요. 장화는 감점. 60초."
+],
+"en": [
+"en",
+"Fishing — Fix Mini Games",
+"Tap to drop your line and catch fish; boots cost points. 60 seconds."
+],
+"ja": [
+"ja",
+"つり — Fix ミニゲーム",
+"タップで糸を垂らして魚を釣る。長ぐつは減点。60秒。"
+],
+"zh": [
+"zh-CN",
+"钓鱼 — Fix 小游戏",
+"点击下钩钓鱼，靴子扣分。60秒。"
+],
+"hi": [
+"hi",
+"मछली पकड़ो — Fix मिनी गेम्स",
+"टैप करके डोर डालें; जूता पकड़ने पर अंक कटेंगे। 60 सेकंड।"
+],
+"es": [
+"es",
+"Pesca — Fix Minijuegos",
+"Toca para echar el sedal; las botas restan. 60 s."
+],
+"ar": [
+"ar",
+"الصيد — ألعاب Fix",
+"المس لإنزال الخيط واصطد السمك؛ الحذاء يخصم. 60 ثانية."
+]
+},
+"/games/balance-find": {
+"ko": [
+"ko",
+"저울로 무거운 공 찾기 — Fix 미니게임",
+"9개 중 하나만 무거워요. 저울 2번 안에 찾고 ❓를 눌러 고르세요. ◀▶로 양쪽에 올려요."
+],
+"en": [
+"en",
+"Find the Heavy Ball — Fix Mini Games",
+"One of 9 is heavier. Weigh twice (◀▶ sides), then tap ❓ and pick it."
+],
+"ja": [
+"ja",
+"重い玉さがし — Fix ミニゲーム",
+"9個中1個が重い。天びん2回（◀▶）で調べ、❓で答える。"
+],
+"zh": [
+"zh-CN",
+"称重找球 — Fix 小游戏",
+"9个球有1个偏重。称两次（◀▶两端），再按❓选出。"
+],
+"hi": [
+"hi",
+"भारी गेंद खोजो — Fix मिनी गेम्स",
+"9 में एक भारी है। दो बार तौलें (◀▶), फिर ❓ दबाकर चुनें।"
+],
+"es": [
+"es",
+"La bola pesada — Fix Minijuegos",
+"Una de 9 pesa más. Pesa dos veces (◀▶), luego ❓ y elígela."
+],
+"ar": [
+"ar",
+"الكرة الأثقل — ألعاب Fix",
+"كرة من 9 أثقل. زِن مرتين (◀▶) ثم ❓ واخترها."
+]
+},
+"/games/rule-tap": {
+"ko": [
+"ko",
+"조건 맞는 수 누르기 — Fix 미니게임",
+"위의 조건(2n=짝수, 3n=3의 배수 등)에 맞는 수를 모두 누르세요."
+],
+"en": [
+"en",
+"Rule Tap — Fix Mini Games",
+"Tap every number that fits the rule shown (2n = even, 3n = multiple of 3…)."
+],
+"ja": [
+"ja",
+"条件タップ — Fix ミニゲーム",
+"表示の条件（2n=偶数など）に合う数を全部タップ。"
+],
+"zh": [
+"zh-CN",
+"按规则点数 — Fix 小游戏",
+"点出所有符合规则的数（2n偶数、3n三的倍数等）。"
+],
+"hi": [
+"hi",
+"नियम टैप — Fix मिनी गेम्स",
+"दिखे नियम (2n = सम, 3n = 3 का गुणज) वाले सभी अंक दबाएँ।"
+],
+"es": [
+"es",
+"Toca según la regla — Fix Minijuegos",
+"Toca los números que cumplan la regla (2n = par, 3n = múltiplo de 3)."
+],
+"ar": [
+"ar",
+"المس حسب القاعدة — ألعاب Fix",
+"المس كل الأعداد المطابقة (2n زوجي، 3n مضاعف 3…)."
+]
+},
+"/games/chain-pop": {
+"ko": [
+"ko",
+"연쇄 폭발 — Fix 미니게임",
+"딱 한 번 눌러 폭발을 일으켜 목표 개수만큼 터뜨리세요. 5단계."
+],
+"en": [
+"en",
+"Chain Burst — Fix Mini Games",
+"One tap starts a blast. Set off enough dots to pass. 5 levels."
+],
+"ja": [
+"ja",
+"連鎖ばくはつ — Fix ミニゲーム",
+"1回のタップで爆発。目標数を連鎖させよう。全5面。"
+],
+"zh": [
+"zh-CN",
+"连锁爆破 — Fix 小游戏",
+"只点一次引发爆炸，达到目标数过关。共5关。"
+],
+"hi": [
+"hi",
+"चेन धमाका — Fix मिनी गेम्स",
+"एक टैप से धमाका। लक्ष्य जितने बिंदु फोड़ें। 5 स्तर।"
+],
+"es": [
+"es",
+"Explosión en cadena — Fix Minijuegos",
+"Un solo toque. Alcanza el objetivo. 5 niveles."
+],
+"ar": [
+"ar",
+"انفجار متسلسل — ألعاب Fix",
+"لمسة واحدة تبدأ الانفجار. حقق العدد المطلوب. 5 مراحل."
+]
+},
+"/games/cake-flip": {
+"ko": [
+"ko",
+"팬케이크 뒤집기 — Fix 미니게임",
+"누른 팬케이크 위쪽을 통째로 뒤집어 작은 것부터 아래로 정렬하세요."
+],
+"en": [
+"en",
+"Pancake Flip — Fix Mini Games",
+"Tap a pancake to flip it and all above. Sort small on top, big below."
+],
+"ja": [
+"ja",
+"パンケーキ返し — Fix ミニゲーム",
+"タップした位置から上をひっくり返し、小さい順に。"
+],
+"zh": [
+"zh-CN",
+"煎饼翻转 — Fix 小游戏",
+"点某层翻转其上所有，使上小下大。"
+],
+"hi": [
+"hi",
+"पैनकेक पलटो — Fix मिनी गेम्स",
+"पैनकेक दबाकर ऊपर का ढेर पलटें। छोटा ऊपर, बड़ा नीचे।"
+],
+"es": [
+"es",
+"Voltea tortitas — Fix Minijuegos",
+"Toca para voltear el montón superior. Pequeñas arriba."
+],
+"ar": [
+"ar",
+"قلب الفطائر — ألعاب Fix",
+"المس فطيرة لقلب ما فوقها. رتب الصغيرة أعلى."
+]
+},
+"/games/frog-swap": {
+"ko": [
+"ko",
+"개구리 자리 바꾸기 — Fix 미니게임",
+"개구리는 오른쪽, 거북이는 왼쪽으로만. 한 칸 가거나 하나를 뛰어넘어요."
+],
+"en": [
+"en",
+"Frogs and Turtles — Fix Mini Games",
+"Frogs go right, turtles left: step once or hop over one. Swap sides."
+],
+"ja": [
+"ja",
+"カエルとカメ — Fix ミニゲーム",
+"カエルは右、カメは左へ。1歩か1匹飛び越し。入れ替えよう。"
+],
+"zh": [
+"zh-CN",
+"青蛙换位 — Fix 小游戏",
+"蛙向右龟向左，走一步或跳过一个，交换位置。"
+],
+"hi": [
+"hi",
+"मेंढक-कछुआ — Fix मिनी गेम्स",
+"मेंढक दाएँ, कछुए बाएँ: एक कदम या एक कूद। जगह बदलें।"
+],
+"es": [
+"es",
+"Ranas y tortugas — Fix Minijuegos",
+"Ranas a la derecha, tortugas a la izquierda: paso o salto. Intercámbialas."
+],
+"ar": [
+"ar",
+"الضفادع والسلاحف — ألعاب Fix",
+"الضفادع يمينًا والسلاحف يسارًا: خطوة أو قفزة. بدّل الجانبين."
+]
+},
+"/games/river-boat": {
+"ko": [
+"ko",
+"강 건너기 (늑대·염소·양배추) — Fix 미니게임",
+"사공 없이 늑대와 염소, 염소와 양배추를 함께 두면 안 돼요. 모두 건너게 하세요."
+],
+"en": [
+"en",
+"River Crossing — Fix Mini Games",
+"Never leave wolf with goat, or goat with cabbage, unattended. Get all across."
+],
+"ja": [
+"ja",
+"川渡りパズル — Fix ミニゲーム",
+"人がいない岸にオオカミとヤギ、ヤギとキャベツは禁止。全部渡そう。"
+],
+"zh": [
+"zh-CN",
+"过河谜题 — Fix 小游戏",
+"无人看管时狼和羊、羊和白菜不能同岸。全部运过河。"
+],
+"hi": [
+"hi",
+"नदी पार पहेली — Fix मिनी गेम्स",
+"बिना नाविक भेड़िया-बकरी या बकरी-गोभी साथ न छोड़ें। सबको पार करें।"
+],
+"es": [
+"es",
+"Cruzar el río — Fix Minijuegos",
+"No dejes solos lobo y cabra, ni cabra y col. Pásalos a todos."
+],
+"ar": [
+"ar",
+"عبور النهر — ألعاب Fix",
+"لا تترك الذئب مع الماعز أو الماعز مع الملفوف دونك. اعبر بالجميع."
+]
+},
+"/tools/savings-plan": {
+"ko": [
+"ko",
+"적금 만기 계산기 — Fix",
+"매달 넣는 금액으로 세후 만기 수령액 계산"
+],
+"en": [
+"en",
+"Savings Plan Calculator — Fix",
+"Payout after tax from a monthly deposit"
+],
+"ja": [
+"ja",
+"積立預金シミュレーター — Fix",
+"毎月の積立から税引後の受取額を計算"
+],
+"zh": [
+"zh-CN",
+"零存整取计算器 — Fix",
+"按每月存款计算税后到期金额"
+],
+"hi": [
+"hi",
+"आवर्ती जमा कैलकुलेटर — Fix",
+"मासिक जमा से कर बाद परिपक्वता राशि"
+],
+"es": [
+"es",
+"Calculadora de ahorro mensual — Fix",
+"Total neto a partir de un aporte mensual"
+],
+"ar": [
+"ar",
+"حاسبة الادخار الشهري — Fix",
+"المبلغ بعد الضريبة من إيداع شهري"
+]
+},
+"/tools/rent-convert": {
+"ko": [
+"ko",
+"전월세 전환 계산기 — Fix",
+"전세 보증금과 월세를 서로 바꿔 계산"
+],
+"en": [
+"en",
+"Jeonse–Rent Converter — Fix",
+"Convert a lump-sum deposit to monthly rent and back"
+],
+"ja": [
+"ja",
+"チョンセ・家賃換算 — Fix",
+"保証金と家賃を相互に換算"
+],
+"zh": [
+"zh-CN",
+"全租月租换算 — Fix",
+"全租押金与月租互相换算"
+],
+"hi": [
+"hi",
+"जमा–किराया बदलें — Fix",
+"एकमुश्त जमा और मासिक किराये का रूपांतरण"
+],
+"es": [
+"es",
+"Conversor depósito–alquiler — Fix",
+"Convierte depósito total en alquiler y viceversa"
+],
+"ar": [
+"ar",
+"محول الوديعة والإيجار — Fix",
+"تحويل الوديعة الكاملة إلى إيجار شهري والعكس"
+]
+},
+"/tools/broker-fee": {
+"ko": [
+"ko",
+"중개보수 계산기 — Fix",
+"거래 금액과 요율로 수수료와 부가세 계산"
+],
+"en": [
+"en",
+"Brokerage Fee Calculator — Fix",
+"Commission and VAT from price and rate"
+],
+"ja": [
+"ja",
+"仲介手数料計算 — Fix",
+"金額と料率から手数料と税を計算"
+],
+"zh": [
+"zh-CN",
+"中介费计算器 — Fix",
+"按成交价和费率计算佣金与税"
+],
+"hi": [
+"hi",
+"दलाली शुल्क कैलकुलेटर — Fix",
+"कीमत और दर से कमीशन व वैट"
+],
+"es": [
+"es",
+"Calculadora de comisión — Fix",
+"Comisión e IVA según precio y tarifa"
+],
+"ar": [
+"ar",
+"حاسبة عمولة الوساطة — Fix",
+"العمولة والضريبة من السعر والنسبة"
+]
+},
+"/tools/cagr-return": {
+"ko": [
+"ko",
+"수익률 계산기 (CAGR) — Fix",
+"총 수익률과 연평균 수익률 계산"
+],
+"en": [
+"en",
+"CAGR Return Calculator — Fix",
+"Total and yearly average return"
+],
+"ja": [
+"ja",
+"CAGRリターン計算 — Fix",
+"総リターンと年平均を計算"
+],
+"zh": [
+"zh-CN",
+"年化收益计算器 — Fix",
+"计算总收益率与年均复合收益率"
+],
+"hi": [
+"hi",
+"CAGR रिटर्न कैलकुलेटर — Fix",
+"कुल और औसत वार्षिक रिटर्न"
+],
+"es": [
+"es",
+"Calculadora CAGR — Fix",
+"Rentabilidad total y anual compuesta"
+],
+"ar": [
+"ar",
+"حاسبة العائد المركب — Fix",
+"العائد الإجمالي والسنوي"
+]
+},
+"/tools/break-even": {
+"ko": [
+"ko",
+"손익분기점 계산기 — Fix",
+"몇 개를 팔아야 본전인지 계산"
+],
+"en": [
+"en",
+"Break-even Calculator — Fix",
+"How many units you must sell to break even"
+],
+"ja": [
+"ja",
+"損益分岐点計算 — Fix",
+"何個売れば黒字かを計算"
+],
+"zh": [
+"zh-CN",
+"盈亏平衡计算器 — Fix",
+"计算要卖多少才能保本"
+],
+"hi": [
+"hi",
+"ब्रेक-ईवन कैलकुलेटर — Fix",
+"कितनी बिक्री पर लागत निकलेगी"
+],
+"es": [
+"es",
+"Punto de equilibrio — Fix",
+"Cuántas unidades vender para no perder"
+],
+"ar": [
+"ar",
+"حاسبة نقطة التعادل — Fix",
+"كم وحدة تبيع لتغطية التكاليف"
+]
+},
+"/tools/goal-saving": {
+"ko": [
+"ko",
+"목표 금액 저축 계산기 — Fix",
+"목표까지 매달 얼마를 모을지 계산"
+],
+"en": [
+"en",
+"Savings Goal Calculator — Fix",
+"Monthly saving needed to reach a goal"
+],
+"ja": [
+"ja",
+"目標貯金計算 — Fix",
+"目標までの毎月の積立額"
+],
+"zh": [
+"zh-CN",
+"目标储蓄计算器 — Fix",
+"达成目标每月需存多少"
+],
+"hi": [
+"hi",
+"लक्ष्य बचत कैलकुलेटर — Fix",
+"लक्ष्य के लिए हर महीने कितना बचाएँ"
+],
+"es": [
+"es",
+"Meta de ahorro — Fix",
+"Cuánto ahorrar al mes para tu meta"
+],
+"ar": [
+"ar",
+"حاسبة هدف الادخار — Fix",
+"المبلغ الشهري للوصول إلى هدفك"
+]
+},
+"/tools/inflation-value": {
+"ko": [
+"ko",
+"물가상승 화폐가치 계산기 — Fix",
+"몇 년 뒤 돈의 가치 계산"
+],
+"en": [
+"en",
+"Inflation Calculator — Fix",
+"What money will be worth in years to come"
+],
+"ja": [
+"ja",
+"インフレ価値計算 — Fix",
+"数年後のお金の価値"
+],
+"zh": [
+"zh-CN",
+"通胀价值计算器 — Fix",
+"计算若干年后货币的价值"
+],
+"hi": [
+"hi",
+"महँगाई मूल्य कैलकुलेटर — Fix",
+"सालों बाद पैसे की कीमत"
+],
+"es": [
+"es",
+"Calculadora de inflación — Fix",
+"Cuánto valdrá tu dinero en años"
+],
+"ar": [
+"ar",
+"حاسبة التضخم — Fix",
+"قيمة المال بعد سنوات"
+]
+},
+"/tools/debt-ratio": {
+"ko": [
+"ko",
+"DSR 상환비율 계산기 — Fix",
+"소득 대비 빚 상환 비율 확인"
+],
+"en": [
+"en",
+"Debt Service Ratio — Fix",
+"Share of income going to debt payments"
+],
+"ja": [
+"ja",
+"返済比率(DSR)計算 — Fix",
+"年収に対する返済の割合"
+],
+"zh": [
+"zh-CN",
+"还贷收入比计算器 — Fix",
+"还款占收入的比例"
+],
+"hi": [
+"hi",
+"ऋण-आय अनुपात — Fix",
+"आय का कितना हिस्सा कर्ज़ में"
+],
+"es": [
+"es",
+"Ratio de endeudamiento — Fix",
+"Parte del ingreso destinada a deudas"
+],
+"ar": [
+"ar",
+"نسبة خدمة الدين — Fix",
+"حصة الدخل المخصصة لسداد الديون"
+]
+},
+"/tools/holiday-pay": {
+"ko": [
+"ko",
+"주휴수당 계산기 — Fix",
+"시급과 주 근무시간으로 계산"
+],
+"en": [
+"en",
+"Korean Weekly Holiday Pay — Fix",
+"Weekly holiday pay from wage and hours"
+],
+"ja": [
+"ja",
+"週休手当計算（韓国） — Fix",
+"時給と週の時間から計算"
+],
+"zh": [
+"zh-CN",
+"韩国周休津贴计算 — Fix",
+"按时薪和周工时计算"
+],
+"hi": [
+"hi",
+"कोरिया साप्ताहिक अवकाश वेतन — Fix",
+"वेतन और घंटों से गणना"
+],
+"es": [
+"es",
+"Paga de descanso (Corea) — Fix",
+"Según salario y horas semanales"
+],
+"ar": [
+"ar",
+"أجر العطلة الأسبوعية (كوريا) — Fix",
+"حسب الأجر وساعات العمل"
+]
+},
+"/tools/annual-leave": {
+"ko": [
+"ko",
+"연차 휴가 계산기 — Fix",
+"입사일로 올해 연차 일수 계산"
+],
+"en": [
+"en",
+"Korean Annual Leave — Fix",
+"Leave days from your start date"
+],
+"ja": [
+"ja",
+"年次有給計算（韓国） — Fix",
+"入社日から有給日数を計算"
+],
+"zh": [
+"zh-CN",
+"韩国年假计算器 — Fix",
+"按入职日期计算年假"
+],
+"hi": [
+"hi",
+"कोरिया वार्षिक अवकाश — Fix",
+"नियुक्ति तिथि से अवकाश दिन"
+],
+"es": [
+"es",
+"Vacaciones anuales (Corea) — Fix",
+"Días según la fecha de alta"
+],
+"ar": [
+"ar",
+"الإجازة السنوية (كوريا) — Fix",
+"أيام الإجازة من تاريخ الالتحاق"
+]
+},
+"/tools/subscription-total": {
+"ko": [
+"ko",
+"구독료 합계 계산기 — Fix",
+"구독 서비스의 월·연 지출 합계"
+],
+"en": [
+"en",
+"Subscription Cost Totaler — Fix",
+"Monthly and yearly total of your subscriptions"
+],
+"ja": [
+"ja",
+"サブスク合計 — Fix",
+"定期購読の月・年合計"
+],
+"zh": [
+"zh-CN",
+"订阅费用汇总 — Fix",
+"汇总每月和每年订阅支出"
+],
+"hi": [
+"hi",
+"सदस्यता खर्च जोड़ — Fix",
+"सदस्यताओं का मासिक व वार्षिक कुल"
+],
+"es": [
+"es",
+"Total de suscripciones — Fix",
+"Gasto mensual y anual"
+],
+"ar": [
+"ar",
+"مجموع الاشتراكات — Fix",
+"المجموع الشهري والسنوي لاشتراكاتك"
+]
+},
+"/tools/unit-price": {
+"ko": [
+"ko",
+"단가 비교 계산기 — Fix",
+"용량이 다른 상품 중 더 싼 것 찾기"
+],
+"en": [
+"en",
+"Unit Price Comparer — Fix",
+"Find the cheaper pack across sizes"
+],
+"ja": [
+"ja",
+"単価くらべ — Fix",
+"容量の違う商品の割安を判定"
+],
+"zh": [
+"zh-CN",
+"单价比较器 — Fix",
+"比较不同容量哪个更划算"
+],
+"hi": [
+"hi",
+"इकाई कीमत तुलना — Fix",
+"अलग आकार में सस्ता पैक खोजें"
+],
+"es": [
+"es",
+"Comparador de precio unitario — Fix",
+"Encuentra el envase más barato"
+],
+"ar": [
+"ar",
+"مقارنة سعر الوحدة — Fix",
+"اعثر على العبوة الأرخص"
+]
+},
+"/tools/find-replace": {
+"ko": [
+"ko",
+"찾아 바꾸기 — Fix",
+"긴 글에서 낱말을 한 번에 바꾸기"
+],
+"en": [
+"en",
+"Find and Replace — Fix",
+"Replace words across a long text at once"
+],
+"ja": [
+"ja",
+"検索と置換 — Fix",
+"長文の語句を一括置換"
+],
+"zh": [
+"zh-CN",
+"查找替换 — Fix",
+"批量替换长文本中的词语"
+],
+"hi": [
+"hi",
+"खोजें और बदलें — Fix",
+"लंबे पाठ में शब्द एक साथ बदलें"
+],
+"es": [
+"es",
+"Buscar y reemplazar — Fix",
+"Cambia palabras en textos largos"
+],
+"ar": [
+"ar",
+"البحث والاستبدال — Fix",
+"استبدل الكلمات دفعة واحدة"
+]
+},
+"/tools/text-diff": {
+"ko": [
+"ko",
+"글 비교 도구 — Fix",
+"두 글에서 달라진 줄 찾기"
+],
+"en": [
+"en",
+"Text Diff Checker — Fix",
+"See which lines changed between two texts"
+],
+"ja": [
+"ja",
+"文章比較 — Fix",
+"2つの文章の違いを表示"
+],
+"zh": [
+"zh-CN",
+"文本对比 — Fix",
+"找出两段文本的差异行"
+],
+"hi": [
+"hi",
+"पाठ तुलना — Fix",
+"दो पाठों की बदली पंक्तियाँ देखें"
+],
+"es": [
+"es",
+"Comparador de textos — Fix",
+"Muestra las líneas que cambiaron"
+],
+"ar": [
+"ar",
+"مقارنة النصوص — Fix",
+"اعرض الأسطر المتغيرة بين نصين"
+]
+},
+"/tools/dummy-text": {
+"ko": [
+"ko",
+"더미 텍스트 생성기 — Fix",
+"디자인 시안용 한글·라틴 채움 글"
+],
+"en": [
+"en",
+"Dummy Text Generator — Fix",
+"Korean or Latin filler text for mock-ups"
+],
+"ja": [
+"ja",
+"ダミー文章生成 — Fix",
+"デザイン用の韓国語・ラテン文"
+],
+"zh": [
+"zh-CN",
+"占位文本生成器 — Fix",
+"生成韩语或拉丁占位文字"
+],
+"hi": [
+"hi",
+"डमी पाठ जनरेटर — Fix",
+"डिज़ाइन के लिए भराव पाठ"
+],
+"es": [
+"es",
+"Generador de texto de relleno — Fix",
+"Texto coreano o latino para maquetas"
+],
+"ar": [
+"ar",
+"مولد نص تجريبي — Fix",
+"نص كوري أو لاتيني للتصاميم"
+]
+},
+"/tools/regex-tester": {
+"ko": [
+"ko",
+"정규식 테스트 — Fix",
+"패턴이 어디에 맞는지 바로 확인"
+],
+"en": [
+"en",
+"Regex Tester — Fix",
+"See what your pattern matches"
+],
+"ja": [
+"ja",
+"正規表現テスター — Fix",
+"パターンの一致を確認"
+],
+"zh": [
+"zh-CN",
+"正则测试器 — Fix",
+"查看正则匹配结果"
+],
+"hi": [
+"hi",
+"रेगेक्स टेस्टर — Fix",
+"पैटर्न कहाँ मिलता है देखें"
+],
+"es": [
+"es",
+"Probador de regex — Fix",
+"Comprueba qué coincide con tu patrón"
+],
+"ar": [
+"ar",
+"مختبر التعابير النمطية — Fix",
+"تعرّف على ما يطابقه نمطك"
+]
+},
+"/tools/uuid-generator": {
+"ko": [
+"ko",
+"UUID 생성기 — Fix",
+"무작위 UUID v4 여러 개 만들기"
+],
+"en": [
+"en",
+"UUID Generator — Fix",
+"Create random v4 UUIDs in bulk"
+],
+"ja": [
+"ja",
+"UUID生成 — Fix",
+"ランダムなv4 UUIDを作成"
+],
+"zh": [
+"zh-CN",
+"UUID生成器 — Fix",
+"批量生成随机v4 UUID"
+],
+"hi": [
+"hi",
+"UUID जनरेटर — Fix",
+"रैंडम v4 UUID बनाएँ"
+],
+"es": [
+"es",
+"Generador de UUID — Fix",
+"Crea UUID v4 aleatorios"
+],
+"ar": [
+"ar",
+"مولد UUID — Fix",
+"إنشاء معرفات v4 عشوائية"
+]
+},
+"/tools/hash-generator": {
+"ko": [
+"ko",
+"해시 생성기 (SHA) — Fix",
+"글이나 파일의 SHA 해시 계산"
+],
+"en": [
+"en",
+"SHA Hash Generator — Fix",
+"SHA hash of text or a file"
+],
+"ja": [
+"ja",
+"SHAハッシュ生成 — Fix",
+"文章やファイルのハッシュ"
+],
+"zh": [
+"zh-CN",
+"SHA哈希生成器 — Fix",
+"计算文本或文件的哈希值"
+],
+"hi": [
+"hi",
+"SHA हैश जनरेटर — Fix",
+"पाठ या फ़ाइल का हैश"
+],
+"es": [
+"es",
+"Generador de hash SHA — Fix",
+"Hash de texto o archivo"
+],
+"ar": [
+"ar",
+"مولد تجزئة SHA — Fix",
+"تجزئة النص أو الملف"
+]
+},
+"/tools/html-entity": {
+"ko": [
+"ko",
+"HTML 특수문자 변환 — Fix",
+"<, > 같은 기호를 엔티티로 바꾸고 되돌리기"
+],
+"en": [
+"en",
+"HTML Entity Encoder — Fix",
+"Escape and unescape HTML characters"
+],
+"ja": [
+"ja",
+"HTMLエンティティ変換 — Fix",
+"特殊文字の変換と復元"
+],
+"zh": [
+"zh-CN",
+"HTML实体转换 — Fix",
+"转义与还原HTML字符"
+],
+"hi": [
+"hi",
+"HTML एंटिटी कन्वर्टर — Fix",
+"HTML अक्षर बदलें और लौटाएँ"
+],
+"es": [
+"es",
+"Entidades HTML — Fix",
+"Escapa y restaura caracteres HTML"
+],
+"ar": [
+"ar",
+"محول رموز HTML — Fix",
+"ترميز وفك رموز HTML"
+]
+},
+"/tools/jwt-decoder": {
+"ko": [
+"ko",
+"JWT 디코더 — Fix",
+"토큰 내용을 기기 안에서 확인"
+],
+"en": [
+"en",
+"JWT Decoder — Fix",
+"Read a token's contents on your device"
+],
+"ja": [
+"ja",
+"JWTデコーダー — Fix",
+"トークンの中身を端末内で確認"
+],
+"zh": [
+"zh-CN",
+"JWT解码器 — Fix",
+"在本机查看令牌内容"
+],
+"hi": [
+"hi",
+"JWT डिकोडर — Fix",
+"टोकन की सामग्री डिवाइस पर देखें"
+],
+"es": [
+"es",
+"Decodificador JWT — Fix",
+"Lee el contenido en tu dispositivo"
+],
+"ar": [
+"ar",
+"فك رموز JWT — Fix",
+"اقرأ محتوى الرمز على جهازك"
+]
+},
+"/tools/csv-json": {
+"ko": [
+"ko",
+"CSV ↔ JSON 변환 — Fix",
+"표 데이터와 JSON 서로 바꾸기"
+],
+"en": [
+"en",
+"CSV ↔ JSON Converter — Fix",
+"Convert table data to JSON and back"
+],
+"ja": [
+"ja",
+"CSV ↔ JSON変換 — Fix",
+"表データとJSONを相互変換"
+],
+"zh": [
+"zh-CN",
+"CSV ↔ JSON转换 — Fix",
+"表格数据与JSON互转"
+],
+"hi": [
+"hi",
+"CSV ↔ JSON कन्वर्टर — Fix",
+"तालिका डेटा और JSON बदलें"
+],
+"es": [
+"es",
+"Conversor CSV ↔ JSON — Fix",
+"De tabla a JSON y viceversa"
+],
+"ar": [
+"ar",
+"محول CSV ↔ JSON — Fix",
+"تحويل الجداول إلى JSON والعكس"
+]
+},
+"/tools/base-converter": {
+"ko": [
+"ko",
+"진법 변환기 — Fix",
+"2·8·10·16진수 한 번에 변환"
+],
+"en": [
+"en",
+"Number Base Converter — Fix",
+"Binary, octal, decimal and hex at once"
+],
+"ja": [
+"ja",
+"基数変換 — Fix",
+"2・8・10・16進を一括変換"
+],
+"zh": [
+"zh-CN",
+"进制转换器 — Fix",
+"二、八、十、十六进制互转"
+],
+"hi": [
+"hi",
+"संख्या आधार कन्वर्टर — Fix",
+"2, 8, 10, 16 आधार एक साथ"
+],
+"es": [
+"es",
+"Conversor de bases — Fix",
+"Binario, octal, decimal y hexadecimal"
+],
+"ar": [
+"ar",
+"محول أنظمة العد — Fix",
+"ثنائي وثماني وعشري وست عشري"
+]
+},
+"/tools/roman-numeral": {
+"ko": [
+"ko",
+"로마 숫자 변환 — Fix",
+"숫자와 로마 숫자 서로 바꾸기"
+],
+"en": [
+"en",
+"Roman Numeral Converter — Fix",
+"Numbers to Roman numerals and back"
+],
+"ja": [
+"ja",
+"ローマ数字変換 — Fix",
+"数字とローマ数字を変換"
+],
+"zh": [
+"zh-CN",
+"罗马数字转换 — Fix",
+"阿拉伯数字与罗马数字互转"
+],
+"hi": [
+"hi",
+"रोमन अंक कन्वर्टर — Fix",
+"संख्या और रोमन अंक बदलें"
+],
+"es": [
+"es",
+"Números romanos — Fix",
+"Convierte en ambos sentidos"
+],
+"ar": [
+"ar",
+"محول الأرقام الرومانية — Fix",
+"التحويل في الاتجاهين"
+]
+},
+"/tools/morse-code": {
+"ko": [
+"ko",
+"모스 부호 변환 — Fix",
+"영문·숫자를 모스 부호로, 소리 재생"
+],
+"en": [
+"en",
+"Morse Code Translator — Fix",
+"Text to Morse and back, with sound"
+],
+"ja": [
+"ja",
+"モールス信号変換 — Fix",
+"英数字とモールスの変換と再生"
+],
+"zh": [
+"zh-CN",
+"摩尔斯电码转换 — Fix",
+"字母数字与摩尔斯互转并播放"
+],
+"hi": [
+"hi",
+"मोर्स कोड कन्वर्टर — Fix",
+"पाठ से मोर्स और ध्वनि"
+],
+"es": [
+"es",
+"Código morse — Fix",
+"Convierte y reproduce en sonido"
+],
+"ar": [
+"ar",
+"مترجم شفرة مورس — Fix",
+"من النص إلى مورس مع الصوت"
+]
+},
+"/tools/px-rem": {
+"ko": [
+"ko",
+"px ↔ rem 변환기 — Fix",
+"CSS 단위 rem·pt·vw 계산"
+],
+"en": [
+"en",
+"PX to REM Converter — Fix",
+"CSS units: rem, pt, vw"
+],
+"ja": [
+"ja",
+"px→rem変換 — Fix",
+"CSS単位のrem・pt・vw"
+],
+"zh": [
+"zh-CN",
+"px转rem工具 — Fix",
+"CSS单位rem、pt、vw换算"
+],
+"hi": [
+"hi",
+"PX से REM कन्वर्टर — Fix",
+"CSS इकाइयाँ rem, pt, vw"
+],
+"es": [
+"es",
+"Conversor px a rem — Fix",
+"Unidades CSS rem, pt, vw"
+],
+"ar": [
+"ar",
+"محول px إلى rem — Fix",
+"وحدات CSS‏ rem وpt وvw"
+]
+},
+"/tools/gradient-css": {
+"ko": [
+"ko",
+"CSS 그라데이션 만들기 — Fix",
+"두 색으로 배경 코드 생성"
+],
+"en": [
+"en",
+"CSS Gradient Maker — Fix",
+"Background code from two colors"
+],
+"ja": [
+"ja",
+"CSSグラデーション作成 — Fix",
+"2色から背景コード"
+],
+"zh": [
+"zh-CN",
+"CSS渐变生成器 — Fix",
+"用两种颜色生成背景代码"
+],
+"hi": [
+"hi",
+"CSS ग्रेडिएंट मेकर — Fix",
+"दो रंगों से बैकग्राउंड कोड"
+],
+"es": [
+"es",
+"Degradados CSS — Fix",
+"Código de fondo con dos colores"
+],
+"ar": [
+"ar",
+"صانع التدرج CSS — Fix",
+"شيفرة خلفية من لونين"
+]
+},
+"/tools/shadow-css": {
+"ko": [
+"ko",
+"CSS 그림자 만들기 — Fix",
+"box-shadow 값을 눈으로 보며 조절"
+],
+"en": [
+"en",
+"CSS Box Shadow Maker — Fix",
+"Tune box-shadow with a live preview"
+],
+"ja": [
+"ja",
+"CSSシャドウ作成 — Fix",
+"見ながらbox-shadow調整"
+],
+"zh": [
+"zh-CN",
+"CSS阴影生成器 — Fix",
+"实时预览调整box-shadow"
+],
+"hi": [
+"hi",
+"CSS शैडो मेकर — Fix",
+"लाइव प्रीव्यू से box-shadow"
+],
+"es": [
+"es",
+"Sombras CSS — Fix",
+"Ajusta box-shadow con vista previa"
+],
+"ar": [
+"ar",
+"صانع الظلال CSS — Fix",
+"اضبط box-shadow مع معاينة"
+]
+},
+"/tools/contrast-check": {
+"ko": [
+"ko",
+"색 대비 검사기 (WCAG) — Fix",
+"글자가 잘 보이는 색 조합인지 확인"
+],
+"en": [
+"en",
+"Color Contrast Checker — Fix",
+"Check readability against WCAG"
+],
+"ja": [
+"ja",
+"コントラスト判定 — Fix",
+"WCAG基準で読みやすさ確認"
+],
+"zh": [
+"zh-CN",
+"颜色对比度检查 — Fix",
+"按WCAG检查可读性"
+],
+"hi": [
+"hi",
+"रंग कंट्रास्ट जाँच — Fix",
+"WCAG के अनुसार पठनीयता"
+],
+"es": [
+"es",
+"Contraste de color — Fix",
+"Comprueba la legibilidad WCAG"
+],
+"ar": [
+"ar",
+"فاحص تباين الألوان — Fix",
+"تحقق من الوضوح وفق WCAG"
+]
+},
+"/tools/slug-maker": {
+"ko": [
+"ko",
+"URL 슬러그 만들기 — Fix",
+"제목을 주소에 쓰기 좋은 형태로"
+],
+"en": [
+"en",
+"URL Slug Maker — Fix",
+"Turn titles into clean URL slugs"
+],
+"ja": [
+"ja",
+"URLスラッグ作成 — Fix",
+"タイトルをURL向けに変換"
+],
+"zh": [
+"zh-CN",
+"网址别名生成 — Fix",
+"把标题变成整洁的URL"
+],
+"hi": [
+"hi",
+"URL स्लग मेकर — Fix",
+"शीर्षक को साफ़ URL बनाएँ"
+],
+"es": [
+"es",
+"Generador de slugs — Fix",
+"Convierte títulos en URL limpias"
+],
+"ar": [
+"ar",
+"صانع عناوين الروابط — Fix",
+"حوّل العناوين إلى روابط نظيفة"
+]
+},
+"/tools/char-inspector": {
+"ko": [
+"ko",
+"문자 코드 확인기 — Fix",
+"글자별 유니코드와 바이트 수"
+],
+"en": [
+"en",
+"Unicode Inspector — Fix",
+"Code points and byte length per character"
+],
+"ja": [
+"ja",
+"文字コード確認 — Fix",
+"文字ごとのUnicodeとバイト数"
+],
+"zh": [
+"zh-CN",
+"字符编码查看 — Fix",
+"查看Unicode码点与字节数"
+],
+"hi": [
+"hi",
+"यूनिकोड निरीक्षक — Fix",
+"हर अक्षर का कोड और बाइट"
+],
+"es": [
+"es",
+"Inspector Unicode — Fix",
+"Códigos y bytes por carácter"
+],
+"ar": [
+"ar",
+"فاحص يونيكود — Fix",
+"رمز كل حرف وعدد البايتات"
+]
+},
+"/tools/hangul-typo": {
+"ko": [
+"ko",
+"한영타 변환기 — Fix",
+"dkssud → 안녕, 잘못 친 글 되돌리기"
+],
+"en": [
+"en",
+"Korean Keyboard Fixer — Fix",
+"Fix text typed in the wrong Korean/English mode"
+],
+"ja": [
+"ja",
+"韓英キー打ち間違い修正 — Fix",
+"韓国語/英字の入力ミスを変換"
+],
+"zh": [
+"zh-CN",
+"韩英键盘误输修正 — Fix",
+"修正韩英输入法打错的文字"
+],
+"hi": [
+"hi",
+"कोरियाई कीबोर्ड सुधार — Fix",
+"गलत मोड में टाइप पाठ सुधारें"
+],
+"es": [
+"es",
+"Corrector de teclado coreano — Fix",
+"Arregla texto escrito en el modo equivocado"
+],
+"ar": [
+"ar",
+"مصحح لوحة المفاتيح الكورية — Fix",
+"أصلح النص المكتوب بالوضع الخطأ"
+]
+},
+"/tools/initial-consonant": {
+"ko": [
+"ko",
+"초성 추출기 — Fix",
+"한글 문장에서 첫 자음만 뽑기"
+],
+"en": [
+"en",
+"Hangul Initials Extractor — Fix",
+"Pull the leading consonants from Korean text"
+],
+"ja": [
+"ja",
+"ハングル初声抽出 — Fix",
+"韓国語の初声だけを抽出"
+],
+"zh": [
+"zh-CN",
+"韩文初声提取 — Fix",
+"提取韩文的首辅音"
+],
+"hi": [
+"hi",
+"हंगुल आरंभिक व्यंजन — Fix",
+"कोरियाई पाठ के पहले व्यंजन"
+],
+"es": [
+"es",
+"Iniciales del hangul — Fix",
+"Extrae las consonantes iniciales"
+],
+"ar": [
+"ar",
+"مستخرج الحروف الأولى الكورية — Fix",
+"استخرج السواكن الأولى من النص"
+]
+},
+"/tools/manuscript-count": {
+"ko": [
+"ko",
+"원고지 매수 계산기 — Fix",
+"200자 원고지 몇 장인지 확인"
+],
+"en": [
+"en",
+"Korean Manuscript Counter — Fix",
+"Sheets of 200-character paper for your text"
+],
+"ja": [
+"ja",
+"原稿用紙枚数（韓国式） — Fix",
+"200字詰で何枚かを確認"
+],
+"zh": [
+"zh-CN",
+"韩式稿纸页数计算 — Fix",
+"计算200格稿纸张数"
+],
+"hi": [
+"hi",
+"कोरियाई पांडुलिपि गणना — Fix",
+"200 अक्षर के कितने पन्ने"
+],
+"es": [
+"es",
+"Contador de hojas coreanas — Fix",
+"Hojas de 200 caracteres"
+],
+"ar": [
+"ar",
+"عداد أوراق المخطوطة — Fix",
+"عدد أوراق 200 حرف"
+]
+},
+"/tools/image-convert": {
+"ko": [
+"ko",
+"이미지 형식 변환 — Fix",
+"JPG·PNG·WEBP로 바꿔 저장"
+],
+"en": [
+"en",
+"Image Format Converter — Fix",
+"Save as JPG, PNG or WEBP"
+],
+"ja": [
+"ja",
+"画像形式変換 — Fix",
+"JPG・PNG・WEBPに変換"
+],
+"zh": [
+"zh-CN",
+"图片格式转换 — Fix",
+"转换为JPG、PNG或WEBP"
+],
+"hi": [
+"hi",
+"चित्र प्रारूप कन्वर्टर — Fix",
+"JPG, PNG, WEBP में सहेजें"
+],
+"es": [
+"es",
+"Conversor de imágenes — Fix",
+"Guarda como JPG, PNG o WEBP"
+],
+"ar": [
+"ar",
+"محول صيغ الصور — Fix",
+"احفظ بصيغة JPG أو PNG أو WEBP"
+]
+},
+"/tools/image-crop": {
+"ko": [
+"ko",
+"이미지 자르기 — Fix",
+"원하는 비율로 끌어서 자르기"
+],
+"en": [
+"en",
+"Image Cropper — Fix",
+"Drag to crop at any ratio"
+],
+"ja": [
+"ja",
+"画像トリミング — Fix",
+"好きな比率で切り抜き"
+],
+"zh": [
+"zh-CN",
+"图片裁剪 — Fix",
+"按比例拖动裁剪"
+],
+"hi": [
+"hi",
+"चित्र क्रॉप — Fix",
+"खींचकर मनचाहा भाग काटें"
+],
+"es": [
+"es",
+"Recortar imagen — Fix",
+"Arrastra y recorta en la proporción que quieras"
+],
+"ar": [
+"ar",
+"قص الصور — Fix",
+"اسحب وقص بأي نسبة"
+]
+},
+"/tools/images-to-pdf": {
+"ko": [
+"ko",
+"사진을 PDF로 — Fix",
+"여러 장을 A4 PDF 한 파일로"
+],
+"en": [
+"en",
+"Images to PDF — Fix",
+"Combine pictures into one A4 PDF"
+],
+"ja": [
+"ja",
+"画像をPDFに — Fix",
+"複数画像をA4 PDFにまとめる"
+],
+"zh": [
+"zh-CN",
+"图片转PDF — Fix",
+"多张图片合成A4 PDF"
+],
+"hi": [
+"hi",
+"चित्र से PDF — Fix",
+"कई चित्र एक A4 PDF में"
+],
+"es": [
+"es",
+"Imágenes a PDF — Fix",
+"Une fotos en un PDF A4"
+],
+"ar": [
+"ar",
+"الصور إلى PDF — Fix",
+"ادمج الصور في ملف A4 واحد"
+]
+},
+"/tools/photo-collage": {
+"ko": [
+"ko",
+"사진 콜라주 만들기 — Fix",
+"여러 사진을 바둑판 배치로"
+],
+"en": [
+"en",
+"Photo Collage Maker — Fix",
+"Arrange photos in a grid"
+],
+"ja": [
+"ja",
+"写真コラージュ — Fix",
+"写真を格子状に配置"
+],
+"zh": [
+"zh-CN",
+"照片拼图 — Fix",
+"将照片排成网格"
+],
+"hi": [
+"hi",
+"फ़ोटो कोलाज — Fix",
+"तस्वीरें ग्रिड में सजाएँ"
+],
+"es": [
+"es",
+"Creador de collage — Fix",
+"Coloca fotos en cuadrícula"
+],
+"ar": [
+"ar",
+"صانع الكولاج — Fix",
+"رتب الصور في شبكة"
+]
+},
+"/tools/image-caption": {
+"ko": [
+"ko",
+"사진에 글자 넣기 — Fix",
+"위아래에 굵은 글귀 넣어 저장"
+],
+"en": [
+"en",
+"Add Text to Photo — Fix",
+"Put bold captions on a picture"
+],
+"ja": [
+"ja",
+"写真に文字入れ — Fix",
+"上下に太字の文章を追加"
+],
+"zh": [
+"zh-CN",
+"图片加文字 — Fix",
+"在图片上下添加醒目文字"
+],
+"hi": [
+"hi",
+"फ़ोटो पर पाठ — Fix",
+"ऊपर-नीचे मोटा पाठ जोड़ें"
+],
+"es": [
+"es",
+"Texto en foto — Fix",
+"Añade leyendas en negrita"
+],
+"ar": [
+"ar",
+"إضافة نص للصورة — Fix",
+"ضع عناوين عريضة على الصورة"
+]
+},
+"/tools/image-mosaic": {
+"ko": [
+"ko",
+"사진 모자이크 — Fix",
+"얼굴·번호판 등 가릴 부분 흐리기"
+],
+"en": [
+"en",
+"Photo Mosaic Blur — Fix",
+"Pixelate faces, plates or private details"
+],
+"ja": [
+"ja",
+"モザイク加工 — Fix",
+"顔や番号を隠す"
+],
+"zh": [
+"zh-CN",
+"图片打码 — Fix",
+"遮挡人脸、车牌等隐私"
+],
+"hi": [
+"hi",
+"फ़ोटो मोज़ेक — Fix",
+"चेहरे या निजी जानकारी छिपाएँ"
+],
+"es": [
+"es",
+"Pixelar fotos — Fix",
+"Oculta caras, matrículas o datos"
+],
+"ar": [
+"ar",
+"تمويه الصور — Fix",
+"أخفِ الوجوه والتفاصيل الخاصة"
+]
+},
+"/tools/circle-crop": {
+"ko": [
+"ko",
+"원형·둥근 모서리 자르기 — Fix",
+"프로필용 동그란 이미지"
+],
+"en": [
+"en",
+"Circle Image Crop — Fix",
+"Round or rounded-corner pictures"
+],
+"ja": [
+"ja",
+"丸く切り抜き — Fix",
+"プロフィール用の丸画像"
+],
+"zh": [
+"zh-CN",
+"圆形裁剪 — Fix",
+"制作圆形或圆角图片"
+],
+"hi": [
+"hi",
+"गोल क्रॉप — Fix",
+"प्रोफ़ाइल के लिए गोल चित्र"
+],
+"es": [
+"es",
+"Recorte circular — Fix",
+"Imágenes redondas para perfil"
+],
+"ar": [
+"ar",
+"القص الدائري — Fix",
+"صور دائرية للملف الشخصي"
+]
+},
+"/tools/image-filter": {
+"ko": [
+"ko",
+"사진 필터·보정 — Fix",
+"밝기·대비·채도·흑백 조절"
+],
+"en": [
+"en",
+"Photo Adjust and Filter — Fix",
+"Brightness, contrast, saturation, mono"
+],
+"ja": [
+"ja",
+"写真補正フィルター — Fix",
+"明るさ・コントラスト・彩度"
+],
+"zh": [
+"zh-CN",
+"照片滤镜调整 — Fix",
+"亮度、对比度、饱和度、黑白"
+],
+"hi": [
+"hi",
+"फ़ोटो फ़िल्टर — Fix",
+"चमक, कंट्रास्ट, रंग समायोजन"
+],
+"es": [
+"es",
+"Ajustes y filtros — Fix",
+"Brillo, contraste, saturación, B/N"
+],
+"ar": [
+"ar",
+"مرشحات الصور — Fix",
+"السطوع والتباين والتشبع"
+]
+},
+"/tools/grid-split": {
+"ko": [
+"ko",
+"이미지 분할 자르기 — Fix",
+"한 장을 여러 조각으로 (SNS 격자)"
+],
+"en": [
+"en",
+"Image Grid Splitter — Fix",
+"Cut one picture into tiles for social grids"
+],
+"ja": [
+"ja",
+"画像分割 — Fix",
+"1枚をグリッド状に分割"
+],
+"zh": [
+"zh-CN",
+"图片九宫格切分 — Fix",
+"把一张图切成多块"
+],
+"hi": [
+"hi",
+"चित्र ग्रिड विभाजन — Fix",
+"एक चित्र को टुकड़ों में बाँटें"
+],
+"es": [
+"es",
+"Dividir en cuadrícula — Fix",
+"Corta una imagen en piezas"
+],
+"ar": [
+"ar",
+"تقسيم الصورة — Fix",
+"قسّم الصورة إلى قطع"
+]
+},
+"/tools/svg-to-png": {
+"ko": [
+"ko",
+"SVG → PNG 변환 — Fix",
+"벡터 그림을 원하는 크기 PNG로"
+],
+"en": [
+"en",
+"SVG to PNG — Fix",
+"Render vector art at any size"
+],
+"ja": [
+"ja",
+"SVGをPNGに — Fix",
+"好きなサイズで書き出し"
+],
+"zh": [
+"zh-CN",
+"SVG转PNG — Fix",
+"按任意尺寸导出矢量图"
+],
+"hi": [
+"hi",
+"SVG से PNG — Fix",
+"वेक्टर को किसी भी आकार में"
+],
+"es": [
+"es",
+"SVG a PNG — Fix",
+"Exporta vectores al tamaño deseado"
+],
+"ar": [
+"ar",
+"تحويل SVG إلى PNG — Fix",
+"صدّر الرسوم المتجهة بأي حجم"
+]
+},
+"/tools/signature-pad": {
+"ko": [
+"ko",
+"손글씨 서명 만들기 — Fix",
+"투명 배경 서명 이미지 저장"
+],
+"en": [
+"en",
+"Signature Maker — Fix",
+"Draw a signature, save it transparent"
+],
+"ja": [
+"ja",
+"手書き署名作成 — Fix",
+"透明背景の署名画像"
+],
+"zh": [
+"zh-CN",
+"手写签名制作 — Fix",
+"保存透明背景签名图"
+],
+"hi": [
+"hi",
+"हस्ताक्षर मेकर — Fix",
+"पारदर्शी हस्ताक्षर चित्र"
+],
+"es": [
+"es",
+"Creador de firmas — Fix",
+"Firma y guarda con fondo transparente"
+],
+"ar": [
+"ar",
+"صانع التوقيع — Fix",
+"ارسم توقيعك واحفظه شفافًا"
+]
+},
+"/tools/pdf-rotate": {
+"ko": [
+"ko",
+"PDF 회전 — Fix",
+"전체 또는 일부 쪽 돌려 저장"
+],
+"en": [
+"en",
+"Rotate PDF — Fix",
+"Turn all or selected pages"
+],
+"ja": [
+"ja",
+"PDF回転 — Fix",
+"全部または一部のページを回転"
+],
+"zh": [
+"zh-CN",
+"PDF旋转 — Fix",
+"旋转全部或指定页面"
+],
+"hi": [
+"hi",
+"PDF घुमाएँ — Fix",
+"सभी या चुने पृष्ठ घुमाएँ"
+],
+"es": [
+"es",
+"Rotar PDF — Fix",
+"Gira todas o algunas páginas"
+],
+"ar": [
+"ar",
+"تدوير PDF — Fix",
+"أدر كل الصفحات أو بعضها"
+]
+},
+"/tools/pdf-page-numbers": {
+"ko": [
+"ko",
+"PDF 쪽번호 넣기 — Fix",
+"모든 쪽에 번호 매기기"
+],
+"en": [
+"en",
+"PDF Page Numbers — Fix",
+"Stamp numbers on every page"
+],
+"ja": [
+"ja",
+"PDFにページ番号 — Fix",
+"全ページに番号を追加"
+],
+"zh": [
+"zh-CN",
+"PDF添加页码 — Fix",
+"为每页添加页码"
+],
+"hi": [
+"hi",
+"PDF पृष्ठ संख्या — Fix",
+"हर पृष्ठ पर संख्या"
+],
+"es": [
+"es",
+"Numerar PDF — Fix",
+"Añade números a cada página"
+],
+"ar": [
+"ar",
+"ترقيم صفحات PDF — Fix",
+"أضف أرقامًا لكل صفحة"
+]
+},
+"/tools/age-calc": {
+"ko": [
+"ko",
+"만 나이 계산기 — Fix",
+"만 나이, 살아온 날, 다음 생일"
+],
+"en": [
+"en",
+"Age Calculator — Fix",
+"Age, days lived and next birthday"
+],
+"ja": [
+"ja",
+"年齢計算 — Fix",
+"満年齢と次の誕生日"
+],
+"zh": [
+"zh-CN",
+"年龄计算器 — Fix",
+"周岁、已过天数与下个生日"
+],
+"hi": [
+"hi",
+"आयु कैलकुलेटर — Fix",
+"आयु, जिए दिन और अगला जन्मदिन"
+],
+"es": [
+"es",
+"Calculadora de edad — Fix",
+"Edad, días vividos y cumpleaños"
+],
+"ar": [
+"ar",
+"حاسبة العمر — Fix",
+"العمر وأيام الحياة وعيد الميلاد القادم"
+]
+},
+"/tools/stopwatch": {
+"ko": [
+"ko",
+"스톱워치 — Fix",
+"구간 기록이 되는 온라인 스톱워치"
+],
+"en": [
+"en",
+"Stopwatch — Fix",
+"Online stopwatch with laps"
+],
+"ja": [
+"ja",
+"ストップウォッチ — Fix",
+"ラップ付き"
+],
+"zh": [
+"zh-CN",
+"秒表 — Fix",
+"支持计次的在线秒表"
+],
+"hi": [
+"hi",
+"स्टॉपवॉच — Fix",
+"लैप के साथ"
+],
+"es": [
+"es",
+"Cronómetro — Fix",
+"Con marcas de vuelta"
+],
+"ar": [
+"ar",
+"ساعة إيقاف — Fix",
+"مع تسجيل اللفات"
+]
+},
+"/tools/countdown-timer": {
+"ko": [
+"ko",
+"타이머 (알림음) — Fix",
+"시간이 되면 소리로 알려 줘요"
+],
+"en": [
+"en",
+"Countdown Timer — Fix",
+"Beeps when time is up"
+],
+"ja": [
+"ja",
+"タイマー — Fix",
+"時間になると音で通知"
+],
+"zh": [
+"zh-CN",
+"倒计时器 — Fix",
+"时间到会响铃"
+],
+"hi": [
+"hi",
+"टाइमर — Fix",
+"समय पूरा होने पर ध्वनि"
+],
+"es": [
+"es",
+"Temporizador — Fix",
+"Suena al terminar"
+],
+"ar": [
+"ar",
+"مؤقت تنازلي — Fix",
+"ينبهك بصوت عند الانتهاء"
+]
+},
+"/tools/pomodoro": {
+"ko": [
+"ko",
+"뽀모도로 타이머 — Fix",
+"집중 25분·휴식 5분 반복"
+],
+"en": [
+"en",
+"Pomodoro Timer — Fix",
+"Repeat focus and break blocks"
+],
+"ja": [
+"ja",
+"ポモドーロタイマー — Fix",
+"集中と休憩を繰り返す"
+],
+"zh": [
+"zh-CN",
+"番茄钟 — Fix",
+"专注与休息循环"
+],
+"hi": [
+"hi",
+"पोमोडोरो टाइमर — Fix",
+"फ़ोकस और विराम के दौर"
+],
+"es": [
+"es",
+"Temporizador Pomodoro — Fix",
+"Alterna concentración y descanso"
+],
+"ar": [
+"ar",
+"مؤقت بومودورو — Fix",
+"دورات تركيز واستراحة"
+]
+},
+"/tools/tally-counter": {
+"ko": [
+"ko",
+"숫자 카운터 — Fix",
+"누를 때마다 세는 계수기"
+],
+"en": [
+"en",
+"Tally Counter — Fix",
+"Count things with big buttons"
+],
+"ja": [
+"ja",
+"カウンター — Fix",
+"ボタンで数を数える"
+],
+"zh": [
+"zh-CN",
+"计数器 — Fix",
+"按键计数"
+],
+"hi": [
+"hi",
+"टैली काउंटर — Fix",
+"बटन से गिनती"
+],
+"es": [
+"es",
+"Contador — Fix",
+"Cuenta con botones grandes"
+],
+"ar": [
+"ar",
+"عدّاد — Fix",
+"عدّ بالأزرار"
+]
+},
+"/tools/random-picker": {
+"ko": [
+"ko",
+"랜덤 추첨기 — Fix",
+"이름 목록에서 공정하게 뽑기"
+],
+"en": [
+"en",
+"Random Name Picker — Fix",
+"Draw winners fairly from a list"
+],
+"ja": [
+"ja",
+"ランダム抽選 — Fix",
+"名簿から公平に選ぶ"
+],
+"zh": [
+"zh-CN",
+"随机抽取器 — Fix",
+"从名单中公平抽取"
+],
+"hi": [
+"hi",
+"रैंडम नाम चयन — Fix",
+"सूची से निष्पक्ष चुनाव"
+],
+"es": [
+"es",
+"Sorteador de nombres — Fix",
+"Elige ganadores al azar"
+],
+"ar": [
+"ar",
+"قرعة الأسماء — Fix",
+"اختيار عادل من القائمة"
+]
+},
+"/tools/team-splitter": {
+"ko": [
+"ko",
+"팀 나누기 — Fix",
+"사람들을 무작위로 팀 편성"
+],
+"en": [
+"en",
+"Team Splitter — Fix",
+"Split people into random teams"
+],
+"ja": [
+"ja",
+"チーム分け — Fix",
+"ランダムにチーム編成"
+],
+"zh": [
+"zh-CN",
+"随机分组 — Fix",
+"把人员随机分队"
+],
+"hi": [
+"hi",
+"टीम बाँटें — Fix",
+"लोगों को रैंडम टीमों में"
+],
+"es": [
+"es",
+"Repartir equipos — Fix",
+"Forma equipos al azar"
+],
+"ar": [
+"ar",
+"تقسيم الفرق — Fix",
+"وزع الأشخاص عشوائيًا"
+]
+},
+"/tools/ladder-draw": {
+"ko": [
+"ko",
+"사다리타기 — Fix",
+"이름과 결과를 넣고 사다리 타기"
+],
+"en": [
+"en",
+"Ladder Lottery — Fix",
+"Match names to outcomes with a ladder"
+],
+"ja": [
+"ja",
+"あみだくじ — Fix",
+"名前と結果をあみだで決定"
+],
+"zh": [
+"zh-CN",
+"爬梯子抽签 — Fix",
+"用爬梯子匹配姓名与结果"
+],
+"hi": [
+"hi",
+"सीढ़ी लॉटरी — Fix",
+"नाम और नतीजे सीढ़ी से मिलाएँ"
+],
+"es": [
+"es",
+"Sorteo de escalera — Fix",
+"Empareja nombres y resultados"
+],
+"ar": [
+"ar",
+"قرعة السلم — Fix",
+"طابق الأسماء بالنتائج"
+]
+},
+"/tools/dice-coin": {
+"ko": [
+"ko",
+"주사위·동전·번호 뽑기 — Fix",
+"무작위 숫자를 바로 뽑기"
+],
+"en": [
+"en",
+"Dice, Coin and Number — Fix",
+"Roll, flip or draw at random"
+],
+"ja": [
+"ja",
+"サイコロ・コイン・番号 — Fix",
+"ランダムに振る・投げる"
+],
+"zh": [
+"zh-CN",
+"骰子硬币与随机数 — Fix",
+"随机掷骰、抛币、抽号"
+],
+"hi": [
+"hi",
+"पासा, सिक्का और संख्या — Fix",
+"रैंडम फेंकें या निकालें"
+],
+"es": [
+"es",
+"Dados, monedas y números — Fix",
+"Tira o sortea al azar"
+],
+"ar": [
+"ar",
+"النرد والعملة والأرقام — Fix",
+"ارمِ أو اسحب عشوائيًا"
+]
+},
+"/tools/bmr-calorie": {
+"ko": [
+"ko",
+"기초대사량·칼로리 계산기 — Fix",
+"하루 필요 열량 추정"
+],
+"en": [
+"en",
+"BMR and Calorie Calculator — Fix",
+"Estimate daily energy needs"
+],
+"ja": [
+"ja",
+"基礎代謝・カロリー計算 — Fix",
+"1日の必要カロリー"
+],
+"zh": [
+"zh-CN",
+"基础代谢与热量 — Fix",
+"估算每日所需热量"
+],
+"hi": [
+"hi",
+"BMR व कैलोरी — Fix",
+"दैनिक ऊर्जा ज़रूरत"
+],
+"es": [
+"es",
+"Metabolismo y calorías — Fix",
+"Estima tu gasto diario"
+],
+"ar": [
+"ar",
+"الأيض والسعرات — Fix",
+"قدّر احتياجك اليومي"
+]
+},
+"/tools/running-pace": {
+"ko": [
+"ko",
+"러닝 페이스 계산기 — Fix",
+"기록으로 페이스와 예상 기록"
+],
+"en": [
+"en",
+"Running Pace Calculator — Fix",
+"Pace and race predictions from a run"
+],
+"ja": [
+"ja",
+"ランニングペース計算 — Fix",
+"記録からペースと予測"
+],
+"zh": [
+"zh-CN",
+"跑步配速计算器 — Fix",
+"按成绩算配速与预测"
+],
+"hi": [
+"hi",
+"रनिंग पेस कैलकुलेटर — Fix",
+"गति और अनुमानित समय"
+],
+"es": [
+"es",
+"Ritmo de carrera — Fix",
+"Ritmo y tiempos previstos"
+],
+"ar": [
+"ar",
+"حاسبة وتيرة الجري — Fix",
+"الوتيرة والأزمنة المتوقعة"
+]
+},
+"/tools/sleep-cycle": {
+"ko": [
+"ko",
+"수면 시간 계산기 — Fix",
+"개운하게 일어날 취침·기상 시각"
+],
+"en": [
+"en",
+"Sleep Cycle Calculator — Fix",
+"Bed and wake times by sleep cycles"
+],
+"ja": [
+"ja",
+"睡眠時間計算 — Fix",
+"就寝・起床の目安時刻"
+],
+"zh": [
+"zh-CN",
+"睡眠周期计算器 — Fix",
+"推荐入睡与起床时间"
+],
+"hi": [
+"hi",
+"नींद चक्र कैलकुलेटर — Fix",
+"सोने-जागने का समय"
+],
+"es": [
+"es",
+"Ciclos de sueño — Fix",
+"Horas para acostarte y despertar"
+],
+"ar": [
+"ar",
+"حاسبة دورات النوم — Fix",
+"أوقات النوم والاستيقاظ"
+]
+},
+"/tools/due-date": {
+"ko": [
+"ko",
+"출산 예정일 계산기 — Fix",
+"마지막 생리일로 예정일·주수"
+],
+"en": [
+"en",
+"Pregnancy Due Date — Fix",
+"Due date and current week"
+],
+"ja": [
+"ja",
+"出産予定日計算 — Fix",
+"予定日と現在の週数"
+],
+"zh": [
+"zh-CN",
+"预产期计算器 — Fix",
+"预产期与当前孕周"
+],
+"hi": [
+"hi",
+"प्रसव तिथि कैलकुलेटर — Fix",
+"अनुमानित तिथि और सप्ताह"
+],
+"es": [
+"es",
+"Fecha de parto — Fix",
+"Fecha probable y semanas"
+],
+"ar": [
+"ar",
+"حاسبة موعد الولادة — Fix",
+"الموعد المتوقع وأسبوع الحمل"
+]
+},
+"/tools/metronome": {
+"ko": [
+"ko",
+"메트로놈 — Fix",
+"연습용 박자기"
+],
+"en": [
+"en",
+"Metronome — Fix",
+"Steady beat for practice"
+],
+"ja": [
+"ja",
+"メトロノーム — Fix",
+"練習用の拍子"
+],
+"zh": [
+"zh-CN",
+"节拍器 — Fix",
+"练习用稳定节拍"
+],
+"hi": [
+"hi",
+"मेट्रोनोम — Fix",
+"अभ्यास के लिए ताल"
+],
+"es": [
+"es",
+"Metrónomo — Fix",
+"Pulso constante para ensayar"
+],
+"ar": [
+"ar",
+"مترونوم — Fix",
+"إيقاع ثابت للتمرين"
+]
+},
+"/tools/typing-test": {
+"ko": [
+"ko",
+"타자 속도 측정 — Fix",
+"분당 글자 수와 정확도"
+],
+"en": [
+"en",
+"Typing Speed Test — Fix",
+"Characters per minute and accuracy"
+],
+"ja": [
+"ja",
+"タイピング速度測定 — Fix",
+"1分の文字数と正確さ"
+],
+"zh": [
+"zh-CN",
+"打字速度测试 — Fix",
+"每分钟字数与准确率"
+],
+"hi": [
+"hi",
+"टाइपिंग गति परीक्षण — Fix",
+"प्रति मिनट अक्षर और सटीकता"
+],
+"es": [
+"es",
+"Test de mecanografía — Fix",
+"Velocidad y precisión"
+],
+"ar": [
+"ar",
+"اختبار سرعة الكتابة — Fix",
+"الأحرف في الدقيقة والدقة"
+]
+},
+"/tools/aspect-ratio": {
+"ko": [
+"ko",
+"화면 비율 계산기 — Fix",
+"해상도 비율과 크기 바꾸기"
+],
+"en": [
+"en",
+"Aspect Ratio Calculator — Fix",
+"Ratios and matching sizes"
+],
+"ja": [
+"ja",
+"アスペクト比計算 — Fix",
+"比率と対応サイズ"
+],
+"zh": [
+"zh-CN",
+"宽高比计算器 — Fix",
+"计算比例与对应尺寸"
+],
+"hi": [
+"hi",
+"आस्पेक्ट रेशियो कैलकुलेटर — Fix",
+"अनुपात और आकार"
+],
+"es": [
+"es",
+"Relación de aspecto — Fix",
+"Proporción y tamaños equivalentes"
+],
+"ar": [
+"ar",
+"حاسبة نسبة الأبعاد — Fix",
+"النسبة والمقاسات المقابلة"
+]
+},
+"/tools/keyboard-test": {
+"ko": [
+"ko",
+"키보드 테스트 — Fix",
+"눌리는 키를 하나씩 확인"
+],
+"en": [
+"en",
+"Keyboard Tester — Fix",
+"Check each key responds"
+],
+"ja": [
+"ja",
+"キーボードテスト — Fix",
+"キーの反応を確認"
+],
+"zh": [
+"zh-CN",
+"键盘测试 — Fix",
+"检查每个按键是否响应"
+],
+"hi": [
+"hi",
+"कीबोर्ड टेस्टर — Fix",
+"हर कुंजी जाँचें"
+],
+"es": [
+"es",
+"Probador de teclado — Fix",
+"Comprueba cada tecla"
+],
+"ar": [
+"ar",
+"اختبار لوحة المفاتيح — Fix",
+"تحقق من استجابة كل مفتاح"
+]
 }
 }

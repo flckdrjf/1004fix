@@ -10,12 +10,12 @@
  */
 (function () {
   var TEXT = {
-    ko: { pill: "☕ 커피값 후원 · PayPal", pillShort: "☕ 후원", tag: "무료 웹 도구 · 가입 없음", tools: "🧰 툴 (38)", games: "🎮 게임 (10)", picks: "🛒 추천 템 (100)", nav: "주요 메뉴", theme: "밝게 / 어둡게 테마 전환", zoomOut: "화면 축소", zoomIn: "화면 확대", zoomReset: "화면 크기를 100%로 되돌리기", zoomGroup: "화면 크기 조절", tip: "실측 기준: {since} 시작 · 같은 IP(해시) 1시간 내 1회 집계 (원문 IP 저장 없음)" },
-    "ar": {"pill": "☕ ادعمنا بقهوة · PayPal", "pillShort": "☕ دعم", "tag": "أدوات ويب مجانية · دون تسجيل", "tools": "🧰 الأدوات (38)", "games": "🎮 الألعاب (10)", "picks": "🛒 مختارات (100)", "nav": "الأقسام الرئيسية", "theme": "تبديل المظهر الفاتح / الداكن", "zoomOut": "تصغير", "zoomIn": "تكبير", "zoomReset": "إعادة التكبير إلى 100%", "zoomGroup": "التحكم بالتكبير", "tip": "يُقاس منذ {since} · زيارة واحدة لكل بصمة IP في الساعة (لا يُخزَّن العنوان)"}, en: { pill: "☕ Buy Me a Coffee · PayPal", pillShort: "☕ Tip", tag: "Free web tools · no signup", tools: "🧰 Tools (38)", games: "🎮 Games (10)", picks: "🛒 Picks (100)", nav: "Main sections", theme: "Toggle light / dark theme", zoomOut: "Zoom out", zoomIn: "Zoom in", zoomReset: "Reset zoom to 100%", zoomGroup: "Zoom controls", tip: "Measured since {since} · 1 visit per IP hash per hour (no raw IP stored)" },
-    es: { pill: "☕ Apoya con un café · PayPal", pillShort: "☕ Apoyo", tag: "Herramientas web gratis · sin registro", tools: "🧰 Útiles (38)", games: "🎮 Juegos (10)", picks: "🛒 Elegidos (100)", nav: "Secciones principales", theme: "Cambiar tema claro / oscuro", zoomOut: "Reducir zoom", zoomIn: "Ampliar zoom", zoomReset: "Restablecer zoom al 100%", zoomGroup: "Control de zoom", tip: "Medido desde {since} · 1 visita por hash de IP por hora (sin guardar la IP original)" },
-    ja: { pill: "☕ コーヒー代を応援 · PayPal", pillShort: "☕ 応援", tag: "無料ウェブツール · 登録不要", tools: "🧰 ツール (38)", games: "🎮 ゲーム (10)", picks: "🛒 おすすめ (100)", nav: "メインメニュー", theme: "ライト / ダークテーマの切り替え", zoomOut: "縮小", zoomIn: "拡大", zoomReset: "表示サイズを100%に戻す", zoomGroup: "表示サイズ調整", tip: "実測基準：{since} 開始 · 同じIPハッシュは1時間に1回のみ集計（元のIPは保存しません）" },
-    zh: { pill: "☕ 赞助入口 · PayPal", pillShort: "☕ 赞助", tag: "免费网页工具 · 无需注册", tools: "🧰 工具 (38)", games: "🎮 游戏 (10)", picks: "🛒 精选 (100)", nav: "主要栏目", theme: "切换浅色 / 深色主题", zoomOut: "缩小", zoomIn: "放大", zoomReset: "重置缩放为 100%", zoomGroup: "缩放控制", tip: "实测基准：{since} 起 · 同一 IP 哈希每小时仅计 1 次（不保存原始 IP）" },
-    hi: { pill: "☕ कॉफ़ी सपोर्ट · PayPal", pillShort: "☕ टिप", tag: "मुफ़्त वेब टूल्स · साइनअप नहीं", tools: "🧰 टूल्स (38)", games: "🎮 गेम्स (10)", picks: "🛒 चुने हुए (100)", nav: "मुख्य सेक्शन", theme: "लाइट / डार्क थीम बदलें", zoomOut: "ज़ूम आउट", zoomIn: "ज़ूम इन", zoomReset: "ज़ूम 100% पर रीसेट करें", zoomGroup: "ज़ूम नियंत्रण", tip: "मापन {since} से · एक ही IP हैश की गिनती प्रति घंटे 1 बार (मूल IP संग्रहीत नहीं)" }
+    ko: { pill: "☕ 커피값 후원 · PayPal", pillShort: "☕ 후원", tag: "무료 웹 도구 · 가입 없음", tools: "🧰 툴 (101)", games: "🎮 게임 (100)", picks: "🛒 추천 템 (100)", nav: "주요 메뉴", theme: "밝게 / 어둡게 테마 전환", zoomOut: "화면 축소", zoomIn: "화면 확대", zoomReset: "화면 크기를 100%로 되돌리기", zoomGroup: "화면 크기 조절", tip: "실측 기준: {since} 시작 · 같은 IP(해시) 1시간 내 1회 집계 (원문 IP 저장 없음)" },
+    "ar": {"pill": "☕ ادعمنا بقهوة · PayPal", "pillShort": "☕ دعم", "tag": "أدوات ويب مجانية · دون تسجيل", "tools": "🧰 الأدوات (101)", "games": "🎮 الألعاب (100)", "picks": "🛒 مختارات (100)", "nav": "الأقسام الرئيسية", "theme": "تبديل المظهر الفاتح / الداكن", "zoomOut": "تصغير", "zoomIn": "تكبير", "zoomReset": "إعادة التكبير إلى 100%", "zoomGroup": "التحكم بالتكبير", "tip": "يُقاس منذ {since} · زيارة واحدة لكل بصمة IP في الساعة (لا يُخزَّن العنوان)"}, en: { pill: "☕ Buy Me a Coffee · PayPal", pillShort: "☕ Tip", tag: "Free web tools · no signup", tools: "🧰 Tools (101)", games: "🎮 Games (100)", picks: "🛒 Picks (100)", nav: "Main sections", theme: "Toggle light / dark theme", zoomOut: "Zoom out", zoomIn: "Zoom in", zoomReset: "Reset zoom to 100%", zoomGroup: "Zoom controls", tip: "Measured since {since} · 1 visit per IP hash per hour (no raw IP stored)" },
+    es: { pill: "☕ Apoya con un café · PayPal", pillShort: "☕ Apoyo", tag: "Herramientas web gratis · sin registro", tools: "🧰 Útiles (101)", games: "🎮 Juegos (100)", picks: "🛒 Elegidos (100)", nav: "Secciones principales", theme: "Cambiar tema claro / oscuro", zoomOut: "Reducir zoom", zoomIn: "Ampliar zoom", zoomReset: "Restablecer zoom al 100%", zoomGroup: "Control de zoom", tip: "Medido desde {since} · 1 visita por hash de IP por hora (sin guardar la IP original)" },
+    ja: { pill: "☕ コーヒー代を応援 · PayPal", pillShort: "☕ 応援", tag: "無料ウェブツール · 登録不要", tools: "🧰 ツール (101)", games: "🎮 ゲーム (100)", picks: "🛒 おすすめ (100)", nav: "メインメニュー", theme: "ライト / ダークテーマの切り替え", zoomOut: "縮小", zoomIn: "拡大", zoomReset: "表示サイズを100%に戻す", zoomGroup: "表示サイズ調整", tip: "実測基準：{since} 開始 · 同じIPハッシュは1時間に1回のみ集計（元のIPは保存しません）" },
+    zh: { pill: "☕ 赞助入口 · PayPal", pillShort: "☕ 赞助", tag: "免费网页工具 · 无需注册", tools: "🧰 工具 (101)", games: "🎮 游戏 (100)", picks: "🛒 精选 (100)", nav: "主要栏目", theme: "切换浅色 / 深色主题", zoomOut: "缩小", zoomIn: "放大", zoomReset: "重置缩放为 100%", zoomGroup: "缩放控制", tip: "实测基准：{since} 起 · 同一 IP 哈希每小时仅计 1 次（不保存原始 IP）" },
+    hi: { pill: "☕ कॉफ़ी सपोर्ट · PayPal", pillShort: "☕ टिप", tag: "मुफ़्त वेब टूल्स · साइनअप नहीं", tools: "🧰 टूल्स (101)", games: "🎮 गेम्स (100)", picks: "🛒 चुने हुए (100)", nav: "मुख्य सेक्शन", theme: "लाइट / डार्क थीम बदलें", zoomOut: "ज़ूम आउट", zoomIn: "ज़ूम इन", zoomReset: "ज़ूम 100% पर रीसेट करें", zoomGroup: "ज़ूम नियंत्रण", tip: "मापन {since} से · एक ही IP हैश की गिनती प्रति घंटे 1 बार (मूल IP संग्रहीत नहीं)" }
   };
   function norm(l) {
     l = String(l || "").toLowerCase();
@@ -1089,4 +1089,26 @@
     last = y;
   }, { passive: true });
   header.addEventListener("focusin", function () { header.classList.remove("fx-away"); });
+})();
+
+/* 공유 버튼: 링크를 항상 복사합니다. PC 는 공유창 대신 안내만, 휴대폰은 복사 후 공유창. */
+(function () {
+  if (!navigator.share || !navigator.clipboard) return;
+  var real = navigator.share.bind(navigator);
+  var MSG = { ko: ["링크를 복사했어요.", " 붙여넣기(Ctrl+V) 하세요"], en: ["Link copied.", " Paste it with Ctrl+V"], ja: ["リンクをコピーしました。", "Ctrl+Vで貼り付けてください"], zh: ["链接已复制。", "请按 Ctrl+V 粘贴"], hi: ["लिंक कॉपी हो गया।", " Ctrl+V से चिपकाएँ"], es: ["Enlace copiado.", " Pégalo con Ctrl+V"], ar: ["تم نسخ الرابط.", " الصقه بـ Ctrl+V"] };
+  function toast(phone) {
+    var m = MSG[(document.documentElement.lang || "en").slice(0, 2)] || MSG.en, t = document.createElement("div");
+    t.id = "fxCopyToast"; t.setAttribute("role", "status"); t.textContent = phone ? m[0] : m[0] + m[1];
+    t.style.cssText = "position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:9999;max-width:90vw;padding:12px 18px;border-radius:12px;background:#0f172a;color:#fff;font:700 14px system-ui;text-align:center";
+    var old = document.getElementById("fxCopyToast"); if (old) old.remove();
+    document.body.appendChild(t); setTimeout(function () { t.remove(); }, 3000);
+  }
+  function share(d) {
+    var text = [d && d.text, d && d.url].filter(Boolean).join(" ");
+    if (!/https?:\/\//.test(text)) text = (text ? text + " " : "") + location.href;
+    var phone = matchMedia("(pointer: coarse)").matches, copied = navigator.clipboard.writeText(text);
+    if (phone) { copied.then(function () { toast(true); }, function () {}); return real(d); }
+    return copied.then(function () { toast(false); }, function () { return real(d); });
+  }
+  try { Object.defineProperty(navigator, "share", { configurable: true, value: share }); } catch (e) {}
 })();

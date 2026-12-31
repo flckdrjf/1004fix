@@ -9,7 +9,8 @@ const TOOLS = new Set(('calculator base64-codec bmi-calculator color-converter c
   'image-rotate-flip japan-era-converter json-formatter label-studio loan-calculator markdown-html-converter net-salary-calc ' +
   'password-generator pdf-merge-split percent-unit-date-calc qr-code-generator severance-pay stock-avg-profit text-cleaner-counter ' +
   'tip-bill-split-calculator translator travel-budget-calculator unix-timestamp-converter url-encoder-decoder utm-builder ' +
-  'vat-calculator watermark-maker-local withholding-3-3 world-time-converter').split(' '));
+  'vat-calculator watermark-maker-local withholding-3-3 world-time-converter ' +
+  'savings-plan rent-convert broker-fee cagr-return break-even goal-saving inflation-value debt-ratio holiday-pay annual-leave subscription-total unit-price find-replace text-diff dummy-text regex-tester uuid-generator hash-generator html-entity jwt-decoder csv-json base-converter roman-numeral morse-code px-rem gradient-css shadow-css contrast-check slug-maker char-inspector hangul-typo initial-consonant manuscript-count image-convert image-crop images-to-pdf photo-collage image-caption image-mosaic circle-crop image-filter grid-split svg-to-png signature-pad pdf-rotate pdf-page-numbers age-calc stopwatch countdown-timer pomodoro tally-counter random-picker team-splitter ladder-draw dice-coin bmr-calorie running-pace sleep-cycle due-date metronome typing-test aspect-ratio keyboard-test').split(' '));
 const COOLDOWN = 60;
 const FIRST = '2026-12'; /* 세기 시작한 달 */
 const BOT = /(bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|lighthouse|curl|wget|python|axios|node-fetch|go-http|okhttp|java\/)/i;

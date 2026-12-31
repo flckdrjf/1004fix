@@ -1,6 +1,6 @@
 # 1004fix — Fix · 무료 브라우저 도구 (Free browser-local tools)
 
-> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 38 online tools, 10 mini games and 100 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
+> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 101 online tools, 100 mini games and 100 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
 
 - Canonical site: https://1004fix.pages.dev/
 - Languages: 한국어 (ko) · English (en) · 日本語 (ja) · 中文 (zh) · हिन्दी (hi) · Español (es, portal & info pages)
@@ -87,7 +87,7 @@
 
 ## Site pages
 
-- [Home / 도구함](https://1004fix.pages.dev/) — all 38 tools in one page, with built-in search and a search-engine portal bar.
+- [Home / 도구함](https://1004fix.pages.dev/) — all 101 tools in one page, with built-in search and a search-engine portal bar.
 - [About / 소개](https://1004fix.pages.dev/about)
 - [Privacy / 개인정보처리방침](https://1004fix.pages.dev/privacy)
 - [Contact / 문의](https://1004fix.pages.dev/contact)

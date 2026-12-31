@@ -19,6 +19,8 @@
     "vat-calculator": { r: "#mainValue,#vVat" }, "watermark-maker-local": { r: "#cv" }, "withholding-3-3": { r: "#mainValue,#vNet" },
     "world-time-converter": { r: "#cityGrid,#planSummary" }
   };
+  /* 새 도구(tools/kit): 결과가 모두 #app 안에 나옵니다. */
+  "savings-plan rent-convert broker-fee cagr-return break-even goal-saving inflation-value debt-ratio holiday-pay annual-leave subscription-total unit-price find-replace text-diff dummy-text regex-tester uuid-generator hash-generator html-entity jwt-decoder csv-json base-converter roman-numeral morse-code px-rem gradient-css shadow-css contrast-check slug-maker char-inspector hangul-typo initial-consonant manuscript-count image-convert image-crop images-to-pdf photo-collage image-caption image-mosaic circle-crop image-filter grid-split svg-to-png signature-pad pdf-rotate pdf-page-numbers age-calc stopwatch countdown-timer pomodoro tally-counter random-picker team-splitter ladder-draw dice-coin bmr-calorie running-pace sleep-cycle due-date metronome typing-test aspect-ratio keyboard-test".split(" ").forEach(function (id) { TOOLS[id] = { r: "#app" }; });
   var T = { ko: ["이번 달 이 도구 사용", "회"], en: ["Uses of this tool this month", ""], es: ["Usos de esta herramienta este mes", ""],
     ja: ["今月このツールが使われた回数", "回"], zh: ["本月此工具使用次数", "次"], hi: ["इस महीने इस टूल का उपयोग", "बार"], ar: ["مرات استخدام هذه الأداة هذا الشهر", ""] };
   function lang() { var l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase(); return T[l] ? l : "en"; }
@@ -182,6 +184,7 @@
   function read(n) {
     if (n.tagName === "CANVAS") { try { var u = n.toDataURL(); return n.width && n.height ? u.length + u.slice(-80) : ""; } catch (e) { return ""; } }
     var v = "value" in n && typeof n.value === "string" ? n.value : n.textContent;
+    if (n.id === "app") v = n.textContent + Array.prototype.map.call(n.querySelectorAll("textarea[readonly]"), function (x) { return x.value; }).join("");
     return String(v).trim() + (n.childElementCount ? "#" + n.childElementCount + n.textContent.length : "") + (n.getAttribute("style") || "");
   }
   function sig() { return nodes().map(read).join("|"); }

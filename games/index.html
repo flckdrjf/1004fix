@@ -5,20 +5,20 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
-<meta name="description" id="metaDesc" content="설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 10종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.">
+<meta name="description" id="metaDesc" content="설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 100종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.">
 <meta name="robots" content="index,follow">
 <meta property="og:site_name" content="1004fix">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://1004fix.pages.dev/games">
 <meta property="og:title" content="미니게임 — 1004fix">
-<meta property="og:description" content="설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 10종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.">
+<meta property="og:description" content="설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 100종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.">
 <meta property="og:image" content="https://1004fix.pages.dev/assets/og-1004fix.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="1004fix — 가입·설치·업로드 없는 무료 도구">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="미니게임 — 1004fix">
-<meta name="twitter:description" content="설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 10종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.">
+<meta name="twitter:description" content="설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 100종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.">
 <meta name="twitter:image" content="https://1004fix.pages.dev/assets/og-1004fix.png">
 <link rel="canonical" href="https://1004fix.pages.dev/games/">
 <link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/games/">
@@ -236,7 +236,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   header.fx-uh .fx-tab{font-size:11px;padding:8px 2px;gap:2px}
 }
 </style>
-<script src="/fx-header.js?v=49" defer></script>
+<script src="/fx-header.js?v=51" defer></script>
 <script src="/fx-retention.js" defer></script>
 </head>
 <body>
@@ -269,8 +269,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       </button>
     </div>
     <nav class="fx-tabs" aria-label="Main sections">
-      <a class="fx-tab" data-fx-tab="tools" href="/#tools">🧰 툴 (38)</a>
-      <a class="fx-tab active" data-fx-tab="games" href="/games" aria-current="page">🎮 게임 (10)</a>
+      <a class="fx-tab" data-fx-tab="tools" href="/#tools">🧰 툴 (101)</a>
+      <a class="fx-tab active" data-fx-tab="games" href="/games" aria-current="page">🎮 게임 (100)</a>
       <a class="fx-tab" data-fx-tab="picks" href="/picks">🛒 추천 템 (100)</a>
     </nav>
   </div>
@@ -281,7 +281,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     <div class="container">
       <p class="eyebrow">1004FIX · MINI GAMES</p>
       <h1 data-i18n="title">잠깐 쉬어가는 미니게임</h1>
-      <p class="hero-sub" data-i18n="sub">설치도 로그인도 없이, 브라우저에서 바로 즐기는 무료 게임 10종.</p>
+      <p class="hero-sub" data-i18n="sub">설치도 로그인도 없이, 브라우저에서 바로 즐기는 무료 게임 100종.</p>
       <ul class="chips">
         <li data-i18n="chip1">무료</li>
         <li data-i18n="chip2">설치 없음</li>
@@ -397,6 +397,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
         <span class="play" data-i18n="play">플레이</span>
       </a>
     </section>
+    <section id="arcadeList" class="grid"></section>
   </div>
 </main>
 
@@ -417,10 +418,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var I18N = {
     ko: {
       docTitle: "미니게임 — Fix",
-      metaDesc: "설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 10종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.",
+      metaDesc: "설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 100종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐.",
       back: "← 홈",
       title: "잠깐 쉬어가는 미니게임",
-      sub: "설치도 로그인도 없이, 브라우저에서 바로 즐기는 무료 게임 10종.",
+      sub: "설치도 로그인도 없이, 브라우저에서 바로 즐기는 무료 게임 100종.",
       chip1: "무료", chip2: "설치 없음", chip3: "모바일 최적화",
       card1Tag: "퍼즐", card1Title: "2048",
       card1Desc: "같은 숫자를 밀어 합쳐 2048을 만드는 숫자 퍼즐",
@@ -436,10 +437,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       play: "플레이",
       footerFine: "모든 게임은 브라우저에서만 실행됩니다. 기록은 이 기기에만 저장됩니다."
     },
-    "ar": {"docTitle": "ألعاب مصغّرة — Fix", "metaDesc": "10 ألعاب مجانية في المتصفح دون تثبيت أو تسجيل.", "back": "→ الرئيسية", "title": "ألعاب مجانية لاستراحة قصيرة", "sub": "ألعاب تعمل مباشرة في المتصفح دون تثبيت أو تسجيل.", "chip1": "مجانية", "chip2": "دون تثبيت", "chip3": "مناسبة للجوال", "card1Tag": "ألغاز", "card1Title": "2048", "card1Desc": "حرّك وادمج المربعات المتساوية لتصل إلى 2048", "card1How": "① اسحب ② ادمج الأرقام المتساوية ③ اصنع 2048", "t_number-tap": "اضغط من 1 إلى 16", "d_number-tap": "اضغط الأرقام المبعثرة من 1 إلى 16 بأسرع ما يمكن.", "t_color-word": "لون الكلمة", "d_color-word": "اضغط لون الحبر لا معنى الكلمة. 20 ثانية، والخطأ يخصم نقطة.", "t_dot-hit": "التقط النقطة", "d_dot-hit": "اضغط أكبر عدد من النقاط الظاهرة خلال 15 ثانية.", "t_stop-timing": "توقّف عند 5 ثوانٍ", "d_stop-timing": "تختفي الساعة بعد ثانيتين. توقف عند 5.00 تمامًا، والأقل خطأً يفوز.", "t_number-type": "كتابة الأرقام", "d_number-type": "اكتب خمسة أعداد من 4 خانات بأسرع ما يمكن.", "card2Tag": "سرعة", "card2Title": "اختبار سرعة الاستجابة", "card2Desc": "عندما يتحول اللون إلى الأخضر اضغط!", "card2How": "① اضغط للبدء ② اضغط عند الأخضر ③ شاهد متوسط 5 محاولات", "card3Tag": "أركيد", "card3Title": "الثعبان", "card3Desc": "لعبة الثعبان الكلاسيكية: كُل الطعام وازدد طولًا", "card3How": "① ابدأ ② كُل التفاح ③ تجنّب الجدران ونفسك", "card4Tag": "ذاكرة", "card4Title": "مطابقة البطاقات", "card4Desc": "اقلب البطاقات وجد الأزواج الثمانية", "card4How": "اضغط بطاقتين", "card5Tag": "ألغاز", "card5Title": "لغز 15", "card5Desc": "حرّك المربعات حتى تترتب من 1 إلى 15", "card5How": "اضغط مربعًا بجوار الفراغ", "play": "العب", "footerFine": "تعمل الألعاب في متصفحك فقط، وتُحفظ أفضل النتائج على هذا الجهاز."},
+    "ar": {"docTitle": "ألعاب مصغّرة — Fix", "metaDesc": "100 ألعاب مجانية في المتصفح دون تثبيت أو تسجيل.", "back": "→ الرئيسية", "title": "ألعاب مجانية لاستراحة قصيرة", "sub": "ألعاب تعمل مباشرة في المتصفح دون تثبيت أو تسجيل.", "chip1": "مجانية", "chip2": "دون تثبيت", "chip3": "مناسبة للجوال", "card1Tag": "ألغاز", "card1Title": "2048", "card1Desc": "حرّك وادمج المربعات المتساوية لتصل إلى 2048", "card1How": "① اسحب ② ادمج الأرقام المتساوية ③ اصنع 2048", "t_number-tap": "اضغط من 1 إلى 16", "d_number-tap": "اضغط الأرقام المبعثرة من 1 إلى 16 بأسرع ما يمكن.", "t_color-word": "لون الكلمة", "d_color-word": "اضغط لون الحبر لا معنى الكلمة. 20 ثانية، والخطأ يخصم نقطة.", "t_dot-hit": "التقط النقطة", "d_dot-hit": "اضغط أكبر عدد من النقاط الظاهرة خلال 15 ثانية.", "t_stop-timing": "توقّف عند 5 ثوانٍ", "d_stop-timing": "تختفي الساعة بعد ثانيتين. توقف عند 5.00 تمامًا، والأقل خطأً يفوز.", "t_number-type": "كتابة الأرقام", "d_number-type": "اكتب خمسة أعداد من 4 خانات بأسرع ما يمكن.", "card2Tag": "سرعة", "card2Title": "اختبار سرعة الاستجابة", "card2Desc": "عندما يتحول اللون إلى الأخضر اضغط!", "card2How": "① اضغط للبدء ② اضغط عند الأخضر ③ شاهد متوسط 5 محاولات", "card3Tag": "أركيد", "card3Title": "الثعبان", "card3Desc": "لعبة الثعبان الكلاسيكية: كُل الطعام وازدد طولًا", "card3How": "① ابدأ ② كُل التفاح ③ تجنّب الجدران ونفسك", "card4Tag": "ذاكرة", "card4Title": "مطابقة البطاقات", "card4Desc": "اقلب البطاقات وجد الأزواج الثمانية", "card4How": "اضغط بطاقتين", "card5Tag": "ألغاز", "card5Title": "لغز 15", "card5Desc": "حرّك المربعات حتى تترتب من 1 إلى 15", "card5How": "اضغط مربعًا بجوار الفراغ", "play": "العب", "footerFine": "تعمل الألعاب في متصفحك فقط، وتُحفظ أفضل النتائج على هذا الجهاز."},
     en: {
       docTitle: "Mini Games — Fix",
-      metaDesc: "10 free browser mini games with no install or signup: 2048, Reaction Test, and Snake.",
+      metaDesc: "100 free browser mini games with no install or signup: 2048, Reaction Test, and Snake.",
       back: "← Home",
       title: "Free mini games for a quick break",
       sub: "Three free games that run right in your browser — no installs, no signup.",
@@ -602,6 +603,8 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 })();
 </script>
 <!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "88148565d8374c03a98ab5d21ce35a22"}'></script><!-- End Cloudflare Web Analytics -->
+<script src="/games/arcade-data.js"></script>
+<script src="/games/arcade-list.js"></script>
 <script src="/fx-rank.js" defer></script>
 <script src="/fx-comment.js" defer></script>
 </body>

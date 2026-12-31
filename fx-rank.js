@@ -3,9 +3,16 @@
   "use strict";
   var m = location.pathname.match(/\/games\/(reaction|snake|2048|memory-match|slide-puzzle|number-tap|color-word|dot-hit|stop-timing|number-type)(\.html)?$/);
   var index = !m && /\/games(\/(index(\.html)?)?)?$/.test(location.pathname);
-  if (!m && !index) return;
+  var A = null;
+  if (!m && !index) {
+    var am = location.pathname.match(/\/games\/([a-z0-9-]+)(\.html)?$/);
+    A = am && (window.FXG || []).filter(function (g) { return g.id === am[1] && !g.nr; })[0];
+    if (!A) return;
+    m = [am[0], A.id];
+  }
   // 내 방: 만들었거나 들어간 방을 이 기기에만 기억해 나중에 다시 찾습니다.
   var NAMES = { reaction: ["반응속도", "Reaction", "反応速度", "反应速度", "रिएक्शन", "Reacción", "الاستجابة"], "number-tap": ["1~16 누르기", "Tap 1–16", "1〜16タッチ", "按 1~16", "1–16 टैप", "Toca 1–16", "1–16"], "color-word": ["글자 색", "Color Word", "色あて", "辨色", "रंग", "Color", "لون الكلمة"], "dot-hit": ["점 잡기", "Catch the Dot", "ドット", "点圆点", "बिंदु", "Punto", "النقطة"], "stop-timing": ["5초 멈추기", "Stop at 5s", "5秒ストップ", "5秒挑战", "5 सेकंड", "Para en 5 s", "5 ثوانٍ"], "number-type": ["숫자 타자", "Number Typing", "数字入力", "数字打字", "अंक टाइप", "Tecleo", "كتابة الأرقام"], "2048": ["2048", "2048", "2048", "2048", "2048", "2048", "2048"], snake: ["스네이크", "Snake", "スネーク", "贪吃蛇", "स्नेक", "Serpiente", "الثعبان"], "memory-match": ["짝 맞추기", "Memory", "神経衰弱", "翻牌配对", "मेमोरी", "Memoria", "البطاقات"], "slide-puzzle": ["슬라이드 퍼즐", "Slide Puzzle", "15パズル", "数字华容道", "स्लाइड पज़ल", "Puzle", "لغز 15"] };
+  (window.FXG || []).forEach(function (g) { NAMES[g.id] = g.t; });
   var MINE = { ko: "내 방 (이 기기에 저장)", en: "My rooms (saved on this device)", ja: "マイルーム（この端末に保存）", zh: "我的房间（保存在本机）", hi: "मेरे कमरे (इसी डिवाइस पर)", es: "Mis salas (en este dispositivo)", ar: "غرفي (محفوظة على هذا الجهاز)" };
   function rooms() {
     try { var a = JSON.parse(localStorage.getItem("fix_rooms") || "[]"); return a.filter(function (x) { return x && NAMES[x.g] && /^[a-z0-9]{6}$/.test(x.c); }); }
@@ -38,8 +45,8 @@
     new MutationObserver(paint).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     paint(); return;
   }
-  var game = m[1], low = !/^(snake|2048|color-word|dot-hit)$/.test(game);
-  var UNIT = /^(reaction|number-tap|number-type|stop-timing)$/.test(game) ? " s" : "";
+  var game = m[1], low = A ? !!A.low : !/^(snake|2048|color-word|dot-hit)$/.test(game);
+  var UNIT = (A ? A.u : /^(reaction|number-tap|number-type|stop-timing)$/.test(game)) ? " s" : "";
   // 시간 기록은 저장은 ms, 표시는 초(소수 셋째 자리)
   function fmt(v) { return UNIT ? (game === "stop-timing" ? "±" : "") + (v / 1000).toFixed(3) + UNIT : String(v); }
   var T = {
@@ -185,7 +192,7 @@
     if (!stage) return;
     var rl = id("fxRule");
     if (!rl) { rl = el("p"); rl.id = "fxRule"; (id("info") || stage).before(rl); }
-    rl.textContent = "📏 " + (RULES[game][code()] || RULES[game].en);
+    if (RULES[game]) rl.textContent = "📏 " + (RULES[game][code()] || RULES[game].en); else rl.hidden = true;
     var note = id("fxNote");
     if (!note) {
       note = el("button"); note.id = "fxNote"; note.type = "button"; note.className = "fx-note";
@@ -207,7 +214,7 @@
   setTimeout(arrange, 600);
   new MutationObserver(function () { setTimeout(arrange, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   var pendingT = 0;
-  var MOVES = /^(memory-match|slide-puzzle)$/.test(game);
+  var MOVES = A ? !!A.low : /^(memory-match|slide-puzzle)$/.test(game);
   var WORD = MOVES ? { ar: " حركة", ko: "번", en: " moves", ja: "手", zh: "步", hi: " चाल", es: " mov." } : { ar: " نقطة", ko: "점", en: " pts", ja: "点", zh: "分", hi: " अंक", es: " pts" };
   function cmp(a, b) { return (low ? a.s - b.s : b.s - a.s) || (a.t || 1e12) - (b.t || 1e12); }
   function fe(e) { return UNIT ? fmt(e.s) : e.s + (WORD[code()] || WORD.en) + (e.t ? " · " + (e.t / 1000).toFixed(3) + " s" : ""); }

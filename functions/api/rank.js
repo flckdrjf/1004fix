@@ -18,6 +18,9 @@ const GAMES = {
   'stop-timing': { low: true, min: 0, max: 4999 },
   'number-type': { low: true, min: 3000, max: 120000 }
 };
+// 새 미니게임 (games/arcade-data.js 와 같은 분류): 시간(ms)·횟수·점수
+const ARCADE = [['mine-field number-grid maze-run picture-logic aim-thirty zero-one tower-view queen-place tile-pairs', { low: true, min: 1000, max: 3600000 }], ['all-off box-push number-guess color-flood ring-tower putt-golf color-pour pipe-link car-exit fleet-hunt card-tidy magic-square mirror-light ice-slide turn-tiles cake-flip frog-swap river-boat', { low: true, min: 1, max: 100000 }], ['brick-breaker gem-match balloon-hop block-stack mole-tap flip-discs paddle-duel star-guard meteor-dodge lane-drive roof-runner fruit-basket light-echo dot-boxes quick-math odd-shade bubble-clear rock-field road-cross cloud-jump cave-flight gravity-flip zigzag-road stick-bridge hoop-shot bow-aim spot-kick ten-pins air-puck trail-duel land-claim drop-merge block-fit cell-spread seed-pits sum-thirteen card-chain seat-memory tile-recall number-rain big-pick flash-count arrow-swipe lane-tiles knight-walk sum-ten clock-read cup-track gauge-stop color-gate ring-guard line-fishing balance-find rule-tap chain-pop', { low: false, min: 1, max: 1000000 }]];
+ARCADE.forEach(([ids, rule]) => ids.split(' ').forEach((id) => { GAMES[id] = rule; }));
 const TOP = 77; // 화면에 보여 주는 순위
 const KEEP = 100; // KV 방식에서 저장하는 개수(D1 은 지우지 않고 모두 저장)
 // 점수·이동 수가 같으면 마지막 점수를 더 빨리 낸 사람이 위. 시간 값이 없는 옛 기록은 뒤로.

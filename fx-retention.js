@@ -22,6 +22,18 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es","ar"],"CATS":{"fin":["금
   var RELATED = D.RELATED;
   var CATS = D.CATS;
 
+  /* 홈에서는 새 도구·게임 목록도 검색·즐겨찾기에 넣습니다. */
+  (window.FXTL || []).forEach(function (x) {
+    if (ITEMS[x.id]) return;
+    ITEMS[x.id] = { u: "/tools/" + x.id, c: { fin: "fin", web: "web", dev: "web", img: "img", day: "every" }[x.cat], i: x.icon, t: x.t, d: x.d };
+    ORDER.push(x.id);
+  });
+  (window.FXG || []).forEach(function (x) {
+    if (ITEMS[x.id]) return;
+    ITEMS[x.id] = { u: "/games/" + x.id, c: "game", i: x.icon, t: x.t, d: x.d };
+    ORDER.push(x.id);
+  });
+
   var K_RECENT = "fix_recent";
   var K_USES = "fix_recent_n"; /* 이 브라우저에서 도구·게임마다 들어간 횟수 */
   var K_PINS = "fix_pins";
