@@ -508,17 +508,17 @@
     var wide = document.documentElement.clientWidth, tall = window.innerHeight;
     var digit = document.querySelector(".fxu-n i");
     var size = Math.min(Math.round(4 * ((digit && digit.offsetHeight) || 36)), Math.round(wide * 0.6));
-    var START = 1.5, TIME = 2.0; /* 숫자 +1 과 함께 나와 화면을 한 번 가로지르며 한 방에 치움 */
-    st.textContent += ".fxfl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}.fxfl i{position:absolute;width:4px;height:3px;opacity:0;animation:fxflFall .6s ease-in forwards}" +
+    var START = 2.2, TIME = 2.0; /* 찌꺼기가 화면에 붙은 것이 보인 뒤에 나와 화면을 한 번 가로지르며 한 방에 치움 */
+    st.textContent += ".fxfl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}.fxfl i{position:absolute;width:4px;height:3px;opacity:0;animation:fxflFall .25s ease-out forwards}" +
       ".fxfl .vac{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 3px 5px rgba(0,0,0,.45))}.fxfl .vac svg{display:block}.fxfl .br{transform-box:fill-box;transform-origin:center;animation:fxflSpin .35s linear infinite}" +
-      "@keyframes fxflFall{from{opacity:0;translate:0 -110px;rotate:0deg}30%{opacity:1}to{opacity:1;translate:0 0;rotate:200deg}}" +
+      "@keyframes fxflFall{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}" + /* 터진 뒤 1mm 내려와 화면에 붙음 */
       "@keyframes fxflSpin{to{transform:rotate(360deg)}}";
     var lane = document.createElement("div");
     lane.className = "fxfl"; lane.setAttribute("aria-hidden", "true");
     var midY = tall * 0.55, from = -size, to = wide, bits = [], c;
     for (c = 0; c < 48; c++) {
       var x = 6 + Math.random() * (wide - 16), y = tall * 0.15 + Math.random() * tall * 0.75, bit = document.createElement("i");
-      bit.style.cssText = "left:" + Math.round(x) + "px;top:" + Math.round(y) + "px;background:" + colors[c % colors.length] + ";animation-delay:" + (0.75 + Math.random() * 0.3).toFixed(2) + "s";
+      bit.style.cssText = "left:" + Math.round(x) + "px;top:" + Math.round(y) + "px;background:" + colors[c % colors.length] + ";rotate:" + Math.round(Math.random() * 180) + "deg;animation-delay:" + (1.2 + Math.random() * 0.2).toFixed(2) + "s";
       lane.appendChild(bit); bits.push({ el: bit, x: x, y: y });
     }
     var vac = document.createElement("span");
@@ -538,7 +538,6 @@
       });
     }
     setTimeout(function () {
-      if (lane.isConnected && !document.hidden) { try { sessionStorage.setItem("fx_robot2", "1"); } catch (e) {} }
       lane.remove(); park();
     }, (START + TIME) * 1000 + 300);
   }
@@ -598,12 +597,10 @@
         }
       }
     });
-    var seen = false;
-    try { seen = !again && sessionStorage.getItem("fx_robot2") === "1"; } catch (e) {}
-    if (!seen) robot(st, colors); else park();
+    robot(st, colors); /* 새로고침해도 매번 보여 줌(방문 수는 서버가 1시간에 한 번만 셈) */
     sky.style.height = Math.round(f.bottom + oy + 80) + "px";
     document.head.appendChild(st); document.body.appendChild(sky);
-    setTimeout(function () { sky.remove(); st.remove(); }, seen ? 3000 : 7200);
+    setTimeout(function () { sky.remove(); st.remove(); }, 7200);
   }
   var HELLO = { ko: "🎉 어서 오세요! {n}번째 방문", en: "🎉 Welcome! You are visit #{n}", es: "🎉 ¡Bienvenido! Visita n.º {n}", ja: "🎉 ようこそ！{n}番目の訪問です", zh: "🎉 欢迎！您是第{n}次访问", hi: "🎉 स्वागत है! विज़िट #{n}", ar: "🎉 أهلًا! أنت الزيارة رقم {n}" };
   function hello(n) {
