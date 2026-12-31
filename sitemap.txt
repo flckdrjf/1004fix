@@ -1822,3 +1822,4 @@ https://1004fix.pages.dev/zh-tw/tools/metronome
 https://1004fix.pages.dev/zh-tw/tools/typing-test
 https://1004fix.pages.dev/zh-tw/tools/aspect-ratio
 https://1004fix.pages.dev/zh-tw/tools/keyboard-test
+https://1004fix.pages.dev/all
