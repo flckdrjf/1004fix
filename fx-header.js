@@ -516,7 +516,7 @@
     var lane = document.createElement("div");
     lane.className = "fxfl"; lane.setAttribute("aria-hidden", "true");
     var midY = tall * 0.55, from = -size, to = wide, bits = [], c;
-    for (c = 0; c < 24; c++) {
+    for (c = 0; c < 48; c++) {
       var x = 6 + Math.random() * (wide - 16), y = tall * 0.15 + Math.random() * tall * 0.75, bit = document.createElement("i");
       bit.style.cssText = "left:" + Math.round(x) + "px;top:" + Math.round(y) + "px;background:" + colors[c % colors.length] + ";animation-delay:" + (0.75 + Math.random() * 0.3).toFixed(2) + "s";
       lane.appendChild(bit); bits.push({ el: bit, x: x, y: y });
