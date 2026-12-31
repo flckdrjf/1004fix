@@ -361,6 +361,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -534,8 +535,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"brandTagline": "Herramientas web gratis · sin registro", "backAll": "← Todas las herramientas", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "currencyLabel": "Moneda", "privacyPromise": "Procesado 100 % en tu navegador: ningún archivo sale de tu dispositivo", "aiDisclosure": "Las herramientas de este sitio se crearon con ayuda de IA y se revisaron para comprobar su exactitud.", "unofficialDisclaimer": "Herramientas no oficiales, sin afiliación ni respaldo de ninguna plataforma o marca mencionada. Los resultados son estimaciones orientativas.", "footerCopy": "© 2026 Fix · Herramientas en línea gratis", "metaTitle": "Calculadora de precio medio de acciones y ganancias/pérdidas · Fix", "metaDesc": "Calcula el precio medio de una acción comprada en varias veces, el punto de equilibrio con comisiones e impuesto y la ganancia o pérdida latente. 100 % en el navegador.", "eyebrow": "Inversión · Acciones", "h1": "Calculadora de precio medio y ganancias/pérdidas", "lede": "Calcula el coste medio de una posición comprada a varios precios, el precio de equilibrio con comisiones e impuesto y tu rentabilidad actual.", "inputTitle": "1. Introduce tus compras", "buyPriceLabel": "Precio de compra", "qtyLabel": "Cantidad (acciones)", "buyPricePh": "p. ej. 10,50", "qtyPh": "p. ej. 100", "addRowBtn": "+ Añadir compra", "removeRowAria": "Quitar esta compra", "currentPriceLabel": "Precio actual (opcional)", "currentPricePh": "p. ej. 12,00", "feeBlockTitle": "Comisiones e impuesto (editables)", "buyFeeLabel": "Comisión de compra (%)", "sellFeeLabel": "Comisión de venta (%)", "sellTaxLabel": "Impuesto de venta (%): cotizadas de Corea 2026 0,20 %", "feeNote": "El 0,20 % por defecto es el impuesto coreano de transacciones de 2026 para cotizadas en KOSPI/KOSDAQ. Las comisiones son ejemplos: ajústalas a tu bróker y mercado.", "resultTitle": "2. Resultado", "resMainLabel": "Precio medio (con comisión de compra)", "resMainSub": "Precio medio sin comisiones {v}", "rQty": "Acciones totales", "rCost": "Coste total (con comisión de compra)", "rBreakeven": "Precio de equilibrio (con comisión de venta e impuesto)", "rValue": "Valor de mercado actual", "rPnl": "Ganancia/pérdida latente (tras comisiones e impuesto)", "rReturn": "Rentabilidad", "rMove": "Variación necesaria para el equilibrio", "pnlHint": "Introduce el precio actual para ver la ganancia o pérdida y la rentabilidad.", "howTitle": "Cómo se calcula", "howText": "Precio medio = Σ(precio × cantidad) ÷ acciones totales. La comisión de compra se suma al coste. Equilibrio = (coste + comisión) ÷ [acciones × (1 − comisión de venta % − impuesto %)]. Resultado = ingreso neto de la venta − coste total.", "note1": "Comisiones e impuesto son supuestos editables. Varían según el bróker y el mercado (KOSPI, KOSDAQ, extranjero): introduce tus tasas reales.", "note2": "Las acciones extranjeras siguen otras reglas (impuesto sobre plusvalías, cambio de divisa). Calculadora solo orientativa.", "disclaimer": "Estimación de referencia, no es asesoramiento de inversión. Revisa las ejecuciones de tu bróker y las normas fiscales. Funciona por completo en tu navegador."},
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
     "backAll": "← 모든 도구",
@@ -817,7 +819,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ar: "USD", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var DEFAULT_CUR = { es: "EUR", ar: "USD", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -834,6 +836,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

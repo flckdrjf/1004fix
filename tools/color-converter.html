@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
@@ -383,8 +384,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"back": "← Todas las herramientas", "copyBtn": "Copiar", "copied": "¡Copiado!", "disclaimer": "Herramienta solo de referencia. Comprueba siempre el resultado.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "metaTitle": "Conversor de colores HEX · RGB · HSL — Fix", "metaDesc": "Convierte códigos de color HEX, RGB y HSL con vista previa y selector de color. 100 % en tu navegador.", "h1": "Conversor de colores (HEX · RGB · HSL)", "sub": "Escribe en cualquier campo y los demás formatos se actualizan a la vez.", "lPick": "Elige un color", "bad": "Código de color no válido.", "lCont": "Contraste con texto blanco / negro", "lHex": "HEX", "lRgb": "RGB", "lHsl": "HSL"},
     "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "محوّل الألوان HEX · RGB · HSL — Fix", "metaDesc": "حوّل بين رموز الألوان HEX وRGB وHSL مع معاينة مباشرة ومنتقي ألوان. كل شيء داخل متصفحك.", "h1": "محوّل الألوان (HEX · RGB · HSL)", "sub": "اكتب في أي حقل وستتحدّث الصيغ الأخرى معه.", "lPick": "اختر لونًا", "bad": "رمز اللون غير صالح.", "lCont": "التباين مع النص الأبيض / الأسود", "lHex": "HEX", "lRgb": "RGB", "lHsl": "HSL"},
  "ko": {
   "back": "← 전체 도구",
@@ -507,6 +509,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

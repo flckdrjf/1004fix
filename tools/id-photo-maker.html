@@ -349,6 +349,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -477,7 +478,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var DPI = 300;
   var PX_PER_MM = DPI / 25.4;
 
@@ -489,6 +490,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   };
 
   var I18N = {
+    "es": {"metaTitle": "Redimensionar foto de pasaporte y carnet: tamaño y fondo — Fix", "metaDesc": "Sube una foto, recórtala a medidas de pasaporte o carnet (EE. UU. 2×2 in, UE/Japón/Corea 35×45 mm, China 1 y 2 pulgadas) y cambia el fondo a blanco, azul o gris. Guarda en JPG, 100 % en tu navegador.", "back": "← Todas las herramientas", "h1": "Redimensionador de fotos de pasaporte y carnet", "sub": "Sube una foto, elige tamaño estándar y color de fondo y guarda un JPG a 300 DPI. Recorta, amplía y mueve todo dentro del navegador.", "s1Title": "1. Sube una foto", "pickPhoto": "Elegir foto", "dropHint": "Elige una foto JPG o PNG o suéltala aquí. Tu foto nunca sale de tu dispositivo.", "s2Title": "2. Elige un tamaño", "pUs": "EE. UU. · India 2×2 in", "pEu": "UE · Japón · Corea 35×45 mm", "pCn1": "China 1 pulgada 25×35 mm", "pCn2": "China 2 pulgadas 35×49 mm", "pCustom": "Tamaño personalizado", "customW": "Ancho (mm)", "customH": "Alto (mm)", "s3Title": "3. Color de fondo", "bgWhite": "Blanco", "bgBlue": "Azul", "bgGray": "Gris", "bgRemove": "Quitar fondo automáticamente (mejor con un fondo liso)", "tolLabel": "Intensidad del borrado", "bgHint": "El color de fondo elegido se ve cuando el borrado automático está activo o si subes un PNG transparente.", "s4Title": "4. Posición y zoom", "zoomLabel": "Zoom", "panHint": "Arrastra la foto de la vista previa para moverla.", "guideToggle": "Líneas guía del rostro", "resetBtn": "Restablecer", "previewTitle": "Vista previa", "noPhoto": "Sube una foto para empezar", "dlJpg": "Descargar JPG", "dlPng": "PNG", "outInfo": "{w}×{h} px · {wmm}×{hmm} mm · 300 DPI", "origInfo": "Original: {w}×{h} px", "errLoad": "No se pudo cargar la imagen. Elige una foto JPG o PNG.", "needPhoto": "Primero sube una foto.", "noteTitle": "Notas", "note1": "Las medidas siguen estándares habituales: comprueba siempre los requisitos vigentes de la oficina donde la presentes.", "note2": "El borrado automático funciona mejor con un fondo liso e iluminado de forma uniforme.", "note3": "Tu foto se procesa solo en tu navegador y nunca se sube.", "disclaimer": "Las medidas son orientativas. Antes de presentarla, revisa las normas de foto (tamaño, fondo, proporción de la cabeza).", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "footNote": "Fix — herramientas en línea gratis", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma"},
     ko: {
       metaTitle: "여권사진 · 증명사진 크기 변경 · 배경색 만들기 — Fix 무료 도구",
       metaDesc: "사진을 올려 여권·증명사진 규격(미국 2×2인치, EU·한국·일본 35×45mm, 중국 1·2인치)으로 자르고 흰색·파랑·회색 배경으로 바꿔 JPG로 저장하세요. 100% 브라우저 로컬.",
@@ -784,6 +786,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

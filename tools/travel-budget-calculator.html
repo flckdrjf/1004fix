@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -380,8 +381,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"back": "← Todas las herramientas", "copyBtn": "Copiar", "copied": "¡Copiado!", "disclaimer": "Herramienta solo de referencia. Comprueba siempre el resultado.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "metaTitle": "Calculadora de presupuesto de viaje — Fix", "metaDesc": "Introduce vuelos, alojamiento, comida, transporte y actividades para ver el coste total, por persona y por día, con margen. Cualquier moneda, 100 % en tu navegador.", "h1": "Calculadora de presupuesto de viaje", "sub": "Usa cualquier moneda, siempre la misma. Los valores mostrados son ejemplos; cámbialos por los tuyos.", "lDays": "Días de viaje", "lTrav": "Viajeros", "lFlight": "Vuelos / transporte al destino (por persona)", "lLodge": "Alojamiento (por noche, total)", "lFood": "Comida (por persona y día)", "lLocal": "Transporte local (por persona y día)", "lAct": "Actividades y entradas (por persona y día)", "lBuf": "Margen (%)", "rTotal": "Total estimado (con margen)", "rPP": "Por persona", "rPD": "Por día (grupo)", "rBase": "Antes del margen", "rBufAmt": "Importe del margen"},
     "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاسترشاد فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "metaTitle": "حاسبة ميزانية السفر — Fix", "metaDesc": "أدخل تكاليف الطيران والإقامة والطعام والتنقل والأنشطة لمعرفة إجمالي تكلفة الرحلة، وتكلفة الفرد واليوم، مع هامش احتياطي. أي عملة، وكل شيء داخل متصفحك.", "h1": "حاسبة ميزانية السفر", "sub": "استخدم أي عملة، على أن تُدخل جميع المبالغ بالعملة نفسها. القيم المعروضة أمثلة؛ استبدلها بقيمك.", "lDays": "أيام الرحلة", "lTrav": "عدد المسافرين", "lFlight": "الطيران / الانتقال إلى الوجهة (للفرد)", "lLodge": "الإقامة (لليلة، الإجمالي)", "lFood": "الطعام (للفرد يوميًا)", "lLocal": "التنقل المحلي (للفرد يوميًا)", "lAct": "الأنشطة والتذاكر (للفرد يوميًا)", "lBuf": "الهامش الاحتياطي (%)", "rTotal": "الإجمالي التقديري (مع الاحتياطي)", "rPP": "للفرد", "rPD": "لليوم (للمجموعة)", "rBase": "قبل الاحتياطي", "rBufAmt": "مبلغ الاحتياطي"},
  "ko": {
   "back": "← 전체 도구",
@@ -539,6 +541,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

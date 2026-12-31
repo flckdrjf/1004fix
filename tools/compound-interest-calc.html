@@ -327,6 +327,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
@@ -467,10 +468,11 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
-  var LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "en-US" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var LOCALES = { es: "es-ES", ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "en-US" };
 
   var I18N = {
+    "es": {"metaTitle": "Calculadora de interés compuesto y crecimiento de inversión — Fix", "metaDesc": "Mira cómo crecen tu inversión inicial y tus aportaciones mensuales con interés compuesto. Valor ajustado por inflación, gráfico y tabla año a año. 100 % en tu navegador.", "back": "← Todas las herramientas", "h1": "Calculadora de interés compuesto y crecimiento de inversión", "sub": "Mira cuánto crecen tu inversión inicial y tus aportaciones mensuales, con valor ajustado por inflación y gráfico.", "inTitle": "1. Tu plan", "principal": "Inversión inicial", "monthly": "Aportación mensual", "rate": "Tasa de interés anual (%)", "years": "Años", "freq": "Frecuencia de capitalización", "fAnnually": "Anual (1×)", "fSemi": "Semestral (2×)", "fQuarterly": "Trimestral (4×)", "fMonthly": "Mensual (12×)", "fDaily": "Diaria (365×)", "fShort1": "anual", "fShort2": "semestral", "fShort4": "trimestral", "fShort12": "mensual", "fShort365": "diaria", "currency": "Moneda", "inflToggle": "Ajustar por inflación (valor real)", "inflRate": "Inflación anual (%)", "fvLabel": "Valor futuro", "fvSub": "Tras {years} años · {rate} % anual · capitalización {freq}", "totalContrib": "Total aportado", "totalInterest": "Intereses totales ganados", "realValue": "Valor ajustado por inflación", "effRate": "Tasa anual efectiva", "chartTitle": "Gráfico de crecimiento", "legContrib": "Aportaciones", "legInterest": "Intereses ganados", "tableTitle": "Crecimiento año a año", "thYear": "Año", "thBalance": "Saldo", "thContrib": "Aportaciones", "thInterest": "Interés", "yearLabel": "Año {n}", "noteTitle": "Cómo se calcula", "note1": "Las aportaciones se suman al final de cada mes. La tasa anual se convierte en una tasa mensual efectiva según la frecuencia de capitalización elegida.", "note2": "El valor ajustado por inflación divide el valor futuro entre (1 + inflación)^años. Activa la opción de inflación para calcularlo.", "note3": "Estimación de referencia: no incluye impuestos, comisiones ni cambios de tasa. No es asesoramiento de inversión.", "simpleNote": "Con interés simple: {simple}; el interés compuesto añade {diff} más.", "noData": "Introduce los valores para ver los resultados.", "disclaimer": "Estimación solo de referencia. No incluye impuestos, comisiones ni cambios de tasa. No es asesoramiento de inversión.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "footNote": "Fix — herramientas en línea gratis", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma"},
     "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "تقدير للاستئناس فقط. لا يشمل الضرائب والرسوم وتغيّر أسعار الفائدة، وليس نصيحة استثمارية.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "حاسبة الفائدة المركّبة ونمو الاستثمار — Fix", "metaDesc": "اطّلع على نمو استثمارك الأولي ومساهماتك الشهرية بالفائدة المركّبة: القيمة المعدّلة حسب التضخم ورسم بياني وجدول سنوي. كل المعالجة داخل متصفحك.", "h1": "حاسبة الفائدة المركّبة ونمو الاستثمار", "sub": "اعرف كم ينمو استثمارك الأولي ومساهماتك الشهرية، مع القيمة المعدّلة حسب التضخم ورسم بياني للنمو.", "inTitle": "1. خطتك", "principal": "الاستثمار الأولي", "monthly": "المساهمة الشهرية", "rate": "معدل الفائدة السنوي (%)", "years": "عدد السنوات", "freq": "دورية احتساب الفائدة المركّبة", "fAnnually": "سنويًا (1×)", "fSemi": "نصف سنوي (2×)", "fQuarterly": "ربع سنوي (4×)", "fMonthly": "شهريًا (12×)", "fDaily": "يوميًا (365×)", "fShort1": "سنويًا", "fShort2": "كل ستة أشهر", "fShort4": "كل ثلاثة أشهر", "fShort12": "شهريًا", "fShort365": "يوميًا", "currency": "العملة", "inflToggle": "احتساب التضخم (القيمة الحقيقية)", "inflRate": "معدل التضخم السنوي (%)", "fvLabel": "القيمة المستقبلية", "fvSub": "بعد مدة (بالسنوات): {years} · بمعدل {rate}% سنويًا · تُحتسب الفائدة {freq}", "totalContrib": "إجمالي المساهمات", "totalInterest": "إجمالي الفائدة المكتسبة", "realValue": "القيمة المعدّلة حسب التضخم", "effRate": "المعدل السنوي الفعلي", "chartTitle": "الرسم البياني للنمو", "legContrib": "المساهمات", "legInterest": "الفائدة المكتسبة", "tableTitle": "النمو سنة بسنة", "thYear": "السنة", "thBalance": "الرصيد", "thContrib": "المساهمات", "thInterest": "الفائدة", "yearLabel": "السنة {n}", "noteTitle": "طريقة الحساب", "note1": "تُضاف المساهمات في نهاية كل شهر. ويُحوَّل المعدل السنوي إلى معدل شهري فعلي وفق دورية الاحتساب المختارة.", "note2": "تُحسب القيمة المعدّلة حسب التضخم بقسمة القيمة المستقبلية على (1 + معدل التضخم) مرفوعًا إلى أس عدد السنوات. فعّل خيار التضخم لحسابها.", "note3": "تقدير للاستئناس فقط، ولا يشمل الضرائب والرسوم وتغيّر الأسعار. وليس نصيحة استثمارية.", "simpleNote": "بالفائدة البسيطة: {simple}، وتضيف الفائدة المركّبة {diff} فوق ذلك.", "noData": "أدخل القيم لعرض النتائج.", "footNote": "Fix — أدوات مجانية عبر الإنترنت"},
     ko: {
       metaTitle: "복리 계산기 · 투자 성장 계산기 — Fix 무료 도구",
@@ -616,7 +618,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     USD: [10000, 500], EUR: [10000, 500], GBP: [10000, 500],
     KRW: [10000000, 500000], JPY: [1000000, 30000], CNY: [50000, 2000], INR: [100000, 5000]
   };
-  var SUGGEST = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var SUGGEST = { es: "EUR", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
 
   function T(k, vars) {
     var d = I18N[lang] || I18N.en;
@@ -643,6 +645,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

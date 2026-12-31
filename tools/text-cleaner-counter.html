@@ -207,6 +207,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -229,7 +230,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <option value="ja">日本語</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
-      <option value="ar">العربية</option>
+      <option value="es">Español</option><option value="ar">العربية</option>
     </select>
 <div class="wrap">
 
@@ -295,6 +296,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
    I18N — KO / EN / JA / ZH / HI
    ============================================================ */
 const I18N = {
+    "es": {"pageTitle": "Contador y formateador de texto — Fix", "home": "← Herramientas Fix", "title": "📝 Contador y formateador de texto", "sub": "Cuenta caracteres, palabras y bytes; quita líneas duplicadas; limpia espacios; cambia mayúsculas; formatea JSON, en tu navegador", "inputTitle": "① Introduce texto", "placeholder": "Pega o escribe tu texto aquí", "liveHint": "Las cifras de abajo se actualizan mientras escribes", "stChars": "Caracteres (con espacios)", "stNoSpace": "Caracteres (sin espacios)", "stWords": "Palabras", "stLines": "Líneas", "stBytes": "Bytes (UTF-8)", "stRead": "Tiempo de lectura (min)", "copy": "Copiar", "dl": "Guardar .txt", "clear": "Borrar", "toolsTitle": "② Herramientas de limpieza", "gLines": "Líneas", "gSpace": "Espacios y mayúsculas", "gJson": "JSON", "actDedupe": "Quitar líneas duplicadas", "actNoBlank": "Quitar líneas vacías", "actCollapse": "Unir líneas vacías", "actSort": "Ordenar líneas (A→Z)", "actShuffle": "Mezclar líneas", "actCleanSpace": "Limpiar espacios sobrantes", "actUpper": "MAYÚSCULAS", "actLower": "minúsculas", "actTitle": "Tipo Título", "actJsonPretty": "Formatear JSON", "actJsonMin": "Minificar JSON", "msgDeduped": "{n} línea(s) duplicada(s) eliminada(s)", "msgNoBlank": "{n} línea(s) vacía(s) eliminada(s)", "msgCollapsed": "Líneas vacías consecutivas unidas en una", "msgSorted": "Líneas ordenadas A→Z", "msgShuffled": "Orden de líneas mezclado", "msgCleaned": "Espacios sobrantes eliminados", "msgUpper": "Convertido a MAYÚSCULAS", "msgLower": "Convertido a minúsculas", "msgTitle": "Convertido a Tipo Título", "msgPretty": "JSON formateado", "msgMin": "JSON minificado en una línea", "msgJsonErr": "JSON no válido: revisa el formato", "msgCopied": "Copiado al portapapeles", "msgCopyFail": "No se pudo copiar: selecciona el texto y cópialo a mano", "msgSaved": "Guardado como archivo de texto", "msgEmpty": "Primero escribe algo de texto", "msgNothing": "No hay nada que cambiar", "footer": "Procesado 100 % en tu navegador: tu texto nunca sale del dispositivo · Fix"},
   ko: {
     pageTitle: "텍스트 세기 & 정리 — Fix Tools",
     home: "← Fix Tools",
@@ -568,7 +570,8 @@ function detectLang(){
   if (nav.indexOf("ja") === 0) return "ja";
   if (nav.indexOf("zh") === 0) return "zh";
   if (nav.indexOf("hi") === 0) return "hi";
-  if (nav.indexOf("ar") === 0) return "ar";
+  if (nav.indexOf("es") === 0) return "es";
+    if (nav.indexOf("ar") === 0) return "ar";
   return "en";
 }
 

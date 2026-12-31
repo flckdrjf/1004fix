@@ -432,6 +432,11 @@
 "Base64 एनकोडर और डिकोडर (टेक्स्ट · इमेज) — Fix मुफ़्त टूल्स",
 "कोरियन, चीनी, जापानी और हिंदी के लिए पूरे UTF-8 सपोर्ट के साथ Base64 एनकोड और डिकोड करें। इमेज और फ़ाइलों को Base64 में या वापस बदलें, data URL सहित। 100% ब्राउज़र में लोकल।"
 ],
+"es": [
+"es",
+"Codificador y decodificador Base64 (texto e imagen) — Fix herramientas gratis",
+"Codifica y decodifica Base64 con UTF-8 completo para coreano, chino, japonés e hindi. Convierte imágenes y archivos a Base64 y viceversa, incluidas las URL data:. 100 % local en tu navegador."
+],
 "ar": [
 "ar",
 "ترميز وفك ترميز Base64 (نص وصور) — أدوات Fix المجانية",
@@ -464,6 +469,11 @@
 "BMI कैलकुलेटर (बॉडी मास इंडेक्स) — Fix",
 "ऊँचाई और वज़न से BMI निकालें और WHO श्रेणी देखें। मीट्रिक और इम्पीरियल यूनिट; डेटा आपके डिवाइस से बाहर नहीं जाता।"
 ],
+"es": [
+"es",
+"Calculadora de IMC (índice de masa corporal) — Fix",
+"Calcula el IMC a partir de la estatura y el peso y consulta la categoría de la OMS. Unidades métricas e imperiales; tus datos no salen del dispositivo."
+],
 "ar": [
 "ar",
 "حاسبة مؤشر كتلة الجسم (BMI) — Fix",
@@ -495,6 +505,11 @@
 "hi",
 "कलर कन्वर्टर HEX · RGB · HSL — Fix",
 "HEX, RGB और HSL कलर कोड आपस में बदलें और कलर पिकर से प्रीव्यू देखें। 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Conversor de colores HEX · RGB · HSL — Fix",
+"Convierte códigos de color HEX, RGB y HSL con vista previa y selector de color. 100 % en tu navegador."
 ],
 "ar": [
 "ar",
@@ -564,6 +579,11 @@
 "hi",
 "चक्रवृद्धि ब्याज कैलकुलेटर · निवेश वृद्धि कैलकुलेटर — Fix मुफ़्त टूल",
 "प्रारंभिक निवेश, मासिक योगदान, वार्षिक दर और चक्रवृद्धि आवृत्ति से भविष्य मूल्य निकालें। महँगाई-समायोजित मूल्य, वृद्धि चार्ट और वर्ष-दर-वर्ष तालिका। 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Calculadora de interés compuesto y crecimiento de inversión — Fix",
+"Mira cómo crecen tu inversión inicial y tus aportaciones mensuales con interés compuesto. Valor ajustado por inflación, gráfico y tabla año a año. 100 % en tu navegador."
 ],
 "ar": [
 "ar",
@@ -819,6 +839,11 @@
 "पासपोर्ट और आईडी फोटो साइज़ राइज़र — बैकग्राउंड मेकर — Fix मुफ़्त टूल",
 "फोटो अपलोड करें, पासपोर्ट/आईडी प्रीसेट (US 2×2 इंच, EU/जापान/कोरिया 35×45 mm, चीन 1-इंच/2-इंच) में क्रॉप करें और सफ़ेद, नीले या ग्रे बैकग्राउंड में बदलें। JPG सेव करें — 100% ब्राउज़र में।"
 ],
+"es": [
+"es",
+"Redimensionar foto de pasaporte y carnet: tamaño y fondo — Fix",
+"Sube una foto, recórtala a medidas de pasaporte o carnet (EE. UU. 2×2 in, UE/Japón/Corea 35×45 mm, China 1 y 2 pulgadas) y cambia el fondo a blanco, azul o gris. Guarda en JPG, 100 % en tu navegador."
+],
 "ar": [
 "ar",
 "مغيّر مقاس صور جواز السفر والهوية ولون الخلفية — Fix",
@@ -850,6 +875,11 @@
 "hi",
 "बैच इमेज रीसाइज़ और कंप्रेस — Fix Tools",
 "JPG, PNG, WebP की कई फ़ाइलें एक साथ रीसाइज़ और कंप्रेस करें — कोई अपलोड नहीं।"
+],
+"es": [
+"es",
+"Redimensionar y comprimir imágenes por lotes — Fix",
+"Redimensiona y comprime lotes de JPG, PNG y WebP en tu navegador: nada se sube."
 ],
 "ar": [
 "ar",
@@ -957,6 +987,11 @@
 "JSON फ़ॉर्मेटर, वैलिडेटर और मिनिफ़ायर — Fix मुफ़्त टूल्स",
 "अपने ब्राउज़र में JSON को फ़ॉर्मेट, जाँच और मिनिफ़ाई करें। गलती की सही लाइन और कॉलम, की सॉर्टिंग, कॉपी और डाउनलोड। 100% लोकल, कोई अपलोड नहीं।"
 ],
+"es": [
+"es",
+"Formateador, validador y minificador JSON — Fix herramientas gratis",
+"Formatea, valida y minifica JSON en tu navegador. Ubicación exacta del error por línea y columna, ordenación de claves opcional, copiar y descargar. 100 % local."
+],
 "ar": [
 "ar",
 "منسّق JSON والمدقق والمصغّر — أدوات Fix المجانية",
@@ -988,6 +1023,11 @@
 "hi",
 "लेबल प्रिंटिंग टूल — 1004FIX",
 "DataMatrix / QR लेबल बनाएँ और प्रिंट करें। सीरियल नंबर और Excel।"
+],
+"es": [
+"es",
+"Impresión de etiquetas — 1004FIX",
+"Crea e imprime etiquetas DataMatrix / QR con números de serie y lotes de Excel."
 ],
 "ar": [
 "ar",
@@ -1021,6 +1061,11 @@
 "लोन और किस्त भुगतान कैलकुलेटर (समान P&I vs समान मूलधन) · Fix",
 "लोन या किस्त योजना की मासिक किस्त और कुल ब्याज का अनुमान लगाएँ। समान भुगतान (P&I) और समान मूलधन की तुलना करें और शेड्यूल देखें। 100% ब्राउज़र में।"
 ],
+"es": [
+"es",
+"Calculadora de préstamos y cuotas (cuota fija o amortización fija) · Fix",
+"Estima la cuota mensual y los intereses totales de un préstamo o pago a plazos. Compara cuota fija con amortización fija y consulta el cuadro de amortización. 100 % en el navegador."
+],
 "ar": [
 "ar",
 "حاسبة أقساط القروض (قسط ثابت مقابل أصل ثابت) · Fix",
@@ -1052,6 +1097,11 @@
 "hi",
 "Markdown ↔ HTML कन्वर्टर (लाइव प्रीव्यू) — Fix मुफ़्त टूल",
 "Markdown लिखें और तुरंत सुरक्षित HTML व लाइव प्रीव्यू पाएँ। HTML को Markdown में बदलें, कॉपी करें और .md/.html डाउनलोड करें। स्क्रिप्ट और on* attributes हटाए जाते हैं — 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Conversor Markdown ↔ HTML (vista previa en vivo) — Fix",
+"Escribe Markdown y obtén HTML seguro con vista previa al instante. Convierte HTML a Markdown, copia y descarga .md o .html. Se eliminan scripts y atributos on*; 100 % en tu navegador."
 ],
 "ar": [
 "ar",
@@ -1085,6 +1135,11 @@
 "नेट सैलरी / टेक-होम पे एस्टिमेटर (2026 कोरिया दरें, संपादन योग्य) · Fix",
 "ग्रॉस सैलरी से मासिक और वार्षिक टेक-होम का अनुमान लगाएँ। 2026 कोरिया कर्मचारी बीमा दरें पहले से भरी हैं और पूरी तरह संपादन योग्य हैं। 100% ब्राउज़र में।"
 ],
+"es": [
+"es",
+"Calculadora de salario neto (tasas de Corea 2026, editables) · Fix",
+"Estima el salario neto mensual y anual a partir del bruto. Incluye las cotizaciones de empleado de Corea 2026, todas editables, con vista mensual o anual. 100 % en el navegador."
+],
 "ar": [
 "ar",
 "حاسبة صافي الراتب (نسب كوريا 2026، قابلة للتعديل) · Fix",
@@ -1116,6 +1171,11 @@
 "hi",
 "पासवर्ड जनरेटर और स्ट्रेंथ चेकर — Fix मुफ़्त टूल्स",
 "अपने ब्राउज़र में सुरक्षित रैंडम पासवर्ड बनाएँ और पासवर्ड की मज़बूती जाँचें। लंबाई 8–64, कस्टम कैरेक्टर सेट, एंट्रॉपी बिट्स। कोई स्टोरेज नहीं, कोई नेटवर्क नहीं — 100% लोकल।"
+],
+"es": [
+"es",
+"Generador y comprobador de contraseñas — Fix herramientas gratis",
+"Crea contraseñas aleatorias seguras en tu navegador y comprueba su fortaleza. Longitud 8–64, juegos de caracteres a medida, bits de entropía. Sin almacenamiento ni red."
 ],
 "ar": [
 "ar",
@@ -1186,6 +1246,11 @@
 "बहुउद्देशीय कैलकुलेटर (%, इकाई, तारीख़) — Fix Tools",
 "छूट, मार्जिन, प्रतिशत बदलाव, इकाई परिवर्तन (m² ↔ pyeong), D-Day और कार्यदिवस एक पेज पर।"
 ],
+"es": [
+"es",
+"Calculadora diaria todo en uno (%, unidades, fechas) — Fix",
+"Descuento, margen, cambio porcentual, conversión de unidades (m² ↔ pyeong), D-Day y días laborables en una sola página."
+],
 "ar": [
 "ar",
 "الحاسبة اليومية الشاملة (النسب، الوحدات، التواريخ) — أدوات Fix",
@@ -1217,6 +1282,11 @@
 "hi",
 "QR कोड जनरेटर — Fix Tools",
 "URL, टेक्स्ट, Wi-Fi या ईमेल को QR कोड बनाएँ — ब्राउज़र में, बिना किसी सर्वर कॉल के।"
+],
+"es": [
+"es",
+"Generador de códigos QR — Fix",
+"Convierte URL, texto, Wi-Fi o correo en un código QR, generado en tu navegador sin llamadas a API."
 ],
 "ar": [
 "ar",
@@ -1250,6 +1320,11 @@
 "सेवरेंस पे कैलकुलेटर और घंटा↔मासिक वेतन कन्वर्टर — Fix मुफ़्त टूल्स",
 "शुरुआत/अंत तारीख और पिछले 3 महीनों के वेतन से कोरियाई सेवरेंस पे (퇴직금) निकालें और घंटा ↔ मासिक वेतन बदलें। 2026 न्यूनतम घंटा वेतन 10,320 KRW संपादन योग्य, पारदर्शी विवरण। 100% लोकल।"
 ],
+"es": [
+"es",
+"Calculadora de indemnización por cese y conversor salario por hora ↔ mensual — Fix",
+"Calcula la indemnización por cese de Corea (퇴직금) con las fechas de alta y baja y el sueldo de los últimos 3 meses, y convierte salario por hora ↔ mensual. Salario mínimo 2026 editable. 100 % local."
+],
 "ar": [
 "ar",
 "حاسبة مكافأة نهاية الخدمة ومحوّل الأجر بالساعة ↔ الشهري — أدوات Fix المجانية",
@@ -1281,6 +1356,11 @@
 "hi",
 "स्टॉक औसत कीमत और P/L कैलकुलेटर (एवरेजिंग, ब्रेकईवन) · Fix",
 "कई बार खरीदे गए स्टॉक की औसत लागत, फ़ीस और कर सहित ब्रेकईवन कीमत, और मौजूदा कीमत पर अनरियलाइज़्ड P/L की गणना करें। 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Calculadora de precio medio de acciones y ganancias/pérdidas · Fix",
+"Calcula el precio medio de una acción comprada en varias veces, el punto de equilibrio con comisiones e impuesto y la ganancia o pérdida latente. 100 % en el navegador."
 ],
 "ar": [
 "ar",
@@ -1314,6 +1394,11 @@
 "टेक्स्ट काउंटर और फ़ॉर्मैटर — Fix Tools",
 "अक्षर, शब्द, बाइट गिनें; डुप्लिकेट पंक्तियाँ हटाएँ; स्पेस साफ़ करें; केस बदलें; JSON सुधारें।"
 ],
+"es": [
+"es",
+"Contador y formateador de texto — Fix",
+"Cuenta caracteres, palabras y bytes; elimina líneas duplicadas; limpia espacios; cambia mayúsculas; ordena JSON."
+],
 "ar": [
 "ar",
 "عدّاد النصوص وتنسيقها — أدوات Fix",
@@ -1345,6 +1430,11 @@
 "hi",
 "टिप और बिल बाँटने का कैलकुलेटर — Fix",
 "बिल, टिप प्रतिशत और लोगों की संख्या डालें और टिप, कुल और प्रति व्यक्ति राशि तुरंत पाएँ। 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Calculadora de propina y división de cuenta — Fix",
+"Introduce la cuenta, el porcentaje de propina y el número de personas para ver la propina, el total y lo que paga cada una. 100 % en tu navegador."
 ],
 "ar": [
 "ar",
@@ -1415,6 +1505,11 @@
 "यात्रा बजट कैलकुलेटर — Fix",
 "उड़ान, ठहरना, खाना, परिवहन और गतिविधियाँ डालकर कुल यात्रा खर्च, प्रति व्यक्ति और प्रति दिन खर्च व आपातकालीन राशि निकालें। कोई भी मुद्रा, 100% ब्राउज़र में।"
 ],
+"es": [
+"es",
+"Calculadora de presupuesto de viaje — Fix",
+"Introduce vuelos, alojamiento, comida, transporte y actividades para ver el coste total, por persona y por día, con margen. Cualquier moneda, 100 % en tu navegador."
+],
 "ar": [
 "ar",
 "حاسبة ميزانية السفر — Fix",
@@ -1446,6 +1541,11 @@
 "hi",
 "यूनिक्स टाइमस्टैम्प कन्वर्टर — Fix",
 "यूनिक्स टाइमस्टैम्प (सेकंड/मिलीसेकंड) को तारीख में और वापस बदलें। UTC और स्थानीय समय दिखता है। 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Conversor de timestamp Unix — Fix",
+"Convierte timestamps Unix (segundos o milisegundos) en fechas y viceversa. Muestra UTC y hora local. 100 % en tu navegador."
 ],
 "ar": [
 "ar",
@@ -1479,6 +1579,11 @@
 "URL एनकोडर और डिकोडर + क्वेरी स्ट्रिंग पार्सर — Fix मुफ़्त टूल",
 "एक ही पेज पर URL एनकोड/डिकोड (encodeURIComponent / encodeURI) और क्वेरी स्ट्रिंग को संपादन योग्य तालिका में बदलें। कोरियन, चीनी, जापानी, हिंदी UTF-8 सुरक्षित — 100% ब्राउज़र में।"
 ],
+"es": [
+"es",
+"Codificador y decodificador de URL + analizador de parámetros — Fix",
+"Codifica y decodifica URL (encodeURIComponent / encodeURI) y divide la cadena de consulta en una tabla editable. UTF-8 seguro para coreano, chino, japonés e hindi; 100 % en tu navegador."
+],
 "ar": [
 "ar",
 "ترميز وفك ترميز URL ومحلل سلسلة الاستعلام — Fix",
@@ -1511,6 +1616,11 @@
 "UTM लिंक बिल्डर — Fix मुफ़्त टूल्स",
 "ब्लॉग, एफ़िलिएट और विज्ञापन कैंपेन के लिए साफ़-सुथरे UTM ट्रैकिंग लिंक बनाएँ। utm_source, medium, campaign, term, content के प्रीसेट, एक क्लिक कॉपी, इतिहास सिर्फ़ इसी ब्राउज़र में।"
 ],
+"es": [
+"es",
+"Generador de enlaces UTM para campañas — Fix",
+"Crea enlaces de seguimiento UTM limpios para blogs, afiliados y anuncios. Opciones para utm_source, medium, campaign, term y content. Copia con un clic; el historial queda solo en este navegador."
+],
 "ar": [
 "ar",
 "منشئ روابط UTM للحملات — أدوات Fix المجانية",
@@ -1542,6 +1652,11 @@
 "hi",
 "VAT कैलकुलेटर — VAT जोड़ें या अलग करें (GST) · Fix",
 "किसी राशि में VAT/GST जोड़ें या VAT-सहित कुल राशि से कर अलग करें। कोरिया/जापान 10%, UK/EU 20%, चीन 13%, भारत 18% या कोई भी कस्टम दर। मुफ़्त और 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Calculadora de IVA: añadir o extraer IVA · Fix",
+"Añade el IVA a un precio o sepáralo de un total con IVA incluido. Tipos de Corea/Japón 10 %, Reino Unido/UE 20 %, China 13 %, India 18 % o personalizado. Gratis y 100 % en el navegador."
 ],
 "ar": [
 "ar",
@@ -1612,6 +1727,11 @@
 "3.3% विदहोल्डिंग टैक्स कैलकुलेटर (फ्रीलांसर नेट पे) · Fix",
 "3.3% विदहोल्डिंग टैक्स (3% आयकर + 0.3% स्थानीय कर) की गणना करें। ग्रॉस → नेट या नेट → ग्रॉस, दरें संपादन योग्य। 100% ब्राउज़र में।"
 ],
+"es": [
+"es",
+"Calculadora de retención del 3,3 % (neto para autónomos en Corea) · Fix",
+"Calcula la retención del 3,3 % (3 % renta + 0,3 % local). De bruto a neto o de neto a bruto, con tasas editables. 100 % en el navegador."
+],
 "ar": [
 "ar",
 "حاسبة الضريبة المقتطعة 3.3% (صافي دخل العمل الحر) · Fix",
@@ -1643,6 +1763,11 @@
 "hi",
 "विश्व समय कन्वर्टर और मीटिंग टाइम ज़ोन प्लानर — Fix मुफ़्त टूल",
 "सियोल, टोक्यो, शंघाई, मुंबई, लंदन, पेरिस, बर्लिन, न्यूयॉर्क, LA और सिडनी का समय तुरंत बदलें और मीटिंग के लिए सबसे अच्छे ओवरलैप घंटे खोजें। DST सहित, 100% ब्राउज़र में।"
+],
+"es": [
+"es",
+"Conversor horario mundial y planificador de reuniones — Fix",
+"Convierte horas entre Seúl, Tokio, Shanghái, Bombay, Londres, París, Berlín, Nueva York, Los Ángeles y Sídney y encuentra las mejores horas comunes. Con horario de verano, 100 % en el navegador."
 ],
 "ar": [
 "ar",

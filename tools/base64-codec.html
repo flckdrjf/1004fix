@@ -305,6 +305,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
@@ -398,9 +399,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
 
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
+    "es": {"metaTitle": "Codificador y decodificador Base64 (texto e imagen) — Fix herramientas gratis", "metaDesc": "Codifica y decodifica Base64 con UTF-8 completo para coreano, chino, japonés e hindi. Convierte imágenes y archivos a Base64 y viceversa, incluidas las URL data:. 100 % local en tu navegador.", "back": "← Todas las herramientas", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "h1": "Codificador y decodificador Base64", "sub": "Convierte texto (UTF-8) e imágenes o archivos a Base64 y viceversa. Todo se hace dentro de tu navegador.", "tabEnc": "Texto → Base64", "tabDec": "Base64 → Texto", "tabFile": "Archivo → Base64", "encLabel": "Texto sin formato (cualquier idioma)", "encPh": "Hello 안녕하세요 你好 こんにちは नमस्ते 😀", "encOutLabel": "Salida Base64", "encStats": "{chars} caracteres · {bytes} bytes → {b64} caracteres Base64", "decLabel": "Base64 o URL data:", "decOutLabel": "Texto decodificado (UTF-8)", "decStats": "{n} bytes · tipo detectado: {mime}", "decBinary": "Son datos binarios y no se pueden mostrar como texto. Descarga el archivo decodificado.", "decInvalid": "Esto no es Base64 válido.", "dlFileBtn": "Descargar archivo decodificado", "copyTextBtn": "Copiar texto", "copyBtn": "Copiar Base64", "copied": "¡Copiado!", "clearBtn": "Borrar", "fileLabel": "Elige una imagen o cualquier archivo (nunca sale de tu dispositivo)", "fileOutLabel": "Salida (URL data: o Base64)", "rawLabel": "Solo Base64 (sin el prefijo data:)", "fileStats": "{name} · {size} · {mime}", "fileNone": "Elige un archivo para convertirlo a Base64.", "fileErr": "No se pudo leer el archivo.", "imgAlt": "Vista previa de la imagen", "tip": "Toda la conversión se hace en tu navegador: el texto y los archivos nunca se suben a un servidor.", "disclaimer": "Herramienta solo de referencia. Base64 es una codificación, no un cifrado.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "footNote": "Fix — herramientas en línea gratis"},
     "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ Base64", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. ‏Base64 ترميز وليس تشفيرًا.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "ترميز وفك ترميز Base64 (نص وصور) — أدوات Fix المجانية", "metaDesc": "رمّز وفك ترميز Base64 مع دعم كامل لـ UTF-8 لجميع اللغات. حوّل الصور والملفات إلى Base64 وبالعكس، بما في ذلك روابط data URL. كل المعالجة محلية داخل متصفحك.", "h1": "ترميز وفك ترميز Base64", "sub": "حوّل النصوص (UTF-8) والصور أو الملفات إلى Base64 وبالعكس. تتم جميع عمليات التحويل داخل متصفحك.", "tabEnc": "نص ← Base64", "tabDec": "Base64 ← نص", "tabFile": "ملف ← Base64", "encLabel": "نص عادي (بأي لغة)", "encPh": "مرحبًا Hello 안녕하세요 你好 こんにちは नमस्ते 😀", "encOutLabel": "ناتج Base64", "encStats": "عدد المحارف: {chars} · عدد البايتات: {bytes} ← محارف Base64: {b64}", "decLabel": "Base64 أو رابط data:", "decOutLabel": "النص بعد فك الترميز (UTF-8)", "decStats": "عدد البايتات: {n} · النوع المكتشف: \u2066{mime}\u2069", "decBinary": "هذه بيانات ثنائية لا يمكن عرضها كنص. نزّل الملف الناتج عن فك الترميز بدلًا من ذلك.", "decInvalid": "هذا ليس ترميز Base64 صالحًا.", "dlFileBtn": "تنزيل الملف المفكوك", "copyTextBtn": "نسخ النص", "clearBtn": "مسح", "fileLabel": "اختر صورة أو أي ملف (لن يغادر جهازك أبدًا)", "fileOutLabel": "الناتج (data URL أو Base64)", "rawLabel": "‏Base64 فقط (دون البادئة data:)", "fileStats": "\u2068{name}\u2069 · \u2066{size}\u2069 · \u2066{mime}\u2069", "fileNone": "اختر ملفًا لتحويله إلى Base64.", "fileErr": "تعذّرت قراءة هذا الملف.", "imgAlt": "معاينة الصورة", "tipLabel": "ملاحظة", "tip": "تتم جميع عمليات التحويل داخل متصفحك، ولا تُرفع النصوص ولا الملفات إلى أي خادم.", "footNote": "Fix — أدوات مجانية عبر الإنترنت"},
     ko: {
       metaTitle: "Base64 인코더 · 디코더 (텍스트 · 이미지) — Fix 무료 도구",
@@ -560,6 +562,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

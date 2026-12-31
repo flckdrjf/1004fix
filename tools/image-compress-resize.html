@@ -256,6 +256,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -278,7 +279,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <option value="ja">日本語</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
-      <option value="ar">العربية</option>
+      <option value="es">Español</option><option value="ar">العربية</option>
     </select>
 <div class="wrap">
 
@@ -377,6 +378,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
    I18N — KO / EN / JA / ZH / HI
    ============================================================ */
 const I18N = {
+    "es": {"pageTitle": "Redimensionar y comprimir imágenes por lotes — Fix", "home": "← Herramientas Fix", "title": "🖼️ Redimensionar y comprimir imágenes por lotes", "sub": "Redimensiona y comprime JPG, PNG y WebP en tu navegador; no se sube nada", "step1": "① Selecciona imágenes", "dropTitle": "Suelta las imágenes aquí o haz clic para elegirlas", "dropHint": "Varios archivos a la vez · JPG / PNG / WebP", "filesN": "{n} imagen(es) seleccionada(s)", "clear": "Quitar todo", "skipped": "{n} archivo(s) que no son imágenes omitido(s)", "step2": "② Ajustes", "maxW": "Ancho máximo (px): 0 = mantener el original", "noUpscale": "No ampliar las imágenes pequeñas", "format": "Formato de salida", "fmtKeep": "Mantener el original", "fmtJpg": "JPEG (.jpg)", "fmtPng": "PNG (.png)", "fmtWebp": "WebP (.webp)", "quality": "Calidad", "qualityHint": "Solo para JPG y WebP (PNG no pierde calidad)", "go": "Comprimir ahora", "goN": "Comprimir {n} imagen(es)", "privacy": "Se procesa solo en tu navegador · nada se sube · funciona sin conexión", "step3": "③ Resultados", "filesL": "Archivos", "sizeL": "Antes → Después", "savedL": "Ahorro", "zip": "Descargar todo en ZIP", "zipWorking": "Creando ZIP…", "dl": "Descargar", "processing": "Procesando…", "failed": "Error: no se pudo leer esta imagen", "noFiles": "Primero elige imágenes", "fmtFallback": "Este navegador no puede guardar WebP; se guardó en otro formato", "footer": "Procesado 100 % en tu navegador: ningún archivo sale de tu dispositivo · Fix", "notImage": "No es un archivo de imagen", "dzSum": "{n} imagen(es) · {size} en total", "dzAdd": "Añadir fotos", "dzHeadHint": "Haz clic o suelta aquí para añadir más", "remove": "Quitar", "loading": "Leyendo…", "scaleHint": "Agrandar (según la primera imagen)", "upscaleWarn": "Ampliar puede suavizar un poco la nitidez", "estLabel": "Estimar", "estCalc": "Calculando…", "estNoImg": "Añade fotos para ver aquí el tamaño estimado", "estFirst": "Primera", "estAll": "Las {n} imágenes en total", "estHint": "Muy cercano al resultado real"},
   ko: {
     pageTitle: "이미지 일괄 리사이즈·압축 — Fix Tools",
     home: "← Fix Tools",
@@ -705,6 +707,7 @@ function detectLang(){
   if (nav.indexOf("ja") === 0) return "ja";
   if (nav.indexOf("zh") === 0) return "zh";
   if (nav.indexOf("hi") === 0) return "hi";
+    if (nav.indexOf("es") === 0) return "es";
     if (nav.indexOf("ar") === 0) return "ar";
   return "en";
 }

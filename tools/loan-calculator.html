@@ -353,6 +353,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -577,8 +578,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"brandTagline": "Herramientas web gratis · sin registro", "backAll": "← Todas las herramientas", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "currencyLabel": "Moneda", "privacyPromise": "Procesado 100 % en tu navegador: ningún archivo sale de tu dispositivo", "aiDisclosure": "Las herramientas de este sitio se crearon con ayuda de IA y se revisaron para comprobar su exactitud.", "unofficialDisclaimer": "Herramientas no oficiales, sin afiliación ni respaldo de ninguna plataforma o marca mencionada. Los resultados son estimaciones orientativas.", "footerCopy": "© 2026 Fix · Herramientas en línea gratis", "metaTitle": "Calculadora de préstamos y cuotas (cuota fija o amortización fija) · Fix", "metaDesc": "Estima la cuota mensual y los intereses totales de un préstamo o pago a plazos. Compara cuota fija con amortización fija y consulta el cuadro de amortización. 100 % en el navegador.", "eyebrow": "Préstamos · Crédito", "h1": "Calculadora de préstamos y cuotas", "lede": "Introduce importe, tasa anual y plazo para ver la cuota mensual y los intereses totales, y compara los dos métodos de amortización.", "inputTitle": "1. Datos del préstamo", "principalLabel": "Importe del préstamo", "principalPh": "p. ej. 10.000.000", "rateLabel": "Tasa de interés anual (%)", "termLabel": "Plazo", "termPh": "p. ej. 36", "termUnitLabel": "Unidad del plazo", "unitMonths": "meses", "unitYears": "años", "typeLabel": "Método de devolución", "typeEqualPi": "Cuota fija (capital + intereses)", "typeEqualPrincipal": "Amortización fija (capital constante, interés decreciente)", "resultTitle": "2. Resultado", "resMainLabel": "Cuota mensual (primer mes)", "resTotalInterest": "Intereses totales", "resTotalPayment": "Total a devolver", "resFirstPayment": "Primer pago", "resLastPayment": "Último pago", "compareTitle": "Comparar métodos de devolución", "colMethod": "Método", "colFirst": "Primer pago", "colLast": "Último pago", "colInterest": "Interés", "colTotal": "Total a devolver", "saveHint": "La amortización fija cuesta {amt} menos en intereses que la cuota fija.", "saveHintZero": "Con una tasa del 0 %, ambos métodos no tienen intereses.", "scheduleTitle": "Vista previa de la amortización", "colNo": "N.º", "colPayment": "Pago", "colPrincipal": "Capital", "colBalance": "Saldo", "showAll": "Ver los {n} pagos", "showLess": "Ver solo los 12 primeros", "howTitle": "Cómo se calcula", "howText": "Tasa mensual = tasa anual ÷ 12. Cuota fija: cuota = P × r × (1+r)^n ÷ ((1+r)^n − 1). Amortización fija: capital mensual = P ÷ n; interés = saldo pendiente × r. r es la tasa mensual y n el número de meses.", "note1": "El interés se calcula sobre el saldo pendiente a la tasa mensual. Cada entidad puede aplicar cómputo de días, comisiones, penalizaciones o carencias, así que el importe real puede variar.", "note2": "Consulta la información del producto y tu contrato para conocer el coste real. Esta calculadora es solo orientativa.", "disclaimer": "Estimación de referencia: revisa el contrato de tu entidad. Esta herramienta funciona por completo en tu navegador."},
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
     "backAll": "← 모든 도구",
@@ -908,7 +910,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR", ar: "USD" };
+  var DEFAULT_CUR = { es: "EUR", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR", ar: "USD" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -925,6 +927,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

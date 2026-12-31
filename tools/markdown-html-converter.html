@@ -298,6 +298,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -385,7 +386,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var PREVIEW_CSS = "html,body{margin:0;padding:0}" +
     "body{font-family:system-ui,-apple-system,'Segoe UI',Roboto,'Noto Sans KR','Noto Sans Devanagari',Arial,sans-serif;color:#111827;background:#fff;padding:14px 16px;line-height:1.6;word-break:break-word}" +
@@ -541,6 +542,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var SAMPLE_AR = ["# محوّل Markdown من Fix", "", "اكتب **Markdown** وستتحدّث المعاينة فورًا، مع ناتج HTML آمن في الأسفل.", "", "## الميزات المدعومة", "- العناوين و**الخط الغامق** و*المائل* و~~المشطوب~~ و`الشيفرة المضمّنة`", "- [الروابط](https://example.com) والصور", "- الجداول والاقتباسات ومقاطع الشيفرة والقوائم المرقّمة", "", "1. الخطوة الأولى", "2. الخطوة الثانية", "", "> تتم كل المعالجة داخل متصفحك.", "", "| الميزة | مدعومة |", "| --- | :---: |", "| الجداول | نعم |", "| مقاطع الشيفرة | نعم |", "", "```js", "console.log(\"مرحبًا\");", "```", "", "تظهر وسوم <script>alert('xss')<\/script> الخام كنص عادي."].join("\n");
 
   var I18N = {
+    "es": {"metaTitle": "Conversor Markdown ↔ HTML (vista previa en vivo) — Fix", "metaDesc": "Escribe Markdown y obtén HTML seguro con vista previa al instante. Convierte HTML a Markdown, copia y descarga .md o .html. Se eliminan scripts y atributos on*; 100 % en tu navegador.", "back": "← Todas las herramientas", "h1": "Conversor Markdown ↔ HTML", "sub": "Escribe Markdown y obtén al instante HTML seguro y vista previa, o convierte HTML a Markdown.", "tabMd2Html": "Markdown → HTML", "tabHtml2Md": "HTML → Markdown", "mdLabel": "Entrada Markdown", "mdPh": "# Título\n\n**Negrita**, *cursiva*, [enlace](https://example.com)\n\n- Elemento 1\n- Elemento 2", "previewLabel": "Vista previa (aislada)", "htmlOutLabel": "Salida HTML", "htmlInLabel": "Entrada HTML", "htmlInPh": "<h1>Título<\/h1>\n<p>Un párrafo con texto en <strong>negrita<\/strong><\/p>", "mdOutLabel": "Salida Markdown", "sample": "Cargar ejemplo", "clear": "Borrar", "copyHtml": "Copiar HTML", "copyMd": "Copiar Markdown", "dlHtml": "Descargar .html", "dlMd": "Descargar .md", "copied": "¡Copiado!", "statsMd": "{chars} caracteres · {words} palabras", "statsHtml": "{chars} caracteres", "noteMd": "Las etiquetas HTML se muestran como texto y se eliminan <script>, los atributos on* y los enlaces javascript:. La vista previa está aislada y nunca ejecuta scripts. Los saltos de línea simples se convierten en <br>.", "noteHtml": "La entrada HTML se lee sin ejecutar scripts y se convierte a Markdown.", "disclaimer": "Los resultados son orientativos. Guarda una copia de los documentos importantes.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "footNote": "Fix — herramientas en línea gratis", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "sampleMd": "# Conversor Markdown de Fix\n\nEscribe **Markdown** y la vista previa se actualiza a la derecha, con HTML seguro debajo.\n\n## Qué admite\n- Títulos, **negrita**, *cursiva*, ~~tachado~~, `código`\n- [Enlaces](https://example.com) e imágenes\n- Tablas, citas, bloques de código, listas numeradas\n\n1. Primer paso\n2. Segundo paso\n\n> Todo se procesa dentro de tu navegador.\n\n| Función | Admitida |\n| --- | :---: |\n| Tablas | Sí |\n| Bloques de código | Sí |\n\n```js\nconsole.log(\"Hola\");\n```\n\nLas etiquetas <script>alert('xss')<\/script> se muestran como texto."},
     ko: {
       metaTitle: "마크다운 ↔ HTML 변환기 (실시간 미리보기) — Fix 무료 도구",
       metaDesc: "마크다운을 쓴 즉시 안전한 HTML로 변환하고 미리보기하세요. HTML→마크다운 변환, 복사, .md/.html 다운로드. 스크립트·on* 속성 자동 제거, 100% 브라우저 로컬.",
@@ -725,6 +727,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

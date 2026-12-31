@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" aria-pressed="false" title="العربية">AR</button>
       </div>
     
@@ -382,8 +383,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"back": "← Todas las herramientas", "copyBtn": "Copiar", "copied": "¡Copiado!", "disclaimer": "Herramienta solo de referencia. Comprueba siempre el resultado.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "metaTitle": "Calculadora de IMC (índice de masa corporal) — Fix", "metaDesc": "Calcula el IMC a partir de la estatura y el peso y consulta la categoría de la OMS. Unidades métricas e imperiales; tus datos no salen del dispositivo.", "h1": "Calculadora de IMC", "sub": "Introduce estatura y peso para obtener tu índice de masa corporal y la categoría de la OMS.", "uMetric": "Métrico (cm, kg)", "uImp": "Imperial (in, lb)", "lH": "Estatura", "lW": "Peso", "rBmi": "IMC", "rCat": "Categoría (OMS)", "rRange": "Rango de peso para un IMC de 18,5–24,9", "c1": "Bajo peso", "c2": "Peso normal", "c3": "Sobrepeso", "c4": "Obesidad", "med": "El IMC es un indicador orientativo, no un diagnóstico. Consulta a un profesional de la salud."},
     "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاستئناس فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت هذه الأداة بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "adLabel": "إعلان", "metaTitle": "حاسبة مؤشر كتلة الجسم (BMI) — Fix", "metaDesc": "احسب مؤشر كتلة الجسم من الطول والوزن واعرف تصنيفك حسب منظمة الصحة العالمية. بالوحدات المترية أو الإمبراطورية، ولا تغادر بياناتك جهازك.", "h1": "حاسبة مؤشر كتلة الجسم (BMI)", "sub": "أدخل طولك ووزنك لمعرفة مؤشر كتلة الجسم وتصنيفك حسب منظمة الصحة العالمية.", "uMetric": "متري (سم، كغ)", "uImp": "إمبراطوري (بوصة، رطل)", "lH": "الطول", "lW": "الوزن", "rBmi": "مؤشر كتلة الجسم", "rCat": "التصنيف (منظمة الصحة العالمية)", "rRange": "نطاق الوزن لمؤشر من 18.5 إلى 24.9", "c1": "نقص الوزن", "c2": "وزن طبيعي", "c3": "زيادة الوزن", "c4": "سمنة", "med": "مؤشر كتلة الجسم أداة فحص أولي وليس تشخيصًا. استشر مختصًا صحيًا للحصول على المشورة الطبية."},
  "ko": {
   "back": "← 전체 도구",
@@ -536,6 +538,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

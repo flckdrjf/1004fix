@@ -336,6 +336,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -427,23 +428,24 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
   var root = typeof window !== "undefined" ? window : globalThis;
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
-  var LOCALES = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "ar-u-nu-latn" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var LOCALES = { es: "es-ES", ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "ar-u-nu-latn" };
 
   var CITIES = [
-    { id: "seoul", tz: "Asia/Seoul", flag: "🇰🇷", name: { ko: "서울", en: "Seoul", ja: "ソウル", zh: "首尔", hi: "सियोल", ar: "سيول" } },
-    { id: "tokyo", tz: "Asia/Tokyo", flag: "🇯🇵", name: { ko: "도쿄", en: "Tokyo", ja: "東京", zh: "东京", hi: "टोक्यो", ar: "طوكيو" } },
-    { id: "shanghai", tz: "Asia/Shanghai", flag: "🇨🇳", name: { ko: "상하이", en: "Shanghai", ja: "上海", zh: "上海", hi: "शंघाई", ar: "شنغهاي" } },
-    { id: "mumbai", tz: "Asia/Kolkata", flag: "🇮🇳", name: { ko: "뭄바이", en: "Mumbai", ja: "ムンバイ", zh: "孟买", hi: "मुंबई", ar: "مومباي" } },
-    { id: "london", tz: "Europe/London", flag: "🇬🇧", name: { ko: "런던", en: "London", ja: "ロンドン", zh: "伦敦", hi: "लंदन", ar: "لندن" } },
-    { id: "paris", tz: "Europe/Paris", flag: "🇫🇷", name: { ko: "파리", en: "Paris", ja: "パリ", zh: "巴黎", hi: "पेरिस", ar: "باريس" } },
-    { id: "berlin", tz: "Europe/Berlin", flag: "🇩🇪", name: { ko: "베를린", en: "Berlin", ja: "ベルリン", zh: "柏林", hi: "बर्लिन", ar: "برلين" } },
-    { id: "newyork", tz: "America/New_York", flag: "🇺🇸", name: { ko: "뉴욕", en: "New York", ja: "ニューヨーク", zh: "纽约", hi: "न्यूयॉर्क", ar: "نيويورك" } },
-    { id: "losangeles", tz: "America/Los_Angeles", flag: "🇺🇸", name: { ko: "로스앤젤레스", en: "Los Angeles", ja: "ロサンゼルス", zh: "洛杉矶", hi: "लॉस एंजिल्स", ar: "لوس أنجلوس" } },
-    { id: "sydney", tz: "Australia/Sydney", flag: "🇦🇺", name: { ko: "시드니", en: "Sydney", ja: "シドニー", zh: "悉尼", hi: "सिडनी", ar: "سيدني" } }
+    { id: "seoul", tz: "Asia/Seoul", flag: "🇰🇷", name: { es: "Seúl", ko: "서울", en: "Seoul", ja: "ソウル", zh: "首尔", hi: "सियोल", ar: "سيول" } },
+    { id: "tokyo", tz: "Asia/Tokyo", flag: "🇯🇵", name: { es: "Tokio", ko: "도쿄", en: "Tokyo", ja: "東京", zh: "东京", hi: "टोक्यो", ar: "طوكيو" } },
+    { id: "shanghai", tz: "Asia/Shanghai", flag: "🇨🇳", name: { es: "Shanghái", ko: "상하이", en: "Shanghai", ja: "上海", zh: "上海", hi: "शंघाई", ar: "شنغهاي" } },
+    { id: "mumbai", tz: "Asia/Kolkata", flag: "🇮🇳", name: { es: "Bombay", ko: "뭄바이", en: "Mumbai", ja: "ムンバイ", zh: "孟买", hi: "मुंबई", ar: "مومباي" } },
+    { id: "london", tz: "Europe/London", flag: "🇬🇧", name: { es: "Londres", ko: "런던", en: "London", ja: "ロンドン", zh: "伦敦", hi: "लंदन", ar: "لندن" } },
+    { id: "paris", tz: "Europe/Paris", flag: "🇫🇷", name: { es: "París", ko: "파리", en: "Paris", ja: "パリ", zh: "巴黎", hi: "पेरिस", ar: "باريس" } },
+    { id: "berlin", tz: "Europe/Berlin", flag: "🇩🇪", name: { es: "Berlín", ko: "베를린", en: "Berlin", ja: "ベルリン", zh: "柏林", hi: "बर्लिन", ar: "برلين" } },
+    { id: "newyork", tz: "America/New_York", flag: "🇺🇸", name: { es: "Nueva York", ko: "뉴욕", en: "New York", ja: "ニューヨーク", zh: "纽约", hi: "न्यूयॉर्क", ar: "نيويورك" } },
+    { id: "losangeles", tz: "America/Los_Angeles", flag: "🇺🇸", name: { es: "Los Ángeles", ko: "로스앤젤레스", en: "Los Angeles", ja: "ロサンゼルス", zh: "洛杉矶", hi: "लॉस एंजिल्स", ar: "لوس أنجلوس" } },
+    { id: "sydney", tz: "Australia/Sydney", flag: "🇦🇺", name: { es: "Sídney", ko: "시드니", en: "Sydney", ja: "シドニー", zh: "悉尼", hi: "सिडनी", ar: "سيدني" } }
   ];
 
   var I18N = {
+    "es": {"metaTitle": "Conversor horario mundial y planificador de reuniones — Fix", "metaDesc": "Convierte horas entre Seúl, Tokio, Shanghái, Bombay, Londres, París, Berlín, Nueva York, Los Ángeles y Sídney y encuentra las mejores horas comunes. Con horario de verano, 100 % en el navegador.", "back": "← Todas las herramientas", "h1": "Conversor horario mundial y planificador de reuniones", "sub": "Convierte horas entre 10 grandes ciudades al instante y encuentra horas de reunión dentro de la jornada de todos. El horario de verano se aplica solo.", "baseTitle": "1. Ciudad base y hora", "baseCity": "Ciudad base", "dateLabel": "Fecha", "timeLabel": "Hora", "nowBtn": "Ahora", "sliderLabel": "Control de la hora del día (0–24 h)", "citiesTitle": "2. Hora por ciudad", "baseTag": "Base", "dayPlus": "Día siguiente", "dayMinus": "Día anterior", "stWork": "Horario laboral", "stEve": "Temprano / tarde", "stNight": "Noche", "planTitle": "3. Mejores horas para reunirse", "planSub": "Filas = ciudades, columnas = hora en la ciudad base (0–23). Verde = horario laboral (9–18), ámbar = primera hora o tarde (7–9, 18–22), gris = noche.", "planCityCol": "Ciudad", "planBest": "Mejor coincidencia: {time} ({n} ciudades en horario laboral)", "planNone": "No hay horas laborables comunes en esta fecha: mira las celdas en ámbar.", "noteTitle": "Notas", "note1": "El horario de verano se aplica automáticamente con los datos de zonas horarias IANA del navegador.", "note2": "El horario laboral supone una jornada de 9 a 18 y varía según el país y la empresa.", "disclaimer": "Solo orientativo. Los festivos y horarios varían según el país y la organización.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "footNote": "Fix — herramientas en línea gratis", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma"},
     "ar": {"metaTitle": "محوّل التوقيت العالمي ومخطط مواعيد الاجتماعات — Fix", "metaDesc": "حوّل الأوقات بين سيول وطوكيو وشنغهاي ومومباي ولندن وباريس وبرلين ونيويورك ولوس أنجلوس وسيدني، واعثر على أنسب ساعات الاجتماع المشتركة. يراعي التوقيت الصيفي ويعمل داخل المتصفح.", "back": "→ كل الأدوات", "h1": "محوّل التوقيت العالمي ومخطط الاجتماعات", "sub": "حوّل الأوقات بين 10 مدن كبرى فورًا، واعثر على ساعات للاجتماع تقع ضمن دوام الجميع. يُطبَّق التوقيت الصيفي تلقائيًا.", "baseTitle": "1. المدينة المرجعية والوقت", "baseCity": "المدينة المرجعية", "dateLabel": "التاريخ", "timeLabel": "الوقت", "nowBtn": "الآن", "sliderLabel": "شريط تحديد الوقت من اليوم (0–24 ساعة)", "citiesTitle": "2. الوقت في كل مدينة", "baseTag": "المرجع", "dayPlus": "اليوم التالي", "dayMinus": "اليوم السابق", "stWork": "ساعات العمل", "stEve": "صباح باكر / مساء", "stNight": "ليل", "planTitle": "3. أفضل ساعات الاجتماع", "planSub": "الصفوف = المدن، والأعمدة = الساعة في المدينة المرجعية (0–23). الأخضر = ساعات العمل (9–18)، والكهرماني = الصباح الباكر أو المساء (7–9، 18–22)، والرمادي = الليل.", "planCityCol": "المدينة", "planBest": "أفضل تقاطع: {time} (عدد المدن ضمن ساعات العمل: {n})", "planNone": "لا توجد ساعات عمل مشتركة في هذا التاريخ؛ راجع الخانات الكهرمانية.", "noteTitle": "ملاحظات", "note1": "يُطبَّق التوقيت الصيفي تلقائيًا اعتمادًا على بيانات المناطق الزمنية IANA المدمجة في المتصفح.", "note2": "تفترض ساعات العمل دوامًا معتادًا من 9 إلى 18، ويختلف ذلك حسب الدولة وجهة العمل.", "disclaimer": "للاسترشاد فقط. تختلف العطلات الرسمية وساعات العمل حسب الدولة والمؤسسة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "footNote": "Fix — أدوات مجانية على الإنترنت", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة"},
     ko: {
       metaTitle: "세계 시간 변환기 · 시간대 회의 플래너 — Fix 무료 도구",
@@ -606,6 +608,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
@@ -915,7 +918,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     var tz = "";
     try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; } catch (e) {}
     for (var i = 0; i < CITIES.length; i++) if (CITIES[i].tz === tz) return CITIES[i].id;
-    var byLang = { ko: "seoul", ja: "tokyo", zh: "shanghai", hi: "mumbai", en: "newyork", ar: "london" };
+    var byLang = { es: "london", ko: "seoul", ja: "tokyo", zh: "shanghai", hi: "mumbai", en: "newyork", ar: "london" };
     return byLang[lang] || "seoul";
   }
 

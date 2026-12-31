@@ -363,6 +363,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -546,8 +547,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"brandTagline": "Herramientas web gratis · sin registro", "backAll": "← Todas las herramientas", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "currencyLabel": "Moneda", "privacyPromise": "Procesado 100 % en tu navegador: ningún archivo sale de tu dispositivo", "aiDisclosure": "Las herramientas de este sitio se crearon con ayuda de IA y se revisaron para comprobar su exactitud.", "unofficialDisclaimer": "Herramientas no oficiales, sin afiliación ni respaldo de ninguna plataforma o marca mencionada. Los resultados son estimaciones orientativas.", "footerCopy": "© 2026 Fix · Herramientas en línea gratis", "metaTitle": "Calculadora de salario neto (tasas de Corea 2026, editables) · Fix", "metaDesc": "Estima el salario neto mensual y anual a partir del bruto. Incluye las cotizaciones de empleado de Corea 2026, todas editables, con vista mensual o anual. 100 % en el navegador.", "eyebrow": "Nómina · Impuestos", "h1": "Calculadora de salario neto", "lede": "Introduce tu salario bruto mensual o anual para ver el neto estimado tras seguros e impuesto. Todas las tasas son editables.", "inputTitle": "1. Salario y tasas de deducción", "periodLabel": "Base salarial", "periodMonthly": "Mensual", "periodAnnual": "Anual", "salaryLabelMonthly": "Salario bruto mensual", "salaryLabelAnnual": "Salario bruto anual", "salaryPh": "p. ej. 3.000.000", "rateBlockTitle": "Tasas de deducción: valores de empleado en Corea 2026 (editables)", "rPension": "Pensión nacional (empleado)", "rHealth": "Seguro médico (empleado)", "rLtc": "Cuidados de larga duración (% de la cuota médica)", "rEmp": "Seguro de empleo (empleado)", "rIncome": "Impuesto sobre la renta (% efectivo estimado)", "rLocal": "Impuesto local (% del impuesto sobre la renta)", "resetBtn": "Restablecer valores de Corea 2026", "ltcHint": "Cuota de cuidados de larga duración = cuota médica × 13,14 % (parte del empleado).", "rateWarn": "El tipo del impuesto sobre la renta es una estimación. La retención real depende de dependientes, deducciones y la tabla progresiva: usa el tipo efectivo de tu nómina.", "resultTitle": "2. Salario neto estimado", "resMainLabel": "Neto mensual (estimado)", "resMainSub": "Neto anual {v}", "resMonthlyGross": "Bruto mensual", "resDeduction": "Deducciones mensuales", "resAnnualGross": "Bruto anual", "resAnnualNet": "Neto anual", "resEffRate": "Tasa de deducción efectiva", "breakdownTitle": "Desglose mensual de deducciones", "colItem": "Concepto", "colRate": "Tasa", "colMonthly": "Importe mensual", "rowPension": "Pensión nacional", "rowHealth": "Seguro médico", "rowLtc": "Cuidados de larga duración", "rowEmp": "Seguro de empleo", "rowIncome": "Impuesto sobre la renta (estimado)", "rowLocal": "Impuesto local sobre la renta", "rowTotal": "Total de deducciones", "rateTextPct": "{v} %", "rateTextOfHealth": "{v} % del seguro médico", "rateTextOfIncome": "{v} % del impuesto", "howTitle": "Cómo se calcula", "howText": "Cada deducción = bruto mensual × tasa. Cuidados de larga duración = cuota médica × tasa; impuesto local = impuesto sobre la renta × tasa. Neto = bruto − deducciones.", "note1": "Tasas de empleado en Corea 2026 (por defecto): pensión 4,75 %, seguro médico 3,595 %, cuidados de larga duración 13,14 % de la cuota médica, seguro de empleo 0,9 % (fuente: tasas publicadas por NPS / NHIS 2026). Pueden cambiar; edítalas libremente.", "note2": "Supone que todo el salario tributa, sin dependientes ni pagos exentos, con un impuesto plano estimado. La retención real usa la tabla progresiva y deducciones personales.", "disclaimer": "Estimación de referencia: confirma las cifras en tu nómina o en las guías oficiales. Esta herramienta funciona por completo en tu navegador."},
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
     "backAll": "← 모든 도구",
@@ -913,7 +915,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ar: "USD", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
+  var DEFAULT_CUR = { es: "EUR", ar: "USD", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -930,6 +932,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

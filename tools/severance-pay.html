@@ -319,6 +319,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -462,9 +463,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
 
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
+    "es": {"metaTitle": "Calculadora de indemnización por cese y conversor salario por hora ↔ mensual — Fix", "metaDesc": "Calcula la indemnización por cese de Corea (퇴직금) con las fechas de alta y baja y el sueldo de los últimos 3 meses, y convierte salario por hora ↔ mensual. Salario mínimo 2026 editable. 100 % local.", "back": "← Todas las herramientas", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "h1": "Calculadora de indemnización y salario por hora ↔ mensual", "sub": "Estima la indemnización legal por cese con los salarios de los últimos 3 meses y convierte de hora a mes o al revés. Todo se calcula en tu navegador.", "tabSev": "Indemnización por cese", "tabWage": "Hora ↔ Mes", "sevTitle": "Calculadora de indemnización por cese", "hireLabel": "Fecha inicial", "quitLabel": "Fecha final", "wage3Label": "Salarios de los últimos 3 meses (brutos, KRW)", "m1Label": "Hace 3 meses", "m2Label": "Hace 2 meses", "m3Label": "Mes pasado", "wage3Note": "Introduce el salario bruto (base + complementos + primas pagadas) de cada uno de los tres meses antes de la baja.", "bonusLabel": "Total anual de primas (opcional)", "bonusNote": "Suma 3/12 de las primas anuales al total de 3 meses.", "minWageLabel": "Salario mínimo por hora (editable)", "minWageNote": "Salario mínimo en Corea 2026: 10.320 KRW/h (anunciado para 2027: 10.700).", "sevBigSub": "Sobre {days} días de servicio · salario medio diario {avg}", "kService": "Días de servicio", "kEligible": "Derecho", "kEligibleYes": "Con derecho (1 año o más)", "kEligibleNo": "Sin derecho (menos de 1 año)", "kPeriod": "Periodo de los últimos 3 meses", "kTotal3": "Salarios totales de 3 meses", "kAvgDaily": "Salario medio diario", "kFormula": "Fórmula", "kFormulaVal": "media × 30 × {days} ÷ 365", "kBreakdown": "Mensual: {m1} + {m2} + {m3}", "kBonus3": " + primas 3/12 {v}", "unitDay": "{n} días", "warnFloor": "El salario medio diario era inferior al mínimo diario ({min}), por lo que se usó el mínimo (Ley de Salario Mínimo, art. 6).", "warnEligible": "El servicio es inferior a 1 año (365 días: {days}), así que no corresponde la indemnización legal.", "warnNoWage": "Introduce los salarios de los últimos 3 meses para calcular.", "errDates": "Introduce fechas válidas de inicio y fin.", "errOrder": "La fecha final debe ser igual o posterior a la inicial.", "formulaNote": "Fórmula legal: indemnización = salario medio diario × 30 × (días de servicio ÷ 365). Salario medio diario = salarios de 3 meses ÷ días naturales del periodo.", "lawNote": "Hay derecho tras 1 año (365 días) de servicio continuo con una media de 15 h semanales o más. Debe pagarse en los 14 días siguientes a la baja.", "disclaimerSev": "Estimación de referencia: confírmala con el Ministerio de Empleo y Trabajo de Corea (1350).", "wageTitle": "Conversor de salario por hora ↔ mensual", "modeH2M": "Hora → Mes", "modeM2H": "Mes → Hora", "hourlyLabel": "Salario por hora (KRW)", "monthlyLabel": "Salario mensual (bruto, KRW)", "weeklyLabel": "Horas semanales contratadas", "holidayLabel": "Incluir el descanso semanal pagado (15 h/semana o más)", "minWageShort": "Salario mínimo/hora", "wageBigSub": "Horas al mes: {h} h (semanales {w} h + descanso {hh} h)", "kHourly": "Por hora", "kDaily": "Diario (8 h)", "kWeeklyPay": "Semanal (con descanso pagado)", "kMonthly": "Mensual (bruto)", "kAnnual": "Anual (bruto)", "kMinRatio": "frente al salario mínimo", "warnBelow": "Por debajo del salario mínimo por hora ({min}).", "wageNoHoliday": "Con menos de 15 horas semanales no se aplica el descanso semanal pagado.", "wageNote": "Horas mensuales = (horas semanales + descanso) × 365 ÷ 7 ÷ 12. Con 40 h/semana y descanso pagado son 209 h/mes: 2.156.880 KRW con el mínimo de 2026.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "footNote": "Fix — herramientas en línea gratis"},
     ko: {
       metaTitle: "퇴직금 계산기 · 시급↔월급 환산기 — Fix 무료 도구",
       metaDesc: "입사일·퇴사일과 최근 3개월 임금으로 퇴직금을 계산하고 시급↔월급·주급·연봉을 환산하세요. 2026 최저시급 10,320원 수정 가능, 계산 과정 투명 공개. 100% 브라우저 로컬.",
@@ -758,6 +760,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

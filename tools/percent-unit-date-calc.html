@@ -214,6 +214,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -236,7 +237,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <option value="ja">日本語</option>
       <option value="zh">中文</option>
       <option value="hi">हिन्दी</option>
-      <option value="ar">العربية</option>
+      <option value="es">Español</option><option value="ar">العربية</option>
     </select>
 <div class="wrap">
 
@@ -366,6 +367,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
    I18N — KO / EN / JA / ZH / HI
    ============================================================ */
 const I18N = {
+    "es": {"pageTitle": "Calculadora diaria todo en uno (%, unidades, fechas) — Fix", "home": "← Herramientas Fix", "title": "🧮 Calculadora diaria todo en uno", "sub": "Descuento, margen, conversor de unidades (m² ↔ pyeong), cuenta atrás y días laborables en una sola página", "tabPercent": "Porcentaje", "tabUnits": "Unidades", "tabDate": "Fechas", "mDiscount": "Descuento", "mMargin": "Margen", "mChange": "Subida/Bajada", "mRate": "Variación (A→B)", "price": "Precio normal", "pct": "Descuento (%)", "cost": "Coste", "sell": "Precio de venta", "value": "Valor base", "changePct": "Variación % (admite negativos)", "fromVal": "Valor anterior (A)", "toVal": "Valor nuevo (B)", "finalPrice": "Precio rebajado", "savedAmt": "Ahorras", "profit": "Beneficio", "marginPct": "Margen (beneficio ÷ precio)", "markupPct": "Recargo (beneficio ÷ coste)", "newValue": "Valor nuevo", "changeAmt": "Cantidad variada", "ratePct": "Variación porcentual", "diffAmt": "Diferencia", "catLength": "Longitud", "catWeight": "Peso", "catArea": "Superficie", "catTemp": "Temperatura", "catVolume": "Volumen", "catSpeed": "Velocidad", "amount": "Valor", "fromUnit": "De", "toUnit": "A", "ddayTitle": "① Cuenta atrás", "ddayDate": "Fecha objetivo", "ddayLeft": "Quedan {n} día(s)", "ddayAgo": "Hace {n} día(s)", "ddayToday": "Es hoy", "ddayLabel": "Días desde hoy", "diffTitle": "② Diferencia de fechas · Días laborables", "startDate": "Fecha inicial", "endDate": "Fecha final", "totalDays": "Días totales", "workdays": "Días entre semana (sin fines de semana)", "weekendDays": "Días de fin de semana", "weeksDays": "{w} sem {d} d", "inclusiveNote": "El recuento de días entre semana incluye la fecha inicial y la final", "addTitle": "③ Sumar / restar días", "baseDate": "Fecha base", "addDays": "Días (+ / −)", "addSub": "Día de la semana incluido", "unitPyeong": "pyeong (평)", "unitMile": "milla", "unitInch": "pulgada", "footer": "Procesado 100 % en tu navegador: no se envía nada · Fix"},
   ko: {
     pageTitle: "만능 생활 계산기 (%, 단위, 날짜) — Fix Tools",
     home: "← Fix Tools",
@@ -569,10 +571,11 @@ function detectLang(){
   if (nav.indexOf("ja") === 0) return "ja";
   if (nav.indexOf("zh") === 0) return "zh";
   if (nav.indexOf("hi") === 0) return "hi";
-  if (nav.indexOf("ar") === 0) return "ar";
+  if (nav.indexOf("es") === 0) return "es";
+    if (nav.indexOf("ar") === 0) return "ar";
   return "en";
 }
-const INTL_LOCALE = { ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "ar-u-nu-latn" };
+const INTL_LOCALE = { es: "es-ES", ko: "ko-KR", en: "en-US", ja: "ja-JP", zh: "zh-CN", hi: "hi-IN", ar: "ar-u-nu-latn" };
 
 /* ============================================================
    PURE HELPERS

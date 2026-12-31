@@ -307,6 +307,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -385,9 +386,10 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   "use strict";
 
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
 
   var I18N = {
+    "es": {"metaTitle": "Formateador, validador y minificador JSON — Fix herramientas gratis", "metaDesc": "Formatea, valida y minifica JSON en tu navegador. Ubicación exacta del error por línea y columna, ordenación de claves opcional, copiar y descargar. 100 % local.", "back": "← Todas las herramientas", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "h1": "Formateador, validador y minificador JSON", "sub": "Formatea o minifica JSON y localiza la línea y columna exactas de cualquier error de sintaxis. Todo se ejecuta en tu navegador.", "inLabel": "Entrada JSON", "inPh": "{\"hello\": \"world\"}", "indentLabel": "Sangría", "opt2": "2 espacios", "opt4": "4 espacios", "optTab": "Tabulador", "sortLabel": "Ordenar claves A–Z", "sampleBtn": "Cargar ejemplo", "clearBtn": "Borrar", "fmtBtn": "Formatear", "minBtn": "Minificar", "copyBtn": "Copiar resultado", "copied": "¡Copiado!", "dlBtn": "Descargar .json", "loadBtn": "Cargar archivo", "outTitle": "Resultado", "emptyMsg": "Pega el JSON arriba y pulsa Formatear.", "errInvalid": "JSON no válido", "errAt": "Línea {line}, columna {col}", "statsOk": "JSON válido · {lines} líneas · {inb} → {outb}", "errRead": "No se pudo leer el archivo.", "tip": "Todo se ejecuta en tu navegador: tu JSON nunca sale del dispositivo.", "disclaimer": "Herramienta solo de referencia. Guarda una copia de los datos importantes.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "footNote": "Fix — herramientas en línea gratis"},
     ko: {
       metaTitle: "JSON 포맷터 · 검증기 · 압축기 — Fix 무료 도구",
       metaDesc: "JSON을 예쁘게 정렬하고 문법을 검증하며 한 줄로 압축하세요. 오류 줄·열 위치 표시, 키 정렬, 복사·다운로드. 100% 브라우저 로컬 처리.",
@@ -550,6 +552,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

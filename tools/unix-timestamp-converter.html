@@ -339,6 +339,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -385,8 +386,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"back": "← Todas las herramientas", "copyBtn": "Copiar", "copied": "¡Copiado!", "disclaimer": "Herramienta solo de referencia. Comprueba siempre el resultado.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "metaTitle": "Conversor de timestamp Unix — Fix", "metaDesc": "Convierte timestamps Unix (segundos o milisegundos) en fechas y viceversa. Muestra UTC y hora local. 100 % en tu navegador.", "h1": "Conversor de timestamp Unix", "sub": "Los segundos y milisegundos se detectan automáticamente por su longitud.", "lTs": "Timestamp", "lNow": "Ahora", "rUtc": "UTC (ISO 8601)", "rLocal": "Hora local", "rUnit": "Unidad detectada", "uS": "segundos", "uMs": "milisegundos", "lDate": "Fecha y hora (local)", "rSec": "Segundos", "rMs": "Milisegundos", "bad": "Valor no válido."},
     "ar": {"back": "→ كل الأدوات", "copyBtn": "نسخ", "copied": "تم النسخ!", "disclaimer": "أداة للاسترشاد فقط. تحقّق دائمًا من النتيجة.", "aiDisc": "أُعدّت بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "metaTitle": "محوّل طابع يونكس الزمني — Fix", "metaDesc": "حوّل طوابع يونكس الزمنية (بالثواني أو بالملّي ثانية) إلى تواريخ وبالعكس. يعرض التوقيت العالمي والمحلي. كل شيء داخل متصفحك.", "h1": "محوّل طابع يونكس الزمني", "sub": "يُتعرَّف على الثواني والملّي ثانية تلقائيًا حسب طول العدد.", "lTs": "الطابع الزمني", "lNow": "الآن", "rUtc": "التوقيت العالمي UTC (ISO 8601)", "rLocal": "التوقيت المحلي", "rUnit": "الوحدة المكتشفة", "uS": "ثوانٍ", "uMs": "ملّي ثانية", "lDate": "التاريخ والوقت (محلي)", "rSec": "الثواني", "rMs": "الملّي ثانية", "bad": "قيمة غير صالحة."},
  "ko": {
   "back": "← 전체 도구",
@@ -534,6 +536,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }

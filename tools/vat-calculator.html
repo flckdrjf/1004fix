@@ -353,6 +353,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" title="日本語" aria-pressed="false">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" title="中文" aria-pressed="false">CN</button>
       <button type="button" data-lang="hi" lang="hi" title="हिन्दी" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -497,8 +498,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var STORE_LANG = "fix_lang", STORE_THEME = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"brandTagline": "Herramientas web gratis · sin registro", "backAll": "← Todas las herramientas", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "currencyLabel": "Moneda", "privacyPromise": "Procesado 100 % en tu navegador: ningún archivo sale de tu dispositivo", "aiDisclosure": "Las herramientas de este sitio se crearon con ayuda de IA y se revisaron para comprobar su exactitud.", "unofficialDisclaimer": "Herramientas no oficiales, sin afiliación ni respaldo de ninguna plataforma o marca mencionada. Los resultados son estimaciones orientativas.", "footerCopy": "© 2026 Fix · Herramientas en línea gratis", "metaTitle": "Calculadora de IVA: añadir o extraer IVA · Fix", "metaDesc": "Añade el IVA a un precio o sepáralo de un total con IVA incluido. Tipos de Corea/Japón 10 %, Reino Unido/UE 20 %, China 13 %, India 18 % o personalizado. Gratis y 100 % en el navegador.", "eyebrow": "Finanzas · Impuestos", "h1": "Calculadora de IVA", "lede": "Añade el IVA a un precio o divide un total con IVA en base e impuesto. Usa un tipo habitual o introduce el tuyo.", "inputTitle": "1. Introduce el importe", "modeLabel": "Modo de cálculo", "modeAdd": "Añadir IVA (sin → con)", "modeExtract": "Extraer IVA (con → sin)", "amountLabelAdd": "Importe (sin IVA)", "amountLabelExtract": "Importe (con IVA)", "amountPh": "p. ej. 1.000.000", "rateLabel": "Tipo de IVA", "ratePreset10": "10 %: estándar de Corea / Japón", "ratePreset20": "20 %: estándar de Reino Unido / UE", "ratePreset13": "13 %: estándar de China", "ratePreset18": "18 %: estándar de India (GST)", "ratePresetCustom": "Tipo personalizado…", "customRateAria": "Tipo de IVA personalizado", "rateNote": "Solo tipos generales habituales. Los reducidos varían según país y producto (en la UE el tipo general va aproximadamente del 17 al 27 %; en España es el 21 %). Comprueba el que te corresponde.", "resultTitle": "2. Resultado", "resMainAddLabel": "Total con IVA", "resMainExtractLabel": "Base imponible (sin IVA)", "rSupply": "Base (sin IVA)", "rVat": "Cuota de IVA", "rTotal": "Total (con IVA)", "rateInfoLine": "Tipo aplicado {r} % · IVA sobre el total {share} %", "howTitle": "Cómo se calcula", "howText": "Añadir: IVA = base × tipo, total = base + IVA. Extraer: base = total ÷ (1 + tipo), IVA = total − base. Se redondea a la unidad mínima de la moneda (KRW/JPY sin decimales, las demás 2).", "note1": "Tipos generales habituales: Corea 10 %, Japón 10 % (reducido 8 %), China 13 %, India 18 % (GST), Reino Unido 20 %.", "note2": "Los bienes con tipo cero, exentos o reducidos se tratan de otra forma. Si una factura difiere en una unidad, suele ser por el redondeo.", "disclaimer": "Estimación de referencia: consulta las normas fiscales oficiales antes de declarar o facturar. Funciona en tu navegador y no envía nada a ningún servidor."},
     "ar": {"brandTagline": "أدوات ويب مجانية · دون تسجيل", "backAll": "→ كل الأدوات", "themeToggle": "تبديل المظهر الفاتح / الداكن", "langLabel": "اللغة", "currencyLabel": "العملة", "privacyPromise": "تتم المعالجة بالكامل داخل متصفحك، ولا يغادر جهازك أي ملف", "aiDisclosure": "أُنشئت أدوات هذا الموقع بمساعدة الذكاء الاصطناعي وروجعت للتأكد من دقتها.", "unofficialDisclaimer": "أدوات غير رسمية، لا تتبع أي منصة أو علامة تجارية مذكورة ولا تحظى بتأييدها. النتائج تقديرية للاسترشاد فقط.", "footerCopy": "© 2026 Fix · أدوات مجانية على الإنترنت", "metaTitle": "حاسبة ضريبة القيمة المضافة — إضافتها أو استخراجها · Fix", "metaDesc": "أضف ضريبة القيمة المضافة إلى سعر، أو افصلها عن إجمالي يشملها. نسب جاهزة لكوريا واليابان 10%، والمملكة المتحدة والاتحاد الأوروبي 20%، والصين 13%، والهند 18%، أو أي نسبة مخصصة. مجانية وتعمل داخل المتصفح.", "eyebrow": "المالية · الضرائب", "h1": "حاسبة ضريبة القيمة المضافة", "lede": "أضف ضريبة القيمة المضافة إلى سعر، أو قسّم إجماليًا شاملًا للضريبة إلى المبلغ الأصلي والضريبة. استخدم نسبة شائعة لإحدى الدول أو أدخل نسبتك.", "inputTitle": "1. أدخل المبلغ", "modeLabel": "طريقة الحساب", "modeAdd": "إضافة الضريبة (غير شامل ← شامل)", "modeExtract": "استخراج الضريبة (شامل ← غير شامل)", "amountLabelAdd": "المبلغ (غير شامل الضريبة)", "amountLabelExtract": "المبلغ (شامل الضريبة)", "amountPh": "مثال: 1,000,000", "rateLabel": "نسبة ضريبة القيمة المضافة", "ratePreset10": "10% — النسبة الأساسية في كوريا / اليابان", "ratePreset20": "20% — النسبة الأساسية في بريطانيا / أوروبا", "ratePreset13": "13% — النسبة الأساسية في الصين", "ratePreset18": "18% — النسبة الأساسية في الهند (GST)", "ratePresetCustom": "نسبة مخصصة…", "customRateAria": "نسبة ضريبة مخصصة", "rateNote": "النسب الأساسية الشائعة فقط. تختلف النسب المخفضة حسب الدولة والسلعة (تتراوح النسب الأساسية في الاتحاد الأوروبي بين 17 و27% تقريبًا). تحقّق دائمًا من النسبة التي تنطبق عليك.", "resultTitle": "2. النتيجة", "resMainAddLabel": "الإجمالي شامل الضريبة", "resMainExtractLabel": "المبلغ الأصلي (غير شامل الضريبة)", "rSupply": "المبلغ الأصلي (دون الضريبة)", "rVat": "مبلغ الضريبة", "rTotal": "الإجمالي (شامل الضريبة)", "rateInfoLine": "النسبة المطبقة {r}% · حصة الضريبة من الإجمالي {share}%", "howTitle": "طريقة الحساب", "howText": "إضافة الضريبة: الضريبة = المبلغ الأصلي × النسبة، والإجمالي = المبلغ الأصلي + الضريبة. استخراج الضريبة: المبلغ الأصلي = الإجمالي ÷ (1 + النسبة)، والضريبة = الإجمالي − المبلغ الأصلي. تُقرَّب النتائج إلى أصغر وحدة في العملة المختارة (الوون والين دون كسور، وبقية العملات بمنزلتين عشريتين).", "note1": "النسب الأساسية الشائعة: كوريا 10%، اليابان 10% (المخفضة 8%)، الصين 13%، الهند شريحة GST بنسبة 18%، المملكة المتحدة 20%.", "note2": "تُعامَل السلع ذات النسبة الصفرية والمعفاة والمخفضة معاملة مختلفة. إذا اختلفت الفاتورة الضريبية بوحدة واحدة فالسبب عادةً طريقة التقريب.", "disclaimer": "تقدير للاسترشاد فقط؛ تحقّق من القواعد الضريبية الرسمية قبل تقديم الإقرار أو إصدار الفاتورة. تعمل هذه الأداة بالكامل داخل متصفحك ولا ترسل أي بيانات إلى خادم."},
   "ko": {
     "brandTagline": "무료 웹 도구 · 가입 없음",
@@ -720,7 +722,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   var onLangApplied = null;
   var curTouched = false;
   var SYM = { KRW: "₩", USD: "$", EUR: "€", JPY: "¥", CNY: "¥", INR: "₹" };
-  var DEFAULT_CUR = { ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR", ar: "USD" };
+  var DEFAULT_CUR = { es: "EUR", ko: "KRW", en: "USD", ja: "JPY", zh: "CNY", hi: "INR", ar: "USD" };
   var ZERO_DEC = { KRW: true, JPY: true };
   var CUR_LOCALE = { KRW: "ko-KR", JPY: "ja-JP", CNY: "zh-CN", INR: "en-IN" };
 
@@ -737,6 +739,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
@@ -829,7 +832,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   function toggleTheme() { setTheme(currentTheme() === "dark" ? "light" : "dark"); }
 
   var vatMode = "add";
-  var DEF_RATE_BY_LANG = { ko: "10", en: "20", ja: "10", zh: "13", hi: "18", ar: "20" };
+  var DEF_RATE_BY_LANG = { es: "20", ko: "10", en: "20", ja: "10", zh: "13", hi: "18", ar: "20" };
 
   function currentRate() {
     var sel = document.getElementById("rateSel");

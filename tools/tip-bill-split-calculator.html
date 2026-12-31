@@ -343,6 +343,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
       <button type="button" data-lang="ja" lang="ja" aria-pressed="false" title="日本語">JA</button>
       <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false" title="中文">CN</button>
       <button type="button" data-lang="hi" lang="hi" aria-pressed="false" title="हिन्दी">HI</button>
+      <button type="button" data-lang="es" lang="es" title="Español" aria-pressed="false">ES</button>
       <button type="button" data-lang="ar" lang="ar" title="العربية" aria-pressed="false">AR</button>
       </div>
     
@@ -387,8 +388,9 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 (function () {
   "use strict";
   var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
-  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
+  var HTML_LANG = { es: "es", ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", ar: "ar" };
   var I18N = {
+    "es": {"back": "← Todas las herramientas", "copyBtn": "Copiar", "copied": "¡Copiado!", "disclaimer": "Herramienta solo de referencia. Comprueba siempre el resultado.", "aiDisc": "Creada con ayuda de IA y revisada para comprobar su exactitud.", "themeToggle": "Cambiar tema claro / oscuro", "langLabel": "Idioma", "metaTitle": "Calculadora de propina y división de cuenta — Fix", "metaDesc": "Introduce la cuenta, el porcentaje de propina y el número de personas para ver la propina, el total y lo que paga cada una. 100 % en tu navegador.", "h1": "Calculadora de propina y división de cuenta", "sub": "Añade la propina y divide la cuenta para ver cuánto paga cada persona.", "lBill": "Importe de la cuenta", "lTip": "Propina (%)", "lPeople": "Número de personas", "lRound": "Redondear hacia arriba lo de cada persona", "rTip": "Propina", "rTotal": "Total a pagar", "rEach": "Por persona", "q10": "10%"},
  "ko": {
   "back": "← 전체 도구",
   "copyBtn": "복사",
@@ -541,6 +543,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     if (n.indexOf("ja") === 0) return "ja";
     if (n.indexOf("zh") === 0) return "zh";
     if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
     if (n.indexOf("ar") === 0) return "ar";
     return "en";
   }
