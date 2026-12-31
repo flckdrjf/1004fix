@@ -286,9 +286,9 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es","ar"],"CATS":{"fin":["금
   /* ---------------- page detection ---------------- */
   function currentId() {
     var p = String(location.pathname || "");
-    var m = p.match(/^\/tools\/([a-z0-9\-]+?)(?:\.html)?\/?$/i);
+    var m = p.match(/^(?:\/(?:en|ko|ja|zh|hi|es|ar))?\/tools\/([a-z0-9\-]+?)(?:\.html)?\/?$/i);
     if (m && ITEMS[m[1]] && ITEMS[m[1]].c !== "game") return m[1];
-    m = p.match(/^\/games\/([a-z0-9]+?)(?:\.html)?\/?$/i);
+    m = p.match(/^(?:\/(?:en|ko|ja|zh|hi|es|ar))?\/games\/([a-z0-9]+?)(?:\.html)?\/?$/i);
     if (m && ITEMS[m[1]] && ITEMS[m[1]].c === "game") return m[1];
     return null;
   }

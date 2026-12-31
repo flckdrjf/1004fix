@@ -1,0 +1,1653 @@
+{
+"/games/2048": {
+"en": [
+"en",
+"2048 Puzzle — Fix Mini Games",
+"Classic 2048 puzzle: merge numbers to reach the 2048 tile. Swipe or arrow keys; high score saved locally."
+],
+"ko": [
+"ko",
+"2048 퍼즐 — Fix 미니게임",
+"숫자를 합쳐 2048 타일을 만드는 클래식 퍼즐. 스와이프·방향키 지원, 최고점 저장."
+],
+"ja": [
+"ja",
+"2048 パズル — Fix ミニゲーム",
+"数字を合わせて2048タイルを作る定番パズル。スワイプ・矢印キー対応、ハイスコアは端末に保存。"
+],
+"zh": [
+"zh-CN",
+"2048 拼图 — Fix 小游戏",
+"合并数字拼出 2048 的经典益智游戏。支持滑动和方向键，最高分保存在本地。"
+],
+"hi": [
+"hi",
+"2048 पहेली — Fix मिनी गेम्स",
+"क्लासिक 2048 पहेली: नंबर मिलाकर 2048 टाइल बनाइए। स्वाइप या ऐरो की; हाई स्कोर फ़ोन पर सेव।"
+],
+"es": [
+"es",
+"2048 — Minijuegos de Fix",
+"Puzle clásico 2048: combina números hasta llegar a la ficha 2048. Desliza o usa las flechas; récord guardado localmente."
+],
+"ar": [
+"ar",
+"لغز 2048 — ألعاب Fix",
+"لغز 2048 الكلاسيكي: ادمج الأرقام حتى تصل إلى 2048."
+]
+},
+"/games/color-word": {
+"en": [
+"en",
+"Color Word — Fix",
+"Tap the ink color, not what the word says. 20 seconds; a miss costs 1."
+],
+"ko": [
+"ko",
+"글자 색 맞히기 — Fix",
+"← 미니게임"
+],
+"ja": [
+"ja",
+"文字の色あて — Fix",
+"← ミニゲーム"
+],
+"zh": [
+"zh-CN",
+"辨色挑战 — Fix",
+"← 小游戏"
+],
+"hi": [
+"hi",
+"रंग पहचानो — Fix",
+"← मिनी गेम्स"
+],
+"es": [
+"es",
+"Color de la palabra — Fix",
+"← Minijuegos"
+],
+"ar": [
+"ar",
+"لون الكلمة — Fix",
+"→ الألعاب"
+]
+},
+"/games/dot-hit": {
+"en": [
+"en",
+"Catch the Dot — Fix",
+"Tap as many popping dots as you can in 15 seconds."
+],
+"ko": [
+"ko",
+"점 잡기 — Fix",
+"← 미니게임"
+],
+"ja": [
+"ja",
+"ドットキャッチ — Fix",
+"← ミニゲーム"
+],
+"zh": [
+"zh-CN",
+"点圆点 — Fix",
+"← 小游戏"
+],
+"hi": [
+"hi",
+"बिंदु पकड़ो — Fix",
+"← मिनी गेम्स"
+],
+"es": [
+"es",
+"Atrapa el punto — Fix",
+"← Minijuegos"
+],
+"ar": [
+"ar",
+"التقط النقطة — Fix",
+"→ الألعاب"
+]
+},
+"/games": {
+"en": [
+"en",
+"Mini Games — Fix",
+"10 free browser mini games with no install or signup: 2048, Reaction Test, and Snake."
+],
+"ko": [
+"ko",
+"미니게임 — Fix",
+"설치·로그인 없이 브라우저에서 바로 즐기는 무료 미니게임 10종: 2048, 반응속도 테스트, 스네이크, 카드 짝 맞추기, 15 퍼즐."
+],
+"ja": [
+"ja",
+"ミニゲーム — Fix",
+"インストールもログインも不要、ブラウザですぐ遊べる無料ミニゲーム5種：2048、反応速度テスト、スネーク。"
+],
+"zh": [
+"zh-CN",
+"小游戏 — Fix",
+"不用安装、不用登录，打开浏览器就能玩的 5 款免费小游戏：2048、反应速度测试、贪吃蛇。"
+],
+"hi": [
+"hi",
+"मिनी गेम्स — Fix",
+"बिना इंस्टॉल, बिना लॉगिन — ब्राउज़र में तुरंत खेलने वाले 5 मुफ़्त मिनी गेम: 2048, रिएक्शन टेस्ट, स्नेक।"
+],
+"es": [
+"es",
+"Minijuegos — Fix",
+"5 minijuegos gratis en el navegador, sin instalación ni registro: 2048, Test de reacción, Serpiente, Memoria y Puzzle del 15."
+],
+"ar": [
+"ar",
+"ألعاب مصغّرة — Fix",
+"10 ألعاب مجانية في المتصفح دون تثبيت أو تسجيل."
+]
+},
+"/games/memory-match": {
+"en": [
+"en",
+"Memory Match — Fix",
+"카드를 뒤집어 같은 그림 8쌍을 찾는 기억력 게임"
+],
+"ko": [
+"ko",
+"카드 짝 맞추기 — Fix",
+"카드를 뒤집어 같은 그림 8쌍을 찾는 기억력 게임"
+],
+"ja": [
+"ja",
+"神経衰弱 — Fix",
+"カードをめくって8組のペアを探す記憶ゲーム"
+],
+"zh": [
+"zh-CN",
+"记忆翻牌 — Fix",
+"翻开卡片，找出全部 8 对图案"
+],
+"hi": [
+"hi",
+"मेमरी मैच — Fix",
+"कार्ड पलटकर सभी 8 जोड़े खोजें"
+],
+"es": [
+"es",
+"Juego de memoria — Fix",
+"Voltea cartas y encuentra las 8 parejas"
+],
+"ar": [
+"ar",
+"مطابقة البطاقات — Fix",
+"اقلب البطاقات وجد الأزواج الثمانية"
+]
+},
+"/games/number-tap": {
+"en": [
+"en",
+"Tap 1 to 16 — Fix",
+"Tap the shuffled numbers from 1 to 16 as fast as you can."
+],
+"ko": [
+"ko",
+"1~16 순서 누르기 — Fix",
+"← 미니게임"
+],
+"ja": [
+"ja",
+"1〜16 順番タッチ — Fix",
+"← ミニゲーム"
+],
+"zh": [
+"zh-CN",
+"按顺序点 1~16 — Fix",
+"← 小游戏"
+],
+"hi": [
+"hi",
+"1 से 16 क्रम से छुएँ — Fix",
+"← मिनी गेम्स"
+],
+"es": [
+"es",
+"Toca del 1 al 16 — Fix",
+"← Minijuegos"
+],
+"ar": [
+"ar",
+"اضغط من 1 إلى 16 — Fix",
+"→ الألعاب"
+]
+},
+"/games/number-type": {
+"en": [
+"en",
+"Number Typing — Fix",
+"Type five 4-digit numbers as fast as you can."
+],
+"ko": [
+"ko",
+"숫자 타자 속도 — Fix",
+"← 미니게임"
+],
+"ja": [
+"ja",
+"数字タイピング — Fix",
+"← ミニゲーム"
+],
+"zh": [
+"zh-CN",
+"数字打字速度 — Fix",
+"← 小游戏"
+],
+"hi": [
+"hi",
+"अंक टाइपिंग — Fix",
+"← मिनी गेम्स"
+],
+"es": [
+"es",
+"Tecleo de números — Fix",
+"← Minijuegos"
+],
+"ar": [
+"ar",
+"كتابة الأرقام — Fix",
+"→ الألعاب"
+]
+},
+"/games/reaction": {
+"en": [
+"en",
+"Reaction Time Test — Fix Mini Games",
+"Tap the moment the light turns green! Measure your average reaction time over 5 tries with a rank and personal best."
+],
+"ko": [
+"ko",
+"반응속도 테스트 — Fix 미니게임",
+"초록불이 켜지면 바로 탭! 5회 평균 반응속도를 초 단위로 측정하고 등급과 최고기록을 확인하세요."
+],
+"ja": [
+"ja",
+"反応速度テスト — Fix ミニゲーム",
+"緑の光がついたらすぐタップ！5回の平均反応時間をミリ秒で測り、ランクとベスト記録を確認できます。"
+],
+"zh": [
+"zh-CN",
+"反应速度测试 — Fix 小游戏",
+"绿灯一亮就立刻点！测 5 次平均反应时间（秒），查看等级和最佳记录。"
+],
+"hi": [
+"hi",
+"रिएक्शन टाइम टेस्ट — Fix मिनी गेम्स",
+"बत्ती हरी होते ही तुरंत टैप करें! 5 बार का औसत रिएक्शन समय (ms में) नापिए और रैंक व बेस्ट रिकॉर्ड देखिए।"
+],
+"es": [
+"es",
+"Test de reacción — Minijuegos de Fix",
+"¡Toca en cuanto la luz se ponga verde! Mide tu tiempo de reacción promedio en 5 intentos con nivel y récord personal."
+],
+"ar": [
+"ar",
+"اختبار سرعة الاستجابة — ألعاب Fix",
+"اضغط عند ظهور الأخضر وقِس متوسط سرعتك في 5 محاولات."
+]
+},
+"/games/slide-puzzle": {
+"en": [
+"en",
+"15 Slide Puzzle — Fix",
+"빈 칸으로 타일을 밀어 1부터 15까지 순서대로 맞추기"
+],
+"ko": [
+"ko",
+"15 슬라이드 퍼즐 — Fix",
+"빈 칸으로 타일을 밀어 1부터 15까지 순서대로 맞추기"
+],
+"ja": [
+"ja",
+"15パズル — Fix",
+"空きマスにタイルを動かして1〜15を並べる"
+],
+"zh": [
+"zh-CN",
+"数字华容道 — Fix",
+"把方块滑入空格，按 1 到 15 排好"
+],
+"hi": [
+"hi",
+"15 स्लाइड पहेली — Fix",
+"खाली जगह में टाइल खिसकाकर 1 से 15 क्रम में लगाएँ"
+],
+"es": [
+"es",
+"Puzzle del 15 — Fix",
+"Desliza fichas al hueco hasta ordenar del 1 al 15"
+],
+"ar": [
+"ar",
+"لغز 15 — Fix",
+"حرّك المربعات حتى تترتب من 1 إلى 15"
+]
+},
+"/games/snake": {
+"en": [
+"en",
+"Snake — Fix Mini Games",
+"Classic Snake game: eat apples and grow longer. Arrow keys, WASD, swipe, and mobile buttons supported; high score saved locally."
+],
+"ko": [
+"ko",
+"스네이크 — Fix 미니게임",
+"클래식 스네이크 게임: 사과를 먹고 길어지세요. 방향키·WASD·스와이프·모바일 버튼 지원, 최고기록 저장."
+],
+"ja": [
+"ja",
+"スネーク — Fix ミニゲーム",
+"定番のスネークゲーム：リンゴを食べて長くなりましょう。矢印キー・WASD・スワイプ・スマホボタン対応、ハイスコアは端末に保存。"
+],
+"zh": [
+"zh-CN",
+"贪吃蛇 — Fix 小游戏",
+"经典贪吃蛇游戏：吃苹果变长。支持方向键、WASD、滑动和手机按钮，最高分保存在本地。"
+],
+"hi": [
+"hi",
+"स्नेक — Fix मिनी गेम्स",
+"क्लासिक स्नेक गेम: सेब खाइए और लंबे होते जाइए। ऐरो की, WASD, स्वाइप और मोबाइल बटन; हाई स्कोर फ़ोन पर सेव।"
+],
+"es": [
+"es",
+"Serpiente — Minijuegos de Fix",
+"Juego clásico de la serpiente: come manzanas y crece. Flechas, WASD, deslizamiento y botones para móvil; récord guardado localmente."
+],
+"ar": [
+"ar",
+"الثعبان — ألعاب Fix",
+"لعبة الثعبان الكلاسيكية مع الأسهم والسحب وحفظ أفضل نتيجة محليًا."
+]
+},
+"/games/stop-timing": {
+"en": [
+"en",
+"Stop at 5 Seconds — Fix",
+"The clock hides after 2 seconds. Stop at exactly 5.00. Smallest error wins."
+],
+"ko": [
+"ko",
+"5초에 멈추기 — Fix",
+"← 미니게임"
+],
+"ja": [
+"ja",
+"5秒ぴったりストップ — Fix",
+"← ミニゲーム"
+],
+"zh": [
+"zh-CN",
+"5 秒挑战 — Fix",
+"← 小游戏"
+],
+"hi": [
+"hi",
+"5 सेकंड पर रोको — Fix",
+"← मिनी गेम्स"
+],
+"es": [
+"es",
+"Para en 5 segundos — Fix",
+"← Minijuegos"
+],
+"ar": [
+"ar",
+"توقّف عند 5 ثوانٍ — Fix",
+"→ الألعاب"
+]
+},
+"/tools/base64-codec": {
+"en": [
+"en",
+"Base64 Encoder & Decoder (Text & Image) — Fix Free Tools",
+"Encode and decode Base64 with full UTF-8 support for Korean, Chinese, Japanese and Hindi. Convert images and files to Base64 or back, data URLs included. 100% local in your browser."
+],
+"ko": [
+"ko",
+"Base64 인코더 · 디코더 (텍스트 · 이미지) — Fix 무료 도구",
+"한글·중문·일문·힌디어 UTF-8을 깨짐 없이 Base64로 인코딩·디코딩하세요. 이미지·파일을 Base64로 바꾸거나 되돌리기, 데이터 URL 지원. 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"Base64 エンコーダー・デコーダー（テキスト・画像） — Fix 無料ツール",
+"韓国語・中国語・日本語・ヒンディー語の UTF-8 を崩さず Base64 でエンコード／デコード。画像やファイルの Base64 変換、data URL 対応。100% ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"Base64 编码 · 解码（文本 · 图片） — Fix 免费工具",
+"完整支持中文、韩文、日文、印地文的 UTF-8 Base64 编码与解码。图片、文件转 Base64 或还原，支持 data URL。100% 浏览器本地处理。"
+],
+"hi": [
+"hi",
+"Base64 एनकोडर और डिकोडर (टेक्स्ट · इमेज) — Fix मुफ़्त टूल्स",
+"कोरियन, चीनी, जापानी और हिंदी के लिए पूरे UTF-8 सपोर्ट के साथ Base64 एनकोड और डिकोड करें। इमेज और फ़ाइलों को Base64 में या वापस बदलें, data URL सहित। 100% ब्राउज़र में लोकल।"
+],
+"ar": [
+"ar",
+"ترميز وفك ترميز Base64 (نص وصور) — أدوات Fix المجانية",
+"رمّز وفك ترميز Base64 مع دعم كامل لـ UTF-8 لجميع اللغات. حوّل الصور والملفات إلى Base64 وبالعكس، بما في ذلك روابط data URL. كل المعالجة محلية داخل متصفحك."
+]
+},
+"/tools/bmi-calculator": {
+"en": [
+"en",
+"BMI Calculator (Body Mass Index) — Fix",
+"Calculate BMI from height and weight and see the WHO category. Metric and imperial units; your data never leaves your device."
+],
+"ko": [
+"ko",
+"BMI 계산기 (체질량지수) — Fix 무료 도구",
+"키와 몸무게로 BMI를 계산하고 WHO 기준 범주를 확인합니다. 미터법·야드파운드법 지원, 데이터는 기기 밖으로 나가지 않습니다."
+],
+"ja": [
+"ja",
+"BMI計算機（体格指数）— Fix 無料ツール",
+"身長と体重からBMIを計算しWHO基準の区分を表示。メートル法・ヤード・ポンド法対応。データは端末外に出ません。"
+],
+"zh": [
+"zh-CN",
+"BMI 计算器（体质指数）— Fix 免费工具",
+"根据身高体重计算 BMI 并显示 WHO 分类。支持公制与英制，数据不会离开你的设备。"
+],
+"hi": [
+"hi",
+"BMI कैलकुलेटर (बॉडी मास इंडेक्स) — Fix",
+"ऊँचाई और वज़न से BMI निकालें और WHO श्रेणी देखें। मीट्रिक और इम्पीरियल यूनिट; डेटा आपके डिवाइस से बाहर नहीं जाता।"
+],
+"ar": [
+"ar",
+"حاسبة مؤشر كتلة الجسم (BMI) — Fix",
+"احسب مؤشر كتلة الجسم من الطول والوزن واعرف تصنيفك حسب منظمة الصحة العالمية. بالوحدات المترية أو الإمبراطورية، ولا تغادر بياناتك جهازك."
+]
+},
+"/tools/color-converter": {
+"en": [
+"en",
+"Color Converter HEX · RGB · HSL — Fix",
+"Convert between HEX, RGB and HSL color codes with a live color picker preview. 100% in your browser."
+],
+"ko": [
+"ko",
+"색상 변환기 HEX · RGB · HSL — Fix 무료 도구",
+"HEX, RGB, HSL 색상 코드를 서로 변환하고 색상 선택기로 미리 봅니다. 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"カラー変換 HEX・RGB・HSL — Fix 無料ツール",
+"HEX・RGB・HSLのカラーコードを相互変換し、カラーピッカーでプレビュー。100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"颜色转换器 HEX · RGB · HSL — Fix 免费工具",
+"HEX、RGB、HSL 颜色代码互转，并通过取色器实时预览。100% 浏览器本地运行。"
+],
+"hi": [
+"hi",
+"कलर कन्वर्टर HEX · RGB · HSL — Fix",
+"HEX, RGB और HSL कलर कोड आपस में बदलें और कलर पिकर से प्रीव्यू देखें। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"محوّل الألوان HEX · RGB · HSL — Fix",
+"حوّل بين رموز الألوان HEX وRGB وHSL مع معاينة مباشرة ومنتقي ألوان. كل شيء داخل متصفحك."
+]
+},
+"/tools/color-palette-extractor": {
+"en": [
+"en",
+"Image Color Palette Extractor — Fix",
+"Pull the six most common colors from a photo as HEX codes."
+],
+"ko": [
+"ko",
+"이미지 색상 추출기 — Fix",
+"사진에서 많이 쓰인 색 6개를 HEX 코드로 뽑습니다."
+],
+"ja": [
+"ja",
+"画像カラーパレット抽出 — Fix",
+"写真でよく使われる6色をHEXコードで抽出します。"
+],
+"zh": [
+"zh-CN",
+"图片配色提取器 — Fix",
+"提取照片中最常见的 6 种颜色的 HEX 代码。"
+],
+"hi": [
+"hi",
+"इमेज रंग पैलेट निकालें — Fix",
+"फ़ोटो के 6 प्रमुख रंग HEX कोड में निकालें।"
+],
+"es": [
+"es",
+"Extractor de paleta de colores — Fix",
+"Obtén los seis colores más frecuentes en código HEX."
+],
+"ar": [
+"ar",
+"مستخرج لوحة ألوان الصور — Fix",
+"استخرج أكثر ستة ألوان شيوعًا في صورة على هيئة رموز HEX."
+]
+},
+"/tools/compound-interest-calc": {
+"en": [
+"en",
+"Compound Interest & Investment Growth Calculator — Fix",
+"See how your initial investment and monthly contributions grow with compound interest. Inflation-adjusted value, growth chart and year-by-year table. 100% browser-local."
+],
+"ko": [
+"ko",
+"복리 계산기 · 투자 성장 계산기 — Fix 무료 도구",
+"초기 투자금·월 적립금·연 이자율·복리 주기로 미래 가치를 계산합니다. 물가상승률 반영, 성장 그래프, 연도별 표. 100% 브라우저 로컬 처리."
+],
+"ja": [
+"ja",
+"複利計算機・投資成長シミュレーター — Fix 無料ツール",
+"初期投資額・毎月の積立額・年利・複利頻度から将来価値を計算。インフレ調整後の実質価値、成長グラフ、年ごとの表付き。100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"复利计算器 · 投资增长计算器 — Fix 免费工具",
+"根据初始投资、每月定投、年利率和复利频率计算未来价值。支持通胀调整、增长图表和逐年明细表。100% 浏览器本地计算。"
+],
+"hi": [
+"hi",
+"चक्रवृद्धि ब्याज कैलकुलेटर · निवेश वृद्धि कैलकुलेटर — Fix मुफ़्त टूल",
+"प्रारंभिक निवेश, मासिक योगदान, वार्षिक दर और चक्रवृद्धि आवृत्ति से भविष्य मूल्य निकालें। महँगाई-समायोजित मूल्य, वृद्धि चार्ट और वर्ष-दर-वर्ष तालिका। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة الفائدة المركّبة ونمو الاستثمار — Fix",
+"اطّلع على نمو استثمارك الأولي ومساهماتك الشهرية بالفائدة المركّبة: القيمة المعدّلة حسب التضخم ورسم بياني وجدول سنوي. كل المعالجة داخل متصفحك."
+]
+},
+"/tools/cooking-ratio-scaler": {
+"en": [
+"en",
+"Recipe Scaler — Fix",
+"Rescale every ingredient from the original servings to yours."
+],
+"ko": [
+"ko",
+"레시피 분량 환산기 — Fix",
+"원래 인분의 재료를 원하는 인분으로 한 번에 환산합니다."
+],
+"ja": [
+"ja",
+"レシピ分量換算 — Fix",
+"元の人数分の材料を希望の人数分に一括換算します。"
+],
+"zh": [
+"zh-CN",
+"食谱份量换算器 — Fix",
+"把原份量的食材一次换算成你需要的份量。"
+],
+"hi": [
+"hi",
+"रेसिपी मात्रा कैलकुलेटर — Fix",
+"मूल सर्विंग की सामग्री को अपनी ज़रूरत के अनुसार बदलें।"
+],
+"es": [
+"es",
+"Escalador de recetas — Fix",
+"Ajusta todos los ingredientes a las raciones que necesites."
+],
+"ar": [
+"ar",
+"محوّل مقادير الوصفات — Fix",
+"أعد حساب كل مكوّن من عدد الحصص الأصلي إلى العدد الذي تريده."
+]
+},
+"/tools/deposit-interest-calc": {
+"en": [
+"en",
+"Deposit Interest Calculator — Fix",
+"Simple-interest deposit: gross interest, tax and after-tax maturity amount."
+],
+"ko": [
+"ko",
+"예금 이자 계산기 — Fix",
+"단리 예금의 세전 이자, 세금, 세후 만기 금액을 계산합니다."
+],
+"ja": [
+"ja",
+"預金利息計算機 — Fix",
+"単利預金の税引前利息、税金、税引後の満期額を計算します。"
+],
+"zh": [
+"zh-CN",
+"存款利息计算器 — Fix",
+"计算单利存款的税前利息、税额和税后到期金额。"
+],
+"hi": [
+"hi",
+"जमा ब्याज कैलकुलेटर — Fix",
+"साधारण ब्याज जमा का कर-पूर्व ब्याज, कर और कर-पश्चात परिपक्वता राशि।"
+],
+"es": [
+"es",
+"Calculadora de intereses de depósito — Fix",
+"Depósito a interés simple: interés bruto, impuesto y total neto al vencimiento."
+],
+"ar": [
+"ar",
+"حاسبة فائدة الوديعة — Fix",
+"احسب الفائدة البسيطة على وديعة: الفائدة الإجمالية والضريبة والمبلغ عند الاستحقاق بعد الضريبة."
+]
+},
+"/tools/exif-viewer-stripper": {
+"en": [
+"en",
+"Photo EXIF Viewer & Remover — Fix",
+"Check camera, date and location data in a JPEG and save a clean copy."
+],
+"ko": [
+"ko",
+"사진 EXIF 확인·삭제 — Fix",
+"JPEG 사진의 촬영 기기·날짜·위치 정보를 확인하고 지운 사본을 저장합니다."
+],
+"ja": [
+"ja",
+"写真のEXIF確認・削除 — Fix",
+"JPEGの機種・日時・位置情報を確認し、削除した写しを保存。"
+],
+"zh": [
+"zh-CN",
+"照片 EXIF 查看与清除 — Fix",
+"查看 JPEG 的设备、时间、位置信息并保存清除后的副本。"
+],
+"hi": [
+"hi",
+"फ़ोटो EXIF देखें और हटाएँ — Fix",
+"JPEG का कैमरा, तारीख, स्थान डेटा देखें और साफ़ कॉपी सहेजें।"
+],
+"es": [
+"es",
+"Ver y borrar EXIF de fotos — Fix",
+"Revisa cámara, fecha y ubicación de un JPEG y guarda una copia limpia."
+],
+"ar": [
+"ar",
+"عرض وإزالة بيانات EXIF من الصور — Fix",
+"تحقّق من بيانات الكاميرا والتاريخ والموقع في صورة JPEG واحفظ نسخة نظيفة."
+]
+},
+"/tools/favicon-generator": {
+"en": [
+"en",
+"Favicon Generator — Fix",
+"Make 16, 32, 180, 192 and 512 px icon PNGs from one image."
+],
+"ko": [
+"ko",
+"파비콘 생성기 — Fix",
+"이미지 한 장으로 16·32·180·192·512px 아이콘 PNG를 만듭니다."
+],
+"ja": [
+"ja",
+"ファビコン作成 — Fix",
+"画像1枚から16・32・180・192・512pxのPNGアイコンを作成。"
+],
+"zh": [
+"zh-CN",
+"网站图标生成器 — Fix",
+"用一张图片生成 16、32、180、192、512 像素图标。"
+],
+"hi": [
+"hi",
+"फ़ेविकॉन जनरेटर — Fix",
+"एक इमेज से 16, 32, 180, 192, 512 px आइकन बनाएँ।"
+],
+"es": [
+"es",
+"Generador de favicon — Fix",
+"Crea iconos PNG de 16, 32, 180, 192 y 512 px desde una imagen."
+],
+"ar": [
+"ar",
+"مولّد أيقونة الموقع (Favicon) — Fix",
+"أنشئ أيقونات PNG بمقاسات 16 و32 و180 و192 و512 بكسل من صورة واحدة."
+]
+},
+"/tools/fuel-cost-calc": {
+"en": [
+"en",
+"Fuel Cost Calculator — Fix",
+"Fuel needed and trip cost from distance, fuel economy and price."
+],
+"ko": [
+"ko",
+"주유비 계산기 — Fix",
+"거리, 연비, 기름값으로 필요한 연료량과 주유비를 계산합니다."
+],
+"ja": [
+"ja",
+"燃料費計算機 — Fix",
+"距離・燃費・燃料価格から必要量と燃料費を計算します。"
+],
+"zh": [
+"zh-CN",
+"油费计算器 — Fix",
+"根据里程、油耗和油价计算用油量与油费。"
+],
+"hi": [
+"hi",
+"ईंधन खर्च कैलकुलेटर — Fix",
+"दूरी, माइलेज और कीमत से ईंधन व खर्च निकालें।"
+],
+"es": [
+"es",
+"Calculadora de combustible — Fix",
+"Litros y coste del viaje según distancia, consumo y precio."
+],
+"ar": [
+"ar",
+"حاسبة تكلفة الوقود — Fix",
+"احسب كمية الوقود وتكلفة الرحلة من المسافة ومعدل الاستهلاك والسعر."
+]
+},
+"/tools/heating-cost-calc": {
+"en": [
+"en",
+"Winter Heating & Electricity 10-Second Savings Calculator",
+"난방비와 전기요금을 입력하면 단열 테이프, 온도 낮추기 등 절약 습관별 예상 절감액을 브라우저에서 바로 계산해요. 가입 없이 무료."
+],
+"ko": [
+"ko",
+"겨울 난방비·전기요금 10초 절약 계산기",
+"월 난방비·전기요금을 넣고 절약 습관을 체크하면 예상 절감 범위를 바로 보여 줍니다."
+],
+"ja": [
+"ja",
+"冬の暖房費・電気代 10秒節約計算機",
+"毎月の暖房費と電気代を入力し、節約習慣にチェックすると予想節約額の範囲がすぐに表示されます。"
+],
+"zh": [
+"zh-CN",
+"冬季供暖费·电费 10 秒节约计算器",
+"输入每月供暖费和电费，勾选节能习惯，立即查看预计节省范围。"
+],
+"hi": [
+"hi",
+"सर्दियों का हीटिंग और बिजली बिल 10-सेकंड बचत कैलकुलेटर",
+"मासिक हीटिंग और बिजली बिल डालें, बचत की आदतों पर टिक लगाएँ और अनुमानित बचत रेंज तुरंत देखें।"
+],
+"es": [
+"es",
+"Calculadora de ahorro en calefacción y luz de invierno (10 segundos)",
+"Introduce tus facturas mensuales de calefacción y electricidad y marca hábitos para ver en segundos un rango de ahorro estimado."
+],
+"ar": [
+"ar",
+"حاسبة توفير تكاليف التدفئة والكهرباء في الشتاء خلال 10 ثوانٍ",
+"أدخل فواتيرك وحدّد عاداتك لترى نطاق التوفير المتوقع."
+]
+},
+"/tools/id-photo-maker": {
+"en": [
+"en",
+"Passport & ID Photo Resizer — Size & Background Maker — Fix",
+"Upload a photo, crop it to passport / ID presets (US 2×2 in, EU/Japan/Korea 35×45 mm, China 1-inch/2-inch) and switch between white, blue or gray backgrounds. Save as JPG — 100% in your browser."
+],
+"ko": [
+"ko",
+"여권사진 · 증명사진 크기 변경 · 배경색 만들기 — Fix 무료 도구",
+"사진을 올려 여권·증명사진 규격(미국 2×2인치, EU·한국·일본 35×45mm, 중국 1·2인치)으로 자르고 흰색·파랑·회색 배경으로 바꿔 JPG로 저장하세요. 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"パスポート・証明写真サイズ変換 — 背景色メーカー — Fix 無料ツール",
+"写真をアップロードし、規格（US 2×2インチ、EU・日本・韓国 35×45mm、中国1寸・2寸）に合わせて切り抜き、白・青・グレーの背景に変更してJPG保存。100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"护照照 · 证件照尺寸调整 · 背景色制作 — Fix 免费工具",
+"上传照片，按证件照规格（美国2×2英寸，欧盟/日本/韩国35×45mm，中国1寸/2寸）裁切，切换白、蓝、灰背景并保存为 JPG。100% 浏览器本地处理。"
+],
+"hi": [
+"hi",
+"पासपोर्ट और आईडी फोटो साइज़ राइज़र — बैकग्राउंड मेकर — Fix मुफ़्त टूल",
+"फोटो अपलोड करें, पासपोर्ट/आईडी प्रीसेट (US 2×2 इंच, EU/जापान/कोरिया 35×45 mm, चीन 1-इंच/2-इंच) में क्रॉप करें और सफ़ेद, नीले या ग्रे बैकग्राउंड में बदलें। JPG सेव करें — 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"مغيّر مقاس صور جواز السفر والهوية ولون الخلفية — Fix",
+"ارفع صورة واقتصّها على مقاسات جواز السفر والهوية (الأمريكي 2×2 بوصة، أوروبا/اليابان/كوريا 35×45 مم، الصيني 1 و2 بوصة) وبدّل الخلفية إلى أبيض أو أزرق أو رمادي واحفظها بصيغة JPG — كل ذلك داخل متصفحك."
+]
+},
+"/tools/image-compress-resize": {
+"en": [
+"en",
+"Batch Image Resize & Compress — Fix Tools",
+"Free offline batch image resizer and compressor — resize and compress JPG, PNG, WebP right in your browser. No upload, no signup."
+],
+"ko": [
+"ko",
+"이미지 일괄 리사이즈·압축 — Fix Tools",
+"JPG·PNG·WebP 여러 장을 한 번에 리사이즈·압축 — 파일 업로드 없음."
+],
+"ja": [
+"ja",
+"画像の一括リサイズ・圧縮 — Fix Tools",
+"JPG・PNG・WebPをまとめてリサイズ・圧縮 — アップロードなし。"
+],
+"zh": [
+"zh",
+"批量图片缩放与压缩 — Fix Tools",
+"批量缩放并压缩 JPG、PNG、WebP — 文件不会上传。"
+],
+"hi": [
+"hi",
+"बैच इमेज रीसाइज़ और कंप्रेस — Fix Tools",
+"JPG, PNG, WebP की कई फ़ाइलें एक साथ रीसाइज़ और कंप्रेस करें — कोई अपलोड नहीं।"
+],
+"ar": [
+"ar",
+"تغيير حجم الصور وضغطها دفعة واحدة — Fix Tools",
+"غيّر حجم صور JPG وPNG وWebP واضغطها دون رفعها."
+]
+},
+"/tools/image-rotate-flip": {
+"en": [
+"en",
+"Image Rotate & Flip — Fix",
+"Rotate 90°/180° or mirror a photo and save it."
+],
+"ko": [
+"ko",
+"이미지 회전·반전 — Fix",
+"사진을 90°·180° 돌리거나 좌우·상하로 뒤집어 저장합니다."
+],
+"ja": [
+"ja",
+"画像の回転・反転 — Fix",
+"写真を90°・180°回転、または反転して保存します。"
+],
+"zh": [
+"zh-CN",
+"图片旋转与翻转 — Fix",
+"将照片旋转 90°/180° 或翻转后保存。"
+],
+"hi": [
+"hi",
+"इमेज घुमाएँ और पलटें — Fix",
+"फ़ोटो को 90°/180° घुमाएँ या पलटकर सहेजें।"
+],
+"es": [
+"es",
+"Rotar y voltear imagen — Fix",
+"Gira 90°/180° o voltea una foto y guárdala."
+],
+"ar": [
+"ar",
+"تدوير الصور وقلبها — Fix",
+"دوّر الصورة 90°/180° أو اعكسها ثم احفظها."
+]
+},
+"/tools/japan-era-converter": {
+"en": [
+"en",
+"Japanese Era Converter — Fix",
+"Convert Western dates to Japanese era years (wareki) and back."
+],
+"ko": [
+"ko",
+"일본 연호 변환기 (和暦) — Fix",
+"서기 날짜를 일본 연호로, 연호를 서기 연도로 바꿉니다."
+],
+"ja": [
+"ja",
+"和暦・西暦 変換ツール — Fix",
+"西暦の日付を和暦に、和暦を西暦に変換します。"
+],
+"zh": [
+"zh-CN",
+"日本年号换算 — Fix",
+"公历日期与日本年号互相换算。"
+],
+"hi": [
+"hi",
+"जापानी युग कनवर्टर — Fix",
+"पश्चिमी तारीख को जापानी युग वर्ष में और वापस बदलें।"
+],
+"es": [
+"es",
+"Conversor de eras japonesas — Fix",
+"Convierte fechas occidentales a años de era japonesa y viceversa."
+],
+"ar": [
+"ar",
+"محوّل الحقب اليابانية — Fix",
+"حوّل التواريخ الميلادية إلى سنوات العهود اليابانية وبالعكس."
+]
+},
+"/tools/json-formatter": {
+"en": [
+"en",
+"JSON Formatter, Validator & Minifier — Fix Free Tools",
+"Format, validate and minify JSON in your browser. Exact line and column error location, optional key sorting, copy and download. 100% local, no upload."
+],
+"ko": [
+"ko",
+"JSON 포맷터 · 검증기 · 압축기 — Fix 무료 도구",
+"JSON을 예쁘게 정렬하고 문법을 검증하며 한 줄로 압축하세요. 오류 줄·열 위치 표시, 키 정렬, 복사·다운로드. 100% 브라우저 로컬 처리."
+],
+"ja": [
+"ja",
+"JSON フォーマッター・検証・圧縮 — Fix 無料ツール",
+"JSON を整形・検証・1行に圧縮。エラーの行・列を正確に表示、キー並べ替え、コピー・ダウンロード対応。100% ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"JSON 格式化 · 校验 · 压缩 — Fix 免费工具",
+"在线格式化、校验并压缩 JSON。精确显示语法错误的行和列，支持键名排序、复制与下载。100% 浏览器本地处理，不上传。"
+],
+"hi": [
+"hi",
+"JSON फ़ॉर्मेटर, वैलिडेटर और मिनिफ़ायर — Fix मुफ़्त टूल्स",
+"अपने ब्राउज़र में JSON को फ़ॉर्मेट, जाँच और मिनिफ़ाई करें। गलती की सही लाइन और कॉलम, की सॉर्टिंग, कॉपी और डाउनलोड। 100% लोकल, कोई अपलोड नहीं।"
+],
+"ar": [
+"ar",
+"منسّق JSON والمدقق والمصغّر — أدوات Fix المجانية",
+"نسّق JSON وتحقق من صحته وصغّره داخل متصفحك. يحدد سطر الخطأ وعموده بدقة، مع ترتيب اختياري للمفاتيح والنسخ والتنزيل. معالجة محلية بالكامل دون رفع."
+]
+},
+"/tools/label-studio": {
+"en": [
+"en",
+"Label Printing Studio — 1004FIX",
+"Design and print barcode labels with DataMatrix or QR codes in your browser. Serial numbers, Excel batch printing, ZPL and TSPL export. Nothing is uploaded."
+],
+"ko": [
+"ko",
+"라벨 인쇄 프로그램 — 1004FIX",
+"바코드(DataMatrix·QR) 라벨을 만들고 바로 인쇄. 일련번호·엑셀 일괄 인쇄."
+],
+"ja": [
+"ja",
+"ラベル印刷ツール — 1004FIX",
+"DataMatrix・QRラベルを作って印刷。連番とExcel一括対応。"
+],
+"zh": [
+"zh-CN",
+"标签打印工具 — 1004FIX",
+"制作并打印 DataMatrix / QR 条码标签，支持流水号和 Excel 批量。"
+],
+"hi": [
+"hi",
+"लेबल प्रिंटिंग टूल — 1004FIX",
+"DataMatrix / QR लेबल बनाएँ और प्रिंट करें। सीरियल नंबर और Excel।"
+],
+"ar": [
+"ar",
+"طباعة الملصقات — 1004FIX",
+"أنشئ واطبع ملصقات DataMatrix وQR بأرقام متسلسلة ودفعات Excel."
+]
+},
+"/tools/loan-calculator": {
+"en": [
+"en",
+"Loan & Installment Payment Calculator (Equal P&I vs Equal Principal) · Fix",
+"Estimate monthly payments and total interest for a loan or installment plan. Compare equal payment (P&I) vs equal principal and preview the amortization schedule. 100% in-browser."
+],
+"ko": [
+"ko",
+"대출·할부 원리금 계산기 (원리금균등 vs 원금균등) · Fix",
+"대출·할부의 월 상환액과 총 이자를 계산합니다. 원리금균등·원금균등 방식을 비교하고 상환 스케줄을 미리 볼 수 있습니다. 100% 브라우저 계산."
+],
+"ja": [
+"ja",
+"ローン・分割払い 元利金 計算ツール（元利均等 vs 元金均等）· Fix",
+"ローンや分割払いの月額返済と総利息を計算します。元利均等・元金均等を比較し、返済スケジュールも確認できます。100%ブラウザ内で計算。"
+],
+"zh": [
+"zh-CN",
+"贷款·分期 本息计算器（等额本息 vs 等额本金）· Fix",
+"计算贷款或分期的每月还款额与总利息，对比等额本息与等额本金，并预览还款计划表。100% 浏览器本地计算。"
+],
+"hi": [
+"hi",
+"लोन और किस्त भुगतान कैलकुलेटर (समान P&I vs समान मूलधन) · Fix",
+"लोन या किस्त योजना की मासिक किस्त और कुल ब्याज का अनुमान लगाएँ। समान भुगतान (P&I) और समान मूलधन की तुलना करें और शेड्यूल देखें। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة أقساط القروض (قسط ثابت مقابل أصل ثابت) · Fix",
+"قدّر القسط الشهري وإجمالي الفوائد لقرض أو خطة تقسيط. قارن بين القسط الثابت والأصل الثابت واعرض جدول السداد. الحساب كله داخل المتصفح."
+]
+},
+"/tools/markdown-html-converter": {
+"en": [
+"en",
+"Markdown ↔ HTML Converter (Live Preview) — Fix",
+"Type Markdown and instantly get safe HTML with live preview. Convert HTML back to Markdown, copy, and download .md or .html. Scripts and on* handlers are stripped — 100% in your browser."
+],
+"ko": [
+"ko",
+"마크다운 ↔ HTML 변환기 (실시간 미리보기) — Fix 무료 도구",
+"마크다운을 쓴 즉시 안전한 HTML로 변환하고 미리보기하세요. HTML→마크다운 변환, 복사, .md/.html 다운로드. 스크립트·on* 속성 자동 제거, 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"Markdown ↔ HTML 変換ツール（リアルタイムプレビュー）— Fix 無料ツール",
+"Markdown を書くと安全な HTML とライブプレビューがすぐに表示。HTML から Markdown への逆変換、コピー、.md/.html ダウンロード。スクリプトや on* 属性は自動除去、100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"Markdown ↔ HTML 转换器（实时预览）— Fix 免费工具",
+"输入 Markdown 立即得到安全的 HTML 和实时预览。支持 HTML 转 Markdown、复制、下载 .md/.html。自动清除脚本与 on* 属性，100% 浏览器本地。"
+],
+"hi": [
+"hi",
+"Markdown ↔ HTML कन्वर्टर (लाइव प्रीव्यू) — Fix मुफ़्त टूल",
+"Markdown लिखें और तुरंत सुरक्षित HTML व लाइव प्रीव्यू पाएँ। HTML को Markdown में बदलें, कॉपी करें और .md/.html डाउनलोड करें। स्क्रिप्ट और on* attributes हटाए जाते हैं — 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"محوّل Markdown ↔ HTML (معاينة مباشرة) — Fix",
+"اكتب Markdown واحصل فورًا على HTML آمن مع معاينة مباشرة. حوّل HTML إلى Markdown وانسخ ونزّل ملفات .md أو .html. تُزال السكربتات ومعالجات on* — كل ذلك داخل متصفحك."
+]
+},
+"/tools/net-salary-calc": {
+"en": [
+"en",
+"Net Salary / Take-Home Pay Estimator (2026 KR rates, editable) · Fix",
+"Estimate monthly and annual take-home pay from gross salary. 2026 Korea employee insurance rates are pre-filled and fully editable, with monthly/annual toggle. 100% in-browser."
+],
+"ko": [
+"ko",
+"급여 실수령액 계산기 (2026 4대보험 요율 · 수정 가능) · Fix",
+"월급·연봉의 예상 실수령액을 계산합니다. 2026 한국 직장인 4대보험 요율을 기본값으로 넣고 요율을 직접 수정할 수 있으며, 월/연 전환이 가능합니다. 100% 브라우저 계산."
+],
+"ja": [
+"ja",
+"手取り給与 計算ツール（2026年 韓国 社会保険料率・編集可）· Fix",
+"額面給与から予想手取り額を計算。2026年の韓国勤労者向け保険料率を初期値にし、料率は自由に編集可能。月給・年俸の切替にも対応。100%ブラウザ内で計算。"
+],
+"zh": [
+"zh-CN",
+"税后工资计算器（2026 韩国社保费率 · 可修改）· Fix",
+"根据税前月薪或年薪估算税后到手工资。预填 2026 韩国职工社保费率并可自由修改，支持月薪/年薪切换。100% 浏览器本地计算。"
+],
+"hi": [
+"hi",
+"नेट सैलरी / टेक-होम पे एस्टिमेटर (2026 कोरिया दरें, संपादन योग्य) · Fix",
+"ग्रॉस सैलरी से मासिक और वार्षिक टेक-होम का अनुमान लगाएँ। 2026 कोरिया कर्मचारी बीमा दरें पहले से भरी हैं और पूरी तरह संपादन योग्य हैं। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة صافي الراتب (نسب كوريا 2026، قابلة للتعديل) · Fix",
+"قدّر صافي راتبك الشهري والسنوي من الراتب الإجمالي. نسب تأمينات الموظف في كوريا لعام 2026 معبأة مسبقًا وقابلة للتعديل، مع التبديل بين الشهري والسنوي. تعمل بالكامل داخل المتصفح."
+]
+},
+"/tools/password-generator": {
+"en": [
+"en",
+"Password Generator & Strength Checker — Fix Free Tools",
+"Create secure random passwords in your browser and test password strength. Length 8–64, custom character sets, entropy bits. No storage, no network — 100% local."
+],
+"ko": [
+"ko",
+"비밀번호 생성기 · 강도 검사 — Fix 무료 도구",
+"브라우저에서 바로 만드는 안전한 랜덤 비밀번호 생성기와 비밀번호 강도 검사. 길이 8~64자, 문자 조합 설정, 엔트로피 계산. 저장·전송 없음, 100% 로컬 처리."
+],
+"ja": [
+"ja",
+"パスワード生成・強度チェッカー — Fix 無料ツール",
+"ブラウザ内で安全なランダムパスワードを生成し、強度をチェック。長さ8〜64、文字種の選択、エントロピー表示。保存・送信なしの100%ローカル処理。"
+],
+"zh": [
+"zh-CN",
+"密码生成器 · 强度检测 — Fix 免费工具",
+"在浏览器本地生成安全的随机密码并检测密码强度。长度 8–64、自定义字符集、熵值计算。不存储、不上传，100% 本地处理。"
+],
+"hi": [
+"hi",
+"पासवर्ड जनरेटर और स्ट्रेंथ चेकर — Fix मुफ़्त टूल्स",
+"अपने ब्राउज़र में सुरक्षित रैंडम पासवर्ड बनाएँ और पासवर्ड की मज़बूती जाँचें। लंबाई 8–64, कस्टम कैरेक्टर सेट, एंट्रॉपी बिट्स। कोई स्टोरेज नहीं, कोई नेटवर्क नहीं — 100% लोकल।"
+],
+"ar": [
+"ar",
+"مولّد كلمات المرور وفاحص قوتها — أدوات Fix المجانية",
+"أنشئ كلمات مرور عشوائية آمنة في متصفحك واختبر قوتها. الطول من 8 إلى 64، مع اختيار مجموعات الأحرف وحساب الإنتروبيا. دون تخزين أو اتصال بالشبكة — محليًا 100%."
+]
+},
+"/tools/pdf-merge-split": {
+"en": [
+"en",
+"PDF Merge & Split — Fix",
+"Combine PDFs or extract pages right in your browser. Nothing is uploaded."
+],
+"ko": [
+"ko",
+"PDF 합치기 · 나누기 — Fix",
+"파일을 올리지 않고 내 브라우저 안에서 PDF를 합치거나 원하는 쪽만 뽑습니다."
+],
+"ja": [
+"ja",
+"PDF結合・分割 — Fix",
+"アップロードせず、ブラウザ内でPDFを結合したり、ページを抜き出したりできます。"
+],
+"zh": [
+"zh-CN",
+"PDF 合并 · 拆分 — Fix",
+"无需上传，在浏览器内合并 PDF 或提取页面。"
+],
+"hi": [
+"hi",
+"PDF जोड़ें · अलग करें — Fix",
+"बिना अपलोड किए, ब्राउज़र में ही PDF जोड़ें या पेज निकालें।"
+],
+"es": [
+"es",
+"Unir y dividir PDF — Fix",
+"Une PDF o extrae páginas en tu navegador. No se sube nada."
+],
+"ar": [
+"ar",
+"دمج ملفات PDF وتقسيمها — Fix",
+"ادمج ملفات PDF أو استخرج صفحات داخل المتصفح دون رفع أي شيء."
+]
+},
+"/tools/percent-unit-date-calc": {
+"en": [
+"en",
+"All-in-One Everyday Calculator (%, Units, Dates) — Fix Tools",
+"Free everyday calculator — discount, margin, percent change, unit converter (m² ↔ pyeong), D-Day, workdays counter, date add/subtract. Works offline in your browser."
+],
+"ko": [
+"ko",
+"만능 생활 계산기 (%, 단위, 날짜) — Fix Tools",
+"할인·마진·증감률·단위 변환(㎡↔평)·D-Day·영업일을 한 페이지에서."
+],
+"ja": [
+"ja",
+"万能生活電卓（%・単位・日付）— Fix Tools",
+"割引・利益率・増減率・単位換算（㎡↔坪）・D-Day・営業日を1ページに。"
+],
+"zh": [
+"zh",
+"万能生活计算器（百分比・单位・日期）— Fix Tools",
+"折扣、利润率、增减率、单位换算（㎡↔坪）、D-Day、工作日，一页全搞定。"
+],
+"hi": [
+"hi",
+"बहुउद्देशीय कैलकुलेटर (%, इकाई, तारीख़) — Fix Tools",
+"छूट, मार्जिन, प्रतिशत बदलाव, इकाई परिवर्तन (m² ↔ pyeong), D-Day और कार्यदिवस एक पेज पर।"
+],
+"ar": [
+"ar",
+"الحاسبة اليومية الشاملة (النسب، الوحدات، التواريخ) — أدوات Fix",
+"الخصم والهامش والنسبة وتحويل الوحدات وحساب الأيام في صفحة واحدة."
+]
+},
+"/tools/qr-code-generator": {
+"en": [
+"en",
+"QR Code Generator — Fix Tools",
+"Free offline QR code generator — URL, text, Wi-Fi, email. Custom colors, PNG download, no signup, no upload, 100% in your browser."
+],
+"ko": [
+"ko",
+"QR 코드 생성기 — Fix Tools",
+"URL·문자·Wi-Fi·이메일을 QR 코드로 — 서버 호출 없이 브라우저에서 생성."
+],
+"ja": [
+"ja",
+"QRコード作成ツール — Fix Tools",
+"URL・テキスト・Wi-Fi・メールをQRコードに — サーバー通信なしでブラウザ内で生成。"
+],
+"zh": [
+"zh",
+"二维码生成器 — Fix Tools",
+"把网址、文本、Wi-Fi、邮件生成二维码 — 浏览器内完成，零服务器调用。"
+],
+"hi": [
+"hi",
+"QR कोड जनरेटर — Fix Tools",
+"URL, टेक्स्ट, Wi-Fi या ईमेल को QR कोड बनाएँ — ब्राउज़र में, बिना किसी सर्वर कॉल के।"
+],
+"ar": [
+"ar",
+"مولّد رمز QR — أدوات Fix",
+"حوّل الروابط والنصوص وشبكات Wi-Fi إلى رمز QR داخل المتصفح."
+]
+},
+"/tools/severance-pay": {
+"en": [
+"en",
+"Severance Pay Calculator & Hourly↔Monthly Wage Converter — Fix Free Tools",
+"Calculate Korean severance pay (퇴직금) from start/end dates and the last 3 months of wages, and convert hourly ↔ monthly pay. Editable 2026 minimum wage, transparent breakdown. 100% local."
+],
+"ko": [
+"ko",
+"퇴직금 계산기 · 시급↔월급 환산기 — Fix 무료 도구",
+"입사일·퇴사일과 최근 3개월 임금으로 퇴직금을 계산하고 시급↔월급·주급·연봉을 환산하세요. 2026 최저시급 10,320원 수정 가능, 계산 과정 투명 공개. 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"退職金計算・時給↔月給換算 — Fix 無料ツール",
+"入社日・退職日と直近3か月の賃金から退職金（韓国・勤労基準法）を計算し、時給↔月給・週給・年収を換算。2026年最低時給10,320ウォン編集可、計算過程を公開。100% ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"退职金计算器 · 时薪↔月薪换算 — Fix 免费工具",
+"根据入职日、离职日与最近3个月工资计算退职金（韩国劳动基准法），并换算时薪↔月薪、周薪、年薪。2026 年最低时薪 10,320 韩元可编辑，计算过程公开。100% 浏览器本地处理。"
+],
+"hi": [
+"hi",
+"सेवरेंस पे कैलकुलेटर और घंटा↔मासिक वेतन कन्वर्टर — Fix मुफ़्त टूल्स",
+"शुरुआत/अंत तारीख और पिछले 3 महीनों के वेतन से कोरियाई सेवरेंस पे (퇴직금) निकालें और घंटा ↔ मासिक वेतन बदलें। 2026 न्यूनतम घंटा वेतन 10,320 KRW संपादन योग्य, पारदर्शी विवरण। 100% लोकल।"
+],
+"ar": [
+"ar",
+"حاسبة مكافأة نهاية الخدمة ومحوّل الأجر بالساعة ↔ الشهري — أدوات Fix المجانية",
+"احسب مكافأة نهاية الخدمة وفق النظام الكوري من تاريخي البدء والانتهاء وأجور آخر 3 أشهر، وحوّل بين الأجر بالساعة والشهري. الحد الأدنى للأجور لعام 2026 قابل للتعديل مع تفصيل واضح. محليًا 100%."
+]
+},
+"/tools/stock-avg-profit": {
+"en": [
+"en",
+"Stock Average Price & P/L Calculator (Averaging, Breakeven) · Fix",
+"Calculate the average price of a stock bought in multiple lots, plus breakeven price including fees and tax, and unrealized P/L at the current price. 100% in-browser."
+],
+"ko": [
+"ko",
+"주식 평단가·수익률 계산기 (물타기·손익분기 포함) · Fix",
+"여러 번 나눠 매수한 주식의 평균 단가와 수익률을 계산합니다. 수수료·거래세를 반영한 손익분기 가격, 현재가 기준 평가손익까지. 100% 브라우저 계산."
+],
+"ja": [
+"ja",
+"株式 平均取得単価・損益率 計算ツール（ナンピン・損益分岐）· Fix",
+"複数回に分けて買った株式の平均取得単価と、手数料・税金を含む損益分岐価格、現在値での評価損益を計算。100%ブラウザ内で計算。"
+],
+"zh": [
+"zh-CN",
+"股票 均价·收益率计算器（补仓·盈亏平衡）· Fix",
+"计算分批买入股票的平均成本价，含手续费与税费的盈亏平衡价，以及按现价计算的浮动盈亏与收益率。100% 浏览器本地计算。"
+],
+"hi": [
+"hi",
+"स्टॉक औसत कीमत और P/L कैलकुलेटर (एवरेजिंग, ब्रेकईवन) · Fix",
+"कई बार खरीदे गए स्टॉक की औसत लागत, फ़ीस और कर सहित ब्रेकईवन कीमत, और मौजूदा कीमत पर अनरियलाइज़्ड P/L की गणना करें। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة متوسط سعر السهم والربح/الخسارة (التعزيز، نقطة التعادل) · Fix",
+"احسب متوسط سعر سهم اشتريته على دفعات، وسعر التعادل شاملًا الرسوم والضريبة، والربح أو الخسارة غير المحققة بالسعر الحالي. تعمل بالكامل داخل المتصفح."
+]
+},
+"/tools/text-cleaner-counter": {
+"en": [
+"en",
+"Text Counter & Formatter — Fix Tools",
+"Free online text counter and formatter — character/word/byte/UTF-8 count, remove duplicate lines, clean whitespace, case converter, JSON pretty-print/minify. 100% in your browser."
+],
+"ko": [
+"ko",
+"텍스트 세기 & 정리 — Fix Tools",
+"글자·단어·바이트 세기, 중복 줄 제거, 공백 정리, 대소문자 변환, JSON 정리."
+],
+"ja": [
+"ja",
+"テキスト文字数カウント＆整形 — Fix Tools",
+"文字・単語・バイト数のカウント、重複行の削除、空白整理、大文字小文字変換、JSON整形。"
+],
+"zh": [
+"zh",
+"文本字数统计与清理 — Fix Tools",
+"统计字符、单词、字节，去重行、清理空白、大小写转换、整理 JSON。"
+],
+"hi": [
+"hi",
+"टेक्स्ट काउंटर और फ़ॉर्मैटर — Fix Tools",
+"अक्षर, शब्द, बाइट गिनें; डुप्लिकेट पंक्तियाँ हटाएँ; स्पेस साफ़ करें; केस बदलें; JSON सुधारें।"
+],
+"ar": [
+"ar",
+"عدّاد النصوص وتنسيقها — أدوات Fix",
+"عدّ الحروف والكلمات، واحذف الأسطر المكررة، ونظّف المسافات."
+]
+},
+"/tools/tip-bill-split-calculator": {
+"en": [
+"en",
+"Tip & Bill Split Calculator — Fix",
+"Enter the bill, tip percentage and number of people to get the tip, total and per-person amount instantly. 100% in your browser."
+],
+"ko": [
+"ko",
+"팁·더치페이 계산기 — Fix 무료 도구",
+"청구 금액, 팁 비율, 인원수를 입력하면 팁·총액·1인당 금액을 바로 계산합니다. 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"チップ・割り勘計算機 — Fix 無料ツール",
+"請求額・チップ率・人数を入力すると、チップ・合計・一人あたりの金額をすぐ計算。100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"小费与AA分账计算器 — Fix 免费工具",
+"输入账单金额、小费比例和人数，立即得到小费、总额与人均金额。100% 浏览器本地运行。"
+],
+"hi": [
+"hi",
+"टिप और बिल बाँटने का कैलकुलेटर — Fix",
+"बिल, टिप प्रतिशत और लोगों की संख्या डालें और टिप, कुल और प्रति व्यक्ति राशि तुरंत पाएँ। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة الإكرامية وتقسيم الفاتورة — Fix",
+"أدخل قيمة الفاتورة ونسبة الإكرامية وعدد الأشخاص لتحصل فورًا على الإكرامية والإجمالي ونصيب كل شخص. تعمل بالكامل داخل متصفحك."
+]
+},
+"/tools/translator": {
+"en": [
+"en",
+"Multilingual Translator Hub — Free 10-Language Translator Links · Fix",
+"Type in 10 languages and open Google Translate, DeepL or Papago in one click with your text pre-filled. 20 offline phrases and voice playback. Free, no signup."
+],
+"ko": [
+"ko",
+"다국어 번역 허브 — 10개 언어 무료 번역 · Fix",
+"10개 언어로 입력하고 Google 번역·DeepL·Papago를 원클릭으로 열어 바로 번역. 오프라인 회화 20문장, 음성 읽기 포함. 가입 없음, 무료."
+],
+"ja": [
+"ja",
+"多言語翻訳ハブ — 10言語の無料翻訳リンク · Fix",
+"10言語で入力し、Google 翻訳・DeepL・Papago をワンクリックで開いて自動入力。オフライン会話 20 文と音声読み上げ付き。無料・登録不要。"
+],
+"zh": [
+"zh-CN",
+"多语言翻译中心 — 10 种语言免费翻译链接 · Fix",
+"支持 10 种语言输入，一键打开 Google 翻译、DeepL、Papago 并自动填入文本。附 20 句离线常用语和语音朗读。免费、无需注册。"
+],
+"hi": [
+"hi",
+"बहुभाषी अनुवाद हब — 10 भाषाओं के मुफ़्त अनुवाद लिंक · Fix",
+"10 भाषाओं में टाइप करें और एक क्लिक में Google Translate, DeepL या Papago खोलें (टेक्स्ट अपने-आप भरा)। 20 ऑफ़लाइन वाक्य और वॉइस प्लेबैक। मुफ़्त, साइनअप नहीं।"
+],
+"es": [
+"es",
+"Centro de Traducción Multilingüe — Enlaces gratis a 10 idiomas · Fix",
+"Escribe en 10 idiomas y abre Google Translate, DeepL o Papago con un clic y el texto ya cargado. 20 frases sin conexión y lectura en voz alta. Gratis, sin registro."
+],
+"ar": [
+"ar",
+"مركز الترجمة متعدد اللغات — روابط ترجمة مجانية لعشر لغات · Fix",
+"اكتب بعشر لغات وافتح ترجمة Google أو DeepL أو Papago بنقرة واحدة مع تعبئة نصك تلقائيًا. 20 عبارة دون اتصال وقراءة صوتية. مجاني ودون تسجيل."
+]
+},
+"/tools/travel-budget-calculator": {
+"en": [
+"en",
+"Travel Budget Calculator — Fix",
+"Enter flights, lodging, food, transport and activities to get total trip cost, cost per person and per day, plus a buffer. Any currency, 100% in your browser."
+],
+"ko": [
+"ko",
+"여행 경비 계산기 — Fix 무료 도구",
+"항공·숙박·식비·교통·액티비티를 입력해 여행 총 경비, 1인당·하루 경비, 예비비를 계산합니다. 통화 무관, 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"旅行予算計算機 — Fix 無料ツール",
+"航空券・宿泊・食事・交通・アクティビティを入力して、旅行の総費用、一人・1日あたり、予備費を計算。通貨自由、100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"旅行预算计算器 — Fix 免费工具",
+"输入机票、住宿、餐饮、交通和活动费用，计算旅行总预算、人均与每日花费及备用金。不限币种，100% 浏览器本地运行。"
+],
+"hi": [
+"hi",
+"यात्रा बजट कैलकुलेटर — Fix",
+"उड़ान, ठहरना, खाना, परिवहन और गतिविधियाँ डालकर कुल यात्रा खर्च, प्रति व्यक्ति और प्रति दिन खर्च व आपातकालीन राशि निकालें। कोई भी मुद्रा, 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة ميزانية السفر — Fix",
+"أدخل تكاليف الطيران والإقامة والطعام والتنقل والأنشطة لمعرفة إجمالي تكلفة الرحلة، وتكلفة الفرد واليوم، مع هامش احتياطي. أي عملة، وكل شيء داخل متصفحك."
+]
+},
+"/tools/unix-timestamp-converter": {
+"en": [
+"en",
+"Unix Timestamp Converter — Fix",
+"Convert Unix timestamps (seconds or milliseconds) to dates and back. Shows UTC and local time. 100% in your browser."
+],
+"ko": [
+"ko",
+"유닉스 타임스탬프 변환기 — Fix 무료 도구",
+"유닉스 타임스탬프(초/밀리초)를 날짜로, 날짜를 타임스탬프로 변환합니다. UTC와 로컬 시간 동시 표시, 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"UNIXタイムスタンプ変換 — Fix 無料ツール",
+"UNIXタイムスタンプ（秒/ミリ秒）と日時を相互変換。UTCとローカル時刻を表示。100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"Unix 时间戳转换器 — Fix 免费工具",
+"Unix 时间戳（秒/毫秒）与日期互转，同时显示 UTC 与本地时间。100% 浏览器本地运行。"
+],
+"hi": [
+"hi",
+"यूनिक्स टाइमस्टैम्प कन्वर्टर — Fix",
+"यूनिक्स टाइमस्टैम्प (सेकंड/मिलीसेकंड) को तारीख में और वापस बदलें। UTC और स्थानीय समय दिखता है। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"محوّل طابع يونكس الزمني — Fix",
+"حوّل طوابع يونكس الزمنية (بالثواني أو بالملّي ثانية) إلى تواريخ وبالعكس. يعرض التوقيت العالمي والمحلي. كل شيء داخل متصفحك."
+]
+},
+"/tools/url-encoder-decoder": {
+"en": [
+"en",
+"URL Encoder & Decoder + Query String Parser — Fix",
+"Encode and decode URLs (encodeURIComponent / encodeURI) and break query strings into an editable parameter table. UTF-8 safe for Korean, Chinese, Japanese and Hindi — 100% in your browser."
+],
+"ko": [
+"ko",
+"URL 인코더 · 디코더 & 쿼리 문자열 파서 — Fix 무료 도구",
+"URL 인코딩·디코딩(encodeURIComponent / encodeURI)과 쿼리 문자열 분석을 한 페이지에서. 한국어·중국어·일본어·힌디어 UTF-8 안전, 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"URL エンコーダー・デコーダー＆クエリ文字列パーサー — Fix 無料ツール",
+"URL のエンコード・デコード（encodeURIComponent / encodeURI）とクエリ文字列の解析を1ページで。韓国語・中国語・日本語・ヒンディー語の UTF-8 対応、100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"URL 编码器 · 解码器 & 查询字符串解析 — Fix 免费工具",
+"在一页内完成 URL 编码/解码（encodeURIComponent / encodeURI）和查询字符串解析为可编辑的表格。UTF-8 安全支持中韩日印地文，100% 浏览器本地。"
+],
+"hi": [
+"hi",
+"URL एनकोडर और डिकोडर + क्वेरी स्ट्रिंग पार्सर — Fix मुफ़्त टूल",
+"एक ही पेज पर URL एनकोड/डिकोड (encodeURIComponent / encodeURI) और क्वेरी स्ट्रिंग को संपादन योग्य तालिका में बदलें। कोरियन, चीनी, जापानी, हिंदी UTF-8 सुरक्षित — 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"ترميز وفك ترميز URL ومحلل سلسلة الاستعلام — Fix",
+"رمّز عناوين URL وفك ترميزها (encodeURIComponent / encodeURI) وفكّك سلاسل الاستعلام إلى جدول معاملات قابل للتعديل. يدعم UTF-8 بأمان، وكل شيء داخل متصفحك."
+]
+},
+"/tools/utm-builder": {
+"en": [
+"en",
+"Campaign UTM Link Builder — Fix Free Tools",
+"Build clean UTM tracking links for blogs, affiliate and ad campaigns. Presets for utm_source, medium, campaign, term and content. One-click copy, history kept in this browser only."
+],
+"ko": [
+"ko",
+"UTM 링크 생성기 (캠페인 추적) — Fix 무료 도구",
+"블로그·제휴·광고 캠페인용 UTM 추적 링크를 깔끔하게 만드세요. utm_source·medium·campaign·term·content 프리셋, 원클릭 복사, 최근 기록은 이 브라우저에만 저장."
+],
+"ja": [
+"ja",
+"UTM リンク生成ツール — Fix 無料ツール",
+"ブログ・アフィリエイト・広告キャンペーン用の UTM 追跡リンクを作成。utm_source・medium・campaign・term・content のプリセット、ワンクリックコピー、履歴はこのブラウザのみに保存。"
+],
+"zh": [
+"zh-CN",
+"UTM 链接生成器 — Fix 免费工具",
+"为博客、联盟营销与广告活动生成规范的 UTM 跟踪链接。内置 utm_source、medium、campaign、term、content 预设，一键复制，历史仅保存在本浏览器。"
+],
+"hi": [
+"hi",
+"UTM लिंक बिल्डर — Fix मुफ़्त टूल्स",
+"ब्लॉग, एफ़िलिएट और विज्ञापन कैंपेन के लिए साफ़-सुथरे UTM ट्रैकिंग लिंक बनाएँ। utm_source, medium, campaign, term, content के प्रीसेट, एक क्लिक कॉपी, इतिहास सिर्फ़ इसी ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"منشئ روابط UTM للحملات — أدوات Fix المجانية",
+"أنشئ روابط تتبع UTM منظّمة للمدونات وحملات التسويق بالعمولة والإعلانات. قيم جاهزة لـ utm_source وmedium وcampaign وterm وcontent. نسخ بنقرة واحدة، والسجل يُحفظ في هذا المتصفح فقط."
+]
+},
+"/tools/vat-calculator": {
+"en": [
+"en",
+"VAT Calculator — Add or Extract VAT / GST · Fix",
+"Add VAT to a price or split VAT out of a VAT-included total. Presets for Korea/Japan 10%, UK/EU 20%, China 13%, India 18%, or any custom rate. Free and 100% in-browser."
+],
+"ko": [
+"ko",
+"부가세 계산기 (VAT) — 부가세 포함·별도 한 번에 계산 · Fix",
+"부가세(VAT)를 금액에 더하거나 포함된 금액에서 분리해 계산합니다. 한국·일본 10%, 영국·EU 20%, 중국 13%, 인도 18% 또는 직접 입력한 세율. 100% 브라우저에서 무료로 계산."
+],
+"ja": [
+"ja",
+"VAT（付加価値税）計算ツール — 税抜・税込をかんたん計算 · Fix",
+"価格にVAT/GSTを加算したり、税込金額から税抜価格と税額を分けたりする計算ツール。韓国・日本10%、英・EU 20%、中国13%、インド18%、任意の税率に対応。ブラウザ内で100%無料で動作。"
+],
+"zh": [
+"zh-CN",
+"增值税计算器（VAT）— 加税 / 价税分离 · Fix",
+"给价格加上增值税，或从含税总价中拆分不含税金额和税额。支持韩国/日本 10%、英国/EU 20%、中国 13%、印度 18% 或自定义税率。100% 浏览器本地计算，免费。"
+],
+"hi": [
+"hi",
+"VAT कैलकुलेटर — VAT जोड़ें या अलग करें (GST) · Fix",
+"किसी राशि में VAT/GST जोड़ें या VAT-सहित कुल राशि से कर अलग करें। कोरिया/जापान 10%, UK/EU 20%, चीन 13%, भारत 18% या कोई भी कस्टम दर। मुफ़्त और 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة ضريبة القيمة المضافة — إضافتها أو استخراجها · Fix",
+"أضف ضريبة القيمة المضافة إلى سعر، أو افصلها عن إجمالي يشملها. نسب جاهزة لكوريا واليابان 10%، والمملكة المتحدة والاتحاد الأوروبي 20%، والصين 13%، والهند 18%، أو أي نسبة مخصصة. مجانية وتعمل داخل المتصفح."
+]
+},
+"/tools/watermark-maker-local": {
+"en": [
+"en",
+"Watermark Maker — Fix",
+"Add a text watermark to a photo without uploading it."
+],
+"ko": [
+"ko",
+"워터마크 넣기 — Fix",
+"사진에 글자 워터마크를 넣어 저장합니다. 업로드하지 않습니다."
+],
+"ja": [
+"ja",
+"透かし追加ツール — Fix",
+"写真に文字の透かしを入れて保存。アップロード不要。"
+],
+"zh": [
+"zh-CN",
+"图片加水印 — Fix",
+"为照片添加文字水印，无需上传。"
+],
+"hi": [
+"hi",
+"वॉटरमार्क लगाएँ — Fix",
+"बिना अपलोड किए फ़ोटो पर टेक्स्ट वॉटरमार्क लगाएँ।"
+],
+"es": [
+"es",
+"Creador de marcas de agua — Fix",
+"Añade una marca de texto a una foto sin subirla."
+],
+"ar": [
+"ar",
+"صانع العلامة المائية — Fix",
+"أضف علامة مائية نصية إلى صورة دون رفعها."
+]
+},
+"/tools/withholding-3-3": {
+"en": [
+"en",
+"3.3% Withholding Tax Calculator (Freelancer Net Pay) · Fix",
+"Calculate 3.3% withholding tax (3% income tax + 0.3% local tax). Convert gross to net or net to gross, with editable rates. 100% in-browser."
+],
+"ko": [
+"ko",
+"3.3% 원천징수 계산기 (프리랜서 세후 실수령) · Fix",
+"3.3% 원천징수(소득세 3% + 지방소득세 0.3%)를 계산합니다. 지급액 → 실수령액, 실수령액 → 지급액 역산 가능. 요율 직접 수정. 100% 브라우저 계산."
+],
+"ja": [
+"ja",
+"3.3% 源泉徴収 計算ツール（フリーランスの手取り）· Fix",
+"3.3%（所得税3%＋地方所得税0.3%）の源泉徴収を計算。支払額→手取り、手取り→支払額の逆算に対応。税率は編集可能。100%ブラウザ内で計算。"
+],
+"zh": [
+"zh-CN",
+"3.3% 预扣税计算器（自由职业者到手金额）· Fix",
+"计算 3.3% 预扣税（所得税 3% + 地方所得税 0.3%）。支持税前 → 税后、税后 → 税前逆算，税率可编辑。100% 浏览器本地计算。"
+],
+"hi": [
+"hi",
+"3.3% विदहोल्डिंग टैक्स कैलकुलेटर (फ्रीलांसर नेट पे) · Fix",
+"3.3% विदहोल्डिंग टैक्स (3% आयकर + 0.3% स्थानीय कर) की गणना करें। ग्रॉस → नेट या नेट → ग्रॉस, दरें संपादन योग्य। 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"حاسبة الضريبة المقتطعة 3.3% (صافي دخل العمل الحر) · Fix",
+"احسب الضريبة المقتطعة بنسبة 3.3% (3% ضريبة دخل + 0.3% ضريبة محلية). حوّل الإجمالي إلى صافٍ أو الصافي إلى إجمالي مع نسب قابلة للتعديل. تعمل داخل المتصفح."
+]
+},
+"/tools/world-time-converter": {
+"en": [
+"en",
+"World Time Converter & Meeting Time Zone Planner — Fix",
+"Convert times across Seoul, Tokyo, Shanghai, Mumbai, London, Paris, Berlin, New York, LA and Sydney, and find the best overlapping meeting hours. DST-aware, 100% browser-local."
+],
+"ko": [
+"ko",
+"세계 시간 변환기 · 시간대 회의 플래너 — Fix 무료 도구",
+"서울·도쿄·상하이·뭄바이·런던·파리·베를린·뉴욕·LA·시드니 시간을 한눈에 변환하고, 회의하기 좋은 겹치는 시간대를 찾으세요. 서머타임 자동 반영, 100% 브라우저 로컬."
+],
+"ja": [
+"ja",
+"世界時差コンバーター・会議時間プランナー — Fix 無料ツール",
+"ソウル・東京・上海・ムンバイ・ロンドン・パリ・ベルリン・ニューヨーク・LA・シドニーの時刻を即変換。会議に良い重なる時間帯も一目で。夏時間自動対応、100%ブラウザ内処理。"
+],
+"zh": [
+"zh-CN",
+"世界时间转换器 · 时区会议时间规划 — Fix 免费工具",
+"一屏转换首尔、东京、上海、孟买、伦敦、巴黎、柏林、纽约、洛杉矶和悉尼的时间，并找出适合开会重叠时段。自动考虑夏令时，100% 浏览器本地。"
+],
+"hi": [
+"hi",
+"विश्व समय कन्वर्टर और मीटिंग टाइम ज़ोन प्लानर — Fix मुफ़्त टूल",
+"सियोल, टोक्यो, शंघाई, मुंबई, लंदन, पेरिस, बर्लिन, न्यूयॉर्क, LA और सिडनी का समय तुरंत बदलें और मीटिंग के लिए सबसे अच्छे ओवरलैप घंटे खोजें। DST सहित, 100% ब्राउज़र में।"
+],
+"ar": [
+"ar",
+"محوّل التوقيت العالمي ومخطط مواعيد الاجتماعات — Fix",
+"حوّل الأوقات بين سيول وطوكيو وشنغهاي ومومباي ولندن وباريس وبرلين ونيويورك ولوس أنجلوس وسيدني، واعثر على أنسب ساعات الاجتماع المشتركة. يراعي التوقيت الصيفي ويعمل داخل المتصفح."
+]
+}
+}
