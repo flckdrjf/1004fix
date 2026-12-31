@@ -256,7 +256,36 @@
     return String(d.tip || TEXT.en.tip).replace("{since}", visitSince);
   }
 
+  /* 첫 화면의 큰 방문자 숫자판: 14자리, 바뀐 자리만 위로 굴러감 */
+  var BIG_LEN = 14;
+  function renderBigCounter(count) {
+    var box = document.getElementById("fxBigVisit");
+    if (!box) return;
+    var row = box.querySelector(".fxbv-digits");
+    var known = typeof count === "number";
+    var text = String(known ? count : "");
+    while (text.length < BIG_LEN) text = (known ? "0" : "-") + text;
+    var prev = row.getAttribute("data-v") || "";
+    if (prev === text) return;
+    var roll = /^\d+$/.test(prev) && prev.length === text.length;
+    row.setAttribute("data-v", text);
+    box.setAttribute("aria-label", "VISITORS " + (known ? count : ""));
+    box.title = visitorTipText();
+    while (row.firstChild) row.removeChild(row.firstChild);
+    for (var i = 0; i < text.length; i++) {
+      var cell = document.createElement("span"), strip = document.createElement("span");
+      cell.className = "fxbv-cell";
+      var changed = roll && prev.charAt(i) !== text.charAt(i);
+      var values = changed ? [prev.charAt(i), text.charAt(i)] : [text.charAt(i)];
+      values.forEach(function (v) { var d = document.createElement("span"); d.textContent = v; strip.appendChild(d); });
+      if (changed) { strip.className = "fxbv-roll"; cell.className += " fxbv-new"; }
+      cell.appendChild(strip);
+      row.appendChild(cell);
+    }
+  }
+
   function renderVisitorBadges(count) {
+    renderBigCounter(count);
     var nodes = document.querySelectorAll(".fx-visitors, .visitor-badge");
     if (!nodes.length) return;
     var tip = visitorTipText();
@@ -299,9 +328,15 @@
       .then(function (r) { return r && r.ok ? r.json() : null; })
       .then(function (d) {
         if (!d || typeof d.count !== "number") return null;
-        lastVisitCount = d.count;
         if (d.since) visitSince = String(d.since);
+        /* 이번 방문이 실제로 세어졌을 때만: 직전 숫자를 보여 주고 잠시 뒤 +1 */
+        var up = d.counted === true && d.count > 0;
+        lastVisitCount = up ? d.count - 1 : d.count;
         renderVisitorBadges(lastVisitCount);
+        if (up) setTimeout(function () {
+          lastVisitCount = d.count;
+          renderVisitorBadges(lastVisitCount);
+        }, 1500);
         return d;
       })
       .catch(function () { return null; });
