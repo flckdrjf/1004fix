@@ -23,8 +23,9 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es","ar"],"CATS":{"fin":["금
   var CATS = D.CATS;
 
   var K_RECENT = "fix_recent";
+  var K_USES = "fix_recent_n"; /* 이 브라우저에서 도구·게임마다 들어간 횟수 */
   var K_PINS = "fix_pins";
-  var MAX_RECENT = 5;
+  var MAX_RECENT = 20;
   var MAX_PINS = 20;
 
   var UI = {
@@ -119,8 +120,9 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es","ar"],"CATS":{"fin":["금
     ".fxr-srow{display:flex;align-items:center;gap:9px;padding:8px 12px;text-decoration:none;color:inherit;border-bottom:1px solid var(--border,#e1e8f0)}",
     ".fxr-srow:last-child{border-bottom:0}",
     ".fxr-srow.active,.fxr-srow:hover{background:var(--surface2,#eef2f8)}",
-    ".fxr-strip{display:flex;align-items:center;gap:6px;flex-wrap:nowrap;overflow-x:auto;max-width:100%;margin:8px auto 0;padding:2px 2px 4px;scrollbar-width:none}",
+    ".fxr-strip{display:flex;align-items:center;gap:6px;flex-wrap:wrap;justify-content:center;max-width:100%;margin:8px auto 0;padding:2px 2px 4px;scrollbar-width:none}",
     ".fxr-strip[hidden]{display:none}",
+    "@media (max-width:560px){.fxr-strip{gap:5px 1px;padding-left:0;padding-right:0}.fxr-strip .fxr-strip-label{font-size:10px;letter-spacing:0;padding:0 2px}.fxr-strip .fxr-chip{padding-left:7px;padding-right:7px;gap:3px}.fxr-strip .fxr-chip span:last-child{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.fxr-strip .fxr-chip-x{padding:4px 1px;margin:0}.fxr-strip .fxr-clear-btn{padding:4px 3px}}",
     ".fxr-strip::-webkit-scrollbar{display:none}",
     ".fxr-strip-label{flex:0 0 auto;font-size:11px;font-weight:800;letter-spacing:.05em;color:var(--muted,#586a82);padding:0 4px 0 2px;white-space:nowrap}",
     ".fxr-chipw{position:relative;display:inline-flex;align-items:center;flex:0 0 auto}",
@@ -236,22 +238,34 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es","ar"],"CATS":{"fin":["금
   function writeList(key, arr) {
     try { window.localStorage.setItem(key, JSON.stringify(arr)); } catch (e) {}
   }
-  function getRecent() { return readList(K_RECENT).slice(0, MAX_RECENT); }
+  function getUses() { try { var o = JSON.parse(window.localStorage.getItem(K_USES)); return o && typeof o === "object" ? o : {}; } catch (e) { return {}; } }
+  function setUses(o) { try { window.localStorage.setItem(K_USES, JSON.stringify(o)); } catch (e) {} }
+  /* 많이 쓴 순, 같으면 최근에 쓴 것이 앞 (밀려나는 것은 덜 쓰고 오래된 것) */
+  function getRecent() {
+    var n = getUses();
+    return readList(K_RECENT).map(function (id, i) { return [id, n[id] || 1, i]; })
+      .sort(function (a, b) { return b[1] - a[1] || a[2] - b[2]; }).map(function (x) { return x[0]; }).slice(0, MAX_RECENT);
+  }
   function getPins() { return readList(K_PINS); }
   function isPinned(id) { return getPins().indexOf(id) !== -1; }
   function addRecent(id) {
     if (!ITEMS[id]) return;
     var r = readList(K_RECENT).filter(function (x) { return x !== id; });
+    var n = getUses();
+    n[id] = (n[id] || (r.length < readList(K_RECENT).length ? 1 : 0)) + 1;
+    setUses(n);
     r.unshift(id);
-    writeList(K_RECENT, r.slice(0, MAX_RECENT));
+    writeList(K_RECENT, r.slice(0, 60));
   }
   function removeRecent(id) {
     writeList(K_RECENT, readList(K_RECENT).filter(function (x) { return x !== id; }));
+    var n = getUses(); delete n[id]; setUses(n);
     renderIndexStrip();
     if (palState.open) renderPalette();
   }
   function clearRecent() {
     writeList(K_RECENT, []);
+    setUses({});
     renderIndexStrip();
     if (palState.open) renderPalette();
   }
@@ -448,8 +462,28 @@ var FXR_DATA = {"LANGS":["ko","en","ja","zh","hi","es","ar"],"CATS":{"fin":["금
       var clr = h("button", "fxr-clear-btn", t.clear); clr.type = "button";
       clr.addEventListener("click", clearRecent);
       strip.appendChild(clr);
+      fitRecent(strip);
     }
   }
+
+  /* 「최근 사용」은 두 줄까지: 넘치면 덜 쓴 것(뒤)부터 화면에서 뺌 */
+  function fitRecent(strip) {
+    function lines() {
+      var label = null, tops = [];
+      Array.prototype.forEach.call(strip.children, function (c) {
+        if (c.className === "fxr-strip-label") label = c;
+      });
+      for (var c = label; c; c = c.nextElementSibling) {
+        var mid = Math.round(c.offsetTop + c.offsetHeight / 2);
+        if (!tops.some(function (t) { return Math.abs(t - mid) < 12; })) tops.push(mid);
+      }
+      return tops.length;
+    }
+    var chips = strip.querySelectorAll(".fxr-chip:not(.is-pin)"), i = chips.length - 1;
+    while (i > 0 && lines() > 2) strip.removeChild(chips[i--].parentNode);
+  }
+  var fitTimer;
+  window.addEventListener("resize", function () { clearTimeout(fitTimer); fitTimer = setTimeout(renderIndexStrip, 200); });
 
   /* ---------------- stars / pin buttons ---------------- */
   function pinLabel(id) {
