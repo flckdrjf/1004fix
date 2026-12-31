@@ -163,7 +163,11 @@
   mrow.appendChild(save); mrow.appendChild(copy);
   memo.appendChild(memoTitle); memo.appendChild(warn); memo.appendChild(area); memo.appendChild(mrow); memo.appendChild(state); memo.appendChild(note);
 
-  root.appendChild(calc); root.appendChild(memo);
+  var W = {"ko": ["🔒 메모·최근 사용·즐겨찾기·D-day·설정은 지금 쓰는 이 브라우저에만 저장돼요. 저희는 모으지 않아요. 계산 기록은 따로 저장하지 않아요.", "서버를 거치는 것: 방문자 수(IP를 알아볼 수 없게 바꿔 1시간), 보내신 요청·의견(90일), 게임 랭킹에 직접 올린 별명·점수, 광고(Google AdSense)와 방문 통계(Cloudflare).", "개인정보처리방침"], "en": ["🔒 Memos, recent items, favourites, D-days and settings are saved only in this browser. We do not collect them. Calculator history is not saved.", "What does reach a server: the visitor count (your IP, scrambled, for 1 hour), requests or feedback you send (90 days), nicknames and scores you submit to game rankings, ads (Google AdSense) and visit statistics (Cloudflare).", "Privacy Policy"], "ja": ["🔒 メモ・最近使った項目・お気に入り・D-day・設定はこのブラウザにだけ保存されます。当サイトは収集しません。計算の履歴は保存しません。", "サーバーを経由するもの：訪問者数（IPを判別できない形にして1時間）、送信された要望・意見（90日）、ゲームランキングに自分で登録したニックネームと点数、広告（Google AdSense）とアクセス統計（Cloudflare）。", "プライバシーポリシー"], "zh": ["🔒 备忘、最近使用、收藏、D-day 和设置只保存在您当前的浏览器中，我们不收集。计算记录不会保存。", "会经过服务器的内容：访客计数（IP 经处理无法识别，保留 1 小时）、您发送的需求和意见（90 天）、您主动提交到游戏排行榜的昵称和分数、广告（Google AdSense）和访问统计（Cloudflare）。", "隐私政策"], "hi": ["🔒 मेमो, हाल के उपयोग, पसंदीदा, D-day और सेटिंग्स सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं। हम इन्हें इकट्ठा नहीं करते। गणना का इतिहास सहेजा नहीं जाता।", "सर्वर तक क्या जाता है: विज़िटर गिनती (IP को पहचान-रहित बनाकर 1 घंटा), आपके भेजे अनुरोध या राय (90 दिन), गेम रैंकिंग में आपके दर्ज उपनाम और स्कोर, विज्ञापन (Google AdSense) और विज़िट आँकड़े (Cloudflare)।", "गोपनीयता नीति"], "es": ["🔒 Las notas, lo usado recientemente, favoritos, D-days y ajustes se guardan solo en este navegador. No los recopilamos. El historial de la calculadora no se guarda.", "Lo que sí pasa por un servidor: el contador de visitas (tu IP, transformada, durante 1 hora), las peticiones u opiniones que envíes (90 días), los apodos y puntuaciones que registres en los juegos, los anuncios (Google AdSense) y las estadísticas de visitas (Cloudflare).", "Política de privacidad"], "ar": ["🔒 تُحفظ الملاحظات وآخر ما استخدمته والمفضلة والأيام المحددة والإعدادات في هذا المتصفح فقط، ولا نجمعها. ولا يُحفظ سجل الحاسبة.", "ما يمر عبر خادم: عدّاد الزوار (عنوان IP بعد تمويهه لمدة ساعة)، الطلبات أو الآراء التي ترسلها (90 يومًا)، الأسماء المستعارة والنقاط التي تسجلها في ترتيب الألعاب، الإعلانات (Google AdSense) وإحصاءات الزيارة (Cloudflare).", "سياسة الخصوصية"]};
+  var where = el("section", "fxh-card"), whereA = el("p", "fxh-note fxh-warn"), whereB = el("p", "fxh-note"), whereLink = el("a", "fxh-note");
+  whereLink.href = "/privacy";
+  where.appendChild(whereA); where.appendChild(whereB); where.appendChild(whereLink);
+  root.appendChild(calc); root.appendChild(memo); root.appendChild(where);
   anchor.parentNode.insertBefore(root, anchor);
 
   /* ---- "이런 도구 만들어 주세요": 기존 비공개 의견함(/api/board)으로 보냄 ---- */
@@ -233,6 +237,8 @@
 
   function label() {
     var d = t(), m = r();
+    var w = W[(document.documentElement.lang || "en").slice(0, 2)] || W.en;
+    whereA.textContent = w[0]; whereB.textContent = w[1]; whereLink.textContent = w[2] + " →";
     paintOwn();
     reqTitle.textContent = "🛠️ " + m[0];
     reqIn.placeholder = m[1];

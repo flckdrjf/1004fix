@@ -35,7 +35,7 @@
     "ar": ["البرد الصغير", "البرد الكبير", "بداية الربيع", "ماء المطر", "استيقاظ الحشرات", "الاعتدال الربيعي", "الصفاء والنقاء", "مطر الحبوب", "بداية الصيف", "امتلاء الحبوب", "نضج السنابل", "الانقلاب الصيفي", "الحر الصغير", "الحر الكبير", "بداية الخريف", "نهاية الحر", "الندى الأبيض", "الاعتدال الخريفي", "الندى البارد", "نزول الصقيع", "بداية الشتاء", "الثلج الصغير", "الثلج الكبير", "الانقلاب الشتوي"], en: ["Minor cold", "Major cold", "Start of spring", "Rain water", "Insects awaken", "Spring equinox", "Clear and bright", "Grain rain", "Start of summer", "Grain buds", "Grain in ear", "Summer solstice", "Minor heat", "Major heat", "Start of autumn", "End of heat", "White dew", "Autumn equinox", "Cold dew", "Frost descent", "Start of winter", "Minor snow", "Major snow", "Winter solstice"]
   };
   var CAL = { ko: "달력", en: "Calendar", ja: "カレンダー", zh: "日历", hi: "कैलेंडर", es: "Calendario", ar: "التقويم" };
-  var calOpen = true, shift = 0; // 들어오면 바로 보이고, 버튼으로 숨김
+  var calOpen = !(window.matchMedia && window.matchMedia("(max-width:760px)").matches), shift = 0; // PC는 펼침, 휴대폰은 접고 버튼으로 열기
   // 음력: 브라우저의 한국 음력(dangi). 지원하지 않으면 표시하지 않습니다. 중국어 화면은 중국 음력.
   var LUNAR = { ko: "음", en: "Lunar", ja: "旧", zh: "农", hi: "Lunar", es: "Lunar", ar: "قمري" };
   function lunar(code, date) {
@@ -129,6 +129,7 @@
     ".fxt input{flex:1 1 130px;min-width:0;font:inherit;font-size:16px;padding:6px 8px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text)}" +
     ".fxt form button{font:inherit;font-weight:800;border:0;border-radius:8px;padding:6px 14px;background:var(--accent);color:var(--accent-ink);cursor:pointer}" +
     ".fxt-note{margin:6px 0 0;font-size:11px;color:var(--muted);white-space:pre-wrap}" +
+    "@media (max-width:760px){html body .fxt .fxt-calbtn{font-size:15px;padding:9px 18px;border:1.5px solid var(--accent)}}" +
     ".fxt-calbtn{flex:0 0 auto;font:inherit;font-size:13px;font-weight:800;color:var(--accent);background:var(--accent-soft);border:0;border-radius:999px;padding:5px 12px;cursor:pointer}" +
     ".fxt-cal{margin-bottom:8px}.fxt-calbar{display:flex;align-items:center;justify-content:space-between;font-size:13px;line-height:20px}" +
     ".fxt-calbar button{font:inherit;font-size:18px;line-height:1;border:0;background:none;color:var(--accent);cursor:pointer;padding:0 14px}" +
