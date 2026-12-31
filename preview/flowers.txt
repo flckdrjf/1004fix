@@ -1,0 +1,37 @@
+Flower photo candidates - all CC0 (public domain dedication). Background removed and resized by us.
+
+ko Mugunghwa
+  source : https://www.flickr.com/photos/196406308@N04/52561659300
+  creator: The Fun Chronicles
+  licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+en Rose
+  source : https://www.rawpixel.com/image/5915910/image-flower-public-domain-plant
+  creator: not stated
+  licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+ja Sakura
+  source : https://www.flickr.com/photos/75126686@N00/54442599356
+  creator: Jodiepedia
+  licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+zh Peony
+  source : https://wordpress.org/photos/photo/130629175a/
+  creator: david111780
+  licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+hi Lotus
+  source : https://www.rawpixel.com/image/5912556/image-flower-public-domain-leaf
+  creator: not stated
+  licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+es Carnation
+  source : https://www.rawpixel.com/image/3284413/free-photo-image-white-background-free-cc0-floral-beautiful
+  creator: not stated
+  licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
+ar Jasmine
+  source : https://commons.wikimedia.org/wiki/File:Jasminum_sambac_is_a_species_of_Jasmine_native_to_tropical_asia.jpg
+  creator: Sathiyaraj Durai
+  licence: CC0 https://creativecommons.org/publicdomain/zero/1.0/
+
