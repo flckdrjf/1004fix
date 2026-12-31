@@ -92,6 +92,7 @@
       bot.firstChild.animate([{ rotate: "-9deg" }, { rotate: "7deg" }, { rotate: "-9deg" }], { duration: 260, iterations: 4 });
     } else if (place === 3 && window.fxTrainKit) window.fxTrainKit(bot, w, w, rtl ? 1 : -1);
     lay.appendChild(ghost); lay.appendChild(bot); document.documentElement.appendChild(lay);
+    if (window.fxTap) window.fxTap(bot);
     var t0 = (w / 2) / (r.width + w), t1 = 1 - t0, ms = 1000, gone = rtl ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
     bot.animate([{ transform: "translateX(" + (rtl ? r.width : -w) + "px)" }, { transform: "translateX(" + (rtl ? -w : r.width) + "px)" }], { duration: ms, fill: "forwards" });
     ghost.animate([{ clipPath: "inset(0 0 0 0)", offset: 0 }, { clipPath: "inset(0 0 0 0)", offset: t0 }, { clipPath: gone, offset: t1 }, { clipPath: gone, offset: 1 }], { duration: ms, fill: "forwards" });
