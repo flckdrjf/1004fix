@@ -419,6 +419,17 @@
       Array.prototype.forEach.call(bays.querySelectorAll("b"), function (x, i) { x.style.visibility = i >= 7 - n ? "hidden" : "visible"; });
     }
     away(); window.addEventListener("fx-robots", away);
+    /* 충전 중인 모습: 살짝 들썩이고, 솔이 천천히 돌고, 충전 칸이 차오름 */
+    var move = document.createElement("style");
+    move.textContent = "#fxDock b{animation:fxDockBob 1.6s ease-in-out infinite}#fxDock .br{transform-box:fill-box;transform-origin:center;animation:fxflSpin2 1.2s linear infinite}" +
+      "#fxDock .bat{display:block;height:6px;margin:3px auto 0;width:80%;border-radius:3px;background:#cbd5e1;overflow:hidden}#fxDock .bat::after{content:'';display:block;height:100%;background:#22c55e;animation:fxDockFill 2.4s ease-in-out infinite}" +
+      "@keyframes fxDockBob{50%{transform:translateY(-4px)}}@keyframes fxflSpin2{to{transform:rotate(360deg)}}@keyframes fxDockFill{from{width:8%}to{width:100%}}" +
+      "html.fx-still #fxDock b,html.fx-still #fxDock .br{animation:none}html.fx-still #fxDock .bat::after{animation:none;width:100%}";
+    d.appendChild(move);
+    Array.prototype.forEach.call(bays.children, function (x, i) {
+      var cell = document.createElement("span"); cell.className = "bat"; x.appendChild(cell);
+      x.firstChild.style.animationDelay = (i * 0.2) + "s";
+    });
     d.appendChild(bays);
     t.style.cssText = "margin:4px 0 0;font-size:13px;font-weight:800";
     function put() {
