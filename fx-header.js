@@ -625,6 +625,7 @@
     document.body.appendChild(lane);
     var pen;
     if (bots[0].el.animate) {
+      var exits = [0, 1, 2, 3].sort(function () { return Math.random() - 0.5; });
       bots.forEach(function (o) {
         var frames = [], d = 0, i, tilt = o.kind === 2 ? 22 : 8;
         for (i = 0; i <= 24; i++) {
@@ -635,6 +636,11 @@
         o.path.pts.slice(1, -1).forEach(function (p, k) { d += o.path.seg[k]; frames.push({ opacity: 1, offset: d / o.path.len, transform: "translate(" + Math.round(p[0] - o.size / 2) + "px," + Math.round(p[1] - o.size / 2) + "px) rotate(0deg)" }); });
         frames.sort(function (a, b) { return a.offset - b.offset; });
         o.el.animate(frames, { duration: TIME * 1000, delay: START * 1000, fill: "forwards" });
+        /* 다 치우면 서로 다른 쪽(왼·오른·위·아래) 화면 밖으로 달려 나감 */
+        var end = o.path.at(o.path.len), way = exits.pop();
+        var out = way === 0 ? [-o.size * 1.5, end[1]] : way === 1 ? [wide + o.size * 1.5, end[1]] : way === 2 ? [end[0], -o.size * 1.5] : [end[0], tall + o.size * 1.5];
+        o.el.animate([end, out].map(function (p) { return { opacity: 1, transform: "translate(" + Math.round(p[0] - o.size / 2) + "px," + Math.round(p[1] - o.size / 2) + "px)" }; }),
+          { duration: 900, delay: (START + TIME) * 1000 + 100, fill: "forwards", easing: "ease-in" });
       });
       pen = line.animate([{ strokeDashoffset: Math.ceil(L) }, { strokeDashoffset: 0 }], { duration: TIME * 1000, delay: START * 1000, fill: "forwards" });
       /* 어느 로봇이든 몸통이 처음 닿는 순간, 그 자리에서 사라짐(움직이지 않음) */
@@ -649,15 +655,15 @@
         q.suck = q.el.animate([{ opacity: 1, scale: "1" }, { opacity: 0, scale: ".2" }],
           { duration: 180, delay: (START + TIME * when) * 1000, fill: "forwards" });
       });
-      /* 다 쓴 7자 자국과 로봇은 잠깐 보인 뒤 사라짐 */
+      /* 다 쓴 7자 자국은 잠깐 보인 뒤 사라짐 */
       setTimeout(function () {
         if (!lane.parentNode) return;
-        bots.map(function (o) { return o.el; }).concat(trail).forEach(function (n) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: "forwards" }); });
+        [trail].forEach(function (n) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: "forwards" }); });
       }, (START + TIME) * 1000 + 600);
     }
     var bye = setTimeout(function () {
       lane.remove(); park();
-    }, (START + TIME) * 1000 + 1350);
+    }, (START + TIME) * 1000 + 1600);
     if (bots[0].el.animate) setTimeout(function () {
       if (!lane.parentNode) return;
       bots.forEach(function (o) { window.fxTap(o.el, function () {
