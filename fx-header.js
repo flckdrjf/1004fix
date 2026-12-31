@@ -254,6 +254,11 @@
       ".fx-uv-badge:hover::before,.fx-uv-badge:focus::before,.fx-uv-badge:focus-visible::before,.fx-uv-badge:active::before" +
       "{opacity:1;visibility:visible}" +
       ".fx-uv-badge:focus-visible{outline:2px solid #2563eb;outline-offset:2px}" +
+      "header.fx-uh .fx-row1{flex-wrap:wrap;justify-content:flex-end}" +
+      "header.fx-uh .fx-row1 .brand{order:9;flex:1 0 100%!important;margin:0!important;padding-bottom:4px}" +
+      "header.fx-uh .brand-name{white-space:nowrap}" +
+      ".res{grid-template-columns:repeat(auto-fit,minmax(min(200px,100%),1fr))!important}" +
+      ".res .box .v{word-break:keep-all!important;overflow-wrap:anywhere}" +
       "@media (max-width:375px){" +
       "header.fx-uh .header-in{padding:0 10px}" +
       "header.fx-uh .fx-row1{gap:4px}" +
@@ -371,14 +376,18 @@
         if (!still()) launch(); else park();
         setTimeout(burst, BURST);
       }, 60); }
-      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
+      function start() {
+        if (!document.hidden) { go(); return; }
+        document.addEventListener("visibilitychange", function on() { if (!document.hidden) { document.removeEventListener("visibilitychange", on); go(); } });
+      }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
     });
   }
   function vacSvg(w, h) {
-    var brush = function (cx) { return '<g class="br" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"><path d="M' + (cx - 9) + ' 42h18M' + cx + ' 35v14M' + (cx - 6) + ' 37l12 10M' + (cx + 6) + ' 37l-12 10"/></g>'; };
+    var brush = function (cx) { return '<g class="br" stroke="#eab308" stroke-width="3.2" stroke-linecap="round"><path d="M' + (cx - 9) + ' 42h18M' + cx + ' 35v14M' + (cx - 6) + ' 37l12 10M' + (cx + 6) + ' 37l-12 10"/></g>'; };
     return '<svg viewBox="0 0 100 50" width="' + w + '" height="' + h + '">' + brush(12) + brush(88) +
-      '<path d="M6 34q0-14 44-14t44 14v4q0 6-8 6H14q-8 0-8-6z" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>' +
-      '<ellipse cx="50" cy="28" rx="30" ry="9" fill="#e2e8f0" stroke="#64748b"/><rect x="38" y="12" width="24" height="13" rx="6" fill="#2563eb" stroke="#1e3a8a"/>' +
+      '<path d="M6 34q0-14 44-14t44 14v4q0 6-8 6H14q-8 0-8-6z" fill="#ff5a00" stroke="#7c1d06" stroke-width="2.5"/>' +
+      '<ellipse cx="50" cy="28" rx="30" ry="9" fill="#ffe45c" stroke="#7c1d06"/><rect x="38" y="12" width="24" height="13" rx="6" fill="#1d4ed8" stroke="#0b1e5b"/>' +
       '<circle cx="45" cy="18" r="2.6" fill="#fff"/><circle cx="55" cy="18" r="2.6" fill="#fff"/><circle cx="50" cy="33" r="2.5" fill="#22c55e"/></svg>';
   }
   /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
@@ -495,15 +504,15 @@
   }
   /* 바닥 로봇 청소기(직접 그린 것): 화면 너비의 1/5, 화면 아래를 왔다 갔다 하며 색종이를 치우고 나감. 방문마다 한 번, 누르기는 그대로 통과 */
   function robot(st, colors) {
-    var wide = document.documentElement.clientWidth, w = Math.round(wide / 5), h = Math.round(w * 0.5);
+    var wide = document.documentElement.clientWidth, w = Math.round(wide < 600 ? wide * 0.38 : Math.min(460, wide * 0.32)), h = Math.round(w * 0.5);
     var floor = 0; /* 화면 아래에 붙은 광고가 있으면 그 위로 다님 */
     Array.prototype.forEach.call(document.querySelectorAll("ins.adsbygoogle"), function (a) {
       var r = a.getBoundingClientRect();
       if (r.height > 0 && r.bottom >= window.innerHeight - 2 && r.top > window.innerHeight / 2) floor = Math.max(floor, window.innerHeight - r.top);
     });
-    var START = 1.5, TIME = 3.0, FIRST = TIME * 0.34; /* 숫자 +1 과 함께 나와 3초 안에 치우고 나감. FIRST: 처음 오른쪽 끝까지 가는 시간 */
-    st.textContent += ".fxfl{position:fixed;left:0;width:100%;overflow:hidden;pointer-events:none;z-index:41}.fxfl i{position:absolute;width:8px;height:5px;bottom:4px;opacity:0;animation:fxflFall .6s ease-in forwards,fxfwGone .15s forwards}" +
-      ".fxfl .vac{position:absolute;left:0;bottom:0;opacity:0;animation:fxflRun " + TIME + "s ease-in-out forwards}.fxfl .br{transform-box:fill-box;transform-origin:center;animation:fxflSpin .35s linear infinite}" +
+    var START = 1.5, TIME = 5.0, FIRST = TIME * 0.34; /* 숫자 +1 과 함께 나와 5초 동안 치우고 나감. FIRST: 처음 오른쪽 끝까지 가는 시간 */
+    st.textContent += ".fxfl{position:fixed;left:0;width:100%;overflow:hidden;pointer-events:none;z-index:900}.fxfl i{position:absolute;width:8px;height:5px;bottom:4px;opacity:0;animation:fxflFall .6s ease-in forwards,fxfwGone .15s forwards}" +
+      ".fxfl .vac{position:absolute;left:0;bottom:0;opacity:0;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 3px 5px rgba(0,0,0,.45));animation:fxflRun " + TIME + "s ease-in-out forwards}.fxfl .br{transform-box:fill-box;transform-origin:center;animation:fxflSpin .35s linear infinite}" +
       "@keyframes fxflFall{from{opacity:0;translate:0 -110px;rotate:0deg}30%{opacity:1}to{opacity:1;translate:0 0;rotate:200deg}}" +
       "@keyframes fxflRun{0%{opacity:1;transform:translateX(" + -w + "px)}34%{transform:translateX(" + (wide - w) + "px)}62%{transform:translateX(0)}78%{transform:translateX(" + Math.round(wide * 0.45) + "px)}100%{opacity:1;transform:translateX(" + wide + "px)}}" +
       "@keyframes fxflSpin{to{transform:rotate(360deg)}}";
@@ -520,7 +529,10 @@
     vac.innerHTML = vacSvg(w, h);
     lane.appendChild(vac);
     document.body.appendChild(lane);
-    setTimeout(function () { lane.remove(); park(); }, (START + TIME) * 1000 + 100);
+    setTimeout(function () {
+      if (lane.isConnected && !document.hidden) { try { sessionStorage.setItem("fx_robot2", "1"); } catch (e) {} }
+      lane.remove(); park();
+    }, (START + TIME) * 1000 + 100);
   }
   function launch(again) {
     var box = document.getElementById("fxBigVisit"), input = document.getElementById("fxPortalInput"), from = input && input.parentNode;
@@ -579,11 +591,11 @@
       }
     });
     var seen = false;
-    try { seen = !again && sessionStorage.getItem("fx_robot") === "1"; sessionStorage.setItem("fx_robot", "1"); } catch (e) {}
+    try { seen = !again && sessionStorage.getItem("fx_robot2") === "1"; } catch (e) {}
     if (!seen) robot(st, colors); else park();
     sky.style.height = Math.round(f.bottom + oy + 80) + "px";
     document.head.appendChild(st); document.body.appendChild(sky);
-    setTimeout(function () { sky.remove(); st.remove(); }, seen ? 3000 : 6200);
+    setTimeout(function () { sky.remove(); st.remove(); }, seen ? 3000 : 7200);
   }
   var HELLO = { ko: "🎉 어서 오세요! {n}번째 방문", en: "🎉 Welcome! You are visit #{n}", es: "🎉 ¡Bienvenido! Visita n.º {n}", ja: "🎉 ようこそ！{n}番目の訪問です", zh: "🎉 欢迎！您是第{n}次访问", hi: "🎉 स्वागत है! विज़िट #{n}", ar: "🎉 أهلًا! أنت الزيارة رقم {n}" };
   function hello(n) {
