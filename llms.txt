@@ -48,6 +48,7 @@
 - [여권 · 증명사진 규격 변환기 / Passport & ID Photo Resizer](https://1004fix.pages.dev/tools/id-photo-maker) — 여권·증명사진 규격(미국·EU·한국·일본·중국)으로 자르고 배경색을 바꿔 300 DPI JPG 저장.
 - [이미지 일괄 리사이즈·압축 / Batch Image Resize & Compress](https://1004fix.pages.dev/tools/image-compress-resize) — JPG·PNG·WebP 여러 장을 한 번에 리사이즈·압축 — 파일 업로드 없음.
 - [QR 코드 생성기 / QR Code Generator](https://1004fix.pages.dev/tools/qr-code-generator) — URL·문자·Wi-Fi·이메일을 QR 코드로 — 서버 호출 없이 브라우저에서 생성.
+- [라벨 인쇄 프로그램 / Label Printing Studio](https://1004fix.pages.dev/tools/label-studio) — 바코드(DataMatrix·QR) 라벨을 만들고 바로 인쇄. 일련번호·엑셀 일괄 인쇄.
 
 ### Everyday & Home
 

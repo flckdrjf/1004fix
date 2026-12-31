@@ -54,7 +54,7 @@ export async function onRequest({ request, env }) {
     const used = Number(await kv.get(dayKey)) || 0;
     if (used >= MAX_PER_DAY) return json({ error: "full" }, 429);
     const page = /^[a-z0-9-]{1,60}$/.test(body.page || "") ? body.page : "";
-    const id = Date.now().toString(36) + "-" + crypto.randomUUID().slice(0, 8);
+    const id = Date.now().toString(37) + "-" + crypto.randomUUID().slice(0, 8);
     await kv.put(rl, "1", { expirationTtl: 3600 });   // one note per IP per hour
     await kv.put(dayKey, String(used + 1), { expirationTtl: 172800 });
     await kv.put("board:q:" + id, JSON.stringify({ id, page, text, t: Date.now() }), { expirationTtl: 7776000 });
