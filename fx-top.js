@@ -38,6 +38,7 @@
     ".fxk-list{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 8px}.fxk-list>a{grid-column:1}.fxk-list>.fxk-star{grid-column:2}.fxk-list>.fxh-card{grid-column:1/-1}.fxk-list>a{display:block;padding:12px 16px;border:1.5px solid var(--border-strong,#cfd9e6);border-radius:16px;background:var(--surface,#fff);text-decoration:none;color:inherit}" +
     ".fxk-list>a>b{display:flex;gap:8px;font-size:18px}.fxk-list>a>b span:first-child,.fxk-list>a>b i{flex:0 0 auto;white-space:nowrap}.fxk-list>a>b i{margin-inline-start:auto;font-style:normal;white-space:nowrap}" +
     ".fxk-list>a>span{display:block;margin-top:4px;font-size:14px;opacity:.8}.fxk-list>a>em{display:block;margin-top:4px;font-size:14px;font-style:normal;font-weight:800;color:var(--accent,#2563eb)}";
+  css.textContent += ".fxk-roll{display:inline-block;animation:fxkRoll .8s ease-out}@keyframes fxkRoll{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.fxk-roll{animation:none}}";
   document.head.appendChild(css);
 
   var top = el("div", "fxk-top"), hist = el("a", "fxk-hist"), note = el("div", "fxk-why"), why = el("b"), rules = el("ul"), now = el("p"), list = el("div", "fxk-list");
@@ -164,9 +165,10 @@
       best.forEach(function (id, i) {
         var a = cards[id].querySelector("a"), cup = el("i", "fxk-cup c" + (i + 1), ["🏆", "🥈", "🥉"][i]);
         cup.setAttribute("aria-hidden", "true");
+        var old = a.querySelector(".fxk-num");
         a.textContent = ""; a.appendChild(cup); a.appendChild(el("span", "fxk-name", name(id)));
         if (i === 0) a.appendChild(el("span", "fxk-first", d[1]));
-        a.appendChild(el("span", "fxk-num"));
+        a.appendChild(old || el("span", "fxk-num"));
       });
       list.textContent = "";
       shown.slice(3).forEach(function (id, i) {
@@ -176,13 +178,25 @@
       stars();
       tools.classList.add("fxk-on"); /* 순위 상자가 분류 카드 목록을 대신함(카드는 검색엔진용으로 문서에 남김) */
     }
-    shown.slice(0, 3).forEach(function (id) { cards[id].querySelector(".fxk-num").textContent = num(id); });
-    list.querySelectorAll(":scope > a").forEach(function (a) { a.querySelector("i").textContent = num(a.getAttribute("data-id")); });
+    shown.slice(0, 3).forEach(function (id) { put(cards[id].querySelector(".fxk-num"), num(id)); });
+    list.querySelectorAll(":scope > a").forEach(function (a) { put(a.querySelector("i"), num(a.getAttribute("data-id"))); });
   }
   window.addEventListener("message", function (ev) {
     if (ev.origin !== location.origin || !ev.data || !ev.data.fxUse) return;
     counts[ev.data.fxUse] = ev.data.count; label();
   });
+  window.addEventListener("fx-live", function (ev) {
+    var c = ev.detail.counts, up = false;
+    Object.keys(c).forEach(function (id) { if (c[id] > (counts[id] || 0)) { counts[id] = c[id]; up = true; } });
+    if (up) label();
+  });
+  /* 숫자가 늘어난 칸만 아래에서 위로 굴러 올라옴 */
+  function put(el, text) {
+    if (el.textContent === text) return;
+    var had = el.textContent !== "";
+    el.textContent = text;
+    if (had) { el.classList.remove("fxk-roll"); void el.offsetWidth; el.classList.add("fxk-roll"); }
+  }
   window.addEventListener("fx-use", function (ev) { counts[ev.detail.id] = ev.detail.count; label(); });
   new MutationObserver(function () { setTimeout(function () { if (shown) shown = ids(); label(); }, 50); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
   /* 아래로 내려오면 "맨 위로" 단추 */

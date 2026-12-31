@@ -4,7 +4,7 @@
  * - Ads / analytics / counters (AdSense, Cloudflare, hits.sh ...):
  *   never cached — straight network passthrough
  */
-const VERSION = 'fix-tools-v60';
+const VERSION = 'fix-tools-v61';
 const SHELL = [
   '/',
   '/index.html',
@@ -30,7 +30,7 @@ const PASSTHROUGH = [
   'adsterra', 'propellerads', 'hilltopads', 'popads',
   'googlesyndication', 'adsbygoogle', 'doubleclick', 'googleadservices', 'adservice',
   'googletagmanager', 'google-analytics', 'analytics', 'cloudflareinsights',
-  'hits.sh', '/api/visit', '/api/roster', 'clarity.ms', 'hotjar', 'facebook.net', 'amazon-adsystem',
+  'hits.sh', '/api/', 'clarity.ms', 'hotjar', 'facebook.net', 'amazon-adsystem',
   'visitorbadge.io'
 ];
 

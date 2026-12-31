@@ -79,6 +79,11 @@
     if (d && value === null) { box.hidden = false; show(d.counts[id] || 0); }
   }).catch(function () {});
 
+  /* 다른 사람이 써서 늘어난 횟수도 굴려 올림. 첫 화면에 끼운 경우에는 첫 화면이 받은 값을 씀 */
+  function live(ev) { var n = ev.detail.counts[id] || 0; if (value !== null && n > value) show(n); }
+  window.addEventListener("fx-live", live);
+  try { if (window.parent !== window) window.parent.addEventListener("fx-live", live); } catch (e) {}
+
   function used() {
     send(id, function (d) {
       box.hidden = false;

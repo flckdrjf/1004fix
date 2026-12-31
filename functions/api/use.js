@@ -61,6 +61,13 @@ export async function onRequest({ request, env }) {
     await ready.get(d);
     const m = month();
     const read = async () => ((await d.prepare('SELECT n FROM use_counts WHERE month = ?1 AND tool = ?2').bind(m, tool).first()) || { n: 0 }).n;
+    if (request.method === 'GET' && url.searchParams.has('live')) {
+      /* 열어 둔 화면의 숫자 갱신: 읽기만 하며 방문이나 사용으로 세지 않습니다. */
+      const res = await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1').bind(m).all();
+      let visitors = null;
+      try { if (env.VISITS_KV) visitors = parseInt(await env.VISITS_KV.get('total', { cacheTtl: 30 }) || '0', 10); } catch (e) {}
+      return json({ month: m, counts: Object.fromEntries(res.results.map((r) => [r.tool, r.n])), visitors });
+    }
     if (request.method === 'GET' && url.searchParams.has('history')) {
       /* 순위표 역사관: 끝난 달의 도구별 횟수(합계)만 내보냅니다. */
       const res = await d.prepare('SELECT month, tool, n FROM use_counts WHERE month >= ?1 AND month < ?2').bind(FIRST, m).all();

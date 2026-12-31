@@ -278,9 +278,24 @@
 
   /* 첫 화면의 큰 방문자 숫자판: 14자리, 바뀐 자리만 위로 굴러감 */
   var BIG_LEN = 14;
+  /* 숫자판 밑 설명: 왜 올라가는지 (functions/api/visit.js 규칙과 같게) */
+  var WHY = {"ko": "새로 방문할 때마다 1씩 올라가요. 처음 들어온 나도 1이에요. 같은 인터넷 연결은 1시간에 한 번만 세고, 검색 로봇은 세지 않아요. 화면을 열어 두면 30초마다 새로 확인해요(1~2분 늦을 수 있고, 10분 동안 손대지 않으면 쉬어요). {since}부터 셌어요.", "en": "It goes up by 1 for each new visit, including yours when you first arrive. The same internet connection counts once per hour; search bots are not counted. While the page is open it checks every 30 seconds (it can lag 1-2 minutes and pauses after 10 idle minutes). Counting since {since}.", "es": "Sube 1 con cada visita nueva, incluida la tuya al entrar. La misma conexión cuenta una vez por hora; los robots no cuentan. Con la página abierta se consulta cada 30 segundos (puede tardar 1-2 minutos y se pausa tras 10 minutos sin actividad). Contando desde {since}.", "ja": "新しい訪問のたびに1増えます。最初に来たあなたも1です。同じ回線は1時間に1回だけ数え、検索ロボットは数えません。画面を開いている間は30秒ごとに確認します(1〜2分遅れることがあり、10分操作がないと休みます)。{since}から計測。", "zh": "每有一次新访问就加1，您刚进来时也算1。同一网络连接每小时只计一次，搜索机器人不计。页面打开时每30秒查看一次（可能延迟1～2分钟，10分钟无操作会暂停）。自{since}开始统计。", "hi": "हर नई विज़िट पर 1 बढ़ता है, आपके पहली बार आने पर भी। एक ही इंटरनेट कनेक्शन घंटे में एक बार गिना जाता है; सर्च बॉट नहीं गिने जाते। पेज खुला रहने पर हर 30 सेकंड में जाँच होती है (1-2 मिनट की देरी हो सकती है, 10 मिनट निष्क्रिय रहने पर रुकती है)। {since} से गिनती।", "ar": "يزيد بمقدار 1 مع كل زيارة جديدة، بما فيها زيارتك الأولى. يُحتسب الاتصال نفسه مرة واحدة في الساعة، ولا تُحتسب روبوتات البحث. يتحقق كل 30 ثانية ما دامت الصفحة مفتوحة (قد يتأخر 1-2 دقيقة ويتوقف بعد 10 دقائق دون نشاط). العدّ منذ {since}."};
+  function visitWhy(box) {
+    var p = document.getElementById("fxVisitWhy");
+    if (!p) {
+      p = document.createElement("p"); p.id = "fxVisitWhy";
+      box.parentNode.insertBefore(p, box.nextSibling);
+      new MutationObserver(function () { visitWhy(box); }).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    }
+    var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+    var text = (WHY[l] || WHY.en).replace("{since}", visitSince);
+    p.dir = l === "ar" ? "rtl" : "ltr";
+    if (p.textContent !== text) p.textContent = text;
+  }
   function renderBigCounter(count) {
     var box = document.getElementById("fxBigVisit");
     if (!box) return;
+    visitWhy(box);
     var row = box.querySelector(".fxbv-digits");
     var known = typeof count === "number";
     var text = String(known ? count : "");
@@ -361,6 +376,31 @@
       })
       .catch(function () { return null; });
   }
+
+  /* ---- 열어 둔 화면의 숫자 실시간 반영: 보이는 동안 30초마다 읽기만 함(세지 않음). 10분 동안 손대지 않으면 쉼 ---- */
+  (function () {
+    if (window.FX_TOOL || typeof fetch !== "function") return; /* 첫 화면 안에 끼운 도구 화면에서는 안 함 */
+    var EVERY = 30000, IDLE = 600000, lastAct = Date.now(), lastRead = Date.now(), busy = false;
+    function read() {
+      if (busy || document.visibilityState !== "visible" || Date.now() - lastAct > IDLE || Date.now() - lastRead < EVERY - 1000) return;
+      busy = true; lastRead = Date.now();
+      fetch("/api/use?live=1", { cache: "no-store", credentials: "omit" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (d) {
+          if (!d) return;
+          /* 저장소 반영이 늦어 옛 값이 올 수 있으므로 늘어난 때만 바꿈 */
+          if (typeof d.visitors === "number" && typeof lastVisitCount === "number" && d.visitors > lastVisitCount) {
+            lastVisitCount = d.visitors; renderVisitorBadges(lastVisitCount);
+          }
+          window.dispatchEvent(new CustomEvent("fx-live", { detail: d }));
+        })
+        .catch(function () {}).then(function () { busy = false; });
+    }
+    function act() { var idle = Date.now() - lastAct > IDLE; lastAct = Date.now(); if (idle) read(); }
+    ["pointerdown", "keydown", "scroll", "touchstart", "mousemove"].forEach(function (e) { window.addEventListener(e, act, { passive: true }); });
+    document.addEventListener("visibilitychange", function () { if (document.visibilityState === "visible") { act(); read(); } });
+    setInterval(read, EVERY);
+  })();
 
   var fxResizeTimer = 0;
   window.addEventListener("resize", function () {
