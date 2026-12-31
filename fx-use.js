@@ -57,6 +57,43 @@
   }
   window.FxUse = { hit: send, board: board, sel: function (id) { return TOOLS[id] && TOOLS[id].r; } };
 
+  /* ---- 지우기 청소 로봇(1~3위): 진짜 지우기는 바로 되고, 지워진 글의 그림자를 로봇이 지나가며 쓸어 감 ---- */
+  var CLEAR = { ko: "지우기", en: "Erase", es: "Borrar", ja: "消去", zh: "清除", hi: "मिटाएँ", ar: "مسح" };
+  var topWin = window; try { if (window.parent !== window && window.parent.document) topWin = window.parent; } catch (e) {}
+  function ranked(id) { try { return JSON.parse(localStorage.getItem("fx_top3") || "[]").indexOf(id) >= 0; } catch (e) { return false; } }
+  function robots(n) {
+    topWin.fxOut = Math.max(0, (topWin.fxOut || 0) + n);
+    topWin.dispatchEvent(new topWin.CustomEvent("fx-robots"));
+  }
+  function solid(n) {
+    for (; n && n.nodeType === 1; n = n.parentElement) { var c = getComputedStyle(n).backgroundColor; if (c !== "transparent" && !/, 0\)$/.test(c)) return c; }
+    return "#fff";
+  }
+  /* box: 지워지는 칸, text: 지워지기 전의 글 */
+  function sweep(box, text) {
+    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    var r = box.getBoundingClientRect();
+    if (!box.animate || r.width < 20 || r.height < 10 || r.bottom < 0 || r.top > innerHeight) return;
+    var cs = getComputedStyle(box), h = Math.max(26, Math.min(64, r.height)), w = Math.min(h * 2, r.width * 0.4), rtl = Math.random() < 0.5;
+    var lay = document.createElement("div"), ghost = document.createElement("div"), bot = document.createElement("div");
+    lay.className = "fxclean"; lay.setAttribute("aria-hidden", "true");
+    lay.style.cssText = "position:fixed;pointer-events:none;z-index:45;margin:0;direction:ltr;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
+    ghost.textContent = text;
+    ghost.style.cssText = "position:absolute;inset:0;box-sizing:border-box;overflow:hidden;white-space:pre-wrap;word-break:break-all";
+    ["font", "color", "textAlign", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderRadius", "lineHeight", "letterSpacing", "direction"].forEach(function (k) { ghost.style[k] = cs[k]; });
+    ghost.style.backgroundColor = solid(box);
+    bot.style.cssText = "position:absolute;left:0;bottom:0;width:" + w + "px;height:" + (w / 2) + "px";
+    bot.innerHTML = window.fxVacSvg ? window.fxVacSvg(w, w / 2) : "";
+    if (rtl && bot.firstChild) bot.firstChild.style.transform = "scaleX(-1)";
+    lay.appendChild(ghost); lay.appendChild(bot); document.documentElement.appendChild(lay);
+    var t0 = (w / 2) / (r.width + w), t1 = 1 - t0, ms = 1000, gone = rtl ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
+    bot.animate([{ transform: "translateX(" + (rtl ? r.width : -w) + "px)" }, { transform: "translateX(" + (rtl ? -w : r.width) + "px)" }], { duration: ms, fill: "forwards" });
+    ghost.animate([{ clipPath: "inset(0 0 0 0)", offset: 0 }, { clipPath: "inset(0 0 0 0)", offset: t0 }, { clipPath: gone, offset: t1 }, { clipPath: gone, offset: 1 }], { duration: ms, fill: "forwards" });
+    robots(1);
+    setTimeout(function () { lay.remove(); robots(-1); }, ms + 50);
+  }
+  window.FxClean = { sweep: sweep, ranked: ranked, word: function () { return CLEAR[lang()]; } };
+
   var m = location.pathname.match(/\/tools\/([a-z0-9-]+?)(\.html)?$/);
   var id = window.FX_TOOL || (m && m[1]);
   var cfg = id && TOOLS[id];
@@ -72,6 +109,49 @@
     var host = first.closest(".result-card, section, .result-box, .res, .card") || first.parentNode;
     host.parentNode.insertBefore(box, host.nextSibling);
   }
+  var SKIP = "header, footer, #fxHeader, .fx-save-bar, .fxr-backdrop, .fxu, #langSel, #themeBtn, [id^=fxc], [class*=fxc-], [class*=fx-guide]";
+  /* 1~3위 도구: 지우기 단추를 누르면, 실제로 비워진 칸만 골라 로봇이 쓸어 감. 단추가 없으면 달아 줌 */
+  function fields() {
+    return Array.prototype.slice.call(document.querySelectorAll("textarea, input")).filter(function (f) {
+      return (f.tagName === "TEXTAREA" || /^(text|number|search|url|tel|email)$/.test(f.type)) && !f.readOnly && !f.disabled && f.offsetParent && !f.closest(SKIP);
+    });
+  }
+  function isClear(b) { return b && /clear|reset/i.test(b.id) && !/hist/i.test(b.id); }
+  if (ranked(id)) {
+    document.addEventListener("click", function (ev) {
+      var b = ev.target.closest && ev.target.closest("button");
+      if (!isClear(b)) return;
+      var before = fields().map(function (f) { return [f, f.value]; });
+      setTimeout(function () {
+        before.filter(function (p) { return p[1] && p[0].value !== p[1]; }).slice(0, 7).forEach(function (p) { sweep(p[0], p[1]); });
+      }, 0);
+    }, true);
+    if (!Array.prototype.some.call(document.querySelectorAll("button"), isClear) && fields().length) {
+      var wipe = document.createElement("button");
+      wipe.type = "button"; wipe.id = "fxClearBtn";
+      wipe.style.cssText = "border:1px solid currentColor;border-radius:999px;background:transparent;color:inherit;font:800 14px/1 system-ui,sans-serif;padding:10px 16px;cursor:pointer";
+      var name = function () { wipe.textContent = "🧹 " + CLEAR[lang()]; };
+      name(); new MutationObserver(name).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+      /* 처음부터 채워져 있던 숫자(세율 같은 기본값)는 비우지 않고 그대로 되돌림 */
+      var start = fields().map(function (f) { return [f, /^[\d.,]+$/.test(f.value) ? f.value : f.defaultValue]; });
+      wipe.addEventListener("click", function () {
+        var was = fields().map(function (f) { return [f, f.value]; });
+        was.forEach(function (p) {
+          var f = p[0], to = f.defaultValue;
+          start.forEach(function (q) { if (q[0] === f) to = q[1]; });
+          if (f.value === to) return;
+          f.value = to;
+          f.dispatchEvent(new Event("input", { bubbles: true })); f.dispatchEvent(new Event("change", { bubbles: true }));
+        });
+      });
+      /* 지워지는 게 보이게 첫 입력 칸 바로 밑에 */
+      var row = fields()[0], line = document.createElement("div");
+      row = row.closest(".field, .form-row, .row, .input-group, label") || row.parentNode;
+      line.style.cssText = "display:flex;justify-content:flex-end;margin:4px 0 10px";
+      line.appendChild(wipe); row.parentNode.insertBefore(line, row.nextSibling);
+    }
+  }
+
   var value = null;
   function show(n) { value = n; board(num, n); }
   board(num, 0); box.hidden = true;
@@ -107,7 +187,6 @@
     if (s !== base && meaningful(s)) { base = null; used(); }
   }
   function later() { timers.forEach(clearTimeout); timers = [setTimeout(check, 1200), setTimeout(check, 4000)]; }
-  var SKIP = "header, footer, #fxHeader, .fx-save-bar, .fxr-backdrop, .fxu, #langSel, #themeBtn, [id^=fxc], [class*=fxc-], [class*=fx-guide]";
   function onAct(ev) {
     var t = ev.target;
     if (!ev.isTrusted || !t || !t.closest || t.closest(SKIP)) return;

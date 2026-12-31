@@ -151,6 +151,7 @@
     if (built !== lang + shown.join()) {
       built = lang + shown.join();
       var best = shown.slice(0, 3);
+      try { localStorage.setItem("fx_top3", JSON.stringify(best)); } catch (e) {} /* 지우기 청소 로봇은 1~3위만 */
       if (top.getAttribute("data-ids") !== best.join()) {
         top.setAttribute("data-ids", best.join());
         top.querySelectorAll(":scope > .fxk-card").forEach(function (c) { c.remove(); });

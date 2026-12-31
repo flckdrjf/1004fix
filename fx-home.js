@@ -76,7 +76,10 @@
       if (done) clear();
       if (fresh) { cur = "0."; fresh = false; }
       else if (cur.indexOf(".") < 0) cur += ".";
-    } else if (k === "C") clear();
+    } else if (k === "C") {
+      if (window.FxClean && window.FxClean.ranked("calculator") && (cur !== "0" || parts.length)) window.FxClean.sweep(screen, (parts.length ? parts.join(" ") + "\n" : "") + cur);
+      clear();
+    }
     else if (k === "⌫") {
       if (!fresh && !done) { cur = cur.slice(0, -1); if (cur === "" || cur === "-") { cur = "0"; fresh = true; } }
     } else if (k === "±") {
@@ -184,7 +187,17 @@
     area.value = next;
     if (store()) calcState.textContent = "✓ " + t()[4] + ": " + f;
   });
-  mrow.appendChild(save); mrow.appendChild(copy);
+  var wipe = el("button", "fxh-copy"); wipe.type = "button";
+  var ASK = { ko: "{n}번 메모를 지울까요?", en: "Erase memo {n}?", es: "¿Borrar la nota {n}?", ja: "{n}番のメモを消しますか？", zh: "要清除 {n} 号备忘吗？", hi: "मेमो {n} मिटाएँ?", ar: "هل تريد مسح الملاحظة {n}؟" };
+  function wipeName() { wipe.textContent = "🧹 " + (window.FxClean ? window.FxClean.word() : "Erase"); }
+  wipeName(); new MutationObserver(wipeName).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  wipe.addEventListener("click", function () {
+    var old = area.value, l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
+    if (!old || !window.confirm((ASK[l] || ASK.en).replace("{n}", slot))) return;
+    if (window.FxClean) window.FxClean.sweep(area, old);
+    area.value = ""; store();
+  });
+  mrow.appendChild(save); mrow.appendChild(copy); mrow.appendChild(wipe);
   memo.appendChild(memoTitle); memo.appendChild(warn); memo.appendChild(slots); memo.appendChild(area); memo.appendChild(mrow); memo.appendChild(state); memo.appendChild(note);
 
   var W = {"ko": ["🔒 메모·최근 사용·즐겨찾기·D-day·설정은 지금 쓰는 이 브라우저에만 저장돼요. 저희는 모으지 않아요. 계산 기록은 따로 저장하지 않아요.", "서버를 거치는 것: 방문자 수(IP를 알아볼 수 없게 바꿔 1시간), 보내신 요청·의견(90일), 게임 랭킹에 직접 올린 별명·점수, 도구마다 쓰인 횟수(누가 썼는지는 저장 안 함, 중복을 막으려고 알아볼 수 없게 바꾼 IP를 1분만), 광고(Google AdSense)와 방문 통계(Cloudflare).", "개인정보처리방침"], "en": ["🔒 Memos, recent items, favourites, D-days and settings are saved only in this browser. We do not collect them. Calculator history is not saved.", "What does reach a server: the visitor count (your IP, scrambled, for 1 hour), requests or feedback you send (90 days), nicknames and scores you submit to game rankings, how many times each tool is used (not who; a scrambled IP is kept for 1 minute to stop double counting), ads (Google AdSense) and visit statistics (Cloudflare).", "Privacy Policy"], "ja": ["🔒 メモ・最近使った項目・お気に入り・D-day・設定はこのブラウザにだけ保存されます。当サイトは収集しません。計算の履歴は保存しません。", "サーバーを経由するもの：訪問者数（IPを判別できない形にして1時間）、送信された要望・意見（90日）、ゲームランキングに自分で登録したニックネームと点数、ツールごとの使用回数（誰かは保存せず、二重計上防止のため判別できない形のIPを1分だけ）、広告（Google AdSense）とアクセス統計（Cloudflare）。", "プライバシーポリシー"], "zh": ["🔒 备忘、最近使用、收藏、D-day 和设置只保存在您当前的浏览器中，我们不收集。计算记录不会保存。", "会经过服务器的内容：访客计数（IP 经处理无法识别，保留 1 小时）、您发送的需求和意见（90 天）、您主动提交到游戏排行榜的昵称和分数、各工具的使用次数（不记录是谁；为防重复计数，仅将处理后的 IP 保留 1 分钟）、广告（Google AdSense）和访问统计（Cloudflare）。", "隐私政策"], "hi": ["🔒 मेमो, हाल के उपयोग, पसंदीदा, D-day और सेटिंग्स सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं। हम इन्हें इकट्ठा नहीं करते। गणना का इतिहास सहेजा नहीं जाता।", "सर्वर तक क्या जाता है: विज़िटर गिनती (IP को पहचान-रहित बनाकर 1 घंटा), आपके भेजे अनुरोध या राय (90 दिन), गेम रैंकिंग में आपके दर्ज उपनाम और स्कोर, हर टूल के उपयोग की गिनती (किसने किया यह नहीं; दोहरी गिनती रोकने को बदला हुआ IP सिर्फ़ 1 मिनट), विज्ञापन (Google AdSense) और विज़िट आँकड़े (Cloudflare)।", "गोपनीयता नीति"], "es": ["🔒 Las notas, lo usado recientemente, favoritos, D-days y ajustes se guardan solo en este navegador. No los recopilamos. El historial de la calculadora no se guarda.", "Lo que sí pasa por un servidor: el contador de visitas (tu IP, transformada, durante 1 hora), las peticiones u opiniones que envíes (90 días), los apodos y puntuaciones que registres en los juegos, cuántas veces se usa cada herramienta (no quién; una IP transformada se guarda 1 minuto para no contar doble), los anuncios (Google AdSense) y las estadísticas de visitas (Cloudflare).", "Política de privacidad"], "ar": ["🔒 تُحفظ الملاحظات وآخر ما استخدمته والمفضلة والأيام المحددة والإعدادات في هذا المتصفح فقط، ولا نجمعها. ولا يُحفظ سجل الحاسبة.", "ما يمر عبر خادم: عدّاد الزوار (عنوان IP بعد تمويهه لمدة ساعة)، الطلبات أو الآراء التي ترسلها (90 يومًا)، الأسماء المستعارة والنقاط التي تسجلها في ترتيب الألعاب، وعدد مرات استخدام كل أداة (دون هوية المستخدم؛ يُحفظ IP مموّه دقيقة واحدة لمنع العد المكرر)، الإعلانات (Google AdSense) وإحصاءات الزيارة (Cloudflare).", "سياسة الخصوصية"]};
