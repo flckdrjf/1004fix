@@ -30,6 +30,7 @@
     ".fxh-memo{box-sizing:border-box;width:100%;min-height:150px;resize:vertical;border:1px solid var(--border-strong,#cfd9e6);border-radius:12px;padding:12px;font:16px/1.55 inherit;font-family:inherit;background:var(--surface,#fff);color:var(--text,#0f172a)}" +
     ".fxh-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:8px}.fxh-warn{margin:0 0 8px;font-weight:700;color:var(--text,#0f172a)}" +
     ".fxh-copy{min-width:0;padding:6px 8px;min-height:48px;line-height:1.25 !important;border:0;border-radius:12px;background:var(--accent,#2563eb);color:var(--accent-ink,#fff);font:800 16px system-ui,sans-serif;cursor:pointer}" +
+    ".fxh-reqbox{margin:8px auto 12px}.fxh-reqrow{display:flex;gap:8px;align-items:stretch}.fxh-reqrow input{flex:1 1 auto;min-width:0;border:1px solid var(--border-strong,#cfd9e6);border-radius:12px;padding:0 12px;font-size:16px;font-family:inherit;background:var(--surface,#fff);color:var(--text,#0f172a)}.fxh-reqrow button{margin:0;flex:0 0 auto;padding:6px 18px}.fxh-hp{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}.fxh-note:empty{display:none}" +
     ".fxh-note{margin:8px 2px 0;font-size:13px;color:var(--muted,#586a82)}";
   document.head.appendChild(st);
 
@@ -165,8 +166,80 @@
   root.appendChild(calc); root.appendChild(memo);
   anchor.parentNode.insertBefore(root, anchor);
 
+  /* ---- "이런 도구 만들어 주세요": 기존 비공개 의견함(/api/board)으로 보냄 ---- */
+  var R = {
+    ko: ["이런 도구 만들어 주세요", "예: 평수 계산기", "보내기", "공개되지 않고 운영자만 봐요. 개인정보·연락처·링크는 적지 마세요. 1시간에 한 번 보낼 수 있어요.", "보냈어요. 고맙습니다.", "2~500자로 써 주세요.", "링크·연락처·사용할 수 없는 말은 넣을 수 없어요.", "1시간 뒤에 다시 보내 주세요.", "지금은 보낼 수 없어요."],
+    en: ["Ask for a tool", "e.g. unit price calculator", "Send", "Not published; only the owner reads it. No personal details, contacts or links. One per hour.", "Sent. Thank you.", "Use 2 to 500 characters.", "Links, contact details and blocked words are not allowed.", "Please try again in an hour.", "It cannot be sent right now."],
+    ja: ["こんなツールを作ってください", "例：坪数の計算機", "送信", "公開されず、運営者だけが読みます。個人情報・連絡先・リンクは書かないでください。1時間に1回まで。", "送信しました。ありがとうございます。", "2〜500文字で入力してください。", "リンク・連絡先・使えない言葉は入れられません。", "1時間後にもう一度お願いします。", "今は送れません。"],
+    zh: ["请帮我做这样的工具", "例如：面积换算器", "发送", "不会公开，仅运营者查看。请勿填写个人信息、联系方式或链接。每小时一次。", "已发送，谢谢。", "请输入2到500个字。", "不能包含链接、联系方式或禁用词。", "请一小时后再发。", "暂时无法发送。"],
+    hi: ["ऐसा टूल बना दीजिए", "जैसे: क्षेत्रफल कैलकुलेटर", "भेजें", "यह प्रकाशित नहीं होता, केवल संचालक पढ़ता है। निजी जानकारी, संपर्क या लिंक न लिखें। हर घंटे एक बार।", "भेज दिया। धन्यवाद।", "2 से 500 अक्षर लिखें।", "लिंक, संपर्क विवरण और रोके गए शब्द मान्य नहीं।", "एक घंटे बाद फिर भेजें।", "अभी नहीं भेजा जा सकता।"],
+    es: ["Pide una herramienta", "p. ej. calculadora de superficie", "Enviar", "No se publica; solo lo lee el responsable. Sin datos personales, contactos ni enlaces. Uno por hora.", "Enviado. Gracias.", "Usa de 2 a 500 caracteres.", "No se permiten enlaces, contactos ni palabras bloqueadas.", "Inténtalo de nuevo en una hora.", "No se puede enviar ahora."],
+    ar: ["اطلب أداة", "مثال: حاسبة المساحة", "إرسال", "لا يُنشر، ولا يقرؤه إلا صاحب الموقع. لا تكتب بيانات شخصية أو وسائل اتصال أو روابط. مرة واحدة في الساعة.", "تم الإرسال. شكرًا لك.", "اكتب من حرفين إلى 500 حرف.", "الروابط وبيانات الاتصال والكلمات المحظورة غير مسموحة.", "حاول مرة أخرى بعد ساعة.", "لا يمكن الإرسال الآن."]
+  };
+  function r() { return R[(document.documentElement.lang || "en").slice(0, 2)] || R.en; }
+  var req = el("form", "fxh-card fxh-req"), reqTitle = el("h3"), reqRow = el("div", "fxh-reqrow"), reqIn = el("input"), reqBtn = el("button", "fxh-copy"), hp = el("input", "fxh-hp"), reqNote = el("p", "fxh-note"), reqState = el("p", "fxh-note");
+  reqIn.type = "text"; reqIn.name = "x"; reqIn.maxLength = 500; reqIn.required = true; reqIn.autocomplete = "off";
+  hp.type = "text"; hp.name = "website"; hp.tabIndex = -1; hp.autocomplete = "off"; hp.setAttribute("aria-hidden", "true");
+  reqBtn.type = "submit"; reqState.setAttribute("role", "status");
+  reqRow.appendChild(reqIn); reqRow.appendChild(reqBtn);
+  req.appendChild(reqTitle); req.appendChild(hp); req.appendChild(reqRow); req.appendChild(reqNote); req.appendChild(reqState);
+  req.addEventListener("submit", function (e) {
+    e.preventDefault();
+    if (reqBtn.disabled) return;
+    reqBtn.disabled = true;
+    fetch("/api/board", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ action: "post", page: "tool-request", text: reqIn.value, website: hp.value }) })
+      .then(function (res) { return res.json(); })
+      .then(function (d) {
+        var m = r();
+        reqState.textContent = d.ok ? "✓ " + m[4] : d.error === "length" ? m[5] : /^(link|contact|word|repeat)$/.test(d.error) ? m[6] : d.error === "slow" ? m[7] : m[8];
+        if (d.ok) reqIn.value = "";
+      })
+      .catch(function () { reqState.textContent = r()[8]; })
+      .then(function () { reqBtn.disabled = false; });
+  });
+  var head = document.querySelector("#tools .section-head");
+  if (head) {
+    var box = el("div", "fxh fxh-reqbox");
+    box.appendChild(req);
+    head.parentNode.insertBefore(box, head.nextSibling);
+  }
+
+  /* ---- 직접 만든 도구: 도구 목록 맨 밑. 목록이 비어 있으면 아무것도 안 보임 ----
+   * { url: "/tools/x.html", icon: "🖨️", name: { ko: "…", en: "…" }, requested: false }
+   * requested: 실제로 방문자 요청을 받아 만든 것만 true */
+  var CUSTOM = [];
+  var HEAD = {
+    ko: ["직접 만든 도구", "요청으로 만든 도구"], en: ["Our own tools", "Made on request"], ja: ["自作ツール", "リクエストで作ったツール"],
+    zh: ["自制工具", "按需求制作"], hi: ["हमारे बनाए टूल", "अनुरोध पर बना"], es: ["Herramientas propias", "Hecha a petición"], ar: ["أدوات من صنعنا", "صُنعت بناءً على طلب"]
+  };
+  var own = null, ownTitle, ownList;
+  if (CUSTOM.length) {
+    own = el("div", "fxh"); ownTitle = el("h3"); ownList = el("div", "fxh");
+    own.appendChild(ownTitle); own.appendChild(ownList);
+    anchor.parentNode.appendChild(own);
+  }
+  function paintOwn() {
+    if (!own) return;
+    var code = (document.documentElement.lang || "en").slice(0, 2), h = HEAD[code] || HEAD.en;
+    ownTitle.textContent = h[0];
+    ownList.textContent = "";
+    CUSTOM.forEach(function (c) {
+      var link = el("a", "fxh-card", c.icon + " " + (c.name[code] || c.name.en));
+      link.href = c.url;
+      if (c.requested) link.appendChild(el("small", "fxh-note", " · " + h[1]));
+      ownList.appendChild(link);
+    });
+  }
+
   function label() {
-    var d = t();
+    var d = t(), m = r();
+    paintOwn();
+    reqTitle.textContent = "🛠️ " + m[0];
+    reqIn.placeholder = m[1];
+    reqIn.setAttribute("aria-label", m[0]);
+    reqBtn.textContent = m[2];
+    reqNote.textContent = m[3];
+    reqState.textContent = "";
     calcTitle.textContent = "🧮 " + d[0];
     memoTitle.textContent = "📝 " + d[1];
     area.placeholder = d[2];
