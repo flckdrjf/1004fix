@@ -13,7 +13,14 @@
 <meta name="description" id="metaDesc" content="1004FIX(천사픽스, FIX픽스) 가입·설치 없이 브라우저에서 바로 쓰는 무료 도구와 게임">
 <meta name="robots" content="index,follow">
 <link rel="canonical" href="https://1004fix.pages.dev/">
-<!-- Single URL serves 6 languages client-side (localStorage.fix_lang); no per-language URLs exist, so only x-default is declared (no fabricated hreflang alternates). -->
+<!-- "/" picks the language in the browser; /en /zh /ja /hi /es /ar (functions/) have their own head tags. -->
+<link rel="alternate" hreflang="en" href="https://1004fix.pages.dev/en">
+<link rel="alternate" hreflang="zh-CN" href="https://1004fix.pages.dev/zh">
+<link rel="alternate" hreflang="ja" href="https://1004fix.pages.dev/ja">
+<link rel="alternate" hreflang="hi" href="https://1004fix.pages.dev/hi">
+<link rel="alternate" hreflang="es" href="https://1004fix.pages.dev/es">
+<link rel="alternate" hreflang="ar" href="https://1004fix.pages.dev/ar">
+<link rel="alternate" hreflang="ko" href="https://1004fix.pages.dev/">
 <link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/">
 <meta property="og:site_name" content="1004fix">
 <meta property="og:type" content="website">
@@ -497,7 +504,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
     header.fx-uh .brand-title{max-width:none}
   }
 </style>
-<script src="/fx-header.js?v=49" defer></script>
+<script src="/fx-header.js?v=50" defer></script>
 <script src="/fx-retention.js" defer></script>
 </head>
 <body>
@@ -1160,6 +1167,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
 
     <p class="fine" data-i18n="aiDisclosure">Tools on this site were built with AI assistance and reviewed for accuracy.</p>
     <p class="fine" data-i18n="unofficialDisclaimer">Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned. The exception is the clearly labelled Amazon and Klook affiliate links. Results are estimates for reference only.</p>
+    <p class="copy" lang="en"><a href="/en">English</a> · <a href="/zh">中文</a> · <a href="/ja">日本語</a> · <a href="/hi">हिन्दी</a> · <a href="/es">Español</a> · <a href="/ar">العربية</a></p>
     <p class="copy" data-i18n="footerCopy">© 2026 1004FIX · Free online tools · © fix_c</p>
     <p class="footer-links"><a href="/picks">Picks</a> · <a href="about.html" data-i18n="fAbout">About</a> · <a href="privacy.html" data-i18n="fPrivacy">Privacy</a> · <a href="contact.html" data-i18n="fContact">Contact</a></p>
     <p class="copy" style="margin-top:10px"><a class="fx-pp-foot" href="https://paypal.me/CHANGJIELI" target="_blank" rel="noopener noreferrer" data-i18n="ppFooter">☕ PayPal 후원</a></p>
@@ -2012,7 +2020,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
 
   function detectLang() {
-    var saved = storeGet(STORE_LANG);
+    var saved = window.FIX_PAGE_LANG || storeGet(STORE_LANG);
     if (saved) { saved = String(saved).toLowerCase().split("-")[0]; if (saved === "cn") saved = "zh"; }
     if (saved && I18N[saved]) return saved;
     var n = "";

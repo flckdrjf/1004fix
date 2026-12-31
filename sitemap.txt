@@ -54,3 +54,9 @@ https://1004fix.pages.dev/games/number-type
 https://1004fix.pages.dev/made
 https://1004fix.pages.dev/policy
 https://1004fix.pages.dev/history
+https://1004fix.pages.dev/en
+https://1004fix.pages.dev/zh
+https://1004fix.pages.dev/ja
+https://1004fix.pages.dev/hi
+https://1004fix.pages.dev/es
+https://1004fix.pages.dev/ar

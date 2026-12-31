@@ -114,6 +114,7 @@
   var langQuiet = false;
 
   function readSavedLang() {
+    if (window.FIX_PAGE_LANG) return window.FIX_PAGE_LANG;
     try {
       var v = String(localStorage.getItem(LANG_KEY) || "").toLowerCase().split("-")[0];
       if (v === "cn") {

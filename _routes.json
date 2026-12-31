@@ -1,5 +1,13 @@
 {
   "version": 1,
-  "include": ["/api/*"],
+  "include": [
+    "/api/*",
+    "/en",
+    "/zh",
+    "/ja",
+    "/hi",
+    "/es",
+    "/ar"
+  ],
   "exclude": []
 }
