@@ -373,7 +373,7 @@
   function firework() {
     return new Promise(function (burst) {
       function go() { setTimeout(function () {
-        if (!still()) launch(); else park();
+        if (!still()) launch();
         setTimeout(burst, BURST);
       }, 60); }
       function start() {
@@ -387,7 +387,7 @@
   function vacSvg(w, h, won) {
     if (!document.getElementById("fxVacCss")) {
       var css = document.createElement("style"); css.id = "fxVacCss";
-      css.textContent = ".br{animation:fxBrush .35s linear infinite}@keyframes fxBrush{to{rotate:360deg}}#fxDock .br{animation-duration:1.2s}#fxDock .doze .br,html.fx-still .br{animation:none}";
+      css.textContent = ".br{animation:fxBrush .35s linear infinite}@keyframes fxBrush{to{rotate:360deg}}html.fx-still .br{animation:none}";
       document.head.appendChild(css);
     }
     var brush = function (x) {
@@ -406,9 +406,8 @@
       }).join("") +
       '<g text-anchor="middle" direction="ltr" font-family="system-ui,sans-serif" font-weight="900" font-size="30" fill="#6b4c00"><text x="0" y="34">1004</text><text x="0" y="64">Fix</text></g></svg>';
   }
-  /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
   window.fxVacSvg = function (w, h, won) { return vacSvg(w, h, won); };
-  /* 장난: 움직이는 로봇을 누르면 3번 흔들흔들 → 뿅! 순간이동해서 충전소로. 누르는 곳은 로봇 몸통만 */
+  /* 장난: 움직이는 로봇을 누르면 3번 흔들흔들 → 뿅!  뿅 사라짐. 누르는 곳은 로봇 몸통만 */
   window.fxTap = function (bot, onTap) {
     var hit = document.createElement("span");
     hit.className = "fxhit";
@@ -429,16 +428,7 @@
       for (var i = 0; i < 3; i++) shake.push({ rotate: "-22deg", translate: "-7px 0" }, { rotate: "22deg", translate: "7px 0" });
       shake.push({ rotate: "0deg", translate: "0 0" });
       twin.animate(shake, { duration: 900, easing: "ease-in-out" }).onfinish = function () {
-        twin.animate([{ scale: "1", opacity: 1 }, { scale: ".1 1.8", opacity: 0 }], { duration: 180, fill: "forwards" }).onfinish = function () {
-          park();
-          /* 충전소가 화면에 보이면 그 자리로, 아니면 화면 맨 밑에 나타났다가 쏙 내려감 */
-          var bay = document.querySelector("#fxDock b"), d = bay && bay.getBoundingClientRect(), seen = d && d.top < window.innerHeight && d.bottom > 0;
-          var x = seen ? d.left + d.width / 2 : document.documentElement.clientWidth / 2, y = seen ? d.top + d.height / 2 : window.innerHeight - h / 4;
-          var k = seen ? d.width / w : 0.5;
-          twin.style.left = (x - w / 2) + "px"; twin.style.top = (y - h / 2) + "px";
-          twin.animate([{ scale: ".1 1.8", opacity: 0, translate: "0 0" }, { scale: String(k * 1.25), opacity: 1, offset: 0.3 }, { scale: String(k), opacity: 1, offset: 0.65, translate: "0 0" }, { scale: String(k), opacity: 0, translate: "0 " + (seen ? 0 : h / 2) + "px" }],
-            { duration: 900, fill: "forwards" }).onfinish = function () { twin.remove(); };
-        };
+        twin.animate([{ scale: "1", opacity: 1 }, { scale: ".1 1.8", opacity: 0 }], { duration: 220, fill: "forwards" }).onfinish = function () { twin.remove(); }; /* 뿅 사라짐 */
       };
     });
     bot.appendChild(hit);
@@ -482,83 +472,12 @@
       var off = !still();
       try { localStorage.setItem("fx_motion", off ? "off" : "on"); } catch (e) {}
       stillNow = off; document.documentElement.classList.toggle("fx-still", off); name();
-      if (off) { Array.prototype.forEach.call(document.querySelectorAll(".fxfw, .fxfl"), function (n) { n.remove(); }); park(); }
+      if (off) { Array.prototype.forEach.call(document.querySelectorAll(".fxfw, .fxfl"), function (n) { n.remove(); }); }
       else if (!document.querySelector(".fxfw, .fxfl")) launch(true);
     });
     line.appendChild(b); portal.insertBefore(line, portal.firstChild);
   }
   if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", moveButton); else moveButton();
-  var CHARGE = { ko: "🔋 충전 중… 청소 끝!", en: "🔋 Charging… all clean!", es: "🔋 Cargando… ¡todo limpio!", ja: "🔋 充電中… お掃除完了！", zh: "🔋 充电中… 打扫完毕！", hi: "🔋 चार्ज हो रहा है… सफ़ाई पूरी!", ar: "🔋 قيد الشحن… تم التنظيف!" };
-  function park() {
-    if (!document.getElementById("fxBigVisit") || document.getElementById("fxDock")) return;
-    var d = document.createElement("div"), t = document.createElement("p");
-    d.id = "fxDock";
-    d.style.cssText = "text-align:center;padding:14px 0 18px";
-    /* 충전 자리 7개: 지우러 나간 만큼 비어 있음 */
-    var bays = document.createElement("div");
-    bays.setAttribute("aria-hidden", "true");
-    bays.style.cssText = "display:flex;justify-content:center;gap:4px;max-width:420px;margin:0 auto;padding:0 8px";
-    var WON = [17, 19, 23, 13, 11, 7, 4]; /* 충전대 7대: 앞의 3대가 조는 로봇 */
-    for (var k = 0; k < 7; k++) bays.innerHTML += '<span style="flex:1;min-width:0;border-bottom:5px solid #475569;border-radius:3px;padding-bottom:3px"><b style="display:block">' + vacSvg(56, 56, WON[k]).replace("<svg", '<svg style="max-width:100%"') + "</b></span>";
-    function away() {
-      var n = Math.min(7, window.fxOut || 0);
-      Array.prototype.forEach.call(bays.querySelectorAll("b"), function (x, i) { x.style.visibility = i >= 7 - n ? "hidden" : "visible"; });
-    }
-    away(); window.addEventListener("fx-robots", away);
-    /* 충전 중인 모습: 살짝 들썩이고, 솔이 천천히 돌고, 충전 칸이 차오름 */
-    var move = document.createElement("style");
-    move.textContent = "#fxDock b{animation:fxDockBob 1.6s ease-in-out infinite}" +
-      "#fxDock .bat{display:block;height:6px;margin:3px auto 0;width:80%;border-radius:3px;background:#cbd5e1;overflow:hidden}#fxDock .bat::after{content:'';display:block;height:100%;background:#22c55e;animation:fxDockFill 2.4s ease-in-out infinite}" +
-      "@keyframes fxDockBob{50%{transform:translateY(-4px)}}@keyframes fxflSpin2{to{transform:rotate(360deg)}}@keyframes fxDockFill{from{width:8%}to{width:100%}}" +
-      "html.fx-still #fxDock b{animation:none}html.fx-still #fxDock .bat::after{animation:none;width:100%}";
-    d.appendChild(move);
-    Array.prototype.forEach.call(bays.children, function (x, i) {
-      var cell = document.createElement("span"); cell.className = "bat"; x.appendChild(cell);
-      x.firstChild.style.animationDelay = (i * 0.2) + "s";
-    });
-    d.appendChild(bays);
-    t.style.cssText = "margin:4px 0 0;font-size:13px;font-weight:800";
-    function put() {
-      var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
-      t.textContent = CHARGE[l] || CHARGE.en;
-    }
-    put();
-    new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-    d.appendChild(t); document.body.appendChild(d);
-    doze(bays);
-  }
-  /* 남는 로봇: 앞의 3대는 충전 자리에서 졸다가, 가끔 한 대가 몰래 잠깐 산책하고 돌아옴 */
-  function doze(bays) {
-    var css = document.createElement("style");
-    css.textContent = "#fxDock .zz{position:relative;display:block;height:0;pointer-events:none}#fxDock .zz::after{content:'z z';position:absolute;right:0;top:-58px;font-size:11px;font-weight:800;color:#64748b;animation:fxZz 3s ease-in-out infinite}" +
-      "#fxDock .doze b{animation-duration:3.2s}#fxDock .walk .zz{visibility:hidden}" +
-      "@keyframes fxZz{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}html.fx-still #fxDock .zz::after{animation:none}";
-    bays.parentNode.appendChild(css);
-    var naps = Array.prototype.slice.call(bays.children, 0, 3);
-    naps.forEach(function (x, i) {
-      x.className = "doze";
-      var z = document.createElement("i"); z.className = "zz"; z.style.animationDelay = i + "s"; x.insertBefore(z, x.firstChild.nextSibling);
-    });
-    function walk() {
-      setTimeout(walk, 7000 + Math.random() * 8000);
-      var x = naps[Math.floor(Math.random() * naps.length)], bot = x.querySelector("b");
-      if (document.hidden || still() || !bot.animate || x.classList.contains("walk") || bot.style.visibility === "hidden") return;
-      var r = bot.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
-      var dx = Math.min(120, document.documentElement.clientWidth - r.right - 8); if (dx < 30) return;
-      x.classList.add("walk");
-      var hit = window.fxTap(bot, function () {
-        setTimeout(function () { stroll.cancel(); bot.style.visibility = ""; x.classList.remove("walk"); }, 2000);
-      });
-      var stroll = bot.animate([
-        { transform: "translate(0,0)" }, { transform: "translate(0,-14px)", offset: 0.12 },
-        { transform: "translate(" + dx + "px,-14px) rotate(6deg)", offset: 0.45 },
-        { transform: "translate(" + dx + "px,-14px) rotate(-6deg)", offset: 0.6 },
-        { transform: "translate(0,-14px)", offset: 0.9 }, { transform: "translate(0,0)" }
-      ], { duration: 4200, easing: "ease-in-out" });
-      stroll.onfinish = function () { hit.remove(); x.classList.remove("walk"); };
-    }
-    setTimeout(walk, 3000);
-  }
   /* 바닥 로봇 청소기(직접 그린 것): 화면 너비의 1/5, 화면 아래를 왔다 갔다 하며 색종이를 치우고 나감. 방문마다 한 번, 누르기는 그대로 통과 */
   function robot(st, colors) {
     var wide = document.documentElement.clientWidth, tall = window.innerHeight;
@@ -647,7 +566,7 @@
       });
     }
     var bye = setTimeout(function () {
-      lane.remove(); park();
+      lane.remove();
     }, (START + TIME) * 1000 + 1600);
     if (bots[0].el.animate) setTimeout(function () {
       if (!lane.parentNode) return;
@@ -659,7 +578,7 @@
           else return;
           q.el.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 1400, fill: "forwards", easing: "ease-in" });
         });
-        setTimeout(function () { lane.remove(); park(); }, 1500);
+        setTimeout(function () { lane.remove(); }, 1500);
       }); });
     }, START * 1000);
   }
