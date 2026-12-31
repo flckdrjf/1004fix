@@ -503,7 +503,7 @@
   all("a.fx-pp-foot", "background:var(--accent);color:var(--accent-ink) !important;box-shadow:none");
   // 언어 버튼: 고르기 전에도 그 나라 색
   var B = {
-    ko: ["linear-gradient(180deg,#cd2e3a 50%,#0047a0 50%)", "#fff"],
+    ko: ["#fff url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cg transform='rotate(33.69 50 50)'%3E%3Ccircle cx='50' cy='50' r='50' fill='%230047a0'/%3E%3Cpath d='M0 50A50 50 0 0 1 100 50A25 25 0 0 0 50 50A25 25 0 0 1 0 50Z' fill='%23cd2e3a'/%3E%3C/g%3E%3C/svg%3E\") center/contain no-repeat", "#fff"], // 태극 마크
     en: ["linear-gradient(180deg,#0a3161 72%,#b31942 72%)", "#fff"],
     ja: ["radial-gradient(circle,#bc002d 0 9px,#fff 10px)", "#fff"],
     zh: ["#de2910", "#ffde00"],
@@ -516,6 +516,7 @@
     css += s + "," + s + ":hover{background:" + B[k][0] + ";color:" + B[k][1] + ";text-shadow:none;opacity:.82}" +
       s + ".active," + s + '[aria-pressed="true"]{opacity:1;box-shadow:0 0 0 2px var(--surface,#fff),0 0 0 4px var(--text,#0f172a)}';
   });
+  css += 'html:root body .lang-switch button[data-lang="ko"]{text-shadow:0 0 2px #000,0 0 3px #000}';
   css += "html:root body .lang-switch{gap:5px}@media (max-width:400px){html:root body .lang-switch{gap:4px}html:root body .lang-switch button{min-width:24px;padding:6px 3px}}";
   var el = document.createElement("style");
   el.id = "fx-lang-colors";
