@@ -23,3 +23,4 @@ User-agent: Applebot-Extended
 Allow: /
 
 Sitemap: https://1004fix.pages.dev/sitemap.xml
+Sitemap: https://1004fix.pages.dev/sitemap.txt
