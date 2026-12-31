@@ -462,6 +462,35 @@
     put();
     new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
     d.appendChild(t); document.body.appendChild(d);
+    doze(bays);
+  }
+  /* 남는 로봇: 앞의 3대는 충전 자리에서 졸다가, 가끔 한 대가 몰래 잠깐 산책하고 돌아옴 */
+  function doze(bays) {
+    var css = document.createElement("style");
+    css.textContent = "#fxDock .zz{position:relative;display:block;height:0;pointer-events:none}#fxDock .zz::after{content:'z z';position:absolute;right:0;top:-38px;font-size:11px;font-weight:800;color:#64748b;animation:fxZz 3s ease-in-out infinite}" +
+      "#fxDock .doze b{animation-duration:3.2s}#fxDock .doze .br{animation:none}#fxDock .walk .zz{visibility:hidden}" +
+      "@keyframes fxZz{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}html.fx-still #fxDock .zz::after{animation:none}";
+    bays.parentNode.appendChild(css);
+    var naps = Array.prototype.slice.call(bays.children, 0, 3);
+    naps.forEach(function (x, i) {
+      x.className = "doze";
+      var z = document.createElement("i"); z.className = "zz"; z.style.animationDelay = i + "s"; x.insertBefore(z, x.firstChild.nextSibling);
+    });
+    function walk() {
+      setTimeout(walk, 7000 + Math.random() * 8000);
+      var x = naps[Math.floor(Math.random() * naps.length)], bot = x.querySelector("b");
+      if (document.hidden || still() || !bot.animate || x.classList.contains("walk") || bot.style.visibility === "hidden") return;
+      var r = bot.getBoundingClientRect(); if (r.top > innerHeight || r.bottom < 0) return;
+      var dx = Math.min(120, document.documentElement.clientWidth - r.right - 8); if (dx < 30) return;
+      x.classList.add("walk");
+      bot.animate([
+        { transform: "translate(0,0)" }, { transform: "translate(0,-14px)", offset: 0.12 },
+        { transform: "translate(" + dx + "px,-14px) rotate(6deg)", offset: 0.45 },
+        { transform: "translate(" + dx + "px,-14px) rotate(-6deg)", offset: 0.6 },
+        { transform: "translate(0,-14px)", offset: 0.9 }, { transform: "translate(0,0)" }
+      ], { duration: 4200, easing: "ease-in-out" }).onfinish = function () { x.classList.remove("walk"); };
+    }
+    setTimeout(walk, 3000);
   }
   /* 바닥 로봇 청소기(직접 그린 것): 화면 너비의 1/5, 화면 아래를 왔다 갔다 하며 색종이를 치우고 나감. 방문마다 한 번, 누르기는 그대로 통과 */
   function robot(st, colors) {
