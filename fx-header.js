@@ -384,7 +384,7 @@
     });
   }
   /* 위에서 본 금화 모양 로봇청소기(직접 그린 그림, 배경 투명). 양옆 솔(.br)이 돌며 청소 */
-  function vacSvg(w, h) {
+  function vacSvg(w, h, won) {
     if (!document.getElementById("fxVacCss")) {
       var css = document.createElement("style"); css.id = "fxVacCss";
       css.textContent = ".br{animation:fxBrush .35s linear infinite}@keyframes fxBrush{to{rotate:360deg}}#fxDock .br{animation-duration:1.2s}#fxDock .doze .br,html.fx-still .br{animation:none}";
@@ -400,13 +400,14 @@
       [30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150].map(function (a) { return '<path transform="rotate(' + a + ')" d="M87 0H100" stroke="#8a6300" stroke-width="3" stroke-linecap="round"/>'; }).join("") + /* 동전 톱니 */
       '<path d="M-99 -12A100 100 0 0 1 99 -12" fill="none" stroke="#8a6300" stroke-width="13" stroke-linecap="round"/>' +
       '<circle r="82" fill="#f7d25a" stroke="#b98900" stroke-width="5"/>' +
-      '<circle cy="-28" r="33" fill="#a87b08" stroke="#fff0b3" stroke-width="4"/><circle cy="-28" r="20" fill="#ffe58a"/><circle cy="-28" r="8" fill="#a87b08"/>' +
-      '<rect x="-36" y="24" width="72" height="30" rx="15" fill="#a87b08"/>' +
-      '<g fill="none" stroke="#fff0b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="-17" cy="39" r="8"/><path d="M-17 29V39"/><path d="M9 41L18 32L27 41M12 39V47H24V39"/></g>' +
-      '<circle cy="68" r="4" fill="#4ade80"/></svg>';
+      [5, 4, 3, 2, 1, 0].map(function (d) { /* 튀어나오는 금액 글자: 아래로 겹쳐 두께를 냄 */
+        return '<text x="0" y="' + (-2 + d) + '" text-anchor="middle" direction="ltr" font-family="system-ui,sans-serif" font-weight="900" font-size="46" letter-spacing="-2" stroke="#6b4c00" stroke-width="' + (d ? 4 : 5) +
+          '" stroke-linejoin="round" paint-order="stroke" fill="' + (d ? "#6b4c00" : "#fff4c2") + '">' + (won || 13) + "원</text>";
+      }).join("") +
+      '<g text-anchor="middle" direction="ltr" font-family="system-ui,sans-serif" font-weight="900" font-size="30" fill="#6b4c00"><text x="0" y="34">1004</text><text x="0" y="64">Fix</text></g></svg>';
   }
   /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
-  window.fxVacSvg = function (w, h) { return vacSvg(w, h); };
+  window.fxVacSvg = function (w, h, won) { return vacSvg(w, h, won); };
   /* 3등 자리의 「기차 로봇」: 굴뚝 연기를 뿜고 솔에서 불꽃이 튐 */
   window.fxTrainKit = function (bot, w, h, drift) {
     if (!document.getElementById("fxTrainCss")) {
@@ -418,12 +419,12 @@
       document.head.appendChild(css);
     }
     var chimney = document.createElement("span");
-    chimney.style.cssText = "position:absolute;display:block;left:" + (w * 0.66) + "px;top:" + (h * 0.04) + "px;width:" + (w * 0.09) + "px;height:" + (h * 0.42) + "px;background:#334155;border-top:" + Math.max(2, h * 0.08) + "px solid #f59e0b;border-radius:2px";
+    chimney.style.cssText = "position:absolute;display:block;left:" + (w * 0.74) + "px;top:" + (h * 0.04) + "px;width:" + (w * 0.09) + "px;height:" + (h * 0.42) + "px;background:#334155;border-top:" + Math.max(2, h * 0.08) + "px solid #f59e0b;border-radius:2px";
     bot.appendChild(chimney);
     function bit(cls, css) { var i = document.createElement("span"); i.className = "fxtk " + cls; i.style.cssText = css; bot.appendChild(i); }
     for (var k = 0; k < 5; k++) {
       var d = w * (0.16 + 0.03 * (k % 3));
-      bit("puff", "left:" + (w * 0.71 - d / 2) + "px;top:" + (-d / 2) + "px;width:" + d + "px;height:" + d + "px;animation-delay:" + (k * 0.15) + "s;--x:" + Math.round(drift * w * (0.25 + Math.random() * 0.4)) + "px;--y:" + Math.round(-h * (1 + Math.random())) + "px");
+      bit("puff", "left:" + (w * 0.79 - d / 2) + "px;top:" + (-d / 2) + "px;width:" + d + "px;height:" + d + "px;animation-delay:" + (k * 0.15) + "s;--x:" + Math.round(drift * w * (0.25 + Math.random() * 0.4)) + "px;--y:" + Math.round(-h * (1 + Math.random())) + "px");
     }
     for (var s = 0; s < 8; s++) {
       var side = s % 2 ? 1 : -1, x = side * w * (0.18 + Math.random() * 0.25), y = -h * (0.1 + Math.random() * 0.7);
@@ -461,7 +462,8 @@
     var bays = document.createElement("div");
     bays.setAttribute("aria-hidden", "true");
     bays.style.cssText = "display:flex;justify-content:center;gap:4px;max-width:420px;margin:0 auto;padding:0 8px";
-    for (var k = 0; k < 7; k++) bays.innerHTML += '<span style="flex:1;min-width:0;border-bottom:5px solid #475569;border-radius:3px;padding-bottom:3px"><b style="display:block">' + vacSvg(48, 48).replace("<svg", '<svg style="max-width:100%"') + "</b></span>";
+    var WON = [17, 19, 23, 13, 11, 7, 4]; /* 충전대 7대: 앞의 3대가 조는 로봇 */
+    for (var k = 0; k < 7; k++) bays.innerHTML += '<span style="flex:1;min-width:0;border-bottom:5px solid #475569;border-radius:3px;padding-bottom:3px"><b style="display:block">' + vacSvg(56, 56, WON[k]).replace("<svg", '<svg style="max-width:100%"') + "</b></span>";
     function away() {
       var n = Math.min(7, window.fxOut || 0);
       Array.prototype.forEach.call(bays.querySelectorAll("b"), function (x, i) { x.style.visibility = i >= 7 - n ? "hidden" : "visible"; });
@@ -536,7 +538,7 @@
       lane.appendChild(bit); bits.push({ el: bit, x: x, y: y });
     }
     var vac = document.createElement("span");
-    vac.className = "vac"; vac.innerHTML = vacSvg(size, size);
+    vac.className = "vac"; vac.innerHTML = vacSvg(size, size, 13);
     lane.appendChild(vac);
     document.body.appendChild(lane);
     if (vac.animate) {

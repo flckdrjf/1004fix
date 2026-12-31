@@ -84,7 +84,7 @@
     ["font", "color", "textAlign", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderRadius", "lineHeight", "letterSpacing", "direction"].forEach(function (k) { ghost.style[k] = cs[k]; });
     ghost.style.backgroundColor = solid(box);
     bot.style.cssText = "position:absolute;left:0;top:" + ((r.height - w) / 2) + "px;width:" + w + "px;height:" + w + "px";
-    bot.innerHTML = window.fxVacSvg ? window.fxVacSvg(w, w) : "";
+    bot.innerHTML = window.fxVacSvg ? window.fxVacSvg(w, w, place === 2 ? 7 : place === 3 ? 11 : 4) : "";
     /* 순위별 로봇: 1등 보통, 2등 솔 하나만 도는 고장 난 로봇(비틀비틀), 3등 연기·불꽃 로봇 */
     if (place === 2 && bot.firstChild) {
       var arm = bot.querySelector(".br");
