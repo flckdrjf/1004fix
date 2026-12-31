@@ -24,7 +24,7 @@
 
   function route() {
     var p = String(location.pathname || "").toLowerCase().replace(/\/+$/, "");
-    var m = p.match(/^(?:\/(?:en|ko|ja|zh|hi|es|ar))?\/(tools|games)\/([a-z0-9-]+?)(?:\.html)?$/);
+    var m = p.match(/^(?:\/(?:en|ko|ja|zh-tw|zh|hi|es|ar))?\/(tools|games)\/([a-z0-9-]+?)(?:\.html)?$/);
     if (!m) return null;
     var slug = m[2];
     if (!G[slug]) return null;

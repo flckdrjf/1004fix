@@ -6,6 +6,11 @@ const PAGES = {
   "1004FIX — Free Online Tools, No Signup",
   "Free calculators, converters, image tools and games in your browser. No signup."
  ],
+ "zh-tw": [
+  "zh-TW",
+  "1004FIX — 免費線上工具，免註冊",
+  "免費的計算機、轉換器、圖片工具和小遊戲，在瀏覽器裡直接使用，免註冊。"
+ ],
  "zh": [
   "zh-CN",
   "1004FIX — 免费在线工具，无需注册",
@@ -32,7 +37,7 @@ const PAGES = {
   "حاسبات ومحولات وأدوات صور وألعاب مجانية داخل المتصفح دون تسجيل."
  ]
 };
-const ALT = "<link rel=\"alternate\" hreflang=\"en\" href=\"https://1004fix.pages.dev/en\">\n<link rel=\"alternate\" hreflang=\"zh-CN\" href=\"https://1004fix.pages.dev/zh\">\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://1004fix.pages.dev/ja\">\n<link rel=\"alternate\" hreflang=\"hi\" href=\"https://1004fix.pages.dev/hi\">\n<link rel=\"alternate\" hreflang=\"es\" href=\"https://1004fix.pages.dev/es\">\n<link rel=\"alternate\" hreflang=\"ar\" href=\"https://1004fix.pages.dev/ar\">\n<link rel=\"alternate\" hreflang=\"ko\" href=\"https://1004fix.pages.dev/\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://1004fix.pages.dev/\">";
+const ALT = "<link rel=\"alternate\" hreflang=\"en\" href=\"https://1004fix.pages.dev/en\">\n<link rel=\"alternate\" hreflang=\"zh-CN\" href=\"https://1004fix.pages.dev/zh\">\n<link rel=\"alternate\" hreflang=\"zh-TW\" href=\"https://1004fix.pages.dev/zh-tw\">\n<link rel=\"alternate\" hreflang=\"ja\" href=\"https://1004fix.pages.dev/ja\">\n<link rel=\"alternate\" hreflang=\"hi\" href=\"https://1004fix.pages.dev/hi\">\n<link rel=\"alternate\" hreflang=\"es\" href=\"https://1004fix.pages.dev/es\">\n<link rel=\"alternate\" hreflang=\"ar\" href=\"https://1004fix.pages.dev/ar\">\n<link rel=\"alternate\" hreflang=\"ko\" href=\"https://1004fix.pages.dev/\">\n<link rel=\"alternate\" hreflang=\"x-default\" href=\"https://1004fix.pages.dev/\">";
 const esc = (v) => v.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
 
 export function localize(html, code) {

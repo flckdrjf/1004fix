@@ -114,7 +114,7 @@
   var langQuiet = false;
 
   function readSavedLang() {
-    if (window.FIX_PAGE_LANG) return window.FIX_PAGE_LANG;
+    if (window.FIX_PAGE_LANG) return window.FIX_PAGE_LANG.split("-")[0];
     try {
       var v = String(localStorage.getItem(LANG_KEY) || "").toLowerCase().split("-")[0];
       if (v === "cn") {
@@ -1025,3 +1025,4 @@
   }
   try { Object.defineProperty(navigator, "share", { configurable: true, value: share }); } catch (e) {}
 })();
+;(function () { var s = document.createElement("script"); s.src = "/fx-tw.js"; document.head.appendChild(s); })();
