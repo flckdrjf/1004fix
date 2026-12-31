@@ -75,7 +75,7 @@
     try { if (localStorage.getItem("fx_motion") === "off") return; } catch (e) {} /* 「움직임 끄기」 */
     var r = box.getBoundingClientRect();
     if (!box.animate || r.width < 20 || r.height < 10 || r.bottom < 0 || r.top > innerHeight) return;
-    var cs = getComputedStyle(box), h = Math.max(26, Math.min(64, r.height)), w = Math.min(h * 2, r.width * 0.4), rtl = Math.random() < 0.5;
+    var cs = getComputedStyle(box), w = Math.min(Math.max(44, Math.min(96, r.height)), r.width * 0.4), rtl = Math.random() < 0.5;
     var lay = document.createElement("div"), ghost = document.createElement("div"), bot = document.createElement("div");
     lay.className = "fxclean"; lay.setAttribute("aria-hidden", "true");
     lay.style.cssText = "position:fixed;pointer-events:none;z-index:45;margin:0;direction:ltr;left:" + r.left + "px;top:" + r.top + "px;width:" + r.width + "px;height:" + r.height + "px";
@@ -83,15 +83,14 @@
     ghost.style.cssText = "position:absolute;inset:0;box-sizing:border-box;overflow:hidden;white-space:pre-wrap;word-break:break-all";
     ["font", "color", "textAlign", "paddingTop", "paddingRight", "paddingBottom", "paddingLeft", "borderRadius", "lineHeight", "letterSpacing", "direction"].forEach(function (k) { ghost.style[k] = cs[k]; });
     ghost.style.backgroundColor = solid(box);
-    bot.style.cssText = "position:absolute;left:0;bottom:0;width:" + w + "px;height:" + (w / 2) + "px";
-    bot.innerHTML = window.fxVacSvg ? window.fxVacSvg(w, w / 2) : "";
-    if (rtl && bot.firstChild) bot.firstChild.style.transform = "scaleX(-1)";
+    bot.style.cssText = "position:absolute;left:0;top:" + ((r.height - w) / 2) + "px;width:" + w + "px;height:" + w + "px";
+    bot.innerHTML = window.fxVacSvg ? window.fxVacSvg(w, w) : "";
     /* 순위별 로봇: 1등 보통, 2등 팔 하나만 도는 고장 난 로봇(비틀비틀), 3등 연기·불꽃 로봇 */
     if (place === 2 && bot.firstChild) {
       var arm = bot.querySelector(".br");
       if (arm) arm.remove();
       bot.firstChild.animate([{ rotate: "-9deg" }, { rotate: "7deg" }, { rotate: "-9deg" }], { duration: 260, iterations: 4 });
-    } else if (place === 3 && window.fxTrainKit) window.fxTrainKit(bot, w, w / 2, rtl ? 1 : -1);
+    } else if (place === 3 && window.fxTrainKit) window.fxTrainKit(bot, w, w, rtl ? 1 : -1);
     lay.appendChild(ghost); lay.appendChild(bot); document.documentElement.appendChild(lay);
     var t0 = (w / 2) / (r.width + w), t1 = 1 - t0, ms = 1000, gone = rtl ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
     bot.animate([{ transform: "translateX(" + (rtl ? r.width : -w) + "px)" }, { transform: "translateX(" + (rtl ? -w : r.width) + "px)" }], { duration: ms, fill: "forwards" });
