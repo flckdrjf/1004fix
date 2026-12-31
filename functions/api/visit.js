@@ -26,7 +26,7 @@ const DEFAULT_SALT = '1004fix-uv-v1';
 const DEFAULT_SINCE = '2026-12-29 16:00 KST';
 
 // Crawlers, headless browsers, CLI/script clients: read-only (never counted).
-const BOT_UA = /(bot|crawler|crawl|spider|slurp|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|curl|wget|python|axios|node-fetch|go-http|okhttp|java\/|postman|insomnia|uptime|monitor|pingdom|statuscake|datadog|newrelic|bingpreview|facebookexternalhit|embedly|validator)/i;
+const BOT_UA = /(bot|crawler|crawl|spider|slurp|headless|phantomjs|puppeteer|playwright|selenium|lighthouse|pagespeed|curl|wget|python|axios|node-fetch|go-http|okhttp|java\/|postman|insomnia|uptime|monitor|pingdom|statuscake|datadog|newrelic|bingpreview|facebookexternalhit|embedly|validator|yeti|mediapartners|google-inspectiontool|googleother|apis-google|daum\/|kakaotalk-scrap)/i;
 
 // Per-isolate memory of hashes counted in the last hour. KV reads can be
 // served from a 60 s edge cache (including cached "key absent" lookups), so
