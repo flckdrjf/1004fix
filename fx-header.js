@@ -383,60 +383,27 @@
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
     });
   }
-  /* 꽃 로봇: 얼굴 없이 꽃 자체가 몸통. 화면 말에 따라 무궁화·장미·벚꽃·모란·연꽃·카네이션·재스민.
-     꽃잎(.pt)이 흔들리며 청소하고, L·R 은 왼쪽·오른쪽 꽃잎 */
-  function petal(d, fill, stroke, a, i, about) {
-    var y = about || 0;
-    return '<g transform="rotate(' + a + ' 0 ' + y + ')"><path class="pt ' + (((a % 360) + 360) % 360 < 180 ? "R" : "L") + '" d="' + d + '" fill="' + fill + '" stroke="' + stroke +
-      '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" style="transform-origin:0px ' + y + 'px;animation-delay:-' + ((i % 2) * 0.28) + 's"/></g>';
-  }
-  function ring(n, d, fill, stroke, off) {
-    var out = "";
-    for (var i = 0; i < n; i++) out += petal(d, fill, stroke, i * 360 / n + (off || 0), i);
-    return out;
-  }
-  function flower(lang) {
-    var c = "#7d0a1f", y = 0, f;
-    if (lang === "ko") {
-      c = "#a02a6c";
-      f = ring(5, "M0 0C-75 -30 -70 -112 -22 -104C-12 -106 -6 -96 0 -100C6 -96 12 -106 22 -104C70 -112 75 -30 0 0Z", "#f6a9d1", c) + ring(5, "M0 0L-17 -62Q0 -72 17 -62Z", "#c2185b", "#c2185b");
-    } else if (lang === "ja") {
-      c = "#d6487a";
-      f = ring(5, "M0 0C-55 -28 -66 -92 -34 -104C-18 -108 -8 -96 0 -84C8 -96 18 -108 34 -104C66 -92 55 -28 0 0Z", "#ffc3d8", c);
-    } else if (lang === "zh") {
-      c = "#8e1025";
-      f = ring(8, "M0 0C-52 -34 -55 -100 -20 -100C-10 -112 10 -112 20 -100C55 -100 52 -34 0 0Z", "#e53950", c) + ring(8, "M0 0C-36 -26 -34 -74 0 -68C34 -74 36 -26 0 0Z", "#ff6b7d", c, 22.5);
-    } else if (lang === "hi") {
-      c = "#a02763"; y = 26;
-      f = [[-125, "#f48fb1"], [125, "#f48fb1"], [-88, "#f48fb1"], [88, "#f48fb1"], [-55, "#f06292"], [55, "#f06292"], [-26, "#ec407a"], [26, "#ec407a"], [0, "#f06292"]].map(function (p, i) {
-        return petal("M0 30C-34 -2 -26 -74 0 -108C26 -74 34 -2 0 30Z", p[1], c, p[0], i, 30);
-      }).join("");
-    } else if (lang === "es") {
-      var fr = "M0 0L-46 -82L-34 -80L-30 -100L-17 -88L-9 -106L0 -92L9 -106L17 -88L30 -100L34 -80L46 -82Z";
-      c = "#a51d14";
-      f = ring(8, fr, "#ff5a4d", c) + '<g transform="scale(.72)">' + ring(8, fr, "#ff8a70", c, 22.5) + "</g>";
-    } else if (lang === "ar") {
-      c = "#2f8f6b";
-      f = ring(6, "M0 0C-26 -22 -34 -68 0 -108C34 -68 26 -22 0 0Z", "#ffffff", c) + ring(6, "M0 -52L0 -88", "none", "#bfe6d6");
-    } else {
-      f = ring(2, "M-14 74Q-50 130 -100 100Q-70 60 -14 74Z", "#4cc36a", "#1f7a39") + ring(5, "M0 0C-80 -18 -74 -100 0 -100C74 -100 80 -18 0 0Z", "#d81e3f", c) +
-        ring(5, "M0 0C-58 -14 -54 -76 0 -76C54 -76 58 -14 0 0Z", "#ee3b5b", c, 36);
-    }
-    f += '<circle cy="' + y + '" r="14" fill="' + c + '" opacity=".22"/>';
-    for (var i = 0; i < 12; i++) {
-      var r = 10 * Math.sqrt((i + 0.5) / 12), a = i * 2.39996;
-      f += '<circle cx="' + (r * Math.cos(a)).toFixed(1) + '" cy="' + (y + r * Math.sin(a)).toFixed(1) + '" r="' + (i % 2 ? 1.8 : 2.4) + '" fill="#f2cf6b"/>';
-    }
-    return f;
-  }
+  /* 위에서 본 금화 모양 로봇청소기(직접 그린 그림, 배경 투명). 양옆 솔(.br)이 돌며 청소 */
   function vacSvg(w, h) {
-    if (!document.getElementById("fxFlowerCss")) {
-      var css = document.createElement("style"); css.id = "fxFlowerCss";
-      css.textContent = ".pt{animation:fxPetal .28s ease-in-out infinite alternate}@keyframes fxPetal{from{rotate:-9deg}to{rotate:9deg}}#fxDock .pt{animation-duration:1.3s}#fxDock .doze .pt,html.fx-still .pt{animation:none}";
+    if (!document.getElementById("fxVacCss")) {
+      var css = document.createElement("style"); css.id = "fxVacCss";
+      css.textContent = ".br{animation:fxBrush .35s linear infinite}@keyframes fxBrush{to{rotate:360deg}}#fxDock .br{animation-duration:1.2s}#fxDock .doze .br,html.fx-still .br{animation:none}";
       document.head.appendChild(css);
     }
-    var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
-    return '<svg viewBox="-130 -130 260 260" width="' + w + '" height="' + h + '" data-flower="' + lang + '">' + flower(lang) + "</svg>";
+    var brush = function (x) {
+      var out = '<g transform="translate(' + x + ' -72)"><g class="br">';
+      [0, 120, 240].forEach(function (a) { out += '<path transform="rotate(' + a + ')" d="M0 0Q10 -20 4 -42" fill="none" stroke="#6b4c00" stroke-width="5" stroke-linecap="round"/>'; });
+      return out + '<circle r="10" fill="#e8b923" stroke="#6b4c00" stroke-width="2"/></g></g>';
+    };
+    return '<svg viewBox="-130 -130 260 260" width="' + w + '" height="' + h + '">' + brush(-78) + brush(78) +
+      '<circle r="102" fill="#e8b923" stroke="#8a6300" stroke-width="5"/>' +
+      [30, 40, 50, 60, 70, 80, 90, 100, 110, 120, 130, 140, 150].map(function (a) { return '<path transform="rotate(' + a + ')" d="M87 0H100" stroke="#8a6300" stroke-width="3" stroke-linecap="round"/>'; }).join("") + /* 동전 톱니 */
+      '<path d="M-99 -12A100 100 0 0 1 99 -12" fill="none" stroke="#8a6300" stroke-width="13" stroke-linecap="round"/>' +
+      '<circle r="82" fill="#f7d25a" stroke="#b98900" stroke-width="5"/>' +
+      '<circle cy="-28" r="33" fill="#a87b08" stroke="#fff0b3" stroke-width="4"/><circle cy="-28" r="20" fill="#ffe58a"/><circle cy="-28" r="8" fill="#a87b08"/>' +
+      '<rect x="-36" y="24" width="72" height="30" rx="15" fill="#a87b08"/>' +
+      '<g fill="none" stroke="#fff0b3" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><circle cx="-17" cy="39" r="8"/><path d="M-17 29V39"/><path d="M9 41L18 32L27 41M12 39V47H24V39"/></g>' +
+      '<circle cy="68" r="4" fill="#4ade80"/></svg>';
   }
   /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
   window.fxVacSvg = function (w, h) { return vacSvg(w, h); };
@@ -516,10 +483,6 @@
     function put() {
       var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
       t.textContent = CHARGE[l] || CHARGE.en;
-      Array.prototype.forEach.call(bays.querySelectorAll("b"), function (x) {
-        var now = x.firstChild && x.firstChild.getAttribute("data-flower");
-        if (now && now !== l) x.innerHTML = vacSvg(48, 48).replace("<svg", '<svg style="max-width:100%"');
-      });
     }
     put();
     new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
