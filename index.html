@@ -220,13 +220,7 @@
 
   /* 큰 방문자 숫자판 */
   #fxBigVisit{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;box-sizing:border-box;min-height:104px;max-width:640px;margin:12px auto 0;padding:10px 6px;border-radius:16px;background:#0f172a;border:2px solid #334155;color:#fff;box-shadow:0 8px 24px rgba(15,23,42,.18)}
-  #fxBigVisit{position:relative;overflow:hidden}
   #fxBigVisit .fxbv-hi{min-height:20px;font-size:15px;font-weight:800;line-height:20px;color:#fde047;text-align:center}
-  #fxBigVisit .fxbv-sky{position:absolute;inset:0;pointer-events:none}
-  #fxBigVisit .fxbv-sky.back{z-index:0}#fxBigVisit .fxbv-sky.front{z-index:2}
-  #fxBigVisit .fxbv-label,#fxBigVisit .fxbv-digits,#fxBigVisit .fxbv-hi{position:relative;z-index:1}
-  #fxBigVisit .fxbv-sky i{position:absolute;width:5px;height:5px;border-radius:50%;opacity:0;animation:fxbvPop 1s ease-out}
-  @keyframes fxbvPop{0%{opacity:1;transform:translate(0,0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}
   #fxVisitWhy{max-width:640px;margin:6px auto 0;padding:0 6px;text-align:center;font-size:12.5px;line-height:1.5;opacity:.75}
   #fxBigVisit .fxbv-label{font-size:22px;font-weight:900;letter-spacing:.22em;line-height:1;color:#fbbf24}
   #fxBigVisit .fxbv-digits{display:flex;justify-content:center;gap:2px;width:100%;min-height:46px;font:900 30px/46px ui-monospace,SFMono-Regular,Consolas,Menlo,monospace;letter-spacing:0}

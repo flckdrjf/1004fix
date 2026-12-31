@@ -357,29 +357,120 @@
     }
   }
 
-  /* 들어오자마자 숫자판 안에서 작은 폭죽(약 1초). 움직임 줄이기 설정이면 안 함 */
+  /* 들어오자마자: 검색 단추(네이버·다음…) 양옆에서 폭죽이 솟아 숫자판 둘레에서 터짐. 1.2초 올라가 터지고 1.5초에 숫자가 +1, 그 뒤 청소 로봇이 치움. 소리 없음. 누르기는 그대로 되고, 움직임 줄이기 설정이면 안 함 */
+  /* 돌려주는 약속은 출발 1.5초 뒤에 끝남: 숫자 +1 을 거기에 맞춤 */
+  var BURST = 1500, RISE = 1.2;
   function firework() {
-    var box = document.getElementById("fxBigVisit");
-    if (!box || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    var colors = ["#fde047", "#f87171", "#60a5fa", "#4ade80", "#f472b6", "#fb923c"];
-    /* 올 때마다 다른 자리: 숫자 뒤(어디든)와 앞(숫자를 가리지 않게 위·아래 가장자리만)을 번갈아 */
-    var skies = [0, 1].map(function (z) {
-      var sky = document.createElement("span");
-      sky.className = "fxbv-sky " + (z ? "front" : "back"); sky.setAttribute("aria-hidden", "true");
-      return sky;
+    return new Promise(function (burst) {
+      function go() { setTimeout(function () {
+        if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) launch(); else park();
+        setTimeout(burst, BURST);
+      }, 60); }
+      if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
     });
-    for (var b = 0; b < 6; b++) {
-      var front = b % 2, x = 6 + Math.random() * 88;
-      var y = front ? (Math.random() < 0.5 ? 6 + Math.random() * 12 : 82 + Math.random() * 12) : 12 + Math.random() * 76;
-      var delay = (b * 0.09 + Math.random() * 0.08).toFixed(2), turn = Math.random();
-      for (var i = 0; i < 12; i++) {
-        var s = document.createElement("i"), a = (i + turn) * Math.PI / 6, r = (front ? 14 : 30) + (i % 3) * (front ? 5 : 10);
-        s.style.cssText = "left:" + x.toFixed(1) + "%;top:" + y.toFixed(1) + "%;background:" + colors[(i + b) % colors.length] + ";animation-delay:" + delay + "s;--x:" + Math.round(Math.cos(a) * r) + "px;--y:" + Math.round(Math.sin(a) * r) + "px";
-        skies[front].appendChild(s);
+  }
+  function vacSvg(w, h) {
+    var brush = function (cx) { return '<g class="br" stroke="#f59e0b" stroke-width="2.5" stroke-linecap="round"><path d="M' + (cx - 9) + ' 42h18M' + cx + ' 35v14M' + (cx - 6) + ' 37l12 10M' + (cx + 6) + ' 37l-12 10"/></g>'; };
+    return '<svg viewBox="0 0 100 50" width="' + w + '" height="' + h + '">' + brush(12) + brush(88) +
+      '<path d="M6 34q0-14 44-14t44 14v4q0 6-8 6H14q-8 0-8-6z" fill="#334155" stroke="#0f172a" stroke-width="1.5"/>' +
+      '<ellipse cx="50" cy="28" rx="30" ry="9" fill="#e2e8f0" stroke="#64748b"/><rect x="38" y="12" width="24" height="13" rx="6" fill="#2563eb" stroke="#1e3a8a"/>' +
+      '<circle cx="45" cy="18" r="2.6" fill="#fff"/><circle cx="55" cy="18" r="2.6" fill="#fff"/><circle cx="50" cy="33" r="2.5" fill="#22c55e"/></svg>';
+  }
+  /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
+  var CHARGE = { ko: "🔋 충전 중… 청소 끝!", en: "🔋 Charging… all clean!", es: "🔋 Cargando… ¡todo limpio!", ja: "🔋 充電中… お掃除完了！", zh: "🔋 充电中… 打扫完毕！", hi: "🔋 चार्ज हो रहा है… सफ़ाई पूरी!", ar: "🔋 قيد الشحن… تم التنظيف!" };
+  function park() {
+    if (!document.getElementById("fxBigVisit") || document.getElementById("fxDock")) return;
+    var d = document.createElement("div"), t = document.createElement("p");
+    d.id = "fxDock";
+    d.style.cssText = "text-align:center;padding:14px 0 18px";
+    d.innerHTML = '<div aria-hidden="true" style="display:inline-block;position:relative;padding:0 14px 6px;border-bottom:6px solid #475569;border-radius:4px">' + vacSvg(110, 55) +
+      '<span style="position:absolute;right:0;bottom:0;width:12px;height:42px;border-radius:5px 5px 0 0;background:#475569"><i style="position:absolute;left:3px;top:5px;width:6px;height:6px;border-radius:50%;background:#22c55e;box-shadow:0 0 6px #22c55e"></i></span></div>';
+    t.style.cssText = "margin:4px 0 0;font-size:13px;font-weight:800";
+    function put() {
+      var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+      t.textContent = CHARGE[l] || CHARGE.en;
+    }
+    put();
+    new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    d.appendChild(t); document.body.appendChild(d);
+  }
+  /* 바닥 로봇 청소기(직접 그린 것): 화면 너비의 1/5, 화면 아래를 왔다 갔다 하며 색종이를 치우고 나감. 방문마다 한 번, 누르기는 그대로 통과 */
+  function robot(st, colors) {
+    var wide = document.documentElement.clientWidth, w = Math.round(wide / 5), h = Math.round(w * 0.5);
+    var floor = 0; /* 화면 아래에 붙은 광고가 있으면 그 위로 다님 */
+    Array.prototype.forEach.call(document.querySelectorAll("ins.adsbygoogle"), function (a) {
+      var r = a.getBoundingClientRect();
+      if (r.height > 0 && r.bottom >= window.innerHeight - 2 && r.top > window.innerHeight / 2) floor = Math.max(floor, window.innerHeight - r.top);
+    });
+    var START = 1.5, TIME = 3.0, FIRST = TIME * 0.34; /* 숫자 +1 과 함께 나와 3초 안에 치우고 나감. FIRST: 처음 오른쪽 끝까지 가는 시간 */
+    st.textContent += ".fxfl{position:fixed;left:0;width:100%;overflow:hidden;pointer-events:none;z-index:41}.fxfl i{position:absolute;width:8px;height:5px;bottom:4px;opacity:0;animation:fxflFall .6s ease-in forwards,fxfwGone .15s forwards}" +
+      ".fxfl .vac{position:absolute;left:0;bottom:0;opacity:0;animation:fxflRun " + TIME + "s ease-in-out forwards}.fxfl .br{transform-box:fill-box;transform-origin:center;animation:fxflSpin .35s linear infinite}" +
+      "@keyframes fxflFall{from{opacity:0;translate:0 -110px;rotate:0deg}30%{opacity:1}to{opacity:1;translate:0 0;rotate:200deg}}" +
+      "@keyframes fxflRun{0%{opacity:1;transform:translateX(" + -w + "px)}34%{transform:translateX(" + (wide - w) + "px)}62%{transform:translateX(0)}78%{transform:translateX(" + Math.round(wide * 0.45) + "px)}100%{opacity:1;transform:translateX(" + wide + "px)}}" +
+      "@keyframes fxflSpin{to{transform:rotate(360deg)}}";
+    var lane = document.createElement("div");
+    lane.className = "fxfl"; lane.setAttribute("aria-hidden", "true");
+    lane.style.bottom = floor + "px"; lane.style.height = (h + 120) + "px";
+    for (var c = 0; c < 24; c++) {
+      var bit = document.createElement("i"), x = 4 + Math.random() * (wide - 12);
+      bit.style.cssText = "left:" + Math.round(x) + "px;background:" + colors[c % colors.length] + ";animation-delay:" + (0.95 + Math.random() * 0.45).toFixed(2) + "s," + (START + FIRST * Math.min(1, x / wide)).toFixed(2) + "s";
+      lane.appendChild(bit);
+    }
+    var vac = document.createElement("span");
+    vac.className = "vac"; vac.style.animationDelay = START + "s";
+    vac.innerHTML = vacSvg(w, h);
+    lane.appendChild(vac);
+    document.body.appendChild(lane);
+    setTimeout(function () { lane.remove(); park(); }, (START + TIME) * 1000 + 100);
+  }
+  function launch() {
+    var box = document.getElementById("fxBigVisit"), from = document.getElementById("fxPortalChips") || document.getElementById("fxPortal");
+    if (!box || !from || !from.getBoundingClientRect().width) return;
+    var st = document.createElement("style");
+    st.textContent = ".fxfw{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:40}.fxfw i{position:absolute;opacity:0;border-radius:50%}" +
+      ".fxfw .up{width:5px;height:16px;border-radius:3px;animation:fxfwUp 1.2s cubic-bezier(.25,.6,.45,1) forwards}.fxfw .pop{width:6px;height:6px;animation:fxfwPop .85s ease-out forwards}" +
+      ".fxfw .tube{position:absolute;width:16px;height:28px;border-radius:4px 4px 2px 2px;background:repeating-linear-gradient(135deg,#ef4444 0 6px,#fde047 6px 12px);box-shadow:0 0 0 1.5px rgba(15,23,42,.45);animation:fxfwGone .25s forwards}" +
+      ".fxfw .tube::before{content:'';position:absolute;left:-2px;right:-2px;top:-4px;height:7px;border-radius:50%;background:#334155}" +
+      "@keyframes fxfwGone{to{opacity:0;transform:scale(.3)}}" +
+      "@keyframes fxfwUp{0%{opacity:1;transform:translate(0,0)}85%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}" +
+      "@keyframes fxfwPop{0%{opacity:1;transform:translate(0,0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}";
+    var sky = document.createElement("div"), colors = ["#f59e0b", "#ef4444", "#3b82f6", "#22c55e", "#ec4899", "#f97316"];
+    sky.className = "fxfw"; sky.setAttribute("aria-hidden", "true");
+    var ox = window.pageXOffset, oy = window.pageYOffset, b = box.getBoundingClientRect(), f = from.getBoundingClientRect();
+    var row = from.children.length ? [from.children[0].getBoundingClientRect(), from.children[from.children.length - 1].getBoundingClientRect()] : [f, f];
+    var ends = [Math.max(8, Math.min(row[0].left, row[1].left) - 10), Math.min(window.innerWidth - 8, Math.max(row[0].right, row[1].right) + 10)];
+    function dot(cls, x, y, dx, dy, color, delay) {
+      var d = document.createElement("i");
+      d.className = cls;
+      d.style.cssText = "left:" + Math.round(x + ox) + "px;top:" + Math.round(y + oy) + "px;background:" + color + ";animation-delay:" + delay.toFixed(2) + "s;--x:" + Math.round(dx) + "px;--y:" + Math.round(dy) + "px";
+      sky.appendChild(d);
+    }
+    for (var n = 0; n < 6; n++) {
+      var side = n % 2, sx = ends[side], sy = f.top + f.height / 2;
+      /* 터지는 자리는 매번 다르게: 숫자가 가려지지 않게 판의 위·아래 가장자리 근처 */
+      var tx = b.left + b.width * (side ? 0.55 + Math.random() * 0.4 : 0.05 + Math.random() * 0.4);
+      var ty = Math.random() < 0.6 ? b.top - 6 + Math.random() * 24 : b.bottom - 22 + Math.random() * 30;
+      var delay = (n >> 1) * 0.15 + Math.random() * 0.08, color = colors[(n + Math.floor(Math.random() * 6)) % 6];
+      dot("up", sx, sy, tx - sx, ty - sy, color, delay);
+      sky.lastChild.style.animationDuration = (RISE - delay).toFixed(2) + "s"; /* 모두 같은 순간에 도착 */
+      for (var k = 0; k < 14; k++) {
+        var a = k * Math.PI / 7 + Math.random() * 0.3, r = 26 + (k % 3) * 12;
+        dot("pop", tx, ty, Math.cos(a) * r, Math.sin(a) * r, k % 2 ? color : colors[k % 6], RISE);
       }
     }
-    skies.forEach(function (sky) { box.appendChild(sky); });
-    setTimeout(function () { skies.forEach(function (sky) { box.removeChild(sky); }); }, 1700);
+    /* 검색 옆 발사통 둘: 로봇 청소기가 나오면 치워짐 */
+    ends.forEach(function (x) {
+      var t = document.createElement("i");
+      t.className = "tube";
+      t.style.cssText = "left:" + Math.round(x + ox - 8) + "px;top:" + Math.round(f.top + oy + f.height / 2 - 4) + "px;opacity:1;animation-delay:2s";
+      sky.appendChild(t);
+    });
+    var seen = false;
+    try { seen = sessionStorage.getItem("fx_robot") === "1"; sessionStorage.setItem("fx_robot", "1"); } catch (e) {}
+    if (!seen) robot(st, colors); else park();
+    sky.style.height = Math.round(f.bottom + oy + 80) + "px";
+    document.head.appendChild(st); document.body.appendChild(sky);
+    setTimeout(function () { sky.remove(); st.remove(); }, seen ? 3000 : 6200);
   }
   var HELLO = { ko: "🎉 어서 오세요! {n}번째 방문", en: "🎉 Welcome! You are visit #{n}", es: "🎉 ¡Bienvenido! Visita n.º {n}", ja: "🎉 ようこそ！{n}番目の訪問です", zh: "🎉 欢迎！您是第{n}次访问", hi: "🎉 स्वागत है! विज़िट #{n}", ar: "🎉 أهلًا! أنت الزيارة رقم {n}" };
   function hello(n) {
@@ -396,7 +487,7 @@
   }
   function loadVisitorCount() {
     if (visitPromise || typeof fetch !== "function") return;
-    firework();
+    var burst = firework();
     visitPromise = fetch("/api/visit", { method: "GET", cache: "no-store", credentials: "omit", headers: { Accept: "application/json" } })
       .then(function (r) { return r && r.ok ? r.json() : null; })
       .then(function (d) {
@@ -406,11 +497,11 @@
         var up = d.counted === true && d.count > 0;
         lastVisitCount = up ? d.count - 1 : d.count;
         renderVisitorBadges(lastVisitCount);
-        if (up) setTimeout(function () {
+        if (up) burst.then(function () {
           lastVisitCount = Math.max(d.count, lastVisitCount);
           renderVisitorBadges(lastVisitCount);
           hello(d.count);
-        }, 1500);
+        });
         return d;
       })
       .catch(function () { return null; });
