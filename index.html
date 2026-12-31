@@ -228,10 +228,10 @@
   #fxBigVisit .fxbv-cell span{display:block}
   #fxBigVisit .fxbv-cell>span>span{height:46px}
   #fxBigVisit .fxbv-new{color:#fde047;box-shadow:0 0 0 2px #fde047}
-  #fxBigVisit .fxbv-roll{animation:fxbv-roll 1.1s cubic-bezier(.3,.7,.2,1) forwards}
+  #fxBigVisit .fxbv-roll{animation:fxbv-roll 1.6s cubic-bezier(.45,.05,.55,.95) forwards}
   @keyframes fxbv-roll{to{transform:translateY(-46px)}}
   @media (max-width:400px){#fxBigVisit .fxbv-digits{font-size:24px;gap:1px}}
-  @media (prefers-reduced-motion:reduce){#fxBigVisit .fxbv-roll{animation-duration:.01s}}
+  html.fx-still #fxBigVisit .fxbv-roll{animation-duration:.01s}
   /* Shared geometry: hero portal bar == internal search bar (#fxIndexTop .fxr-searchrow) */
   :root{--fx-bar-max:640px;--fx-bar-h:48px;--fx-bar-radius:16px}
 

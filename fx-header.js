@@ -360,10 +360,14 @@
   /* 들어오자마자: 검색 단추(네이버·다음…) 양옆에서 폭죽이 솟아 숫자판 둘레에서 터짐. 1.2초 올라가 터지고 1.5초에 숫자가 +1, 그 뒤 청소 로봇이 치움. 소리 없음. 누르기는 그대로 되고, 움직임 줄이기 설정이면 안 함 */
   /* 돌려주는 약속은 출발 1.5초 뒤에 끝남: 숫자 +1 을 거기에 맞춤 */
   var BURST = 1500, RISE = 1.2;
+  var stillNow = false;
+  try { stillNow = localStorage.getItem("fx_motion") === "off"; } catch (e) {}
+  if (stillNow) document.documentElement.classList.add("fx-still");
+  function still() { return stillNow; }
   function firework() {
     return new Promise(function (burst) {
       function go() { setTimeout(function () {
-        if (!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) launch(); else park();
+        if (!still()) launch(); else park();
         setTimeout(burst, BURST);
       }, 60); }
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", go); else go();
@@ -378,6 +382,27 @@
   }
   /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
   window.fxVacSvg = function (w, h) { return vacSvg(w, h); };
+  /* 움직임 끄기/켜기: 기기 설정과 상관없이 보여 주고, 원하는 사람만 끔(이 브라우저에 기억) */
+  var MOVE = { ko: ["🎆 움직임 끄기", "🎆 움직임 켜기"], en: ["🎆 Animations off", "🎆 Animations on"], es: ["🎆 Quitar animación", "🎆 Activar animación"], ja: ["🎆 動きを止める", "🎆 動きを出す"], zh: ["🎆 关闭动画", "🎆 开启动画"], hi: ["🎆 एनिमेशन बंद", "🎆 एनिमेशन चालू"], ar: ["🎆 إيقاف الحركة", "🎆 تشغيل الحركة"] };
+  function moveButton() {
+    var portal = document.getElementById("fxPortal");
+    if (!portal || document.getElementById("fxMove")) return;
+    var line = document.createElement("div"), b = document.createElement("button");
+    line.style.cssText = "display:flex;justify-content:flex-end;margin:0 0 4px";
+    b.type = "button"; b.id = "fxMove";
+    b.style.cssText = "padding:6px 11px;border-radius:999px;border:1.5px solid #f59e0b;background:#0f172a;color:#fde047;font:800 12px/1.2 system-ui,sans-serif;cursor:pointer";
+    function name() { var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase(); b.textContent = (MOVE[l] || MOVE.en)[still() ? 1 : 0]; }
+    name(); new MutationObserver(name).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+    b.addEventListener("click", function () {
+      var off = !still();
+      try { localStorage.setItem("fx_motion", off ? "off" : "on"); } catch (e) {}
+      stillNow = off; document.documentElement.classList.toggle("fx-still", off); name();
+      if (off) { Array.prototype.forEach.call(document.querySelectorAll(".fxfw, .fxfl"), function (n) { n.remove(); }); park(); }
+      else if (!document.querySelector(".fxfw, .fxfl")) launch(true);
+    });
+    line.appendChild(b); portal.insertBefore(line, portal.firstChild);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", moveButton); else moveButton();
   var CHARGE = { ko: "🔋 충전 중… 청소 끝!", en: "🔋 Charging… all clean!", es: "🔋 Cargando… ¡todo limpio!", ja: "🔋 充電中… お掃除完了！", zh: "🔋 充电中… 打扫完毕！", hi: "🔋 चार्ज हो रहा है… सफ़ाई पूरी!", ar: "🔋 قيد الشحن… تم التنظيف!" };
   function park() {
     if (!document.getElementById("fxBigVisit") || document.getElementById("fxDock")) return;
@@ -433,18 +458,18 @@
     document.body.appendChild(lane);
     setTimeout(function () { lane.remove(); park(); }, (START + TIME) * 1000 + 100);
   }
-  function launch() {
+  function launch(again) {
     var box = document.getElementById("fxBigVisit"), input = document.getElementById("fxPortalInput"), from = input && input.parentNode;
     if (!box || !from || !from.getBoundingClientRect().width) return;
     var st = document.createElement("style");
     st.textContent = ".fxfw{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:1000}.fxfw i{position:absolute;opacity:0;border-radius:50%}" +
-      ".fxfw .up{width:5px;height:16px;border-radius:3px;animation:fxfwUp 1.2s cubic-bezier(.25,.6,.45,1) forwards}.fxfw .pop{width:6px;height:6px;animation:fxfwPop .85s ease-out forwards}" +
+      ".fxfw .up{width:8px;height:22px;border-radius:4px;box-shadow:0 0 8px 2px rgba(253,224,71,.8);animation:fxfwUp 1.2s cubic-bezier(.25,.6,.45,1) forwards}.fxfw .pop{width:var(--d);height:var(--d);box-shadow:0 0 6px 2px currentColor;animation:fxfwPop 1.4s cubic-bezier(.15,.7,.4,1) forwards}" +
       ".fxfw .gun,.fxfw .doll{position:absolute;display:block;border-radius:0;opacity:1;animation:fxfwGone .25s 2s forwards}.fxfw .gun svg{display:block;animation:fxfwKick .25s .15s}" +
-      ".fxfw .spark{width:7px;height:7px;background:#fde047;box-shadow:0 0 7px 3px #f97316;animation:fxfwSpark .12s steps(2) infinite alternate,fxfwGone .1s .2s forwards;opacity:1}" +
+      ".fxfw .spark{width:7px;height:7px;background:#fde047;box-shadow:0 0 7px 3px #f97316;animation:fxfwSpark .26s steps(2) infinite alternate,fxfwGone .1s .2s forwards;opacity:1}" +
       "@keyframes fxfwSpark{from{transform:scale(.6)}to{transform:scale(1.3)}}@keyframes fxfwKick{40%{transform:translate(0,5px)}}" +
       "@keyframes fxfwGone{to{opacity:0;transform:scale(.3)}}" +
       "@keyframes fxfwUp{0%{opacity:1;transform:translate(0,0)}85%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y))}}" +
-      "@keyframes fxfwPop{0%{opacity:1;transform:translate(0,0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1)}}";
+      "@keyframes fxfwPop{0%{opacity:1;transform:translate(0,0) scale(.6)}70%{opacity:1}100%{opacity:0;transform:translate(var(--x),calc(var(--y) + 22px)) scale(1)}}";
     var sky = document.createElement("div"), colors = ["#f59e0b", "#ef4444", "#3b82f6", "#22c55e", "#ec4899", "#f97316"];
     sky.className = "fxfw"; sky.setAttribute("aria-hidden", "true");
     var ox = window.pageXOffset, oy = window.pageYOffset, b = box.getBoundingClientRect(), f = from.getBoundingClientRect();
@@ -452,6 +477,7 @@
     var tab = document.querySelector('#fxHeader a[href*="games"]'), g = tab && tab.getBoundingClientRect();
     var aim = g && g.width && g.bottom > 0 ? { x: g.left + g.width / 2, y: g.top + g.height / 2 } : { x: b.left + b.width / 2, y: Math.max(20, b.top - 30) };
     var ends = [f.left + 24, f.right - 34], gy = f.top - 2;
+    var big = Math.max(1, Math.min(2, window.innerWidth / 640)); /* 큰 화면일수록 크게 터짐 */
     function dot(cls, x, y, dx, dy, color, delay) {
       var d = document.createElement("i");
       d.className = cls;
@@ -476,19 +502,20 @@
       dot("spark", x + (side ? 9 : -13), gy - 24, 0, 0, "#fde047", 0).style.animationDelay = "0s";
       for (var n = 0; n < 3; n++) {
         /* 터지는 자리는 매번 조금씩 다르게, 「게임」 단추 둘레 */
-        var tx = aim.x + (side ? 1 : -1) * (8 + Math.random() * 70), ty = aim.y - 26 + Math.random() * 56;
+        var tx = aim.x + (side ? 1 : -1) * (8 + Math.random() * 90) * big, ty = aim.y + (n * 34 - 6 + Math.random() * 30) * big;
         var delay = 0.15 + n * 0.14 + Math.random() * 0.06, color = colors[(n * 2 + side + Math.floor(Math.random() * 6)) % 6];
         var ball = dot("up", mx - 2, my - 8, tx - mx, ty - my, color, delay);
         ball.style.animationDuration = (RISE - delay).toFixed(2) + "s"; /* 모두 같은 순간에 도착 */
         ball.style.rotate = "0deg";
-        for (var k = 0; k < 14; k++) {
-          var a = k * Math.PI / 7 + Math.random() * 0.3, r = 26 + (k % 3) * 12;
-          dot("pop", tx, ty, Math.cos(a) * r, Math.sin(a) * r, k % 2 ? color : colors[k % 6], RISE);
+        for (var k = 0; k < 24; k++) {
+          var a = k * Math.PI / 12 + Math.random() * 0.2, r = (36 + (k % 3) * 22) * big, c = k % 2 ? color : colors[k % 6];
+          var bit = dot("pop", tx, ty, Math.cos(a) * r, Math.sin(a) * r, c, RISE);
+          bit.style.color = c; bit.style.setProperty("--d", Math.round(7 * big) + "px");
         }
       }
     });
     var seen = false;
-    try { seen = sessionStorage.getItem("fx_robot") === "1"; sessionStorage.setItem("fx_robot", "1"); } catch (e) {}
+    try { seen = !again && sessionStorage.getItem("fx_robot") === "1"; sessionStorage.setItem("fx_robot", "1"); } catch (e) {}
     if (!seen) robot(st, colors); else park();
     sky.style.height = Math.round(f.bottom + oy + 80) + "px";
     document.head.appendChild(st); document.body.appendChild(sky);

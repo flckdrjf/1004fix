@@ -33,12 +33,12 @@
     ".fxk-card iframe{display:block;width:100%;height:520px;border:0}.fxk-card>.fxh-card{border:0;border-radius:0;box-shadow:none}.fxk-card>.fxh-card>h3,.fxk-list>.fxh-card>h3{display:none}" +
     ".fxk-cup{position:relative;display:inline-block;line-height:1;font-style:normal}.c1{font-size:54px}.c2{font-size:36px}.c3{font-size:26px}" +
     ".fxk-cup::after{content:'✦';position:absolute;top:-4px;right:-6px;font-size:.45em;color:#fff;text-shadow:0 0 4px #f5b301,0 0 8px #fff;animation:fxkShine 1.3s ease-in-out infinite}.fxk-cup.c2::after{animation-delay:.45s}.fxk-cup.c3::after{animation-delay:.9s}" +
-    "@keyframes fxkShine{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}@media (prefers-reduced-motion:reduce){.fxk-cup::after{animation:none;opacity:.8}}" +
+    "@keyframes fxkShine{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}html.fx-still .fxk-cup::after{animation:none;opacity:.8}" +
     "#tools .section-head .eyebrow{display:none}#tools.fxk-on .tool-group{display:none}.fxk-card{position:relative}.fxk-card>.fxk-star{position:absolute;top:8px;inset-inline-end:8px}.fxk-card:not([data-id=calculator])>a{padding-inline-end:44px}" +
     ".fxk-list{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 8px}.fxk-list>a{grid-column:1}.fxk-list>.fxk-star{grid-column:2}.fxk-list>.fxh-card{grid-column:1/-1}.fxk-list>a{display:block;padding:12px 16px;border:1.5px solid var(--border-strong,#cfd9e6);border-radius:16px;background:var(--surface,#fff);text-decoration:none;color:inherit}" +
     ".fxk-list>a>b{display:flex;gap:8px;font-size:18px}.fxk-list>a>b span:first-child,.fxk-list>a>b i{flex:0 0 auto;white-space:nowrap}.fxk-list>a>b i{margin-inline-start:auto;font-style:normal;white-space:nowrap}" +
     ".fxk-list>a>span{display:block;margin-top:4px;font-size:14px;opacity:.8}.fxk-list>a>em{display:block;margin-top:4px;font-size:14px;font-style:normal;font-weight:800;color:var(--accent,#2563eb)}";
-  css.textContent += ".fxk-roll{display:inline-block;animation:fxkRoll .8s ease-out}@keyframes fxkRoll{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}@media (prefers-reduced-motion:reduce){.fxk-roll{animation:none}}";
+  css.textContent += ".fxk-roll{display:inline-block;animation:fxkRoll .8s ease-out}@keyframes fxkRoll{from{transform:translateY(100%);opacity:0}to{transform:none;opacity:1}}html.fx-still .fxk-roll{animation:none}";
   document.head.appendChild(css);
 
   var top = el("div", "fxk-top"), hist = el("a", "fxk-hist"), note = el("div", "fxk-why"), why = el("b"), rules = el("ul"), now = el("p"), list = el("div", "fxk-list");

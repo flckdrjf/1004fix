@@ -71,7 +71,7 @@
   }
   /* box: 지워지는 칸, text: 지워지기 전의 글 */
   function sweep(box, text) {
-    if (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    try { if (localStorage.getItem("fx_motion") === "off") return; } catch (e) {} /* 「움직임 끄기」 */
     var r = box.getBoundingClientRect();
     if (!box.animate || r.width < 20 || r.height < 10 || r.bottom < 0 || r.top > innerHeight) return;
     var cs = getComputedStyle(box), h = Math.max(26, Math.min(64, r.height)), w = Math.min(h * 2, r.width * 0.4), rtl = Math.random() < 0.5;
