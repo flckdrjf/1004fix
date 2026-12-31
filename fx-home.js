@@ -229,7 +229,7 @@
   if (head) {
     var box = el("div", "fxh fxh-reqbox");
     box.appendChild(req);
-    head.parentNode.insertBefore(box, head.nextSibling);
+    head.parentNode.insertBefore(box, head);
   }
 
   /* ---- 직접 만든 도구: 도구 목록 맨 밑. 목록이 비어 있으면 아무것도 안 보임 ----
@@ -275,7 +275,7 @@
     reqWarn.textContent = ({ko:"⚠️ 사이트 운영 정책에 어긋나는 도구는 PASS(만들지 않음)합니다.",en:"⚠️ Tools that go against our site policy will be PASSed (not made).",es:"⚠️ Las herramientas contrarias a la política del sitio se descartan (no se crean).",ja:"⚠️ サイトの運営ポリシーに反するツールはPASS（作成しません）。",zh:"⚠️ 违反本站政策的工具将直接 PASS（不制作）。",hi:"⚠️ साइट नीति के विरुद्ध टूल PASS किए जाएँगे (नहीं बनाए जाएँगे)।",ar:"⚠️ الأدوات المخالفة لسياسة الموقع يتم تجاوزها (لن تُصنع)."})[(document.documentElement.lang || "en").slice(0, 2)] || "";
     if (!reqWarn.parentNode) reqNote.parentNode.insertBefore(reqWarn, reqNote.nextSibling);
     reqState.textContent = "";
-    calcTitle.textContent = "🧮 " + d[0];
+    calcTitle.textContent = d[0];
     memoTitle.textContent = "📝 " + d[1];
     area.placeholder = d[2];
     area.setAttribute("aria-label", d[1]);

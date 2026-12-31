@@ -1,5 +1,5 @@
 /**
- * 1004fix 도구 사용 횟수(월별, 한국 시각). GET /api/use → {month, counts}, POST /api/use {tool}
+ * 1004fix 도구 사용 횟수(월별, 한국 시각). GET /api/use → {month, counts, prev, order}, POST /api/use {tool}
  * 저장: RANK_DB(D1) 의 use_counts(달, 도구, 횟수)뿐이며 누가 썼는지는 저장하지 않습니다.
  * 같은 사람이 같은 도구를 60초 안에 다시 쓰면 세지 않습니다. 이 판정용으로 IP 를 해시한 값을
  * limits 표에 60초짜리로 두고, 만료된 것은 다음에 셀 때 지웁니다. IP 원문은 저장하지 않습니다.
@@ -28,14 +28,18 @@ async function hash(text) {
   const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(text));
   return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, '0')).join('').slice(0, 32);
 }
-/* 순위 순서는 매일 아침 6시(한국 시각)에 한 번 바뀝니다. 방문이 들어올 때 계산하므로 예약 작업이 없습니다.
- * 쓴 도구가 3개가 될 때까지는 바로바로 반영합니다. */
-async function order(d, m, counts) {
+/* 순위: 매달 1일은 지난달 최종 순위로 시작하고, 매일 아침 6시(한국 시각)에 이번 달 횟수로 다시 정합니다.
+ * 이번 달 횟수가 같으면 지난달 횟수가 많은 쪽이 앞입니다. 방문이 들어올 때 계산하므로 예약 작업이 없습니다.
+ * 지난달 횟수는 use_counts 에 그대로 남아 있습니다(달이 바뀌어도 지우지 않음). */
+const lastMonth = (m) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 2, 1)).toISOString().slice(0, 7);
+async function order(d, m, counts, prev) {
+  const kst = new Date(Date.now() + 9 * 3600 * 1000);
+  if (kst.getUTCDate() === 1 && kst.getUTCHours() < 6) return []; /* 1일 아침 6시 전: 지난달 순위 그대로 */
   const day = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
   const saved = await d.prepare('SELECT v FROM use_order WHERE month = ?1 AND day = ?2').bind(m, day).first();
   if (saved) return JSON.parse(saved.v);
-  const list = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (a < b ? -1 : 1));
-  if (list.length >= 3) await d.prepare('INSERT INTO use_order (month, day, v) VALUES (?1, ?2, ?3) ON CONFLICT (month) DO UPDATE SET day = ?2, v = ?3')
+  const list = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (prev[b] || 0) - (prev[a] || 0) || (a < b ? -1 : 1));
+  await d.prepare('INSERT INTO use_order (month, day, v) VALUES (?1, ?2, ?3) ON CONFLICT (month) DO UPDATE SET day = ?2, v = ?3')
     .bind(m, day, JSON.stringify(list)).run();
   return list;
 }
@@ -57,9 +61,9 @@ export async function onRequest({ request, env }) {
     const m = month();
     const read = async () => ((await d.prepare('SELECT n FROM use_counts WHERE month = ?1 AND tool = ?2').bind(m, tool).first()) || { n: 0 }).n;
     if (request.method === 'GET') {
-      const res = await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1').bind(m).all();
-      const counts = Object.fromEntries(res.results.map((r) => [r.tool, r.n]));
-      return json({ month: m, counts, order: await order(d, m, counts) });
+      const of = async (mm) => Object.fromEntries((await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1').bind(mm).all()).results.map((r) => [r.tool, r.n]));
+      const counts = await of(m), prev = await of(lastMonth(m));
+      return json({ month: m, counts, prev, order: await order(d, m, counts, prev) });
     }
     const ip = request.headers.get('cf-connecting-ip') || '';
     if (!ip || BOT.test(request.headers.get('user-agent') || '')) return json({ count: await read(), counted: false });

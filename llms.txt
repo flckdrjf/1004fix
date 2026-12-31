@@ -1,6 +1,6 @@
 # 1004fix — Fix · 무료 브라우저 도구 (Free browser-local tools)
 
-> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 37 online tools, 10 mini games and 100 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
+> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 38 online tools, 10 mini games and 100 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
 
 - Canonical site: https://1004fix.pages.dev/
 - Languages: 한국어 (ko) · English (en) · 日本語 (ja) · 中文 (zh) · हिन्दी (hi) · Español (es, portal & info pages)
@@ -20,10 +20,11 @@
 - **Offline**: installable PWA; pages open from cache when offline.
 - **Honest**: AI-assisted build, reviewed for accuracy; results are estimates for reference only. Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned.
 
-## Tools (37)
+## Tools (38)
 
 ### Finance & Tax
 
+- [Calculator](https://1004fix.pages.dev/): basic calculator on the home page
 - [대출·할부 원리금 계산기 / Loan & Installment Calculator](https://1004fix.pages.dev/tools/loan-calculator) — 대출·할부의 월 상환액과 총 이자를 계산하고 원리금균등·원금균등을 비교합니다.
 - [복리 계산기 · 투자 성장 계산 / Compound Interest Calculator](https://1004fix.pages.dev/tools/compound-interest-calc) — 초기 투자금·월 적립금·이자율로 미래 가치를 계산 — 물가상승률 반영, 성장 그래프 포함.
 - [급여 실수령액 계산기 / Net Salary / Take-Home Pay Estimator](https://1004fix.pages.dev/tools/net-salary-calc) — 월급·연봉의 예상 실수령액 — 2026 4대보험 요율 기본 적용, 요율 수정 가능.
@@ -84,7 +85,7 @@
 
 ## Site pages
 
-- [Home / 도구함](https://1004fix.pages.dev/) — all 37 tools in one page, with built-in search and a search-engine portal bar.
+- [Home / 도구함](https://1004fix.pages.dev/) — all 38 tools in one page, with built-in search and a search-engine portal bar.
 - [About / 소개](https://1004fix.pages.dev/about)
 - [Privacy / 개인정보처리방침](https://1004fix.pages.dev/privacy)
 - [Contact / 문의](https://1004fix.pages.dev/contact)
