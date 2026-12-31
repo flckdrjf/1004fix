@@ -1026,3 +1026,20 @@
   try { Object.defineProperty(navigator, "share", { configurable: true, value: share }); } catch (e) {}
 })();
 ;(function () { var s = document.createElement("script"); s.src = "/fx-tw.js"; document.head.appendChild(s); })();
+;/* 네이버에 공유: a plain link, no script or tracking (developers.naver.com/docs/share/navershare) */
+(function () {
+  function add() {
+    if (!/\/(tools|games)\/[a-z0-9]/.test(location.pathname) || document.querySelector(".fx-naver")) return;
+    var at = document.querySelector("p.fx-all");
+    if (!at) return;
+    var p = document.createElement("p"), a = document.createElement("a");
+    p.style.cssText = "text-align:center;margin:16px 0";
+    a.className = "fx-naver"; a.textContent = "네이버에 공유"; a.lang = "ko";
+    a.target = "_blank"; a.rel = "noopener noreferrer";
+    a.style.cssText = "display:inline-block;padding:9px 18px;border-radius:8px;background:#03c75a;color:#fff;font-weight:700;text-decoration:none";
+    function href() { a.href = "https://share.naver.com/web/shareView?url=" + encodeURIComponent(location.href) + "&title=" + encodeURIComponent(document.title); }
+    href(); a.addEventListener("click", href);
+    p.appendChild(a); at.parentNode.insertBefore(p, at);
+  }
+  if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", add); else add();
+})();
