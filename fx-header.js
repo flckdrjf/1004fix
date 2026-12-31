@@ -50,6 +50,20 @@
         }
       }
     }
+    /* 모든 쪽 바닥글에 "무엇으로 만들었나" 링크 */
+    var MADE = {"ko": "무엇으로 만들었나", "en": "What this site is made with", "ja": "このサイトの作り方", "zh": "本站用什么制作", "hi": "यह साइट किससे बनी है", "es": "Con qué está hecho", "ar": "بماذا صُنع هذا الموقع"};
+    var foot = document.querySelector("footer .footer-nav, footer .footer-links") || document.querySelector("footer");
+    if (foot) {
+      var made = document.getElementById("fxMadeLink");
+      if (!made) {
+        made = document.createElement("a");
+        made.id = "fxMadeLink";
+        made.href = "/made";
+        made.style.cssText = "display:inline-block;padding:4px 8px;font-size:13px;font-weight:700";
+        foot.appendChild(made);
+      }
+      setText(made, "🛠 " + (MADE[norm(document.documentElement.getAttribute("lang"))] || MADE.en));
+    }
     var tags = document.querySelectorAll("[data-fx-tag]");
     for (var i = 0; i < tags.length; i++) setText(tags[i], d.tag);
     var tabs = document.querySelectorAll("[data-fx-tab]");
