@@ -564,43 +564,66 @@
     var wide = document.documentElement.clientWidth, tall = window.innerHeight;
     var digit = document.querySelector(".fxu-n i");
     var size = Math.min(Math.round(4 * ((digit && digit.offsetHeight) || 36)), Math.round(wide * 0.6));
-    var START = 2.2, TIME = 2.0; /* 찌꺼기가 화면에 붙은 것이 보인 뒤에 나와 화면을 한 번 가로지르며 한 방에 치움 */
+    var START = 2.2, TIME = 3.0; /* 찌꺼기가 화면에 붙은 것이 보인 뒤에 나와 화면을 한 번 가로지르며 한 방에 치움 */
     st.textContent += ".fxfl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}.fxfl i{position:absolute;width:4px;height:3px;opacity:0;animation:fxflFall .25s ease-out forwards}" +
       ".fxfl .vac{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 3px 5px rgba(0,0,0,.45))}.fxfl .vac svg{display:block}" +
       "@keyframes fxflFall{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}" + /* 터진 뒤 1mm 내려와 화면에 붙음 */
       "@keyframes fxflSpin{to{transform:rotate(360deg)}}";
     var lane = document.createElement("div");
     lane.className = "fxfl"; lane.setAttribute("aria-hidden", "true");
-    var midY = tall * 0.55, from = -size, to = wide, bits = [], c;
+    /* 7자 길: 위를 왼→오, 이어서 비스듬히 아래로. 찌꺼기는 그 길 둘레에 붙어서 로봇이 닿을 때만 사라짐 */
+    var P = [[wide * 0.18, tall * 0.24], [wide * 0.82, tall * 0.24], [wide * 0.4, tall * 0.84]];
+    var L1 = P[1][0] - P[0][0], L2 = Math.hypot(P[2][0] - P[1][0], P[2][1] - P[1][1]), L = L1 + L2;
+    function on(d) {
+      if (d <= L1) return [P[0][0] + d, P[0][1]];
+      var t = (d - L1) / L2;
+      return [P[1][0] + (P[2][0] - P[1][0]) * t, P[1][1] + (P[2][1] - P[1][1]) * t];
+    }
+    var bits = [], c;
     for (c = 0; c < 48; c++) {
-      var x = 6 + Math.random() * (wide - 16), y = tall * 0.15 + Math.random() * tall * 0.75, bit = document.createElement("i");
+      var p = on((c + Math.random()) / 48 * L), ang = Math.random() * 2 * Math.PI, far = Math.random() * size * 0.42;
+      var x = Math.max(4, Math.min(wide - 8, p[0] + Math.cos(ang) * far)), y = p[1] + Math.sin(ang) * far, bit = document.createElement("i");
       bit.style.cssText = "left:" + Math.round(x) + "px;top:" + Math.round(y) + "px;background:" + colors[c % colors.length] + ";rotate:" + Math.round(Math.random() * 180) + "deg;animation-delay:" + (1.2 + Math.random() * 0.2).toFixed(2) + "s";
       lane.appendChild(bit); bits.push({ el: bit, x: x, y: y });
     }
+    var NS = "http://www.w3.org/2000/svg", trail = document.createElementNS(NS, "svg"), line = document.createElementNS(NS, "polyline");
+    trail.setAttribute("style", "position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible");
+    line.setAttribute("points", P.map(function (q) { return Math.round(q[0]) + "," + Math.round(q[1]); }).join(" "));
+    line.setAttribute("style", "fill:none;stroke:#fbbf24;stroke-opacity:.4;stroke-width:" + Math.round(size * 0.7) + ";stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:" + Math.ceil(L) + " " + Math.ceil(L + size) + ";stroke-dashoffset:" + Math.ceil(L + size * 0.5));
+    trail.appendChild(line); lane.appendChild(trail);
     var vac = document.createElement("span");
     vac.className = "vac"; vac.innerHTML = vacSvg(size, size, 13);
     lane.appendChild(vac);
     document.body.appendChild(lane);
+    var pen;
     if (vac.animate) {
-      var top = Math.round(midY - size / 2);
-      vac.animate([-12, 10, -10, 12, -8].map(function (deg, i) {
-        return { opacity: 1, offset: i / 4, transform: "translate(" + Math.round(from + (to - from) * i / 4) + "px," + top + "px) rotate(" + deg + "deg)" };
+      vac.animate([[0, 0], [L1 / 2, 10], [L1, -8], [L1 + L2 / 2, 10], [L, -6]].map(function (k) {
+        var q = on(k[0]);
+        return { opacity: 1, offset: k[0] / L, transform: "translate(" + Math.round(q[0] - size / 2) + "px," + Math.round(q[1] - size / 2) + "px) rotate(" + k[1] + "deg)" };
       }), { duration: TIME * 1000, delay: START * 1000, fill: "forwards" });
-      /* 로봇이 지나는 순간 위아래의 찌꺼기가 한꺼번에 빨려 들어감 */
+      pen = line.animate([{ strokeDashoffset: Math.ceil(L) }, { strokeDashoffset: 0 }], { duration: TIME * 1000, delay: START * 1000, fill: "forwards" });
+      /* 로봇 몸통이 처음 닿는 순간에 빨려 들어감 */
       bits.forEach(function (q) {
-        var at = Math.max(0, Math.min(1, (q.x - size / 2 - from) / (to - from)));
-        q.suck = q.el.animate([{ opacity: 1, translate: "0 0", scale: "1" }, { opacity: 0, translate: "0 " + Math.round(midY - q.y) + "px", scale: ".2" }],
-          { duration: 260, delay: (START + TIME * at) * 1000 - 130, fill: "forwards", easing: "ease-in" });
+        var d = 0;
+        while (d < L && Math.hypot(q.x - on(d)[0], q.y - on(d)[1]) > size * 0.45) d += 6;
+        var r = on(Math.min(d, L));
+        q.suck = q.el.animate([{ opacity: 1, translate: "0 0", scale: "1" }, { opacity: 0, translate: Math.round(r[0] - q.x) + "px " + Math.round(r[1] - q.y) + "px", scale: ".2" }],
+          { duration: 220, delay: (START + TIME * Math.min(d, L) / L) * 1000, fill: "forwards", easing: "ease-in" });
       });
+      /* 다 쓴 7자 자국과 로봇은 잠깐 보인 뒤 사라짐 */
+      setTimeout(function () {
+        if (!lane.parentNode) return;
+        [vac, trail].forEach(function (n) { n.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 700, fill: "forwards" }); });
+      }, (START + TIME) * 1000 + 600);
     }
     var bye = setTimeout(function () {
       lane.remove(); park();
-    }, (START + TIME) * 1000 + 300);
+    }, (START + TIME) * 1000 + 1350);
     if (vac.animate) setTimeout(function () {
       if (!lane.parentNode) return;
       window.fxTap(vac, function () {
         /* 로봇이 잡히면 남은 찌꺼기는 스르륵 사라짐 */
-        clearTimeout(bye);
+        clearTimeout(bye); if (pen) pen.pause(); trail.animate([{ opacity: 1 }, { opacity: 0 }], { duration: 900, fill: "forwards" });
         bits.forEach(function (q) {
           if (q.suck.playState !== "finished") q.suck.cancel();
           else return;
@@ -616,7 +639,7 @@
     var st = document.createElement("style");
     st.textContent = ".fxfw{position:absolute;left:0;top:0;width:100%;overflow:hidden;pointer-events:none;z-index:1000}.fxfw i{position:absolute;opacity:0;border-radius:50%}" +
       ".fxfw .up{width:8px;height:22px;border-radius:4px;box-shadow:0 0 8px 2px rgba(253,224,71,.8);animation:fxfwUp 1.2s cubic-bezier(.25,.6,.45,1) forwards}.fxfw .pop{width:var(--d);height:var(--d);box-shadow:0 0 6px 2px currentColor;animation:fxfwPop 1.4s cubic-bezier(.15,.7,.4,1) forwards}" +
-      ".fxfw .gun,.fxfw .doll{position:absolute;display:block;border-radius:0;opacity:1;animation:fxfwGone .25s 2s forwards}.fxfw .gun svg{display:block;animation:fxfwKick .25s .15s}" +
+      ".fxfw .gun svg,.fxcrew .gun svg{display:block}.fxfw .gun{position:absolute;display:block}" +
       ".fxfw .spark{width:7px;height:7px;background:#fde047;box-shadow:0 0 7px 3px #f97316;animation:fxfwSpark .26s steps(2) infinite alternate,fxfwGone .1s .2s forwards;opacity:1}" +
       "@keyframes fxfwSpark{from{transform:scale(.6)}to{transform:scale(1.3)}}@keyframes fxfwKick{40%{transform:translate(0,5px)}}" +
       "@keyframes fxfwGone{to{opacity:0;transform:scale(.3)}}" +
@@ -637,13 +660,45 @@
       sky.appendChild(d);
       return d;
     }
+    /* 대포와 인형은 터진 뒤에도 검색창 옆에 남음(누르기는 그대로 통과). 화면 크기·말이 바뀌면 검색창을 따라감 */
+    var old = document.getElementById("fxCrew");
+    if (old) old.fxStop();
+    var crew = document.createElement("div"), stay = [];
+    crew.id = "fxCrew"; crew.className = "fxcrew"; crew.setAttribute("aria-hidden", "true");
+    crew.style.cssText = "position:absolute;left:0;top:0;width:0;height:0;pointer-events:none;z-index:5";
     function prop(cls, x, y, html, z) {
       var d = document.createElement("i");
       d.className = cls;
-      d.style.cssText = "left:" + Math.round(x + ox) + "px;top:" + Math.round(y + oy) + "px" + (z ? ";z-index:1" : "");
+      d.style.cssText = "position:absolute;display:block;font-style:normal;line-height:0" + (z ? ";z-index:1" : "");
       d.innerHTML = html;
-      sky.appendChild(d);
+      crew.appendChild(d);
+      /* 검색창 왼쪽 끝(또는 오른쪽 끝)에서 떨어진 거리로 기억 */
+      var right = x > f.left + f.width / 2;
+      stay.push({ el: d, right: right, dx: x - (right ? f.right : f.left), dy: y - f.top });
     }
+    function place() {
+      var r = from.getBoundingClientRect();
+      crew.style.display = r.width ? "" : "none";
+      if (!r.width) return;
+      var x0 = window.pageXOffset, y0 = window.pageYOffset, max = document.documentElement.clientWidth;
+      stay.forEach(function (p) {
+        var x = Math.max(0, Math.min(max - p.el.offsetWidth, (p.right ? r.right : r.left) + p.dx));
+        p.el.style.left = Math.round(x + x0) + "px"; p.el.style.top = Math.round(r.top + p.dy + y0) + "px";
+      });
+    }
+    function room() {
+      var chips = Array.prototype.filter.call(document.querySelectorAll("a, button"), function (e) { return e.id !== "fxMove" && e.offsetParent; });
+      var hit = Array.prototype.some.call(crew.querySelectorAll(".gun svg"), function (g) {
+        var a = g.getBoundingClientRect();
+        return chips.some(function (e) { var b = e.getBoundingClientRect(); return b.bottom <= from.getBoundingClientRect().top + 2 && Math.min(a.right, b.right) - Math.max(a.left, b.left) > 3 && Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top) > 3; });
+      });
+      if (hit) { from.style.marginTop = "38px"; place(); }
+    }
+    var watch = window.ResizeObserver ? new ResizeObserver(place) : null, words = new MutationObserver(function () { setTimeout(place, 200); });
+    if (watch) watch.observe(document.body);
+    words.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "style"] });
+    window.addEventListener("resize", place);
+    crew.fxStop = function () { if (watch) watch.disconnect(); words.disconnect(); window.removeEventListener("resize", place); crew.remove(); };
     ends.forEach(function (x, side) {
       var deg = Math.atan2(aim.x - x, gy - 14 - aim.y) * 180 / Math.PI;
       var rad = deg * Math.PI / 180, mx = x + Math.sin(rad) * 24, my = gy - 14 - Math.cos(rad) * 24; /* 포구 */
@@ -669,6 +724,10 @@
     robot(st, colors); /* 새로고침해도 매번 보여 줌(방문 수는 서버가 1시간에 한 번만 셈) */
     sky.style.height = Math.round(f.bottom + oy + 80) + "px";
     document.head.appendChild(st); document.body.appendChild(sky);
+    document.body.appendChild(crew); place(); room(); setTimeout(function () { place(); room(); }, 1500);
+    Array.prototype.forEach.call(crew.querySelectorAll(".gun svg"), function (g) {
+      if (g.animate) g.animate([{ translate: "0 0" }, { translate: "0 5px", offset: 0.4 }, { translate: "0 0" }], { duration: 250, delay: 150 });
+    });
     setTimeout(function () { sky.remove(); st.remove(); }, 7200);
   }
   var HELLO = { ko: "🎉 어서 오세요! {n}번째 방문", en: "🎉 Welcome! You are visit #{n}", es: "🎉 ¡Bienvenido! Visita n.º {n}", ja: "🎉 ようこそ！{n}番目の訪問です", zh: "🎉 欢迎！您是第{n}次访问", hi: "🎉 स्वागत है! विज़िट #{n}", ar: "🎉 أهلًا! أنت الزيارة رقم {n}" };
