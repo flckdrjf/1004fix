@@ -36,6 +36,20 @@
     if (pill) { setText(pill, small && d.pillShort ? d.pillShort : d.pill); pill.setAttribute("aria-label", d.pill); }
     var foots = document.querySelectorAll("a.fx-pp-foot");
     for (var f = 0; f < foots.length; f++) setText(foots[f], d.pillShort + " · PayPal");
+    var names = document.querySelectorAll("header .brand-name");
+    var ko = norm(document.documentElement.getAttribute("lang")) === "ko";
+    for (var b = 0; b < names.length; b++) {
+      var want = ko ? "1004FIX (픽스)" : "1004FIX";
+      if (names[b].textContent !== want) {
+        names[b].textContent = "1004FIX";
+        if (ko) {
+          var sub = document.createElement("span");
+          sub.className = "fx-brand-ko";
+          sub.textContent = " (픽스)";
+          names[b].appendChild(sub);
+        }
+      }
+    }
     var tags = document.querySelectorAll("[data-fx-tag]");
     for (var i = 0; i < tags.length; i++) setText(tags[i], d.tag);
     var tabs = document.querySelectorAll("[data-fx-tab]");
@@ -534,6 +548,8 @@
     /* 16px보다 작은 입력칸은 아이폰에서 누를 때 화면이 확대됨 */
     "@media (pointer:coarse){html body input:not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]),html body select,html body textarea{font-size:16px !important}}" +
     "@media (max-width:760px){header.fx-uh{transition:transform .2s ease}header.fx-uh.fx-away{transform:translateY(-105%)}}" +
+    /* 긴 이름이 들어가도록 휴대폰에서는 언어 버튼을 둘째 줄에 */
+    "@media (max-width:760px){html body header.fx-uh .fx-row1{flex-wrap:wrap}html body header.fx-uh .lang-switch{order:9;margin:0 auto}html body header.fx-uh .fx-row1::after{content:'';order:8;flex-basis:100%;height:0}}" +
     "html[data-fx-theme=dark] body{--surface:#162844;--border-strong:#2b3d5c}" +
     "html:root[data-fx-theme=dark] header.fx-uh{--accent:#60a5fa;--accent-ink:#08111f}" +
     "html:root[data-fx-theme=dark]:lang(ko) header.fx-uh{--accent:#ff7a86}html:root[data-fx-theme=dark]:lang(en) header.fx-uh{--accent:#9db8f0}" +

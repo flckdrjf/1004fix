@@ -1,10 +1,10 @@
 /* Fix Free Online Tools — lightweight PWA service worker
- * - App shell: cache-first for same-origin static assets
+ * - App shell: network-first for scripts, cache-first for other same-origin static assets
  * - Pages: network-first, falls back to cached shell when offline
  * - Ads / analytics / counters (AdSense, Cloudflare, hits.sh ...):
  *   never cached — straight network passthrough
  */
-const VERSION = 'fix-tools-v47';
+const VERSION = 'fix-tools-v48';
 const SHELL = [
   '/',
   '/index.html',
@@ -88,6 +88,22 @@ self.addEventListener('fetch', (event) => {
         .catch(() =>
           caches.match(req).then((hit) => hit || caches.match('/index.html')).then((hit) => hit || Response.error())
         )
+    );
+    return;
+  }
+
+  // Scripts: network-first so a new deploy shows on the first load; cache only when offline.
+  if (/\.js$/.test(url.pathname)) {
+    event.respondWith(
+      fetch(req)
+        .then((res) => {
+          if (res && res.ok) {
+            const copy = res.clone();
+            caches.open(VERSION).then((cache) => cache.put(req, copy)).catch(() => {});
+          }
+          return res;
+        })
+        .catch(() => caches.match(req, { ignoreSearch: true }).then((hit) => hit || Response.error()))
     );
     return;
   }
