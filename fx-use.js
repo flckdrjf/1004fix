@@ -61,6 +61,7 @@
   var CLEAR = { ko: "지우기", en: "Erase", es: "Borrar", ja: "消去", zh: "清除", hi: "मिटाएँ", ar: "مسح" };
   var topWin = window; try { if (window.parent !== window && window.parent.document) topWin = window.parent; } catch (e) {}
   function ranked(id) { try { return JSON.parse(localStorage.getItem("fx_top3") || "[]").indexOf(id) >= 0; } catch (e) { return false; } }
+  function placeOf(id) { try { return JSON.parse(localStorage.getItem("fx_top3") || "[]").indexOf(id) + 1; } catch (e) { return 0; } }
   function robots(n) {
     topWin.fxOut = Math.max(0, (topWin.fxOut || 0) + n);
     topWin.dispatchEvent(new topWin.CustomEvent("fx-robots"));
@@ -70,7 +71,7 @@
     return "#fff";
   }
   /* box: 지워지는 칸, text: 지워지기 전의 글 */
-  function sweep(box, text) {
+  function sweep(box, text, place) {
     try { if (localStorage.getItem("fx_motion") === "off") return; } catch (e) {} /* 「움직임 끄기」 */
     var r = box.getBoundingClientRect();
     if (!box.animate || r.width < 20 || r.height < 10 || r.bottom < 0 || r.top > innerHeight) return;
@@ -85,6 +86,12 @@
     bot.style.cssText = "position:absolute;left:0;bottom:0;width:" + w + "px;height:" + (w / 2) + "px";
     bot.innerHTML = window.fxVacSvg ? window.fxVacSvg(w, w / 2) : "";
     if (rtl && bot.firstChild) bot.firstChild.style.transform = "scaleX(-1)";
+    /* 순위별 로봇: 1등 보통, 2등 팔 하나만 도는 고장 난 로봇(비틀비틀), 3등 연기·불꽃 로봇 */
+    if (place === 2 && bot.firstChild) {
+      var arm = bot.querySelector(".br");
+      if (arm) arm.remove();
+      bot.firstChild.animate([{ rotate: "-9deg" }, { rotate: "7deg" }, { rotate: "-9deg" }], { duration: 260, iterations: 4 });
+    } else if (place === 3 && window.fxTrainKit) window.fxTrainKit(bot, w, w / 2, rtl ? 1 : -1);
     lay.appendChild(ghost); lay.appendChild(bot); document.documentElement.appendChild(lay);
     var t0 = (w / 2) / (r.width + w), t1 = 1 - t0, ms = 1000, gone = rtl ? "inset(0 100% 0 0)" : "inset(0 0 0 100%)";
     bot.animate([{ transform: "translateX(" + (rtl ? r.width : -w) + "px)" }, { transform: "translateX(" + (rtl ? -w : r.width) + "px)" }], { duration: ms, fill: "forwards" });
@@ -92,7 +99,7 @@
     robots(1);
     setTimeout(function () { lay.remove(); robots(-1); }, ms + 50);
   }
-  window.FxClean = { sweep: sweep, ranked: ranked, word: function () { return CLEAR[lang()]; } };
+  window.FxClean = { sweep: sweep, ranked: ranked, placeOf: placeOf, word: function () { return CLEAR[lang()]; } };
 
   var m = location.pathname.match(/\/tools\/([a-z0-9-]+?)(\.html)?$/);
   var id = window.FX_TOOL || (m && m[1]);
@@ -123,7 +130,7 @@
       if (!isClear(b)) return;
       var before = fields().map(function (f) { return [f, f.value]; });
       setTimeout(function () {
-        before.filter(function (p) { return p[1] && p[0].value !== p[1]; }).slice(0, 7).forEach(function (p) { sweep(p[0], p[1]); });
+        before.filter(function (p) { return p[1] && p[0].value !== p[1]; }).slice(0, 7).forEach(function (p) { sweep(p[0], p[1], placeOf(id)); });
       }, 0);
     }, true);
     if (!Array.prototype.some.call(document.querySelectorAll("button"), isClear) && fields().length) {

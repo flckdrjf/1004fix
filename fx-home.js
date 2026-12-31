@@ -77,7 +77,7 @@
       if (fresh) { cur = "0."; fresh = false; }
       else if (cur.indexOf(".") < 0) cur += ".";
     } else if (k === "C") {
-      if (window.FxClean && window.FxClean.ranked("calculator") && (cur !== "0" || parts.length)) window.FxClean.sweep(screen, (parts.length ? parts.join(" ") + "\n" : "") + cur);
+      if (window.FxClean && window.FxClean.ranked("calculator") && (cur !== "0" || parts.length)) window.FxClean.sweep(screen, (parts.length ? parts.join(" ") + "\n" : "") + cur, window.FxClean.placeOf("calculator"));
       clear();
     }
     else if (k === "⌫") {
@@ -194,7 +194,7 @@
   wipe.addEventListener("click", function () {
     var old = area.value, l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase();
     if (!old || !window.confirm((ASK[l] || ASK.en).replace("{n}", slot))) return;
-    if (window.FxClean) window.FxClean.sweep(area, old);
+    if (window.FxClean) window.FxClean.sweep(area, old, 1); /* 1등 자리 메모는 보통 로봇 */
     area.value = ""; store();
   });
   mrow.appendChild(save); mrow.appendChild(copy); mrow.appendChild(wipe);

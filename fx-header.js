@@ -382,6 +382,29 @@
   }
   /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
   window.fxVacSvg = function (w, h) { return vacSvg(w, h); };
+  /* 3등 자리의 「기차 로봇」: 굴뚝 연기를 뿜고 솔에서 불꽃이 튐 */
+  window.fxTrainKit = function (bot, w, h, drift) {
+    if (!document.getElementById("fxTrainCss")) {
+      var css = document.createElement("style"); css.id = "fxTrainCss";
+      css.textContent = ".fxtk{position:absolute;display:block;pointer-events:none;border-radius:50%;opacity:0}" +
+        ".fxtk.puff{background:#cbd5e1;box-shadow:0 0 0 1px #94a3b8;animation:fxtkPuff .75s ease-out infinite}.fxtk.hot{height:3px;border-radius:2px;background:#f59e0b;animation:fxtkHot .5s ease-out infinite}" +
+        "@keyframes fxtkPuff{0%{opacity:.95;transform:translate(0,0) scale(.35)}100%{opacity:0;transform:translate(var(--x),var(--y)) scale(1.3)}}" +
+        "@keyframes fxtkHot{0%{opacity:1;transform:translate(0,0) rotate(var(--a))}100%{opacity:0;transform:translate(var(--x),var(--y)) rotate(var(--a))}}";
+      document.head.appendChild(css);
+    }
+    var chimney = document.createElement("span");
+    chimney.style.cssText = "position:absolute;display:block;left:" + (w * 0.66) + "px;top:" + (h * 0.04) + "px;width:" + (w * 0.09) + "px;height:" + (h * 0.42) + "px;background:#334155;border-top:" + Math.max(2, h * 0.08) + "px solid #f59e0b;border-radius:2px";
+    bot.appendChild(chimney);
+    function bit(cls, css) { var i = document.createElement("span"); i.className = "fxtk " + cls; i.style.cssText = css; bot.appendChild(i); }
+    for (var k = 0; k < 5; k++) {
+      var d = w * (0.16 + 0.03 * (k % 3));
+      bit("puff", "left:" + (w * 0.71 - d / 2) + "px;top:" + (-d / 2) + "px;width:" + d + "px;height:" + d + "px;animation-delay:" + (k * 0.15) + "s;--x:" + Math.round(drift * w * (0.25 + Math.random() * 0.4)) + "px;--y:" + Math.round(-h * (1 + Math.random())) + "px");
+    }
+    for (var s = 0; s < 8; s++) {
+      var side = s % 2 ? 1 : -1, x = side * w * (0.18 + Math.random() * 0.25), y = -h * (0.1 + Math.random() * 0.7);
+      bit("hot", "left:" + (side < 0 ? w * 0.08 : w * 0.82) + "px;top:" + (h * 0.82) + "px;width:" + Math.max(6, w * 0.07) + "px;animation-delay:" + (s * 0.07) + "s;--x:" + Math.round(x) + "px;--y:" + Math.round(y) + "px;--a:" + Math.round(Math.atan2(y, x) * 180 / Math.PI) + "deg");
+    }
+  };
   /* 움직임 끄기/켜기: 기기 설정과 상관없이 보여 주고, 원하는 사람만 끔(이 브라우저에 기억) */
   var MOVE = { ko: ["🎆 움직임 끄기", "🎆 움직임 켜기"], en: ["🎆 Animations off", "🎆 Animations on"], es: ["🎆 Quitar animación", "🎆 Activar animación"], ja: ["🎆 動きを止める", "🎆 動きを出す"], zh: ["🎆 关闭动画", "🎆 开启动画"], hi: ["🎆 एनिमेशन बंद", "🎆 एनिमेशन चालू"], ar: ["🎆 إيقاف الحركة", "🎆 تشغيل الحركة"] };
   function moveButton() {
