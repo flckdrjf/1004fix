@@ -67,7 +67,7 @@
       if (!pol) {
         pol = document.createElement("a"); pol.id = "fxPolicyLink"; pol.href = "/policy"; pol.style.cssText = made.style.cssText; foot.appendChild(pol);
       }
-      var POL = { ko: "사이트 운영 정책", en: "Site policy", es: "Política del sitio", ja: "運営ポリシー", zh: "网站政策", hi: "साइट नीति", ar: "سياسة الموقع" };
+      var POL = { ko: "이용약관·운영정책", en: "Terms & policy", es: "Términos y política", ja: "利用規約・運営ポリシー", zh: "使用条款与政策", hi: "शर्तें और नीति", ar: "الشروط والسياسة" };
       setText(pol, "📜 " + (POL[norm(document.documentElement.getAttribute("lang"))] || POL.en));
     }
     var tags = document.querySelectorAll("[data-fx-tag]");
