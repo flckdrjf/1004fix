@@ -1,6 +1,6 @@
 # 1004fix — Fix · 무료 브라우저 도구 (Free browser-local tools)
 
-> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 34 online tools, 5 mini games and 5 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
+> 1004fix (Fix) is a free, no-signup, no-install, no-upload collection of 34 online tools, 5 mini games and 100 Amazon picks. Every calculation, conversion and preview runs 100% inside the visitor's browser — inputs and files stay on the device and nothing is stored on a server.
 
 - Canonical site: https://1004fix.pages.dev/
 - Languages: 한국어 (ko) · English (en) · 日本語 (ja) · 中文 (zh) · हिन्दी (hi) · Español (es, portal & info pages)
@@ -75,9 +75,9 @@
 - [카드 짝 맞추기 / Memory Match](https://1004fix.pages.dev/games/memory-match) — 카드를 뒤집어 같은 그림 8쌍을 찾는 기억력 게임
 - [15 슬라이드 퍼즐 / 15 Slide Puzzle](https://1004fix.pages.dev/games/slide-puzzle) — 빈 칸으로 타일을 밀어 1부터 15까지 순서대로 맞추기
 
-## Picks (5 Amazon items)
+## Picks (100 Amazon items)
 
-- [추천 템 (Amazon 픽) / Picks — Amazon finds](https://1004fix.pages.dev/picks) — 5 Amazon items chosen and tested; affiliate links are disclosed on the page.
+- [추천 템 (Amazon 픽) / Picks — Amazon finds](https://1004fix.pages.dev/picks) — 100 Amazon items grouped by category; affiliate links are disclosed on the page.
 
 ## Site pages
 
