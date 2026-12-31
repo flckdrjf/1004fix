@@ -6,6 +6,9 @@
  *   sha256(ip + ":" + salt)
  * and keep `seen:<hash> = "1"` with a 3600 s TTL in the VISITS_KV namespace.
  *
+ * D1 (binding: RANK_DB) 가 있으면 누적 수와 1시간 쿨다운은 D1 에서 원자적으로 처리합니다(동시에
+ * 들어와도 빠지지 않고, 열어 둔 화면이 바로 읽을 수 있음). KV total 은 처음 값과 예비용입니다.
+ *
  * KV layout (binding: VISITS_KV):
  *   total        -> integer string (cumulative counted unique visits)
  *   seen:<hash>  -> "1", expirationTtl 3600
@@ -80,6 +83,20 @@ function json(body, status) {
   });
 }
 
+const SCHEMA = [
+  'CREATE TABLE IF NOT EXISTS visit_total (k TEXT PRIMARY KEY, n INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS limits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)'
+];
+const ready = new WeakMap();
+async function openDb(d) {
+  if (!d) return null;
+  try {
+    if (!ready.has(d)) ready.set(d, d.batch(SCHEMA.map((q) => d.prepare(q))).catch((e) => { ready.delete(d); throw e; }));
+    await ready.get(d);
+    return d;
+  } catch (e) { console.error('visit db', e && e.message); return null; }
+}
+
 export async function onRequestGet(context) {
   const { request, env } = context;
   const since = (env.VISIT_SINCE && String(env.VISIT_SINCE)) || DEFAULT_SINCE;
@@ -94,6 +111,11 @@ export async function onRequestGet(context) {
   try {
     const rawTotal = await kv.get('total', { cacheTtl: 30 });
     let total = parseTotal(rawTotal);
+    const db = await openDb(env.RANK_DB);
+    if (db) {
+      const row = await db.prepare("SELECT n FROM visit_total WHERE k = 'total'").first();
+      if (row && row.n > total) total = row.n;
+    }
 
     if (isBot) {
       return json({ count: total, counted: false, reason: 'bot', since });
@@ -118,9 +140,24 @@ export async function onRequestGet(context) {
       return json({ count: total, counted: false, reason: 'cooldown', since });
     }
 
-    total += 1;
-    await kv.put('seen:' + hash, '1', { expirationTtl: COOLDOWN_SECONDS });
-    await kv.put('total', String(total));
+    if (db) {
+      const sec = Math.floor(now / 1000);
+      const gate = await db.prepare('INSERT INTO limits (k, n, exp) VALUES (?1, 1, ?3) ON CONFLICT (k) DO UPDATE SET exp = ?3 WHERE limits.exp <= ?2')
+        .bind('uv:' + hash, sec, sec + COOLDOWN_SECONDS).run();
+      if (!gate.meta.changes) {
+        memoryMark(hash, now);
+        return json({ count: total, counted: false, reason: 'cooldown', since });
+      }
+      const row = await db.prepare("INSERT INTO visit_total (k, n) VALUES ('total', ?1 + 1) ON CONFLICT (k) DO UPDATE SET n = max(n, ?1) + 1 RETURNING n")
+        .bind(total).first();
+      total = row.n;
+      await db.prepare("DELETE FROM limits WHERE k >= 'uv:' AND k < 'uv;' AND exp <= ?1").bind(sec).run();
+      try { await kv.put('total', String(total)); } catch (e) { /* KV 하루 쓰기 한도를 넘어도 D1 값으로 계속 */ }
+    } else {
+      total += 1;
+      await kv.put('seen:' + hash, '1', { expirationTtl: COOLDOWN_SECONDS });
+      await kv.put('total', String(total));
+    }
     memoryMark(hash, now);
     return json({ count: total, counted: true, reason: 'ok', since });
   } catch (err) {

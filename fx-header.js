@@ -279,7 +279,7 @@
   /* 첫 화면의 큰 방문자 숫자판: 14자리, 바뀐 자리만 위로 굴러감 */
   var BIG_LEN = 14;
   /* 숫자판 밑 설명: 왜 올라가는지 (functions/api/visit.js 규칙과 같게) */
-  var WHY = {"ko": "새로 방문할 때마다 1씩 올라가요. 처음 들어온 나도 1이에요. 같은 인터넷 연결은 1시간에 한 번만 세고, 검색 로봇은 세지 않아요. 화면을 열어 두면 30초마다 새로 확인해요(1~2분 늦을 수 있고, 10분 동안 손대지 않으면 쉬어요). {since}부터 셌어요.", "en": "It goes up by 1 for each new visit, including yours when you first arrive. The same internet connection counts once per hour; search bots are not counted. While the page is open it checks every 30 seconds (it can lag 1-2 minutes and pauses after 10 idle minutes). Counting since {since}.", "es": "Sube 1 con cada visita nueva, incluida la tuya al entrar. La misma conexión cuenta una vez por hora; los robots no cuentan. Con la página abierta se consulta cada 30 segundos (puede tardar 1-2 minutos y se pausa tras 10 minutos sin actividad). Contando desde {since}.", "ja": "新しい訪問のたびに1増えます。最初に来たあなたも1です。同じ回線は1時間に1回だけ数え、検索ロボットは数えません。画面を開いている間は30秒ごとに確認します(1〜2分遅れることがあり、10分操作がないと休みます)。{since}から計測。", "zh": "每有一次新访问就加1，您刚进来时也算1。同一网络连接每小时只计一次，搜索机器人不计。页面打开时每30秒查看一次（可能延迟1～2分钟，10分钟无操作会暂停）。自{since}开始统计。", "hi": "हर नई विज़िट पर 1 बढ़ता है, आपके पहली बार आने पर भी। एक ही इंटरनेट कनेक्शन घंटे में एक बार गिना जाता है; सर्च बॉट नहीं गिने जाते। पेज खुला रहने पर हर 30 सेकंड में जाँच होती है (1-2 मिनट की देरी हो सकती है, 10 मिनट निष्क्रिय रहने पर रुकती है)। {since} से गिनती।", "ar": "يزيد بمقدار 1 مع كل زيارة جديدة، بما فيها زيارتك الأولى. يُحتسب الاتصال نفسه مرة واحدة في الساعة، ولا تُحتسب روبوتات البحث. يتحقق كل 30 ثانية ما دامت الصفحة مفتوحة (قد يتأخر 1-2 دقيقة ويتوقف بعد 10 دقائق دون نشاط). العدّ منذ {since}."};
+  var WHY = {"ko": "새로 방문할 때마다 1씩 올라가요. 처음 들어온 나도 1이에요. 같은 인터넷 연결은 1시간에 한 번만 세고, 검색 로봇은 세지 않아요. 화면을 열어 두면 새 방문자가 온 뒤 약 20초 안에 그 수만큼 올라요(10분 동안 손대지 않으면 쉬어요). {since}부터 셌어요.", "en": "It goes up by 1 for each new visit, including yours when you first arrive. The same internet connection counts once per hour; search bots are not counted. While the page is open, new visitors are added within about 20 seconds (paused after 10 idle minutes). Counting since {since}.", "es": "Sube 1 con cada visita nueva, incluida la tuya al entrar. La misma conexión cuenta una vez por hora; los robots no cuentan. Con la página abierta, las visitas nuevas se suman en unos 20 segundos (en pausa tras 10 minutos sin actividad). Contando desde {since}.", "ja": "新しい訪問のたびに1増えます。最初に来たあなたも1です。同じ回線は1時間に1回だけ数え、検索ロボットは数えません。画面を開いていると、新しい訪問は約20秒以内にその分増えます(10分操作がないと休みます)。{since}から計測。", "zh": "每有一次新访问就加1，您刚进来时也算1。同一网络连接每小时只计一次，搜索机器人不计。页面打开时，新访客会在约20秒内加上（10分钟无操作会暂停）。自{since}开始统计。", "hi": "हर नई विज़िट पर 1 बढ़ता है, आपके पहली बार आने पर भी। एक ही इंटरनेट कनेक्शन घंटे में एक बार गिना जाता है; सर्च बॉट नहीं गिने जाते। पेज खुला रहने पर नए विज़िटर लगभग 20 सेकंड में जुड़ जाते हैं (10 मिनट निष्क्रिय रहने पर रुकता है)। {since} से गिनती।", "ar": "يزيد بمقدار 1 مع كل زيارة جديدة، بما فيها زيارتك الأولى. يُحتسب الاتصال نفسه مرة واحدة في الساعة، ولا تُحتسب روبوتات البحث. تُضاف الزيارات الجديدة خلال نحو 20 ثانية ما دامت الصفحة مفتوحة (يتوقف بعد 10 دقائق دون نشاط). العدّ منذ {since}."};
   function visitWhy(box) {
     var p = document.getElementById("fxVisitWhy");
     if (!p) {
@@ -357,8 +357,46 @@
     }
   }
 
+  /* 들어오자마자 숫자판 안에서 작은 폭죽(약 1초). 움직임 줄이기 설정이면 안 함 */
+  function firework() {
+    var box = document.getElementById("fxBigVisit");
+    if (!box || (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
+    var colors = ["#fde047", "#f87171", "#60a5fa", "#4ade80", "#f472b6", "#fb923c"];
+    /* 올 때마다 다른 자리: 숫자 뒤(어디든)와 앞(숫자를 가리지 않게 위·아래 가장자리만)을 번갈아 */
+    var skies = [0, 1].map(function (z) {
+      var sky = document.createElement("span");
+      sky.className = "fxbv-sky " + (z ? "front" : "back"); sky.setAttribute("aria-hidden", "true");
+      return sky;
+    });
+    for (var b = 0; b < 6; b++) {
+      var front = b % 2, x = 6 + Math.random() * 88;
+      var y = front ? (Math.random() < 0.5 ? 6 + Math.random() * 12 : 82 + Math.random() * 12) : 12 + Math.random() * 76;
+      var delay = (b * 0.09 + Math.random() * 0.08).toFixed(2), turn = Math.random();
+      for (var i = 0; i < 12; i++) {
+        var s = document.createElement("i"), a = (i + turn) * Math.PI / 6, r = (front ? 14 : 30) + (i % 3) * (front ? 5 : 10);
+        s.style.cssText = "left:" + x.toFixed(1) + "%;top:" + y.toFixed(1) + "%;background:" + colors[(i + b) % colors.length] + ";animation-delay:" + delay + "s;--x:" + Math.round(Math.cos(a) * r) + "px;--y:" + Math.round(Math.sin(a) * r) + "px";
+        skies[front].appendChild(s);
+      }
+    }
+    skies.forEach(function (sky) { box.appendChild(sky); });
+    setTimeout(function () { skies.forEach(function (sky) { box.removeChild(sky); }); }, 1700);
+  }
+  var HELLO = { ko: "🎉 어서 오세요! {n}번째 방문", en: "🎉 Welcome! You are visit #{n}", es: "🎉 ¡Bienvenido! Visita n.º {n}", ja: "🎉 ようこそ！{n}番目の訪問です", zh: "🎉 欢迎！您是第{n}次访问", hi: "🎉 स्वागत है! विज़िट #{n}", ar: "🎉 أهلًا! أنت الزيارة رقم {n}" };
+  function hello(n) {
+    var box = document.getElementById("fxBigVisit");
+    if (!box) return;
+    var line = box.querySelector(".fxbv-hi");
+    if (!line) return;
+    function put() {
+      var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+      line.textContent = (HELLO[l] || HELLO.en).replace("{n}", n); line.dir = l === "ar" ? "rtl" : "ltr";
+    }
+    put();
+    new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
+  }
   function loadVisitorCount() {
     if (visitPromise || typeof fetch !== "function") return;
+    firework();
     visitPromise = fetch("/api/visit", { method: "GET", cache: "no-store", credentials: "omit", headers: { Accept: "application/json" } })
       .then(function (r) { return r && r.ok ? r.json() : null; })
       .then(function (d) {
@@ -369,18 +407,19 @@
         lastVisitCount = up ? d.count - 1 : d.count;
         renderVisitorBadges(lastVisitCount);
         if (up) setTimeout(function () {
-          lastVisitCount = d.count;
+          lastVisitCount = Math.max(d.count, lastVisitCount);
           renderVisitorBadges(lastVisitCount);
+          hello(d.count);
         }, 1500);
         return d;
       })
       .catch(function () { return null; });
   }
 
-  /* ---- 열어 둔 화면의 숫자 실시간 반영: 보이는 동안 30초마다 읽기만 함(세지 않음). 10분 동안 손대지 않으면 쉼 ---- */
+  /* ---- 열어 둔 화면의 숫자 실시간 반영: 보이는 동안 20초마다 읽기만 함(세지 않음). 10분 동안 손대지 않으면 쉼 ---- */
   (function () {
     if (window.FX_TOOL || typeof fetch !== "function") return; /* 첫 화면 안에 끼운 도구 화면에서는 안 함 */
-    var EVERY = 30000, IDLE = 600000, lastAct = Date.now(), lastRead = Date.now(), busy = false;
+    var EVERY = 20000, IDLE = 600000, lastAct = Date.now(), lastRead = Date.now(), busy = false;
     function read() {
       if (busy || document.visibilityState !== "visible" || Date.now() - lastAct > IDLE || Date.now() - lastRead < EVERY - 1000) return;
       busy = true; lastRead = Date.now();

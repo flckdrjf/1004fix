@@ -16,7 +16,8 @@ const BOT = /(bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selen
 const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS use_counts (month TEXT NOT NULL, tool TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (month, tool))',
   'CREATE TABLE IF NOT EXISTS use_order (month TEXT PRIMARY KEY, day TEXT NOT NULL, v TEXT NOT NULL)',
-  'CREATE TABLE IF NOT EXISTS limits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)'
+  'CREATE TABLE IF NOT EXISTS limits (k TEXT PRIMARY KEY, n INTEGER NOT NULL, exp INTEGER NOT NULL)',
+  'CREATE TABLE IF NOT EXISTS visit_total (k TEXT PRIMARY KEY, n INTEGER NOT NULL)'
 ];
 const ready = new WeakMap();
 
@@ -65,7 +66,11 @@ export async function onRequest({ request, env }) {
       /* 열어 둔 화면의 숫자 갱신: 읽기만 하며 방문이나 사용으로 세지 않습니다. */
       const res = await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1').bind(m).all();
       let visitors = null;
-      try { if (env.VISITS_KV) visitors = parseInt(await env.VISITS_KV.get('total', { cacheTtl: 30 }) || '0', 10); } catch (e) {}
+      try {
+        const row = await d.prepare("SELECT n FROM visit_total WHERE k = 'total'").first();
+        if (row) visitors = row.n;
+        else if (env.VISITS_KV) visitors = parseInt(await env.VISITS_KV.get('total', { cacheTtl: 30 }) || '0', 10);
+      } catch (e) {}
       return json({ month: m, counts: Object.fromEntries(res.results.map((r) => [r.tool, r.n])), visitors });
     }
     if (request.method === 'GET' && url.searchParams.has('history')) {
