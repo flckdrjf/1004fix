@@ -383,13 +383,60 @@
       if (document.readyState === "loading") document.addEventListener("DOMContentLoaded", start); else start();
     });
   }
+  /* 꽃 로봇: 얼굴 없이 꽃 자체가 몸통. 화면 말에 따라 무궁화·장미·벚꽃·모란·연꽃·카네이션·재스민.
+     꽃잎(.pt)이 흔들리며 청소하고, L·R 은 왼쪽·오른쪽 꽃잎 */
+  function petal(d, fill, stroke, a, i, about) {
+    var y = about || 0;
+    return '<g transform="rotate(' + a + ' 0 ' + y + ')"><path class="pt ' + (((a % 360) + 360) % 360 < 180 ? "R" : "L") + '" d="' + d + '" fill="' + fill + '" stroke="' + stroke +
+      '" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" style="transform-origin:0px ' + y + 'px;animation-delay:-' + ((i % 2) * 0.28) + 's"/></g>';
+  }
+  function ring(n, d, fill, stroke, off) {
+    var out = "";
+    for (var i = 0; i < n; i++) out += petal(d, fill, stroke, i * 360 / n + (off || 0), i);
+    return out;
+  }
+  function flower(lang) {
+    var c = "#7d0a1f", y = 0, f;
+    if (lang === "ko") {
+      c = "#a02a6c";
+      f = ring(5, "M0 0C-75 -30 -70 -112 -22 -104C-12 -106 -6 -96 0 -100C6 -96 12 -106 22 -104C70 -112 75 -30 0 0Z", "#f6a9d1", c) + ring(5, "M0 0L-17 -62Q0 -72 17 -62Z", "#c2185b", "#c2185b");
+    } else if (lang === "ja") {
+      c = "#d6487a";
+      f = ring(5, "M0 0C-55 -28 -66 -92 -34 -104C-18 -108 -8 -96 0 -84C8 -96 18 -108 34 -104C66 -92 55 -28 0 0Z", "#ffc3d8", c);
+    } else if (lang === "zh") {
+      c = "#8e1025";
+      f = ring(8, "M0 0C-52 -34 -55 -100 -20 -100C-10 -112 10 -112 20 -100C55 -100 52 -34 0 0Z", "#e53950", c) + ring(8, "M0 0C-36 -26 -34 -74 0 -68C34 -74 36 -26 0 0Z", "#ff6b7d", c, 22.5);
+    } else if (lang === "hi") {
+      c = "#a02763"; y = 26;
+      f = [[-125, "#f48fb1"], [125, "#f48fb1"], [-88, "#f48fb1"], [88, "#f48fb1"], [-55, "#f06292"], [55, "#f06292"], [-26, "#ec407a"], [26, "#ec407a"], [0, "#f06292"]].map(function (p, i) {
+        return petal("M0 30C-34 -2 -26 -74 0 -108C26 -74 34 -2 0 30Z", p[1], c, p[0], i, 30);
+      }).join("");
+    } else if (lang === "es") {
+      var fr = "M0 0L-46 -82L-34 -80L-30 -100L-17 -88L-9 -106L0 -92L9 -106L17 -88L30 -100L34 -80L46 -82Z";
+      c = "#a51d14";
+      f = ring(8, fr, "#ff5a4d", c) + '<g transform="scale(.72)">' + ring(8, fr, "#ff8a70", c, 22.5) + "</g>";
+    } else if (lang === "ar") {
+      c = "#2f8f6b";
+      f = ring(6, "M0 0C-26 -22 -34 -68 0 -108C34 -68 26 -22 0 0Z", "#ffffff", c) + ring(6, "M0 -52L0 -88", "none", "#bfe6d6");
+    } else {
+      f = ring(2, "M-14 74Q-50 130 -100 100Q-70 60 -14 74Z", "#4cc36a", "#1f7a39") + ring(5, "M0 0C-80 -18 -74 -100 0 -100C74 -100 80 -18 0 0Z", "#d81e3f", c) +
+        ring(5, "M0 0C-58 -14 -54 -76 0 -76C54 -76 58 -14 0 0Z", "#ee3b5b", c, 36);
+    }
+    f += '<circle cy="' + y + '" r="14" fill="' + c + '" opacity=".22"/>';
+    for (var i = 0; i < 12; i++) {
+      var r = 10 * Math.sqrt((i + 0.5) / 12), a = i * 2.39996;
+      f += '<circle cx="' + (r * Math.cos(a)).toFixed(1) + '" cy="' + (y + r * Math.sin(a)).toFixed(1) + '" r="' + (i % 2 ? 1.8 : 2.4) + '" fill="#f2cf6b"/>';
+    }
+    return f;
+  }
   function vacSvg(w, h) {
-    var brush = function (cx) { return '<g class="br"><path d="M' + (cx - 12) + ' 22h24M' + cx + ' 10v24M' + (cx - 8.5) + ' 13.5l17 17M' + (cx + 8.5) + ' 13.5l-17 17" stroke="#111" stroke-width="2.6" stroke-linecap="round"/><circle cx="' + cx + '" cy="22" r="4" fill="#ffd400" stroke="#111"/></g>'; };
-    return '<svg viewBox="0 0 100 100" width="' + w + '" height="' + h + '">' + brush(15) + brush(85) +
-      '<circle cx="50" cy="53" r="42" fill="#ff6a00" stroke="#1a1a1a" stroke-width="4"/>' +
-      '<circle cx="50" cy="53" r="34" fill="none" stroke="#ffd400" stroke-width="4"/>' +
-      '<path d="M18 30Q50 0 82 30" fill="none" stroke="#111" stroke-width="7" stroke-linecap="round"/>' +
-      '<circle cx="50" cy="56" r="18" fill="#ffd400" stroke="#1a1a1a" stroke-width="3"/><circle cx="50" cy="56" r="5" fill="#22c55e" stroke="#1a1a1a" stroke-width="2"/></svg>';
+    if (!document.getElementById("fxFlowerCss")) {
+      var css = document.createElement("style"); css.id = "fxFlowerCss";
+      css.textContent = ".pt{animation:fxPetal .28s ease-in-out infinite alternate}@keyframes fxPetal{from{rotate:-9deg}to{rotate:9deg}}#fxDock .pt{animation-duration:1.3s}#fxDock .doze .pt,html.fx-still .pt{animation:none}";
+      document.head.appendChild(css);
+    }
+    var lang = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
+    return '<svg viewBox="-130 -130 260 260" width="' + w + '" height="' + h + '" data-flower="' + lang + '">' + flower(lang) + "</svg>";
   }
   /* 청소를 마친 로봇은 첫 화면 맨 밑 충전대에서 쉼(숨은 재미) */
   window.fxVacSvg = function (w, h) { return vacSvg(w, h); };
@@ -455,10 +502,10 @@
     away(); window.addEventListener("fx-robots", away);
     /* 충전 중인 모습: 살짝 들썩이고, 솔이 천천히 돌고, 충전 칸이 차오름 */
     var move = document.createElement("style");
-    move.textContent = "#fxDock b{animation:fxDockBob 1.6s ease-in-out infinite}#fxDock .br{transform-box:fill-box;transform-origin:center;animation:fxflSpin2 1.2s linear infinite}" +
+    move.textContent = "#fxDock b{animation:fxDockBob 1.6s ease-in-out infinite}" +
       "#fxDock .bat{display:block;height:6px;margin:3px auto 0;width:80%;border-radius:3px;background:#cbd5e1;overflow:hidden}#fxDock .bat::after{content:'';display:block;height:100%;background:#22c55e;animation:fxDockFill 2.4s ease-in-out infinite}" +
       "@keyframes fxDockBob{50%{transform:translateY(-4px)}}@keyframes fxflSpin2{to{transform:rotate(360deg)}}@keyframes fxDockFill{from{width:8%}to{width:100%}}" +
-      "html.fx-still #fxDock b,html.fx-still #fxDock .br{animation:none}html.fx-still #fxDock .bat::after{animation:none;width:100%}";
+      "html.fx-still #fxDock b{animation:none}html.fx-still #fxDock .bat::after{animation:none;width:100%}";
     d.appendChild(move);
     Array.prototype.forEach.call(bays.children, function (x, i) {
       var cell = document.createElement("span"); cell.className = "bat"; x.appendChild(cell);
@@ -469,6 +516,10 @@
     function put() {
       var l = (document.documentElement.getAttribute("lang") || "en").slice(0, 2).toLowerCase();
       t.textContent = CHARGE[l] || CHARGE.en;
+      Array.prototype.forEach.call(bays.querySelectorAll("b"), function (x) {
+        var now = x.firstChild && x.firstChild.getAttribute("data-flower");
+        if (now && now !== l) x.innerHTML = vacSvg(48, 48).replace("<svg", '<svg style="max-width:100%"');
+      });
     }
     put();
     new MutationObserver(put).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
@@ -479,7 +530,7 @@
   function doze(bays) {
     var css = document.createElement("style");
     css.textContent = "#fxDock .zz{position:relative;display:block;height:0;pointer-events:none}#fxDock .zz::after{content:'z z';position:absolute;right:0;top:-58px;font-size:11px;font-weight:800;color:#64748b;animation:fxZz 3s ease-in-out infinite}" +
-      "#fxDock .doze b{animation-duration:3.2s}#fxDock .doze .br{animation:none}#fxDock .walk .zz{visibility:hidden}" +
+      "#fxDock .doze b{animation-duration:3.2s}#fxDock .walk .zz{visibility:hidden}" +
       "@keyframes fxZz{0%{opacity:0;transform:translateY(4px)}40%{opacity:1}100%{opacity:0;transform:translateY(-8px)}}html.fx-still #fxDock .zz::after{animation:none}";
     bays.parentNode.appendChild(css);
     var naps = Array.prototype.slice.call(bays.children, 0, 3);
@@ -510,7 +561,7 @@
     var size = Math.min(Math.round(4 * ((digit && digit.offsetHeight) || 36)), Math.round(wide * 0.6));
     var START = 2.2, TIME = 2.0; /* 찌꺼기가 화면에 붙은 것이 보인 뒤에 나와 화면을 한 번 가로지르며 한 방에 치움 */
     st.textContent += ".fxfl{position:fixed;inset:0;overflow:hidden;pointer-events:none;z-index:900}.fxfl i{position:absolute;width:4px;height:3px;opacity:0;animation:fxflFall .25s ease-out forwards}" +
-      ".fxfl .vac{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 3px 5px rgba(0,0,0,.45))}.fxfl .vac svg{display:block}.fxfl .br{transform-box:fill-box;transform-origin:center;animation:fxflSpin .35s linear infinite}" +
+      ".fxfl .vac{position:absolute;left:0;top:0;opacity:0;filter:drop-shadow(0 0 3px #fff) drop-shadow(0 3px 5px rgba(0,0,0,.45))}.fxfl .vac svg{display:block}" +
       "@keyframes fxflFall{from{opacity:0;translate:0 -4px}to{opacity:1;translate:0 0}}" + /* 터진 뒤 1mm 내려와 화면에 붙음 */
       "@keyframes fxflSpin{to{transform:rotate(360deg)}}";
     var lane = document.createElement("div");

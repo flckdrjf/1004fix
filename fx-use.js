@@ -85,10 +85,9 @@
     ghost.style.backgroundColor = solid(box);
     bot.style.cssText = "position:absolute;left:0;top:" + ((r.height - w) / 2) + "px;width:" + w + "px;height:" + w + "px";
     bot.innerHTML = window.fxVacSvg ? window.fxVacSvg(w, w) : "";
-    /* 순위별 로봇: 1등 보통, 2등 팔 하나만 도는 고장 난 로봇(비틀비틀), 3등 연기·불꽃 로봇 */
+    /* 순위별 로봇: 1등 보통, 2등 한쪽 꽃잎만 움직이는 고장 난 로봇(비틀비틀), 3등 연기·불꽃 로봇 */
     if (place === 2 && bot.firstChild) {
-      var arm = bot.querySelector(".br");
-      if (arm) arm.remove();
+      Array.prototype.forEach.call(bot.querySelectorAll(".pt.L"), function (p) { p.classList.remove("pt"); }); /* 한쪽 꽃잎만 움직임 */
       bot.firstChild.animate([{ rotate: "-9deg" }, { rotate: "7deg" }, { rotate: "-9deg" }], { duration: 260, iterations: 4 });
     } else if (place === 3 && window.fxTrainKit) window.fxTrainKit(bot, w, w, rtl ? 1 : -1);
     lay.appendChild(ghost); lay.appendChild(bot); document.documentElement.appendChild(lay);
