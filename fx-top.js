@@ -207,7 +207,29 @@
   up.type = "button"; up.hidden = true;
   upCss.textContent = ".fxk-up{position:fixed;inset-inline-end:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));z-index:40;min-height:40px;padding:6px 12px;border:0;border-radius:999px;background:var(--accent,#2563eb);color:var(--accent-ink,#fff);font:800 13px system-ui,sans-serif;box-shadow:0 4px 14px rgba(15,23,42,.3);cursor:pointer;opacity:.94}.fxk-up[hidden]{display:none}";
   document.head.appendChild(upCss); document.body.appendChild(up);
-  function upLabel() { up.textContent = "↑ " + (UP[(document.documentElement.lang || "en").slice(0, 2)] || UP.en); }
+  /* 그 밑의 "아래로" 단추: 누를 때마다 화면 한 장만큼 내려감 */
+  var DOWN = { ko: "아래로", en: "Down", es: "Abajo", ja: "下へ", zh: "向下", hi: "नीचे", ar: "إلى الأسفل" };
+  var down = el("button", "fxk-up fxk-down");
+  down.type = "button"; down.hidden = true;
+  upCss.textContent += ".fxk-up:not(.fxk-down){bottom:calc(64px + env(safe-area-inset-bottom,0px))}";
+  document.body.appendChild(down);
+  function clearOfAds(btn) {
+    var b = btn.getBoundingClientRect();
+    btn.style.visibility = Array.prototype.some.call(document.querySelectorAll("ins.adsbygoogle, .ad-slot"), function (a) {
+      var r = a.getBoundingClientRect();
+      return r.height > 0 && r.bottom > b.top && r.top < b.bottom && r.right > b.left && r.left < b.right;
+    }) ? "hidden" : "";
+  }
+  function downShow() {
+    down.hidden = window.scrollY + window.innerHeight >= document.documentElement.scrollHeight - 8;
+    if (!down.hidden) clearOfAds(down);
+  }
+  down.addEventListener("click", function () { window.scrollBy({ top: window.innerHeight, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
+  window.addEventListener("scroll", downShow, { passive: true });
+  window.addEventListener("resize", downShow);
+  if (window.ResizeObserver) new ResizeObserver(downShow).observe(document.body);
+  function upLabel() {
+    down.textContent = "↓ " + (DOWN[(document.documentElement.lang || "en").slice(0, 2)] || DOWN.en); up.textContent = "↑ " + (UP[(document.documentElement.lang || "en").slice(0, 2)] || UP.en); }
   function upShow() {
     up.hidden = window.scrollY < window.innerHeight;
     if (up.hidden) return;
@@ -220,7 +242,7 @@
   up.addEventListener("click", function () { window.scrollTo({ top: 0, behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); });
   window.addEventListener("scroll", upShow, { passive: true });
   new MutationObserver(upLabel).observe(document.documentElement, { attributes: true, attributeFilter: ["lang"] });
-  upLabel(); upShow();
+  upLabel(); upShow(); downShow();
 
   label();
   function load() {
