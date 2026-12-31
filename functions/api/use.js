@@ -1,5 +1,5 @@
 /**
- * 1004fix 도구 사용 횟수(월별, 한국 시각). GET /api/use → {month, counts, prev, order}, POST /api/use {tool}
+ * 1004fix 도구 사용 횟수(월별, 한국 시각). GET /api/use → {month, counts, prev, rank}, POST /api/use {tool}
  * 저장: RANK_DB(D1) 의 use_counts(달, 도구, 횟수)뿐이며 누가 썼는지는 저장하지 않습니다.
  * 같은 사람이 같은 도구를 60초 안에 다시 쓰면 세지 않습니다. 이 판정용으로 IP 를 해시한 값을
  * limits 표에 60초짜리로 두고, 만료된 것은 다음에 셀 때 지웁니다. IP 원문은 저장하지 않습니다.
@@ -11,6 +11,7 @@ const TOOLS = new Set(('calculator base64-codec bmi-calculator color-converter c
   'tip-bill-split-calculator translator travel-budget-calculator unix-timestamp-converter url-encoder-decoder utm-builder ' +
   'vat-calculator watermark-maker-local withholding-3-3 world-time-converter').split(' '));
 const COOLDOWN = 60;
+const FIRST = '2026-12'; /* 세기 시작한 달 */
 const BOT = /(bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|lighthouse|curl|wget|python|axios|node-fetch|go-http|okhttp|java\/)/i;
 const SCHEMA = [
   'CREATE TABLE IF NOT EXISTS use_counts (month TEXT NOT NULL, tool TEXT NOT NULL, n INTEGER NOT NULL, PRIMARY KEY (month, tool))',
@@ -32,16 +33,16 @@ async function hash(text) {
  * 이번 달 횟수가 같으면 지난달 횟수가 많은 쪽이 앞입니다. 방문이 들어올 때 계산하므로 예약 작업이 없습니다.
  * 지난달 횟수는 use_counts 에 그대로 남아 있습니다(달이 바뀌어도 지우지 않음). */
 const lastMonth = (m) => new Date(Date.UTC(+m.slice(0, 4), +m.slice(5, 7) - 2, 1)).toISOString().slice(0, 7);
-async function order(d, m, counts, prev) {
+async function snapshot(d, m, counts) {
   const kst = new Date(Date.now() + 9 * 3600 * 1000);
-  if (kst.getUTCDate() === 1 && kst.getUTCHours() < 6) return []; /* 1일 아침 6시 전: 지난달 순위 그대로 */
+  if (kst.getUTCDate() === 1 && kst.getUTCHours() < 6) return {}; /* 1일 아침 6시 전: 지난달 순위 그대로 */
   const day = new Date(Date.now() + 3 * 3600 * 1000).toISOString().slice(0, 10);
   const saved = await d.prepare('SELECT v FROM use_order WHERE month = ?1 AND day = ?2').bind(m, day).first();
-  if (saved) return JSON.parse(saved.v);
-  const list = Object.keys(counts).sort((a, b) => counts[b] - counts[a] || (prev[b] || 0) - (prev[a] || 0) || (a < b ? -1 : 1));
+  const old = saved && JSON.parse(saved.v);
+  if (old && !Array.isArray(old)) return old;
   await d.prepare('INSERT INTO use_order (month, day, v) VALUES (?1, ?2, ?3) ON CONFLICT (month) DO UPDATE SET day = ?2, v = ?3')
-    .bind(m, day, JSON.stringify(list)).run();
-  return list;
+    .bind(m, day, JSON.stringify(counts)).run();
+  return counts;
 }
 export async function onRequest({ request, env }) {
   const d = env.RANK_DB;
@@ -60,10 +61,17 @@ export async function onRequest({ request, env }) {
     await ready.get(d);
     const m = month();
     const read = async () => ((await d.prepare('SELECT n FROM use_counts WHERE month = ?1 AND tool = ?2').bind(m, tool).first()) || { n: 0 }).n;
+    if (request.method === 'GET' && url.searchParams.has('history')) {
+      /* 순위표 역사관: 끝난 달의 도구별 횟수(합계)만 내보냅니다. */
+      const res = await d.prepare('SELECT month, tool, n FROM use_counts WHERE month >= ?1 AND month < ?2').bind(FIRST, m).all();
+      const months = [];
+      for (let x = lastMonth(m); x >= FIRST; x = lastMonth(x)) months.push({ month: x, counts: Object.fromEntries(res.results.filter((r) => r.month === x).map((r) => [r.tool, r.n])) });
+      return json({ month: m, months });
+    }
     if (request.method === 'GET') {
       const of = async (mm) => Object.fromEntries((await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1').bind(mm).all()).results.map((r) => [r.tool, r.n]));
       const counts = await of(m), prev = await of(lastMonth(m));
-      return json({ month: m, counts, prev, order: await order(d, m, counts, prev) });
+      return json({ month: m, counts, prev, rank: await snapshot(d, m, counts) });
     }
     const ip = request.headers.get('cf-connecting-ip') || '';
     if (!ip || BOT.test(request.headers.get('user-agent') || '')) return json({ count: await read(), counted: false });

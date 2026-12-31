@@ -20,6 +20,8 @@
 - **Offline**: installable PWA; pages open from cache when offline.
 - **Honest**: AI-assisted build, reviewed for accuracy; results are estimates for reference only. Unofficial tools — not affiliated with or endorsed by any platform or brand mentioned.
 
+- [Tool ranking history](https://1004fix.pages.dev/history): monthly use counts per tool
+
 ## Tools (38)
 
 ### Finance & Tax

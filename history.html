@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>1004FIX — 도구 순위표 역사관</title>
+<meta name="description" content="1004FIX 도구의 지난 달별 순위와 사용 횟수.">
+<link rel="canonical" href="https://1004fix.pages.dev/history">
+<style>
+body{margin:0;font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR",sans-serif;background:#f4f7fb;color:#0f172a;line-height:1.65}
+main{max-width:640px;margin:0 auto;padding:18px}
+nav{display:flex;flex-wrap:wrap;gap:6px}
+nav button{font:inherit;font-weight:700;padding:5px 10px;border-radius:999px;border:1px solid #cfd9e6;background:#fff;color:#0f172a;cursor:pointer}
+nav button[aria-pressed="true"]{background:#2563eb;color:#fff;border-color:#2563eb}
+section{background:#fff;border:1px solid #e1e8f0;border-radius:14px;padding:12px 16px;margin-top:12px}
+h2{font-size:16px;margin:0 0 4px}p,ul{margin:4px 0}a{color:#2563eb}
+@media (prefers-color-scheme:dark){body{background:#0b1220;color:#e9eff8}section,nav button{background:#111a2c;border-color:#2b3d5c;color:#e9eff8}a{color:#60a5fa}}
+table{width:100%;border-collapse:collapse}th,td{padding:6px 4px;border-bottom:1px solid rgba(128,128,128,.25);text-align:start}td:last-child,th:last-child{text-align:end;white-space:nowrap}
+</style>
+</head>
+<body>
+<main>
+<p><a href="/" id="home">홈</a></p>
+<nav aria-label="Language"><button type="button" data-l="ko">KO</button><button type="button" data-l="en">EN</button><button type="button" data-l="ja">JA</button><button type="button" data-l="zh">CN</button><button type="button" data-l="hi">HI</button><button type="button" data-l="es">ES</button><button type="button" data-l="ar">AR</button></nav>
+<h1 id="h">도구 순위표 역사관</h1>
+<p id="i">끝난 달의 도구 순위와 사용 횟수예요. 한 번도 안 쓰인 도구는 뺐어요.</p>
+<div id="list"></div>
+</main>
+<script>
+(function(){
+var T={"ko": ["도구 순위표 역사관", "끝난 달의 도구 순위와 사용 횟수예요. 한 번도 안 쓰인 도구는 뺐어요.", "첫 기록(2026년 12월)은 2027년 1월 1일 0시(한국 시각)부터 보여요.", "이 달에는 기록된 사용이 없어요.", "순위", "도구", "사용 횟수", "계산기", "홈", "불러오지 못했어요. 잠시 뒤 다시 와 주세요."], "en": ["Tool ranking history", "Rankings and use counts of finished months. Tools never used are left out.", "The first record (December 2026) appears from 00:00 on 1 January 2027, Korea time.", "No uses were recorded this month.", "Rank", "Tool", "Uses", "Calculator", "Home", "Could not load. Please try again later."], "es": ["Historial del ranking de herramientas", "Ranking y usos de los meses terminados. No se muestran las herramientas sin usos.", "El primer registro (diciembre de 2026) aparece desde las 00:00 del 1 de enero de 2027, hora de Corea.", "No se registraron usos este mes.", "Puesto", "Herramienta", "Usos", "Calculadora", "Inicio", "No se pudo cargar. Inténtalo más tarde."], "ja": ["ツール順位の歴史館", "終わった月の順位と使用回数です。一度も使われていないツールは省いています。", "最初の記録(2026年12月)は2027年1月1日0時(韓国時間)から表示されます。", "この月は使用記録がありません。", "順位", "ツール", "使用回数", "電卓", "ホーム", "読み込めませんでした。後でもう一度お試しください。"], "zh": ["工具排行榜历史馆", "已结束月份的排名和使用次数。从未使用的工具不列出。", "首条记录(2026年12月)将于韩国时间2027年1月1日0点起显示。", "本月没有使用记录。", "名次", "工具", "使用次数", "计算器", "首页", "加载失败，请稍后再试。"], "hi": ["टूल रैंकिंग इतिहास", "पूरे हो चुके महीनों की रैंकिंग और उपयोग संख्या। जिन टूल का उपयोग नहीं हुआ वे शामिल नहीं हैं।", "पहला रिकॉर्ड (दिसंबर 2026) 1 जनवरी 2027 रात 12 बजे (कोरिया समय) से दिखेगा।", "इस महीने कोई उपयोग दर्ज नहीं हुआ।", "क्रम", "टूल", "उपयोग", "कैलकुलेटर", "होम", "लोड नहीं हो सका। बाद में फिर कोशिश करें।"], "ar": ["سجل ترتيب الأدوات", "ترتيب وعدد استخدامات الأشهر المنتهية. لا تظهر الأدوات غير المستخدمة.", "يظهر أول سجل (ديسمبر 2026) من الساعة 00:00 في 1 يناير 2027 بتوقيت كوريا.", "لم يُسجَّل أي استخدام هذا الشهر.", "المركز", "الأداة", "الاستخدامات", "الحاسبة", "الرئيسية", "تعذّر التحميل. حاول لاحقًا."]};
+var L=["ko", "en", "ja", "zh", "hi", "es", "ar"],lang="ko",data=null,names=null,failed=false;
+function el(t,x){var n=document.createElement(t);if(x!=null)n.textContent=x;return n}
+function name(id){if(id==="calculator")return T[lang][7];var it=names&&names[id];return it?it.t[L.indexOf(lang)]:id}
+function draw(){
+  var t=T[lang],box=document.getElementById("list");box.textContent="";
+  document.getElementById("h").textContent=t[0];document.getElementById("i").textContent=t[1];document.getElementById("home").textContent=t[8];document.title="1004FIX — "+t[0];
+  if(failed){box.appendChild(el("p",t[9]));return}
+  if(!data||!names)return;
+  if(!data.months.length){var e=el("section");e.appendChild(el("p","🏆 "+t[2]));box.appendChild(e);return}
+  data.months.forEach(function(m,k){
+    var prev=(data.months[k+1]||{}).counts||{},s=el("section");
+    s.appendChild(el("h2",new Intl.DateTimeFormat(document.documentElement.lang,{year:"numeric",month:"long",timeZone:"UTC"}).format(new Date(m.month+"-01T00:00:00Z"))));
+    var ids=Object.keys(m.counts).sort(function(a,b){return m.counts[b]-m.counts[a]||(prev[b]||0)-(prev[a]||0)||(a==="calculator"?-1:b==="calculator"?1:name(a).localeCompare(name(b),lang))});
+    if(!ids.length)s.appendChild(el("p",t[3]));
+    else{var tb=el("table"),h=el("tr");[t[4],t[5],t[6]].forEach(function(x){h.appendChild(el("th",x))});tb.appendChild(h);
+      ids.forEach(function(id,i){var r=el("tr");r.appendChild(el("td",(["🏆 ","🥈 ","🥉 "][i]||"")+(i+1)));var c=el("td"),a=el("a",name(id));a.href=id==="calculator"?"/":"/tools/"+id;c.appendChild(a);r.appendChild(c);r.appendChild(el("td",m.counts[id].toLocaleString()));tb.appendChild(r)});
+      s.appendChild(tb)}
+    box.appendChild(s)})}
+function set(l){if(!T[l])l="en";lang=l;document.documentElement.lang=l==="zh"?"zh-CN":l;document.documentElement.dir=l==="ar"?"rtl":"ltr";
+  document.querySelectorAll("nav button").forEach(function(b){b.setAttribute("aria-pressed",String(b.getAttribute("data-l")===l))});draw()}
+var s="";try{s=localStorage.getItem("fix_lang")||""}catch(e){}
+s=(s||navigator.language||"en").slice(0,2).toLowerCase();if(s==="cn")s="zh";set(s);
+document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l");try{localStorage.setItem("fix_lang",l)}catch(e){}set(l)})});
+function ok(r){if(!r.ok)throw 0;return r}
+Promise.all([fetch("/api/use?history=1").then(ok).then(function(r){return r.json()}),
+  fetch("/fx-retention.js").then(ok).then(function(r){return r.text()}).then(function(x){return JSON.parse(x.match(/var FXR_DATA = (\{.*\});/)[1]).ITEMS})])
+.then(function(a){data=a[0];names=a[1];draw()}).catch(function(){failed=true;draw()});
+})();
+</script>
+</body>
+</html>

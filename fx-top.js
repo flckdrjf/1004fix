@@ -17,8 +17,14 @@
   function t() { var l = (document.documentElement.lang || "en").slice(0, 2).toLowerCase(); return T[l] || T.en; }
   function el(tag, cls, text) { var n = document.createElement(tag); if (cls) n.className = cls; if (text) n.textContent = text; return n; }
 
+  var H = {"ko": "이번 달 도구 사용 순위 · 총 {n}개", "en": "This month's tool usage ranking · {n} tools", "es": "Ranking de uso de herramientas del mes · {n} en total", "ja": "今月のツール利用ランキング · 全{n}個", "zh": "本月工具使用排行榜 · 共{n}个", "hi": "इस महीने की टूल उपयोग रैंकिंग · कुल {n}", "ar": "ترتيب استخدام الأدوات هذا الشهر · {n} أداة"};
+  var I = {"ko": ["📜 도구 순위표 역사관", "아직 이번 달 사용 횟수로 정해진 순서가 아니에요. 지금은 계산기 먼저, 나머지는 이름순이에요.", "지금 순서는 지난달 순위예요. 이번 달 횟수는 아침 6시에 반영돼요.", "1등이 되는 조건", ["이번 달에 가장 많이 쓰인 도구가 1등이에요.", "결과가 나오거나 저장·인쇄·번역 단추를 눌러야 1회예요. 들어가 보기만 하면 0회예요.", "같은 사람이 같은 도구를 60초 안에 다시 쓰면 세지 않아요.", "횟수가 같으면 지난달에 더 많이 쓰인 도구, 그다음 계산기, 그다음 이름순이에요.", "순서는 매일 아침 6시(한국 시각)에 바뀌고, 횟수 숫자는 바로 올라가요.", "횟수는 매달 1일 0부터 다시 세고, 1일은 지난달 순위로 시작해요."]], "en": ["📜 Ranking history", "This order is not from this month's usage yet: the calculator comes first, the rest by name.", "This is last month's order. This month's counts apply at 6:00.", "How a tool gets to No. 1", ["The most used tool this month is No. 1.", "One use counts only when a result appears or you press save, print or translate. Just opening a tool counts 0.", "The same person using the same tool again within 60 seconds is not counted.", "On equal counts: more uses last month, then the calculator, then name.", "The order changes daily at 6:00 (Korea time); the numbers update live.", "Counts restart from 0 on the 1st, which begins with last month's ranking."]], "es": ["📜 Historial del ranking", "Este orden aún no depende del uso de este mes: primero la calculadora y el resto por nombre.", "Este es el orden del mes pasado. Los usos de este mes se aplican a las 6:00.", "Cómo se llega al N.º 1", ["La herramienta más usada del mes es la N.º 1.", "Cuenta un uso solo cuando aparece un resultado o pulsas guardar, imprimir o traducir. Solo abrirla cuenta 0.", "Si la misma persona usa la misma herramienta otra vez en 60 segundos, no se cuenta.", "Con usos iguales: más usos el mes pasado, luego la calculadora, luego el nombre.", "El orden cambia cada día a las 6:00 (hora de Corea); los números se actualizan al momento.", "El día 1 los usos vuelven a 0 y se empieza con el ranking del mes anterior."]], "ja": ["📜 ランキング歴史館", "まだ今月の使用回数で決まった順番ではありません。今は電卓が先頭、残りは名前順です。", "今の順番は先月の順位です。今月の回数は朝6時に反映されます。", "1位になる条件", ["今月いちばん多く使われたツールが1位です。", "結果が出るか、保存・印刷・翻訳ボタンを押すと1回。開いただけでは0回です。", "同じ人が同じツールを60秒以内にもう一度使っても数えません。", "回数が同じ場合は、先月の回数が多い順、次に電卓、次に名前順です。", "順位は毎朝6時(韓国時間)に変わり、回数はすぐ増えます。", "回数は毎月1日に0から数え直し、1日は先月の順位で始まります。"]], "zh": ["📜 排行榜历史馆", "目前的顺序还不是按本月使用次数排的：计算器在前，其余按名称排序。", "当前是上月的排名。本月次数将在早上6点生效。", "怎样成为第1名", ["本月使用最多的工具为第1名。", "出现结果，或点击保存、打印、翻译按钮才算1次。只打开不算。", "同一人在60秒内再次使用同一工具不计数。", "次数相同时：上月次数多者在前，其次是计算器，再按名称。", "排名每天早上6点(韩国时间)更新，次数实时增加。", "每月1日次数从0重新计算，当天按上月排名开始。"]], "hi": ["📜 रैंकिंग इतिहास", "यह क्रम अभी इस महीने के उपयोग से तय नहीं हुआ है: पहले कैलकुलेटर, बाकी नाम के अनुसार।", "यह पिछले महीने का क्रम है। इस महीने की गिनती सुबह 6 बजे लागू होगी।", "नंबर 1 कैसे बनता है", ["इस महीने सबसे ज़्यादा इस्तेमाल हुआ टूल नंबर 1 है।", "नतीजा आने या सेव, प्रिंट, अनुवाद बटन दबाने पर ही 1 गिना जाता है। सिर्फ़ खोलने पर 0।", "वही व्यक्ति वही टूल 60 सेकंड के भीतर दोबारा चलाए तो नहीं गिना जाता।", "बराबर गिनती पर: पिछले महीने ज़्यादा उपयोग, फिर कैलकुलेटर, फिर नाम।", "क्रम रोज़ सुबह 6 बजे (कोरिया समय) बदलता है; संख्या तुरंत बढ़ती है।", "हर महीने की 1 तारीख को गिनती 0 से शुरू होती है और क्रम पिछले महीने की रैंकिंग से।"]], "ar": ["📜 سجل الترتيب", "هذا الترتيب لم يُبنَ بعد على استخدام هذا الشهر: الحاسبة أولًا ثم الباقي حسب الاسم.", "هذا ترتيب الشهر الماضي. تُطبَّق أعداد هذا الشهر الساعة 6 صباحًا.", "كيف تصبح الأداة الأولى", ["الأداة الأكثر استخدامًا هذا الشهر هي الأولى.", "تُحتسب مرة فقط عند ظهور نتيجة أو الضغط على حفظ أو طباعة أو ترجمة. مجرد الفتح لا يُحتسب.", "إذا استخدم الشخص نفسه الأداة نفسها خلال 60 ثانية فلا تُحتسب.", "عند التساوي: الأكثر استخدامًا الشهر الماضي، ثم الحاسبة، ثم الاسم.", "يتغير الترتيب يوميًا الساعة 6 (بتوقيت كوريا) وتزيد الأعداد فورًا.", "تبدأ الأعداد من 0 في أول كل شهر، ويبدأ اليوم الأول بترتيب الشهر السابق."]]};
+  function info() { return I[(document.documentElement.lang || "en").slice(0, 2).toLowerCase()] || I.en; }
+
   var css = el("style");
-  css.textContent = ".fxk-top{max-width:640px;margin:12px auto}.fxk-top>h3{margin:0;font-size:22px;text-align:center}.fxk-top>p{margin:4px 0 10px;font-size:12.5px;opacity:.7;text-align:center}" +
+  css.textContent = ".fxk-top{max-width:640px;margin:12px auto}.fxk-top>h3{margin:0;font-size:22px;text-align:center}" +
+    ".fxk-hist{display:block;width:max-content;margin:6px auto;padding:7px 14px;border-radius:999px;border:1.5px solid var(--accent,#2563eb);color:var(--accent,#2563eb);font-weight:800;font-size:14px;text-decoration:none}" +
+    ".fxk-why{margin:0 0 12px;padding:10px 14px;border-radius:14px;border:1px solid var(--border-strong,#cfd9e6);background:var(--surface,#fff);font-size:13.5px;line-height:1.55}.fxk-why p{margin:0 0 6px;font-weight:800;color:var(--accent,#2563eb)}.fxk-why ul{margin:4px 0 0;padding-inline-start:18px}" +
     ".fxk-top .fxh{margin:0 auto 14px}" +
     ".fxk-card{border:2px solid #f5b301;border-radius:16px;margin:0 0 14px;overflow:hidden;background:var(--surface,#fff)}" +
     ".fxk-card>a{display:flex;align-items:center;flex-wrap:wrap;gap:6px 10px;padding:10px 14px;font-weight:900;text-decoration:none;color:inherit;background:rgba(245,179,1,.18)}" +
@@ -28,18 +34,19 @@
     ".fxk-cup{position:relative;display:inline-block;line-height:1;font-style:normal}.c1{font-size:54px}.c2{font-size:36px}.c3{font-size:26px}" +
     ".fxk-cup::after{content:'✦';position:absolute;top:-4px;right:-6px;font-size:.45em;color:#fff;text-shadow:0 0 4px #f5b301,0 0 8px #fff;animation:fxkShine 1.3s ease-in-out infinite}.fxk-cup.c2::after{animation-delay:.45s}.fxk-cup.c3::after{animation-delay:.9s}" +
     "@keyframes fxkShine{0%,100%{opacity:0;transform:scale(.4) rotate(0)}50%{opacity:1;transform:scale(1.4) rotate(90deg)}}@media (prefers-reduced-motion:reduce){.fxk-cup::after{animation:none;opacity:.8}}" +
-    "#tools.fxk-on .tool-group{display:none}.fxk-card{position:relative}.fxk-card>.fxk-star{position:absolute;top:8px;inset-inline-end:8px}.fxk-card:not([data-id=calculator])>a{padding-inline-end:44px}" +
+    "#tools .section-head .eyebrow{display:none}#tools.fxk-on .tool-group{display:none}.fxk-card{position:relative}.fxk-card>.fxk-star{position:absolute;top:8px;inset-inline-end:8px}.fxk-card:not([data-id=calculator])>a{padding-inline-end:44px}" +
     ".fxk-list{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:10px 8px}.fxk-list>a{grid-column:1}.fxk-list>.fxk-star{grid-column:2}.fxk-list>.fxh-card{grid-column:1/-1}.fxk-list>a{display:block;padding:12px 16px;border:1.5px solid var(--border-strong,#cfd9e6);border-radius:16px;background:var(--surface,#fff);text-decoration:none;color:inherit}" +
     ".fxk-list>a>b{display:flex;gap:8px;font-size:18px}.fxk-list>a>b span:first-child,.fxk-list>a>b i{flex:0 0 auto;white-space:nowrap}.fxk-list>a>b i{margin-inline-start:auto;font-style:normal;white-space:nowrap}" +
     ".fxk-list>a>span{display:block;margin-top:4px;font-size:14px;opacity:.8}.fxk-list>a>em{display:block;margin-top:4px;font-size:14px;font-style:normal;font-weight:800;color:var(--accent,#2563eb)}";
   document.head.appendChild(css);
 
-  var top = el("div", "fxk-top"), head = el("h3"), note = el("p"), list = el("div", "fxk-list");
+  var top = el("div", "fxk-top"), hist = el("a", "fxk-hist"), note = el("div", "fxk-why"), why = el("b"), rules = el("ul"), now = el("p"), list = el("div", "fxk-list");
   root.parentNode.insertBefore(top, root);
-  top.appendChild(head); top.appendChild(note); top.appendChild(root);
+  hist.href = "/history"; note.appendChild(now); note.appendChild(why); note.appendChild(rules);
+  top.appendChild(hist); top.appendChild(note); top.appendChild(root);
   var shown = null, built = "", calcOpen = false;
 
-  var counts = {}, prev = {}, order = [], cards = {};
+  var counts = {}, prev = {}, ranked = {}, cards = {};
   function cardOf(id) { return tools.querySelector('a.tool-card[data-tool="' + id + '"]'); }
   function name(id) {
     if (id === "calculator") return t()[5];
@@ -54,9 +61,8 @@
   function ids() {
     var all = ["calculator"];
     tools.querySelectorAll("a.tool-card[data-tool]").forEach(function (a) { var id = a.getAttribute("data-tool"); if (all.indexOf(id) < 0) all.push(id); });
-    /* 오늘 순위(서버가 아침 6시에 정함) 다음에, 나머지는 지난달 순위 순 */
-    var first = order.filter(function (id) { return all.indexOf(id) >= 0; });
-    return first.concat(all.filter(function (id) { return first.indexOf(id) < 0; }).sort(function (a, b) { return (prev[b] || 0) - (prev[a] || 0) || byName(a, b); }));
+    /* 아침 6시에 정한 이번 달 횟수 → 같으면 지난달 횟수 → 계산기 → 이름 */
+    return all.sort(function (a, b) { return (ranked[b] || 0) - (ranked[a] || 0) || (prev[b] || 0) - (prev[a] || 0) || byName(a, b); });
   }
   function num(id) { return (counts[id] || 0).toLocaleString() + (/^(ko|ja|zh)/.test(document.documentElement.lang) ? "" : " ") + t()[3]; }
 
@@ -130,11 +136,17 @@
     var d = t(), lang = document.documentElement.lang;
     /* 제목의 도구 수는 실제 카드 수로 맞춤 */
     var n = tools.querySelectorAll("a.tool-card[data-tool]").length + 1; /* + 첫 화면 계산기 */
-    document.querySelectorAll('[data-i18n="gridTitle"], [data-i18n="gridEyebrow"]').forEach(function (h) {
-      var next = h.textContent.replace(/\d+/, n); if (next !== h.textContent) h.textContent = next;
-    });
+    var title = document.getElementById("gridTitle"), text = (H[(lang || "en").slice(0, 2).toLowerCase()] || H.en).replace("{n}", n);
+    if (title && title.textContent !== text) title.textContent = text;
     if (!shown) return;
-    head.textContent = d[0]; note.textContent = d[6];
+        var w = info();
+    hist.textContent = w[0]; why.textContent = w[3];
+    now.textContent = Object.keys(ranked).length ? "" : Object.keys(prev).length ? w[2] : w[1];
+    now.hidden = !now.textContent;
+    if (rules.getAttribute("data-l") !== lang) {
+      rules.setAttribute("data-l", lang); rules.textContent = "";
+      w[4].forEach(function (x) { rules.appendChild(el("li", "", x)); });
+    }
     if (built !== lang + shown.join()) {
       built = lang + shown.join();
       var best = shown.slice(0, 3);
@@ -197,7 +209,7 @@
   label();
   function load() {
     fetch("/api/use").then(function (r) { return r.ok ? r.json() : null; }).then(function (d) {
-      if (d) { counts = d.counts || {}; prev = d.prev || {}; order = d.order || []; }
+      if (d) { counts = d.counts || {}; prev = d.prev || {}; ranked = d.rank || {}; }
     }).catch(function () {}).then(function () { shown = ids(); label(); });
   }
   load();
