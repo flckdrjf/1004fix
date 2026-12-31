@@ -7,6 +7,8 @@
 - Toolbox hub: https://1004fix.pages.dev/#tools
 - Sitemap: https://1004fix.pages.dev/sitemap.xml
 - Robots: https://1004fix.pages.dev/robots.txt
+- Site policy (tools we refuse to make, ads, privacy) / 사이트 운영 정책: https://1004fix.pages.dev/policy
+- Anonymous counters: visitor count, per-tool use count (no identity stored); see https://1004fix.pages.dev/privacy
 - Last updated: 2026-12-29
 
 ## Core principles

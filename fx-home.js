@@ -89,7 +89,7 @@
       parts.push(parseFloat(cur));
       var v = fmt(total(parts));
       parts.push("=");
-      if (v === null) error = true; else cur = v;
+      if (v === null) error = true; else { cur = v; if (window.FxUse) window.FxUse.hit("calculator"); }
       done = true; fresh = true;
     } else {
       if (done) { parts = []; done = false; }
@@ -121,16 +121,40 @@
   calc.appendChild(calcTitle); calc.appendChild(screen); calc.appendChild(keys); calc.appendChild(row); calc.appendChild(calcState);
 
   /* ---- 메모장: localStorage 에만 저장 ---- */
-  var KEY = "fix_memo";
+  /* 메모 9칸: 1번은 예전 메모(fix_memo) 그대로, 2~9번은 fix_memo_2 … */
+  var slot = 1, COLORS = [["#b91c1c", "#fca5a5"], ["#c2410c", "#fdba74"], ["#a16207", "#fde047"], ["#15803d", "#86efac"], ["#0f766e", "#5eead4"],
+    ["#1d4ed8", "#93c5fd"], ["#4338ca", "#a5b4fc"], ["#7e22ce", "#d8b4fe"], ["#be185d", "#f9a8d4"]];
+  function key(n) { return n === 1 ? "fix_memo" : "fix_memo_" + n; }
+  function saved(n) { try { return localStorage.getItem(key(n)) || ""; } catch (e) { return ""; } }
+  var mc = document.createElement("style");
+  mc.textContent = ".fxh-slots{direction:ltr;display:grid;grid-template-columns:repeat(9,1fr);gap:4px;margin:0 0 8px}" +
+    ".fxh-slots button{min-width:0;height:42px;padding:0;border-radius:10px;border:2px solid var(--mc);background:transparent;color:var(--mc);font:900 19px/1 system-ui,sans-serif;cursor:pointer}" +
+    ".fxh-slots button.has{background:color-mix(in srgb,var(--mc) 22%,transparent)}.fxh-slots button[aria-pressed=true]{background:var(--mc);color:var(--surface,#fff)}" +
+    ".fxh-memo.fxh-memo{color:var(--mc);border:2px solid var(--mc);font-weight:700}" +
+    COLORS.map(function (c, i) { return ".m" + (i + 1) + "{--mc:" + c[0] + "}html[data-fx-theme=dark] .m" + (i + 1) + "{--mc:" + c[1] + "}"; }).join("");
+  document.head.appendChild(mc);
+  var slots = el("div", "fxh-slots"), nums = [];
+  function paintSlots() {
+    nums.forEach(function (b, i) {
+      b.className = "m" + (i + 1) + (saved(i + 1) ? " has" : "");
+      b.setAttribute("aria-pressed", String(slot === i + 1));
+    });
+    area.className = "fxh-memo m" + slot;
+  }
+  function pick(n) { slot = n; area.value = saved(n); state.textContent = ""; paintSlots(); }
   var memo = el("section", "fxh-card"), memoTitle = el("h3"), area = el("textarea", "fxh-memo"), note = el("p", "fxh-note"), state = el("p", "fxh-note");
   area.maxLength = 20000;
   state.setAttribute("aria-live", "polite");
-  try { area.value = localStorage.getItem(KEY) || ""; } catch (e) {}
+  for (var n = 1; n <= 9; n++) (function (k) {
+    var b = el("button", "", String(k)); b.type = "button"; b.addEventListener("click", function () { pick(k); });
+    nums.push(b); slots.appendChild(b);
+  })(n);
+  pick(1);
   area.addEventListener("input", function () { store(); });
   var mrow = el("div", "fxh-row"), save = el("button", "fxh-copy"), copy = el("button", "fxh-copy"), warn = el("p", "fxh-note fxh-warn");
   save.type = "button"; copy.type = "button";
   function store() {
-    try { localStorage.setItem(KEY, area.value); state.textContent = "✓ " + t()[4]; return true; }
+    try { localStorage.setItem(key(slot), area.value); paintSlots(); state.textContent = "✓ " + t()[4]; return true; }
     catch (e) { state.textContent = t()[5]; return false; }
   }
   function clip(text, ok, box) {
@@ -161,9 +185,9 @@
     if (store()) calcState.textContent = "✓ " + t()[4] + ": " + f;
   });
   mrow.appendChild(save); mrow.appendChild(copy);
-  memo.appendChild(memoTitle); memo.appendChild(warn); memo.appendChild(area); memo.appendChild(mrow); memo.appendChild(state); memo.appendChild(note);
+  memo.appendChild(memoTitle); memo.appendChild(warn); memo.appendChild(slots); memo.appendChild(area); memo.appendChild(mrow); memo.appendChild(state); memo.appendChild(note);
 
-  var W = {"ko": ["🔒 메모·최근 사용·즐겨찾기·D-day·설정은 지금 쓰는 이 브라우저에만 저장돼요. 저희는 모으지 않아요. 계산 기록은 따로 저장하지 않아요.", "서버를 거치는 것: 방문자 수(IP를 알아볼 수 없게 바꿔 1시간), 보내신 요청·의견(90일), 게임 랭킹에 직접 올린 별명·점수, 광고(Google AdSense)와 방문 통계(Cloudflare).", "개인정보처리방침"], "en": ["🔒 Memos, recent items, favourites, D-days and settings are saved only in this browser. We do not collect them. Calculator history is not saved.", "What does reach a server: the visitor count (your IP, scrambled, for 1 hour), requests or feedback you send (90 days), nicknames and scores you submit to game rankings, ads (Google AdSense) and visit statistics (Cloudflare).", "Privacy Policy"], "ja": ["🔒 メモ・最近使った項目・お気に入り・D-day・設定はこのブラウザにだけ保存されます。当サイトは収集しません。計算の履歴は保存しません。", "サーバーを経由するもの：訪問者数（IPを判別できない形にして1時間）、送信された要望・意見（90日）、ゲームランキングに自分で登録したニックネームと点数、広告（Google AdSense）とアクセス統計（Cloudflare）。", "プライバシーポリシー"], "zh": ["🔒 备忘、最近使用、收藏、D-day 和设置只保存在您当前的浏览器中，我们不收集。计算记录不会保存。", "会经过服务器的内容：访客计数（IP 经处理无法识别，保留 1 小时）、您发送的需求和意见（90 天）、您主动提交到游戏排行榜的昵称和分数、广告（Google AdSense）和访问统计（Cloudflare）。", "隐私政策"], "hi": ["🔒 मेमो, हाल के उपयोग, पसंदीदा, D-day और सेटिंग्स सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं। हम इन्हें इकट्ठा नहीं करते। गणना का इतिहास सहेजा नहीं जाता।", "सर्वर तक क्या जाता है: विज़िटर गिनती (IP को पहचान-रहित बनाकर 1 घंटा), आपके भेजे अनुरोध या राय (90 दिन), गेम रैंकिंग में आपके दर्ज उपनाम और स्कोर, विज्ञापन (Google AdSense) और विज़िट आँकड़े (Cloudflare)।", "गोपनीयता नीति"], "es": ["🔒 Las notas, lo usado recientemente, favoritos, D-days y ajustes se guardan solo en este navegador. No los recopilamos. El historial de la calculadora no se guarda.", "Lo que sí pasa por un servidor: el contador de visitas (tu IP, transformada, durante 1 hora), las peticiones u opiniones que envíes (90 días), los apodos y puntuaciones que registres en los juegos, los anuncios (Google AdSense) y las estadísticas de visitas (Cloudflare).", "Política de privacidad"], "ar": ["🔒 تُحفظ الملاحظات وآخر ما استخدمته والمفضلة والأيام المحددة والإعدادات في هذا المتصفح فقط، ولا نجمعها. ولا يُحفظ سجل الحاسبة.", "ما يمر عبر خادم: عدّاد الزوار (عنوان IP بعد تمويهه لمدة ساعة)، الطلبات أو الآراء التي ترسلها (90 يومًا)، الأسماء المستعارة والنقاط التي تسجلها في ترتيب الألعاب، الإعلانات (Google AdSense) وإحصاءات الزيارة (Cloudflare).", "سياسة الخصوصية"]};
+  var W = {"ko": ["🔒 메모·최근 사용·즐겨찾기·D-day·설정은 지금 쓰는 이 브라우저에만 저장돼요. 저희는 모으지 않아요. 계산 기록은 따로 저장하지 않아요.", "서버를 거치는 것: 방문자 수(IP를 알아볼 수 없게 바꿔 1시간), 보내신 요청·의견(90일), 게임 랭킹에 직접 올린 별명·점수, 도구마다 쓰인 횟수(누가 썼는지는 저장 안 함, 중복을 막으려고 알아볼 수 없게 바꾼 IP를 1분만), 광고(Google AdSense)와 방문 통계(Cloudflare).", "개인정보처리방침"], "en": ["🔒 Memos, recent items, favourites, D-days and settings are saved only in this browser. We do not collect them. Calculator history is not saved.", "What does reach a server: the visitor count (your IP, scrambled, for 1 hour), requests or feedback you send (90 days), nicknames and scores you submit to game rankings, how many times each tool is used (not who; a scrambled IP is kept for 1 minute to stop double counting), ads (Google AdSense) and visit statistics (Cloudflare).", "Privacy Policy"], "ja": ["🔒 メモ・最近使った項目・お気に入り・D-day・設定はこのブラウザにだけ保存されます。当サイトは収集しません。計算の履歴は保存しません。", "サーバーを経由するもの：訪問者数（IPを判別できない形にして1時間）、送信された要望・意見（90日）、ゲームランキングに自分で登録したニックネームと点数、ツールごとの使用回数（誰かは保存せず、二重計上防止のため判別できない形のIPを1分だけ）、広告（Google AdSense）とアクセス統計（Cloudflare）。", "プライバシーポリシー"], "zh": ["🔒 备忘、最近使用、收藏、D-day 和设置只保存在您当前的浏览器中，我们不收集。计算记录不会保存。", "会经过服务器的内容：访客计数（IP 经处理无法识别，保留 1 小时）、您发送的需求和意见（90 天）、您主动提交到游戏排行榜的昵称和分数、各工具的使用次数（不记录是谁；为防重复计数，仅将处理后的 IP 保留 1 分钟）、广告（Google AdSense）和访问统计（Cloudflare）。", "隐私政策"], "hi": ["🔒 मेमो, हाल के उपयोग, पसंदीदा, D-day और सेटिंग्स सिर्फ़ इसी ब्राउज़र में सहेजे जाते हैं। हम इन्हें इकट्ठा नहीं करते। गणना का इतिहास सहेजा नहीं जाता।", "सर्वर तक क्या जाता है: विज़िटर गिनती (IP को पहचान-रहित बनाकर 1 घंटा), आपके भेजे अनुरोध या राय (90 दिन), गेम रैंकिंग में आपके दर्ज उपनाम और स्कोर, हर टूल के उपयोग की गिनती (किसने किया यह नहीं; दोहरी गिनती रोकने को बदला हुआ IP सिर्फ़ 1 मिनट), विज्ञापन (Google AdSense) और विज़िट आँकड़े (Cloudflare)।", "गोपनीयता नीति"], "es": ["🔒 Las notas, lo usado recientemente, favoritos, D-days y ajustes se guardan solo en este navegador. No los recopilamos. El historial de la calculadora no se guarda.", "Lo que sí pasa por un servidor: el contador de visitas (tu IP, transformada, durante 1 hora), las peticiones u opiniones que envíes (90 días), los apodos y puntuaciones que registres en los juegos, cuántas veces se usa cada herramienta (no quién; una IP transformada se guarda 1 minuto para no contar doble), los anuncios (Google AdSense) y las estadísticas de visitas (Cloudflare).", "Política de privacidad"], "ar": ["🔒 تُحفظ الملاحظات وآخر ما استخدمته والمفضلة والأيام المحددة والإعدادات في هذا المتصفح فقط، ولا نجمعها. ولا يُحفظ سجل الحاسبة.", "ما يمر عبر خادم: عدّاد الزوار (عنوان IP بعد تمويهه لمدة ساعة)، الطلبات أو الآراء التي ترسلها (90 يومًا)، الأسماء المستعارة والنقاط التي تسجلها في ترتيب الألعاب، وعدد مرات استخدام كل أداة (دون هوية المستخدم؛ يُحفظ IP مموّه دقيقة واحدة لمنع العد المكرر)، الإعلانات (Google AdSense) وإحصاءات الزيارة (Cloudflare).", "سياسة الخصوصية"]};
   var where = el("section", "fxh-card"), whereA = el("p", "fxh-note fxh-warn"), whereB = el("p", "fxh-note"), whereLink = el("a", "fxh-note");
   whereLink.href = "/privacy";
   where.appendChild(whereA); where.appendChild(whereB); where.appendChild(whereLink);
@@ -235,6 +259,9 @@
     });
   }
 
+  var reqWarn = el("a", "fxh-note");
+  reqWarn.href = "/policy";
+  reqWarn.style.cssText = "display:block;color:#dc2626;font-weight:900;font-size:15px";
   function label() {
     var d = t(), m = r();
     var w = W[(document.documentElement.lang || "en").slice(0, 2)] || W.en;
@@ -245,6 +272,8 @@
     reqIn.setAttribute("aria-label", m[0]);
     reqBtn.textContent = m[2];
     reqNote.textContent = m[3];
+    reqWarn.textContent = ({ko:"⚠️ 사이트 운영 정책에 어긋나는 도구는 PASS(만들지 않음)합니다.",en:"⚠️ Tools that go against our site policy will be PASSed (not made).",es:"⚠️ Las herramientas contrarias a la política del sitio se descartan (no se crean).",ja:"⚠️ サイトの運営ポリシーに反するツールはPASS（作成しません）。",zh:"⚠️ 违反本站政策的工具将直接 PASS（不制作）。",hi:"⚠️ साइट नीति के विरुद्ध टूल PASS किए जाएँगे (नहीं बनाए जाएँगे)।",ar:"⚠️ الأدوات المخالفة لسياسة الموقع يتم تجاوزها (لن تُصنع)."})[(document.documentElement.lang || "en").slice(0, 2)] || "";
+    if (!reqWarn.parentNode) reqNote.parentNode.insertBefore(reqWarn, reqNote.nextSibling);
     reqState.textContent = "";
     calcTitle.textContent = "🧮 " + d[0];
     memoTitle.textContent = "📝 " + d[1];

@@ -1389,5 +1389,6 @@ html[dir=rtl] #mdIn:not(:placeholder-shown),html[dir=rtl] #mdOut:not(:placeholde
   function run(){var ar=h.lang==="ar";M.forEach(function(m){Array.prototype.forEach.call(document.querySelectorAll(m[0]),function(el){var k="data-o-"+m[1],txt=m[1]==="text";if(ar){if(!el.hasAttribute(k))el.setAttribute(k,(txt?el.textContent:el.getAttribute(m[1]))||"");if(txt)el.textContent=m[2];else el.setAttribute(m[1],m[2]);}else if(el.hasAttribute(k)){if(txt)el.textContent=el.getAttribute(k);else el.setAttribute(m[1],el.getAttribute(k));el.removeAttribute(k);}});});}
   new MutationObserver(run).observe(h,{attributes:true,attributeFilter:["lang"]});run();
 })();</script>
+<script src="/fx-use.js" defer></script>
 </body>
 </html>
