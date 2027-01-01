@@ -247,7 +247,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   header.fx-uh .fx-tab{font-size:11px;padding:8px 2px;gap:2px}
 }
 </style>
-<script src="/fx-header.js?v=52" defer></script>
+<script src="/fx-header.js?v=53" defer></script>
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-guide.js" defer></script>
 <script src="/fx-game-share.js" defer></script>
@@ -330,7 +330,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   function solved(){return t.every(function(v,i){return v===(i+1)%16;});}
   function start(){t=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,0];var gap=15,prev=-1;for(var n=0;n<300||solved();n++){var c=[gap-4,gap+4,gap-1,gap+1].filter(function(i){return i>=0&&i<16&&i!==prev&&near(i,gap);});var p=c[Math.random()*c.length|0];t[gap]=t[p];t[p]=0;prev=gap;gap=p;}moves=0;won=false;draw();show();}
   var t0=0;
-  function move(i){var g=t.indexOf(0);if(won||!near(i,g))return;if(!moves)t0=performance.now();t[g]=t[i];t[i]=0;moves++;draw();if(solved())finish();show();}
+  function move(i){var g=t.indexOf(0);if(won||!near(i,g))return;if(!moves){t0=performance.now();if(window.fxPlay)window.fxPlay("slide-puzzle");}t[g]=t[i];t[i]=0;moves++;draw();if(solved())finish();show();}
   function apply(l){if(!I18N[l])l="en";lang=l;document.documentElement.lang=HTML_LANG[l];document.title=I18N[l].title+" — Fix";
     document.querySelectorAll("[data-i18n]").forEach(function(n){var v=I18N[l][n.getAttribute("data-i18n")];if(v)n.textContent=v;});
     document.querySelectorAll("#langSwitch button").forEach(function(b){var on=b.dataset.lang===l;b.classList.toggle("active",on);b.setAttribute("aria-pressed",on);});show();}

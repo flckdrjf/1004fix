@@ -58,7 +58,7 @@ var api={
     timers.push(setTimeout(idle,900));
   }
 };
-function start(){stop();last=null;state="play";stage.textContent="";acts.textContent="";info.textContent="";GAMES[id](api);
+function start(){stop();last=null;state="play";if(window.fxPlay)window.fxPlay(id);stage.textContent="";acts.textContent="";info.textContent="";GAMES[id](api);
   if(stage.firstChild&&stage.getBoundingClientRect().top<0)stage.scrollIntoView();}
 function apply(code){
   li=L.indexOf(code);if(li<0)li=1;var m=meta[id];

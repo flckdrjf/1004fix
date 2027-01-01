@@ -247,7 +247,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   header.fx-uh .fx-tab{font-size:11px;padding:8px 2px;gap:2px}
 }
 </style>
-<script src="/fx-header.js?v=52" defer></script>
+<script src="/fx-header.js?v=53" defer></script>
 <script src="/fx-retention.js" defer></script>
 <script src="/fx-guide.js" defer></script>
 <script src="/fx-game-share.js" defer></script>
@@ -686,7 +686,7 @@ header.fx-uh .fx-tab:focus-visible{outline:2px solid var(--accent,#2563eb);outli
   }
 
   function activate() {
-    if (state === "idle" || state === "early") { startRound(); return; }
+    if (state === "idle" || state === "early") { if(window.fxPlay)window.fxPlay("reaction"); startRound(); return; }
     if (state === "done") { resetAll(); return; }
     if (state === "waiting") {
       clearTimeout(timer); timer = null;

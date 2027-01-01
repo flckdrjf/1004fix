@@ -11,6 +11,8 @@ const TOOLS = new Set(('calculator base64-codec bmi-calculator color-converter c
   'tip-bill-split-calculator translator travel-budget-calculator unix-timestamp-converter url-encoder-decoder utm-builder ' +
   'vat-calculator watermark-maker-local withholding-3-3 world-time-converter ' +
   'savings-plan rent-convert broker-fee cagr-return break-even goal-saving inflation-value debt-ratio holiday-pay annual-leave subscription-total unit-price find-replace text-diff dummy-text regex-tester uuid-generator hash-generator html-entity jwt-decoder csv-json base-converter roman-numeral morse-code px-rem gradient-css shadow-css contrast-check slug-maker char-inspector hangul-typo initial-consonant manuscript-count image-convert image-crop images-to-pdf photo-collage image-caption image-mosaic circle-crop image-filter grid-split svg-to-png signature-pad pdf-rotate pdf-page-numbers age-calc stopwatch countdown-timer pomodoro tally-counter random-picker team-splitter ladder-draw dice-coin bmr-calorie running-pace sleep-cycle due-date metronome typing-test aspect-ratio keyboard-test').split(' '));
+/* 게임: 한 판 시작 = 1회. 도구와 섞이지 않게 'g:' 를 붙여 같은 표에 저장합니다. */
+const GAMES = new Set(('2048 reaction number-tap color-word dot-hit stop-timing number-type snake memory-match slide-puzzle brick-breaker mine-field gem-match number-grid balloon-hop block-stack mole-tap four-row flip-discs five-stones paddle-duel star-guard meteor-dodge lane-drive roof-runner fruit-basket all-off box-push maze-run light-echo number-guess three-row dot-boxes picture-logic color-flood peg-jump ring-tower quick-math odd-shade bubble-clear rock-field road-cross cloud-jump cave-flight gravity-flip zigzag-road stick-bridge hoop-shot bow-aim putt-golf spot-kick ten-pins air-puck trail-duel land-claim drop-merge color-pour block-fit pipe-link car-exit draughts cell-spread seed-pits last-stick fleet-hunt card-tidy sum-thirteen card-chain seat-memory tile-recall number-rain aim-thirty big-pick flash-count arrow-swipe lane-tiles make-target magic-square zero-one tower-view mirror-light ice-slide color-link turn-tiles queen-place knight-walk sum-ten tile-pairs clock-read cup-track gauge-stop color-gate ring-guard line-fishing balance-find rule-tap chain-pop cake-flip frog-swap river-boat').split(' '));
 const COOLDOWN = 60;
 const FIRST = '2026-12'; /* 세기 시작한 달 */
 const BOT = /(bot|crawl|spider|slurp|headless|phantom|puppeteer|playwright|selenium|lighthouse|curl|wget|python|axios|node-fetch|go-http|okhttp|java\/)/i;
@@ -54,9 +56,9 @@ export async function onRequest({ request, env }) {
   let tool = '';
   if (request.method === 'POST') {
     if (request.headers.get('origin') !== url.origin) return json({ error: 'origin' }, 403);
-    try { const t = await request.text(); if (t.length > 100) return json({ error: 'size' }, 413); tool = JSON.parse(t).tool; }
+    try { const t = await request.text(); if (t.length > 100) return json({ error: 'size' }, 413); const b = JSON.parse(t); tool = b.game ? (GAMES.has(b.game) ? 'g:' + b.game : '') : String(b.tool).startsWith('g:') ? '' : b.tool; }
     catch (e) { return json({ error: 'body' }, 400); }
-    if (!TOOLS.has(tool)) return json({ error: 'tool' }, 400);
+    if (!tool || !(TOOLS.has(tool) || tool.startsWith('g:'))) return json({ error: 'tool' }, 400);
   }
   try {
     if (!ready.has(d)) ready.set(d, d.batch(SCHEMA.map((q) => d.prepare(q))).catch((e) => { ready.delete(d); throw e; }));
@@ -65,7 +67,7 @@ export async function onRequest({ request, env }) {
     const read = async () => ((await d.prepare('SELECT n FROM use_counts WHERE month = ?1 AND tool = ?2').bind(m, tool).first()) || { n: 0 }).n;
     if (request.method === 'GET' && url.searchParams.has('live')) {
       /* 열어 둔 화면의 숫자 갱신: 읽기만 하며 방문이나 사용으로 세지 않습니다. */
-      const res = await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1').bind(m).all();
+      const res = await d.prepare("SELECT tool, n FROM use_counts WHERE month = ?1 AND tool NOT LIKE 'g:%'").bind(m).all();
       let visitors = null;
       try {
         const row = await d.prepare("SELECT n FROM visit_total WHERE k = 'total'").first();
@@ -76,15 +78,17 @@ export async function onRequest({ request, env }) {
     }
     if (request.method === 'GET' && url.searchParams.has('history')) {
       /* 순위표 역사관: 끝난 달의 도구별 횟수(합계)만 내보냅니다. */
-      const res = await d.prepare('SELECT month, tool, n FROM use_counts WHERE month >= ?1 AND month < ?2').bind(FIRST, m).all();
+      const res = await d.prepare("SELECT month, tool, n FROM use_counts WHERE month >= ?1 AND month < ?2 AND tool NOT LIKE 'g:%'").bind(FIRST, m).all();
       const months = [];
       for (let x = lastMonth(m); x >= FIRST; x = lastMonth(x)) months.push({ month: x, counts: Object.fromEntries(res.results.filter((r) => r.month === x).map((r) => [r.tool, r.n])) });
       return json({ month: m, months });
     }
     if (request.method === 'GET') {
-      const of = async (mm) => Object.fromEntries((await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1').bind(mm).all()).results.map((r) => [r.tool, r.n]));
+      const games = url.searchParams.has('games');
+      const like = games ? "LIKE 'g:%'" : "NOT LIKE 'g:%'";
+      const of = async (mm) => Object.fromEntries((await d.prepare('SELECT tool, n FROM use_counts WHERE month = ?1 AND tool ' + like).bind(mm).all()).results.map((r) => [games ? r.tool.slice(2) : r.tool, r.n]));
       const counts = await of(m), prev = await of(lastMonth(m));
-      return json({ month: m, counts, prev, rank: await snapshot(d, m, counts) });
+      return json({ month: m, counts, prev, rank: await snapshot(d, games ? 'g:' + m : m, counts) });
     }
     const ip = request.headers.get('cf-connecting-ip') || '';
     if (!ip || BOT.test(request.headers.get('user-agent') || '')) return json({ count: await read(), counted: false });

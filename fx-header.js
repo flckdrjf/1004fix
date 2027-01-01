@@ -1004,6 +1004,11 @@
   header.addEventListener("focusin", function () { header.classList.remove("fx-away"); });
 })();
 
+/* 게임 한 판 시작 = 1회 (이달 게임 순위). 누가 했는지는 저장하지 않습니다. */
+window.fxPlay = function (id) {
+  try { fetch("/api/use", { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ game: id }), keepalive: true }).catch(function () {}); } catch (e) {}
+};
+
 /* 공유 버튼: 링크를 항상 복사합니다. PC 는 공유창 대신 안내만, 휴대폰은 복사 후 공유창. */
 (function () {
   if (!navigator.share || !navigator.clipboard) return;

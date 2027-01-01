@@ -87,7 +87,7 @@ var MODES={
 };
 /* 3·2·1·시작 뒤에 문제를 보여 줍니다. 시간은 문제가 보인 때부터 잽니다. */
 function start(){
-  stop();running=true;result=null;stage.textContent="";acts.textContent="";info.textContent="";
+  stop();running=true;result=null;if(window.fxPlay)window.fxPlay(id);stage.textContent="";acts.textContent="";info.textContent="";
   var big=el("div","score");big.setAttribute("aria-live","assertive");stage.appendChild(big);
   if(id==="number-type"){var keep=el("input","typein");keep.inputMode="numeric";keep.style.opacity="0";keep.setAttribute("aria-hidden","true");keep.addEventListener("keydown",function(ev){ev.stopPropagation();});stage.appendChild(keep);keep.focus();} /* 휴대폰 키보드를 미리 띄움 */
   var steps=["3","2","1",T("start")+"!"],i=0;
