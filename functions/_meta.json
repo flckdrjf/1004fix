@@ -8440,5 +8440,131 @@
 "鍵盤測試 — Fix",
 "檢查每個按鍵是否響應"
 ]
+},
+"/tools/cron-expression-builder": {
+"en": [
+"en",
+"Cron Expression Builder & Explainer — Fix",
+"Build, validate and explain 5-field cron schedules with the next 10 run times in local time or UTC."
+],
+"ko": [
+"ko",
+"Cron 표현식 빌더 & 스케줄 분석기 — Fix",
+"5필드 크론 표현식을 시각적으로 만들고 검증하며 다음 10회 실행 시각을 로컬/UTC로 확인합니다."
+],
+"ja": [
+"ja",
+"Cron 式ビルダー＆スケジュール解説 — Fix",
+"5フィールドの cron 式を視覚的に作成・検証し、次回10回の実行時刻をローカル/UTCで確認します。"
+],
+"zh": [
+"zh-CN",
+"Cron 表达式生成器与解析器 — Fix",
+"可视化生成、校验并解释 5 字段 cron 表达式，查看未来 10 次运行时间（本地/UTC）。"
+],
+"hi": [
+"hi",
+"Cron एक्सप्रेशन बिल्डर और व्याख्याकार — Fix",
+"5-फ़ील्ड cron शेड्यूल बनाएँ, जाँचें और अगले 10 रन समय लोकल/UTC में देखें।"
+],
+"es": [
+"es",
+"Generador y explicador de Cron — Fix",
+"Crea, valida y explica horarios cron de 5 campos con las próximas 10 ejecuciones en hora local o UTC."
+],
+"ar": [
+"ar",
+"منشئ ومفسّر تعبيرات Cron — Fix",
+"أنشئ وتحقق وفسّر جداول cron ذات 5 حقول مع عرض أقرب 10 مواعيد تشغيل بالتوقيت المحلي أو UTC."
+],
+"zh-tw": [
+"zh-TW",
+"Cron 表達式產生器與解析器 — Fix",
+"視覺化產生、驗證並解釋 5 欄位 cron 表達式，查看未來 10 次執行時間（本地/UTC）。"
+]
+},
+"/tools/gpa-grade-calculator": {
+"en": [
+"en",
+"GPA & Target Grade Calculator — Fix",
+"Compute semester and cumulative GPA across 4.0, 4.5, 4.3, 5.0 and 10.0 CGPA scales with a target planner."
+],
+"ko": [
+"ko",
+"GPA · 학점 및 목표 평점 계산기 — Fix",
+"4.0·4.5(한국)·4.3·5.0·10.0(CGPA) 학점 체계로 학기·누적 평점과 목표 필요 평균을 계산합니다."
+],
+"ja": [
+"ja",
+"GPA・成績＆目標評価計算機 — Fix",
+"4.0・4.5・4.3・5.0・10.0（CGPA）の成績体系で学期/累積GPAと目標達成に必要な平均を計算します。"
+],
+"zh": [
+"zh-CN",
+"GPA 绩点与目标成绩计算器 — Fix",
+"支持 4.0、4.5、4.3、5.0 与 10.0（CGPA）制的学期/累计绩点计算与目标规划。"
+],
+"hi": [
+"hi",
+"GPA और टारगेट ग्रेड कैलकुलेटर — Fix",
+"4.0, 4.5, 4.3, 5.0 और 10.0 CGPA स्केल पर सेमेस्टर व कुल GPA और लक्ष्य औसत निकालें।"
+],
+"es": [
+"es",
+"Calculadora de GPA y nota objetivo — Fix",
+"Calcula el promedio semestral y acumulado en escalas 4.0, 4.5, 4.3, 5.0 y 10.0 con planificador de meta."
+],
+"ar": [
+"ar",
+"حاسبة المعدل التراكمي GPA والهدف — Fix",
+"احسب المعدل الفصلي والتراكمي بأنظمة 4.0 و4.5 و4.3 و5.0 و10.0 مع مخطط المعدل المستهدف."
+],
+"zh-tw": [
+"zh-TW",
+"GPA 績點與目標成績計算機 — Fix",
+"支援 4.0、4.5、4.3、5.0 與 10.0（CGPA）制的學期/累計績點計算與目標規劃。"
+]
+},
+"/tools/yaml-json-converter": {
+"en": [
+"en",
+"YAML ↔ JSON Converter & Validator — Fix",
+"Convert between YAML and JSON in real time with syntax validation and exact line/column errors locally."
+],
+"ko": [
+"ko",
+"YAML ↔ JSON 변환기 & 검증기 — Fix",
+"YAML과 JSON을 실시간으로 상호 변환하고 문법 오류 위치(줄·열)를 브라우저 안에서 안전하게 확인합니다."
+],
+"ja": [
+"ja",
+"YAML ↔ JSON 変換・検証ツール — Fix",
+"YAML と JSON をリアルタイムに相互変換し、構文エラーの行・列をブラウザ内で安全に表示します。"
+],
+"zh": [
+"zh-CN",
+"YAML ↔ JSON 转换与校验器 — Fix",
+"实时互转 YAML 与 JSON，在浏览器本地精准定位语法错误行列号。"
+],
+"hi": [
+"hi",
+"YAML ↔ JSON कन्वर्टर और वैलिडेटर — Fix",
+"YAML और JSON को तुरंत बदलें और लाइन/कॉलम त्रुटियों के साथ ब्राउज़र में जाँचें।"
+],
+"es": [
+"es",
+"Conversor y validador YAML ↔ JSON — Fix",
+"Convierte entre YAML y JSON al instante con validación y errores por línea y columna localmente."
+],
+"ar": [
+"ar",
+"محوّل ومدقّق YAML ↔ JSON — Fix",
+"حوّل بين YAML وJSON فورًا مع التحقق من الصيغة وتحديد رقم السطر والعمود للخطأ محليًا."
+],
+"zh-tw": [
+"zh-TW",
+"YAML ↔ JSON 轉換與驗證器 — Fix",
+"即時互轉 YAML 與 JSON，在瀏覽器本地精準定位語法錯誤行列號。"
+]
 }
 }
