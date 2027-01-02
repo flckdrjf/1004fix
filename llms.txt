@@ -47,6 +47,9 @@
 - [유닉스 타임스탬프 변환기 / Unix Timestamp Converter](https://1004fix.pages.dev/tools/unix-timestamp-converter) — 타임스탬프(초·밀리초)를 UTC·로컬 날짜로, 날짜를 타임스탬프로 변환.
 - [색상 변환기 (HEX · RGB · HSL) / Color Converter (HEX · RGB · HSL)](https://1004fix.pages.dev/tools/color-converter) — HEX·RGB·HSL 색상 코드를 변환 — 색상 선택기, 미리보기, 대비비 표시.
 - [다국어 번역 허브 / Multilingual Translator Hub](https://1004fix.pages.dev/tools/translator) — 한국어·영어·중국어·일본어 등 10개 언어로 입력하고 Google 번역·DeepL·Papago를 원클릭으로 열어 바로 번역 — 오프라인 회화 20문장, 음성 읽기 포함.
+- [IPv4 CIDR · 서브넷 계산기 / IPv4 CIDR & Subnet Calculator](https://1004fix.pages.dev/tools/cidr-subnet-calculator) — 네트워크·브로드캐스트·마스크·호스트 범위·32비트 이진수·서브넷 분할을 브라우저 로컬에서 계산.
+- [SQL 포매터 · 정렬 · 압축기 / SQL Formatter & Minifier](https://1004fix.pages.dev/tools/sql-formatter) — Standard/PostgreSQL/MySQL/SQLite/T-SQL 쿼리를 안전하게 정렬·구문 강조·압축.
+- [마크다운 표 생성기 / Markdown Table Generator](https://1004fix.pages.dev/tools/markdown-table-generator) — CSV/TSV/엑셀 붙여넣기·편집·정렬·전치로 GFM 마크다운·HTML·ASCII·JSON 표 생성.
 
 ### Image & QR
 

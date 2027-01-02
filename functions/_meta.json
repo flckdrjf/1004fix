@@ -8440,5 +8440,35 @@
 "鍵盤測試 — Fix",
 "檢查每個按鍵是否響應"
 ]
-}
+},
+ "/tools/cidr-subnet-calculator": {
+  "en": ["en", "IPv4 CIDR & Subnet Calculator — Fix", "Compute network, broadcast, netmask, host range, 32-bit binary mask, IP check, and FLSM splits locally."],
+  "ko": ["ko", "IPv4 CIDR · 서브넷 계산기 — Fix", "네트워크·브로드캐스트·마스크·호스트 범위·32비트 이진수·서브넷 분할을 브라우저 로컬에서 계산."],
+  "ja": ["ja", "IPv4 CIDR・サブネット計算機 — Fix", "ネットワーク/ブロードキャスト/マスク/ホスト範囲/32ビット2進表示/分割をブラウザ内で計算。"],
+  "zh": ["zh-CN", "IPv4 CIDR 与子网计算器 — Fix", "本地计算网络/广播地址、掩码、主机范围、32位二进制、IP归属与子网划分。"],
+  "hi": ["hi", "IPv4 CIDR और सबनेट कैलकुलेटर — Fix", "नेटवर्क, ब्रॉडकास्ट, मास्क, होस्ट रेंज, 32-बिट बाइनरी व सबनेट विभाजन लोकली गणना करें।"],
+  "es": ["es", "Calculadora IPv4 CIDR y Subredes — Fix", "Calcula red, broadcast, máscara, rango útil, binario de 32 bits y subredes en tu navegador."],
+  "ar": ["ar", "حاسبة IPv4 CIDR والشبكات الفرعية — Fix", "احسب الشبكة والبث والقناع ونطاق المضيفين والتمثيل الثنائي وتقسيم الشبكات محليًا."],
+  "zh-tw": ["zh-TW", "IPv4 CIDR 與子網計算機 — Fix", "本機計算網路/廣播位址、遮罩、主機範圍、32位元二進位、IP歸屬與子網分割。"]
+ },
+ "/tools/sql-formatter": {
+  "en": ["en", "SQL Formatter & Minifier — Fix", "Beautify, minify, and highlight SQL for PostgreSQL, MySQL, SQLite, and T-SQL locally."],
+  "ko": ["ko", "SQL 포매터 · 정렬 · 압축기 — Fix", "Standard/PostgreSQL/MySQL/SQLite/T-SQL 쿼리를 안전하게 정렬·구문 강조·압축."],
+  "ja": ["ja", "SQL フォーマッター・圧縮 — Fix", "PostgreSQL/MySQL/SQLite/T-SQL クエリをブラウザ内で安全に整形・ハイライト・圧縮。"],
+  "zh": ["zh-CN", "SQL 格式化与压缩工具 — Fix", "在浏览器本地安全格式化、高亮与压缩 PostgreSQL、MySQL、SQLite、T-SQL 查询。"],
+  "hi": ["hi", "SQL फ़ॉर्मेटर और मिनिफ़ायर — Fix", "PostgreSQL, MySQL, SQLite व T-SQL क्वेरी को लोकली फ़ॉर्मेट, हाईलाइट और मिनिफ़ाई करें।"],
+  "es": ["es", "Formateador y Minificador SQL — Fix", "Formatea, resalta y minifica SQL para PostgreSQL, MySQL, SQLite y T-SQL en local."],
+  "ar": ["ar", "منسّق ومضغّط SQL — Fix", "نسّق واضغط وأبرز استعلامات PostgreSQL وMySQL وSQLite وT-SQL محليًا."],
+  "zh-tw": ["zh-TW", "SQL 格式化與壓縮工具 — Fix", "在瀏覽器本機安全格式化、突顯與壓縮 PostgreSQL、MySQL、SQLite、T-SQL 查詢。"]
+ },
+ "/tools/markdown-table-generator": {
+  "en": ["en", "Markdown Table Generator — Fix", "Import CSV/TSV/Excel or edit visually to export GFM Markdown, HTML, ASCII, and JSON tables."],
+  "ko": ["ko", "마크다운 표 생성기 — Fix", "CSV/TSV/엑셀 붙여넣기·편집·정렬·전치로 GFM 마크다운·HTML·ASCII·JSON 표 생성."],
+  "ja": ["ja", "Markdown テーブル生成 — Fix", "CSV/TSV/Excel 貼り付けや編集・転置から GFM Markdown・HTML・ASCII・JSON を生成。"],
+  "zh": ["zh-CN", "Markdown 表格生成器 — Fix", "导入 CSV/TSV/Excel 或可视化编辑，本地导出 GFM Markdown、HTML、ASCII 与 JSON 表格。"],
+  "hi": ["hi", "Markdown टेबल जनरेटर — Fix", "CSV/TSV/Excel पेस्ट व विज़ुअल संपादन से GFM Markdown, HTML, ASCII व JSON टेबल बनाएँ।"],
+  "es": ["es", "Generador de Tablas Markdown — Fix", "Importa CSV/TSV/Excel y genera tablas Markdown GFM, HTML, ASCII y JSON al instante."],
+  "ar": ["ar", "مولّد جداول Markdown — Fix", "استورد CSV/TSV/Excel وحرّر الجداول لتصدير Markdown وHTML وASCII وJSON محليًا."],
+  "zh-tw": ["zh-TW", "Markdown 表格產生器 — Fix", "匯入 CSV/TSV/Excel 或視覺化編輯，本機匯出 GFM Markdown、HTML、ASCII 與 JSON 表格。"]
+ }
 }

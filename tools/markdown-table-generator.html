@@ -1,0 +1,907 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Create, edit, sort, transpose, and convert tables between CSV, TSV, Excel paste, Markdown (GFM), HTML, ASCII, and JSON — 100% locally in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://1004fix.pages.dev/tools/markdown-table-generator">
+<link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/tools/markdown-table-generator">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Markdown Table Generator — Fix">
+<meta property="og:description" content="Visual spreadsheet-style Markdown table builder with CSV/TSV/Excel/Markdown import and HTML, ASCII, CSV, JSON export — zero uploads.">
+<meta property="og:url" content="https://1004fix.pages.dev/tools/markdown-table-generator">
+<meta property="og:image" content="https://1004fix.pages.dev/assets/og/tools.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>Markdown Table Generator — Fix</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(65% 42% at 50% 0%,rgba(37,99,235,.09),transparent 72%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#516278;
+    --border:#dde5ef;
+    --border-strong:#c7d3e2;
+    --accent:#2563eb;
+    --accent-hover:#1d4ed8;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+    --radius:16px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(65% 42% at 50% 0%,rgba(59,130,246,.16),transparent 72%);
+    --surface:#121b2e;
+    --surface2:#18233a;
+    --text:#e8eef7;
+    --muted:#9aaac2;
+    --border:#22304b;
+    --border-strong:#304264;
+    --accent:#3b82f6;
+    --accent-hover:#60a5fa;
+    --accent-ink:#071225;
+    --accent-soft:#172b52;
+    --green:#34d399;
+    --green-soft:#103329;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.32);
+  }
+  body{
+    margin:0;min-height:100vh;background:var(--bg-grad),var(--bg);color:var(--text);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .container{width:100%;max-width:1100px;margin:0 auto;padding:0 16px}
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--surface) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  }
+  .header-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:800;margin-inline-end:auto;white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand-mark{width:30px;height:30px;border-radius:8px;background:linear-gradient(145deg,#dc2626,#991b1b);color:#fde68a;display:grid;place-items:center;font-weight:900;font-size:17px}
+  .brand-name{font-size:17px;letter-spacing:-.02em}
+  .brand-tag{font-size:12px;color:var(--muted);font-weight:600;border-inline-start:1px solid var(--border);padding-inline-start:8px}
+  .lang-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;background:var(--surface2);border:1px solid var(--border)}
+  .lang-switch button{border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;padding:4px 7px;border-radius:7px;cursor:pointer}
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface);display:grid;place-items:center;cursor:pointer;color:var(--text);flex:0 0 34px}
+  .icon-btn svg{width:18px;height:18px}
+  [data-theme="dark"] .icon-btn .moon{display:none}
+  [data-theme="light"] .icon-btn .sun,html:not([data-theme]) .icon-btn .sun{display:none}
+  main{padding:20px 0 28px}
+  .crumb{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .hero h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.025em;line-height:1.18}
+  .hero .sub{margin:0 0 14px;color:var(--muted);font-size:15.5px;max-width:760px}
+  .privacy-pill{display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--green);background:var(--green-soft);padding:5px 11px;border-radius:999px;margin-bottom:14px}
+  .ad-slot{margin:16px 0;min-height:66px;border-radius:12px;border:1px dashed var(--border-strong);background:color-mix(in srgb,var(--surface2) 70%,transparent);display:grid;place-items:center;color:var(--muted);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px}
+  .card h2{margin:0 0 12px;font-size:16.5px;letter-spacing:-.015em;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+  .toolbar{display:flex;flex-wrap:wrap;gap:7px;align-items:center;margin-bottom:12px}
+  .btn{
+    height:34px;padding:0 11px;border-radius:9px;border:1px solid var(--border-strong);
+    background:var(--surface);color:var(--text);font-weight:700;font-size:12.5px;
+    cursor:pointer;display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  }
+  .btn:hover{background:var(--surface2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:var(--accent-hover)}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;-webkit-overflow-scrolling:touch}
+  table.edit-grid{width:100%;border-collapse:collapse;min-width:520px;background:var(--surface)}
+  table.edit-grid th,table.edit-grid td{border:1px solid var(--border);padding:4px;vertical-align:middle}
+  table.edit-grid tr.col-tools th{background:var(--surface2);padding:4px;text-align:center}
+  table.edit-grid td.row-idx{background:var(--surface2);color:var(--muted);font-size:11.5px;font-weight:700;text-align:center;width:44px;white-space:nowrap}
+  .cell-in{
+    width:100%;min-width:110px;border:0;background:transparent;padding:7px 8px;font-size:13.5px;
+    border-radius:6px;
+  }
+  .cell-in.hdr{font-weight:800;background:color-mix(in srgb,var(--accent-soft) 55%,transparent)}
+  .cell-in:focus{outline:2px solid var(--accent);outline-offset:-1px;background:var(--surface)}
+  .mini-bar{display:inline-flex;gap:3px;align-items:center;justify-content:center}
+  .mini-btn{
+    border:1px solid var(--border);background:var(--surface);border-radius:5px;
+    padding:2px 6px;font-size:11px;font-weight:700;cursor:pointer;color:var(--muted);
+  }
+  .mini-btn:hover,.mini-btn.active{color:var(--accent);border-color:var(--accent);background:var(--accent-soft)}
+  .import-box{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:start}
+  textarea.imp{width:100%;min-height:92px;padding:10px 12px;border-radius:10px;border:1px solid var(--border-strong);background:var(--surface2);font:13px/1.5 var(--mono);resize:vertical}
+  .tabs{display:flex;flex-wrap:wrap;gap:4px;background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:3px}
+  .tabs button{border:0;background:transparent;padding:5px 10px;border-radius:7px;font-size:12.5px;font-weight:700;color:var(--muted);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--accent);color:var(--accent-ink)}
+  .out-options{display:flex;gap:14px;align-items:center;flex-wrap:wrap;margin:10px 0;font-size:13px;font-weight:600}
+  .out-options label{display:inline-flex;align-items:center;gap:6px;cursor:pointer}
+  .out-options input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent)}
+  textarea.out-code{width:100%;min-height:200px;padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface2);font:13px/1.55 var(--mono);resize:vertical;direction:ltr;text-align:left}
+  table.preview-tbl{width:100%;border-collapse:collapse;font-size:14px;min-width:360px}
+  table.preview-tbl th,table.preview-tbl td{border:1px solid var(--border);padding:8px 12px}
+  table.preview-tbl thead th{background:var(--surface2);font-weight:800}
+  table.preview-tbl tbody tr:nth-child(even){background:color-mix(in srgb,var(--surface2) 45%,transparent)}
+  .toast{font-size:12.5px;color:var(--green);font-weight:700;min-height:1.2em}
+  .note{font-size:12.5px;color:var(--muted);margin:6px 0 0}
+  .site-footer{border-top:1px solid var(--border);margin-top:24px;padding:20px 0 28px;background:var(--surface);font-size:13px;color:var(--muted);text-align:center}
+  .footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+  .footer-copy{font-weight:700;color:var(--text);margin:8px 0 4px}
+  .site-footer p{margin:4px 0}
+  @media (max-width:640px){
+    .brand-tag{display:none}
+    .lang-switch{width:100%;justify-content:space-between;order:3}
+    .lang-switch button{flex:1;padding:5px 2px;font-size:10.5px}
+    .import-box{grid-template-columns:1fr}
+    .card{padding:14px}
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span class="brand-name">Fix</span>
+      <span class="brand-tag" data-i18n="brandTag">Free browser-local tools</span>
+    </a>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false">KO</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">CN</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false">AR</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme" data-i18n-aria="themeToggle">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <p class="crumb"><a href="/#tools" data-i18n="backTools">← All Tools</a></p>
+  <div class="hero">
+    <h1 data-i18n="h1">Markdown Table Generator</h1>
+    <p class="sub" data-i18n="sub">Build, align, sort, transpose, and convert tables between Excel/CSV/TSV, GFM Markdown, HTML, ASCII, and JSON — 100% locally in your browser.</p>
+    <div class="privacy-pill" data-i18n="privacyPill">🔒 0 external requests · 0 personal data · Runs locally</div>
+  </div>
+
+  <!-- AD_SLOT_TOOL_TOP -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-top" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotTop">Ad Slot · Top</span></div>
+
+  <section class="card" aria-labelledby="impTitle">
+    <h2 id="impTitle" data-i18n="secImport">Paste CSV, TSV, Excel, or Markdown Table</h2>
+    <div class="import-box">
+      <textarea class="imp" id="importInput" spellcheck="false" placeholder="Name,Role,Score&#10;Minji,Design,94&#10;Alex,Backend,88"></textarea>
+      <button type="button" class="btn primary" id="importBtn" style="height:40px" data-i18n="btnImport">Parse into Table</button>
+    </div>
+    <p class="note" data-i18n="importHint">Auto-detects tabs (Excel/Sheets paste), commas (CSV), semicolons, or pipe-separated Markdown tables.</p>
+  </section>
+
+  <section class="card" aria-labelledby="editTitle">
+    <h2 id="editTitle">
+      <span data-i18n="secEditor">Visual Table Editor</span>
+      <span class="toast" id="toastMsg" role="status" aria-live="polite"></span>
+    </h2>
+    <div class="toolbar">
+      <button type="button" class="btn" id="addRowBtn" data-i18n="btnAddRow">+ Row</button>
+      <button type="button" class="btn" id="remRowBtn" data-i18n="btnRemRow">− Row</button>
+      <button type="button" class="btn" id="addColBtn" data-i18n="btnAddCol">+ Column</button>
+      <button type="button" class="btn" id="remColBtn" data-i18n="btnRemCol">− Column</button>
+      <button type="button" class="btn" id="transposeBtn" data-i18n="btnTranspose">⇄ Transpose</button>
+      <button type="button" class="btn" id="sampleBtn" data-i18n="btnSample">Sample</button>
+      <button type="button" class="btn" id="clearBtn" data-i18n="btnClear">Clear</button>
+    </div>
+    <div class="table-wrap">
+      <table class="edit-grid" id="editGrid"></table>
+    </div>
+  </section>
+
+  <!-- AD_SLOT_TOOL_MID -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-mid" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotMid">Ad Slot · Middle</span></div>
+
+  <section class="card" aria-labelledby="outTitle">
+    <h2 id="outTitle">
+      <span data-i18n="secOutput">Generated Output</span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn primary" id="copyOutBtn" data-i18n="btnCopy">Copy</button>
+        <button type="button" class="btn" id="dlOutBtn" data-i18n="btnDl">Download</button>
+      </span>
+    </h2>
+    <div class="tabs" id="fmtTabs" role="tablist">
+      <button type="button" role="tab" data-fmt="md" aria-selected="true">Markdown (GFM)</button>
+      <button type="button" role="tab" data-fmt="html" aria-selected="false">HTML</button>
+      <button type="button" role="tab" data-fmt="csv" aria-selected="false">CSV</button>
+      <button type="button" role="tab" data-fmt="tsv" aria-selected="false">TSV</button>
+      <button type="button" role="tab" data-fmt="ascii" aria-selected="false">ASCII</button>
+      <button type="button" role="tab" data-fmt="json" aria-selected="false">JSON</button>
+    </div>
+    <div class="out-options">
+      <label><input type="checkbox" id="optPretty" checked><span data-i18n="optPretty">Pretty-align columns (Markdown)</span></label>
+      <label><input type="checkbox" id="optHeader" checked><span data-i18n="optHeader">First row is header</span></label>
+      <label><input type="checkbox" id="optEscapePipe" checked><span data-i18n="optEscape">Escape pipe (|) characters</span></label>
+    </div>
+    <textarea class="out-code" id="outCode" readonly aria-label="Generated table output"></textarea>
+  </section>
+
+  <section class="card" aria-labelledby="prevTitle">
+    <h2 id="prevTitle" data-i18n="secPreview">Live Preview</h2>
+    <div class="table-wrap">
+      <table class="preview-tbl" id="previewTbl"></table>
+    </div>
+  </section>
+
+  <!-- AD_SLOT_TOOL_BOTTOM -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotBottom">Ad Slot · Bottom</span></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footerPrivacy">100% browser-local processing — table data never leaves your device.</p>
+    <p data-i18n="footerDisclaimer">Verify exported Markdown or CSV formatting in your target app before publishing.</p>
+    <p data-i18n="footerAi">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="footer-links">
+      <a href="/">Fix</a>
+      <a href="/about.html" data-i18n="fAbout">About</a>
+      <a href="/privacy.html" data-i18n="fPrivacy">Privacy</a>
+      <a href="/contact.html" data-i18n="fContact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2026 Fix · © fix_c</p>
+    <p class="fx-all"><a href="/all">전체 도구·게임 · All tools &amp; games</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
+  var I18N = {
+    en: {
+      metaTitle: "Markdown Table Generator — Fix",
+      metaDesc: "Create, edit, sort, transpose, and convert tables between CSV, TSV, Excel paste, Markdown (GFM), HTML, ASCII, and JSON — 100% locally in your browser.",
+      brandTag: "Free browser-local tools", langLabel: "Language", themeToggle: "Toggle light / dark theme",
+      backTools: "← All Tools",
+      h1: "Markdown Table Generator",
+      sub: "Build, align, sort, transpose, and convert tables between Excel/CSV/TSV, GFM Markdown, HTML, ASCII, and JSON — 100% locally in your browser.",
+      privacyPill: "🔒 0 external requests · 0 personal data · Runs locally",
+      adLabel: "Advertisement", adSlotTop: "Ad Slot · Top", adSlotMid: "Ad Slot · Middle", adSlotBottom: "Ad Slot · Bottom",
+      secImport: "Paste CSV, TSV, Excel, or Markdown Table", btnImport: "Parse into Table",
+      importHint: "Auto-detects tabs (Excel/Sheets paste), commas (CSV), semicolons, or pipe-separated Markdown tables.",
+      secEditor: "Visual Table Editor", btnAddRow: "+ Row", btnRemRow: "− Row", btnAddCol: "+ Column", btnRemCol: "− Column",
+      btnTranspose: "⇄ Transpose", btnSample: "Sample", btnClear: "Clear",
+      secOutput: "Generated Output", btnCopy: "Copy", btnDl: "Download",
+      optPretty: "Pretty-align columns (Markdown)", optHeader: "First row is header", optEscape: "Escape pipe (|) characters",
+      secPreview: "Live Preview", copied: "Copied to clipboard!", parsed: "Imported {r} × {c} table!",
+      footerPrivacy: "100% browser-local processing — table data never leaves your device.",
+      footerDisclaimer: "Verify exported Markdown or CSV formatting in your target app before publishing.",
+      footerAi: "Built with AI assistance and reviewed for accuracy.",
+      fAbout: "About", fPrivacy: "Privacy", fContact: "Contact"
+    },
+    ko: {
+      metaTitle: "마크다운 표 생성기 (CSV·Excel 변환) — Fix",
+      metaDesc: "엑셀/CSV/TSV 붙여넣기·시각적 편집·정렬·행열 전환을 통해 GFM 마크다운 표, HTML, ASCII, JSON을 브라우저 로컬에서 생성합니다.",
+      brandTag: "무료 브라우저 로컬 도구", langLabel: "언어", themeToggle: "밝게 / 어둡게 테마 전환",
+      backTools: "← 전체 도구",
+      h1: "마크다운 표 생성기",
+      sub: "엑셀·CSV·TSV 붙여넣기와 시각적 표 편집, 열 정렬, 행/열 전환으로 GFM 마크다운·HTML·ASCII·JSON 표를 100% 브라우저 로컬에서 만듭니다.",
+      privacyPill: "🔒 외부 요청 0 · 개인정보 0 · 브라우저 로컬 실행",
+      adLabel: "광고", adSlotTop: "광고 슬롯 · 상단", adSlotMid: "광고 슬롯 · 중단", adSlotBottom: "광고 슬롯 · 하단",
+      secImport: "CSV · TSV · 엑셀 · 마크다운 표 붙여넣기", btnImport: "표로 불러오기",
+      importHint: "탭(엑셀/스프레드시트), 쉼표(CSV), 세미콜론, 파이프(|) 마크다운 표를 자동 감지합니다.",
+      secEditor: "시각적 표 편집기", btnAddRow: "+ 행 추가", btnRemRow: "− 행 삭제", btnAddCol: "+ 열 추가", btnRemCol: "− 열 삭제",
+      btnTranspose: "⇄ 행·열 전환", btnSample: "예시", btnClear: "비우기",
+      secOutput: "생성 결과", btnCopy: "복사", btnDl: "다운로드",
+      optPretty: "열 너비 정렬 (Markdown)", optHeader: "첫 행을 헤더로 사용", optEscape: "파이프(|) 문자 이스케이프",
+      secPreview: "실시간 미리보기", copied: "클립보드에 복사되었습니다!", parsed: "{r}행 × {c}열 표를 불러왔습니다!",
+      footerPrivacy: "100% 브라우저 로컬 처리 — 표 데이터가 기기 밖으로 전송되지 않습니다.",
+      footerDisclaimer: "게시 전 대상 플랫폼(GitHub, Notion 등)에서 표 렌더링을 확인하세요.",
+      footerAi: "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+      fAbout: "소개", fPrivacy: "개인정보처리방침", fContact: "문의"
+    },
+    ja: {
+      metaTitle: "Markdown テーブル生成ツール — Fix",
+      metaDesc: "CSV/TSV/Excel 貼り付けやビジュアル編集で GFM Markdown・HTML・ASCII・JSON テーブルをブラウザ内で生成します。",
+      brandTag: "無料ブラウザローカルツール", langLabel: "言語", themeToggle: "ライト / ダーク切替",
+      backTools: "← ツール一覧",
+      h1: "Markdown テーブル生成ツール",
+      sub: "Excel/CSV/TSV の貼り付け、視覚的な編集、並べ替え、転置に対応。GFM Markdown・HTML・ASCII・JSON をローカルで生成します。",
+      privacyPill: "🔒 外部通信 0 · 個人情報 0 · ローカル実行",
+      adLabel: "広告", adSlotTop: "広告枠 · 上部", adSlotMid: "広告枠 · 中段", adSlotBottom: "広告枠 · 下部",
+      secImport: "CSV / TSV / Excel / Markdown 表を貼り付け", btnImport: "表に取り込む",
+      importHint: "タブ（Excel/Sheets）、カンマ、セミコロン、パイプ(|) 表を自動判定します。",
+      secEditor: "ビジュアル表エディタ", btnAddRow: "+ 行", btnRemRow: "− 行", btnAddCol: "+ 列", btnRemCol: "− 列",
+      btnTranspose: "⇄ 行列入替", btnSample: "サンプル", btnClear: "クリア",
+      secOutput: "生成結果", btnCopy: "コピー", btnDl: "ダウンロード",
+      optPretty: "列幅を揃える (Markdown)", optHeader: "1行目を見出しにする", optEscape: "パイプ(|) をエスケープ",
+      secPreview: "ライブプレビュー", copied: "コピーしました！", parsed: "{r}行 × {c}列を取り込みました！",
+      footerPrivacy: "100% ブラウザ内処理 — 表データは外部へ送信されません。",
+      footerDisclaimer: "公開前にご利用のアプリで表示をご確認ください。",
+      footerAi: "AIの支援を受けて作成し、精度を確認しています。",
+      fAbout: "概要", fPrivacy: "プライバシー", fContact: "お問い合わせ"
+    },
+    zh: {
+      metaTitle: "Markdown 表格生成器 — Fix",
+      metaDesc: "支持粘贴 CSV/TSV/Excel/Markdown 表格，可视化编辑、排序与转置，在浏览器本地导出 GFM Markdown、HTML、ASCII 与 JSON。",
+      brandTag: "免费浏览器本地工具", langLabel: "语言", themeToggle: "切换浅色/深色主题",
+      backTools: "← 全部工具",
+      h1: "Markdown 表格生成器",
+      sub: "支持 Excel/CSV/TSV/Markdown 导入、可视化编辑、排序与行列转置，本地一键生成 GFM Markdown、HTML、ASCII 与 JSON。",
+      privacyPill: "🔒 0 外部请求 · 0 个人信息 · 纯本地运行",
+      adLabel: "广告", adSlotTop: "广告位 · 顶部", adSlotMid: "广告位 · 中部", adSlotBottom: "广告位 · 底部",
+      secImport: "粘贴 CSV、TSV、Excel 或 Markdown 表格", btnImport: "解析为表格",
+      importHint: "自动识别制表符（Excel/表格）、逗号（CSV）、分号与竖线(|) Markdown 表格。",
+      secEditor: "可视化表格编辑器", btnAddRow: "+ 行", btnRemRow: "− 行", btnAddCol: "+ 列", btnRemCol: "− 列",
+      btnTranspose: "⇄ 转置", btnSample: "示例", btnClear: "清空",
+      secOutput: "生成输出", btnCopy: "复制", btnDl: "下载",
+      optPretty: "对齐列宽 (Markdown)", optHeader: "首行作为表头", optEscape: "转义竖线 (|)",
+      secPreview: "实时预览", copied: "已复制到剪贴板！", parsed: "已导入 {r} × {c} 表格！",
+      footerPrivacy: "100% 浏览器本地处理 — 表格数据不会离开您的设备。",
+      footerDisclaimer: "发布前请在目标平台核实表格显示效果。",
+      footerAi: "借助 AI 辅助开发并已校核准确性。",
+      fAbout: "关于", fPrivacy: "隐私", fContact: "联系"
+    },
+    hi: {
+      metaTitle: "Markdown टेबल जनरेटर — Fix",
+      metaDesc: "CSV, TSV, Excel और Markdown टेबल पेस्ट करें, संपादित करें और ब्राउज़र में लोकली GFM Markdown, HTML, ASCII व JSON बनाएँ।",
+      brandTag: "मुफ़्त ब्राउज़र-लोकल टूल्स", langLabel: "भाषा", themeToggle: "लाइट / डार्क थीम बदलें",
+      backTools: "← सभी टूल्स",
+      h1: "Markdown टेबल जनरेटर",
+      sub: "Excel/CSV/TSV या Markdown पेस्ट करके टेबल बनाएँ, संपादित व सॉर्ट करें और HTML, ASCII या JSON में एक्सपोर्ट करें — 100% लोकली।",
+      privacyPill: "🔒 0 बाहरी अनुरोध · 0 व्यक्तिगत डेटा · लोकल निष्पादन",
+      adLabel: "विज्ञापन", adSlotTop: "विज्ञापन स्थान · ऊपर", adSlotMid: "विज्ञापन स्थान · मध्य", adSlotBottom: "विज्ञापन स्थान · नीचे",
+      secImport: "CSV, TSV, Excel या Markdown टेबल पेस्ट करें", btnImport: "टेबल बनाएँ",
+      importHint: "टैब (Excel/Sheets), कॉमा (CSV), सेमीकोलन और पाइप(|) Markdown टेबल अपने आप पहचानता है।",
+      secEditor: "विज़ुअल टेबल एडिटर", btnAddRow: "+ पंक्ति", btnRemRow: "− पंक्ति", btnAddCol: "+ कॉलम", btnRemCol: "− कॉलम",
+      btnTranspose: "⇄ ट्रांसपोज़", btnSample: "उदाहरण", btnClear: "साफ़ करें",
+      secOutput: "तैयार आउटपुट", btnCopy: "कॉपी", btnDl: "डाउनलोड",
+      optPretty: "कॉलम बराबर संरेखित करें", optHeader: "पहली पंक्ति हेडर है", optEscape: "पाइप (|) एस्केप करें",
+      secPreview: "लाइव प्रीव्यू", copied: "क्लिपबोर्ड पर कॉपी हो गया!", parsed: "{r} × {c} टेबल इम्पोर्ट हुई!",
+      footerPrivacy: "100% ब्राउज़र-लोकल प्रोसेसिंग — आपका डेटा कहीं नहीं भेजा जाता।",
+      footerDisclaimer: "प्रकाशित करने से पहले लक्ष्य ऐप में फ़ॉर्मेटिंग जाँचें।",
+      footerAi: "AI की सहायता से निर्मित और सटीकता के लिए समीक्षित।",
+      fAbout: "परिचय", fPrivacy: "गोपनीयता", fContact: "संपर्क"
+    },
+    es: {
+      metaTitle: "Generador de Tablas Markdown — Fix",
+      metaDesc: "Crea, edita, ordena y convierte tablas entre CSV, TSV, Excel, Markdown (GFM), HTML, ASCII y JSON localmente en tu navegador.",
+      brandTag: "Herramientas locales gratis", langLabel: "Idioma", themeToggle: "Cambiar tema claro / oscuro",
+      backTools: "← Todas las herramientas",
+      h1: "Generador de Tablas Markdown",
+      sub: "Crea, alinea, ordena, transpone y convierte tablas entre Excel/CSV/TSV, Markdown GFM, HTML, ASCII y JSON sin subir nada.",
+      privacyPill: "🔒 0 peticiones externas · 0 datos personales · Local",
+      adLabel: "Publicidad", adSlotTop: "Espacio publicitario · Superior", adSlotMid: "Espacio publicitario · Medio", adSlotBottom: "Espacio publicitario · Inferior",
+      secImport: "Pegar tabla CSV, TSV, Excel o Markdown", btnImport: "Importar a tabla",
+      importHint: "Detecta automáticamente tabulaciones, comas, punto y coma o barras (|) de Markdown.",
+      secEditor: "Editor visual de tablas", btnAddRow: "+ Fila", btnRemRow: "− Fila", btnAddCol: "+ Columna", btnRemCol: "− Columna",
+      btnTranspose: "⇄ Transponer", btnSample: "Ejemplo", btnClear: "Limpiar",
+      secOutput: "Salida generada", btnCopy: "Copiar", btnDl: "Descargar",
+      optPretty: "Alinear columnas (Markdown)", optHeader: "Primera fila es encabezado", optEscape: "Escapar carácter pipe (|)",
+      secPreview: "Vista previa en vivo", copied: "¡Copiado al portapapeles!", parsed: "¡Tabla {r} × {c} importada!",
+      footerPrivacy: "Procesamiento 100% local — los datos nunca salen de tu dispositivo.",
+      footerDisclaimer: "Comprueba el renderizado en tu plataforma antes de publicar.",
+      footerAi: "Creada con asistencia de IA y revisada.",
+      fAbout: "Acerca de", fPrivacy: "Privacidad", fContact: "Contacto"
+    },
+    ar: {
+      metaTitle: "مولّد جداول Markdown — Fix",
+      metaDesc: "أنشئ الجداول وحرّرها وحوّلها بين CSV وTSV وExcel وMarkdown وHTML وASCII وJSON محليًا في متصفحك.",
+      brandTag: "أدوات مجانية تعمل محليًا", langLabel: "اللغة", themeToggle: "تبديل المظهر الفاتح / الداكن",
+      backTools: "→ جميع الأدوات",
+      h1: "مولّد جداول Markdown",
+      sub: "أنشئ الجداول ورتّبها وانقل الصفوف والأعمدة وحوّلها بين Excel وCSV وTSV وMarkdown وHTML وASCII وJSON محليًا بالكامل.",
+      privacyPill: "🔒 0 طلبات خارجية · 0 بيانات شخصية · تشغيل محلي",
+      adLabel: "إعلان", adSlotTop: "مساحة إعلانية · أعلى", adSlotMid: "مساحة إعلانية · وسط", adSlotBottom: "مساحة إعلانية · أسفل",
+      secImport: "الصق جدول CSV أو TSV أو Excel أو Markdown", btnImport: "تحويل إلى جدول",
+      importHint: "يكتشف تلقائيًا علامات الجدولة والفواصل والفواصل المنقوطة ورموز (|).",
+      secEditor: "محرّر الجداول المرئي", btnAddRow: "+ صف", btnRemRow: "− صف", btnAddCol: "+ عمود", btnRemCol: "− عمود",
+      btnTranspose: "⇄ تبديل الصفوف/الأعمدة", btnSample: "مثال", btnClear: "مسح",
+      secOutput: "المخرجات المولّدة", btnCopy: "نسخ", btnDl: "تنزيل",
+      optPretty: "محاذاة عرض الأعمدة (Markdown)", optHeader: "الصف الأول عنوان", optEscape: "تهريب الرمز (|)",
+      secPreview: "معاينة مباشرة", copied: "تم النسخ!", parsed: "تم استيراد جدول {r} × {c}!",
+      footerPrivacy: "معالجة محلية 100% — لا تغادر بياناتك جهازك.",
+      footerDisclaimer: "تحقق من عرض الجدول في التطبيق المستهدف قبل النشر.",
+      footerAi: "أُنشئت بمساعدة الذكاء الاصطناعي وروجعت.",
+      fAbout: "نبذة", fPrivacy: "الخصوصية", fContact: "تواصل"
+    }
+  };
+
+  function defaultData() {
+    return {
+      rows: [
+        ["Tool", "Category", "Local", "Languages"],
+        ["CIDR Calculator", "Network", "Yes", "7"],
+        ["SQL Formatter", "Database", "Yes", "7"],
+        ["Table Generator", "Writing", "Yes", "7"]
+      ],
+      aligns: ["left", "left", "center", "right"],
+      sortDir: {}
+    };
+  }
+  var data = defaultData();
+  var lang = "en";
+  var outFmt = "md";
+
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k);
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (_, g) { return vars[g] != null ? String(vars[g]) : _; });
+    return s;
+  }
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s) { s = String(s).toLowerCase().split("-")[0]; if (s === "cn") s = "zh"; if (I18N[s]) return s; }
+    var n = ""; try { n = String(navigator.language || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
+    return "en";
+  }
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    lsSet(THEME_KEY, t === "dark" ? "dark" : "light");
+  }
+  function initTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return applyTheme(s);
+    var dark = false;
+    try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) {}
+    applyTheme(dark ? "dark" : "light");
+  }
+  function showToast(msg) {
+    $("toastMsg").textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { $("toastMsg").textContent = ""; }, 1800);
+  }
+
+  /* Approximate monospace display width (wide CJK glyphs count as 2) */
+  function dispWidth(str) {
+    var w = 0;
+    for (var i = 0; i < str.length; i++) {
+      var code = str.charCodeAt(i);
+      if (code >= 0x1100 && (code <= 0x115F || code === 0x2329 || code === 0x232A || (code >= 0x2E80 && code <= 0xA4CF) || (code >= 0xAC00 && code <= 0xD7A3) || (code >= 0xF900 && code <= 0xFAFF) || (code >= 0xFE10 && code <= 0xFE6F) || (code >= 0xFF00 && code <= 0xFF60) || (code >= 0xFFE0 && code <= 0xFFE6))) {
+        w += 2;
+      } else {
+        w += 1;
+      }
+    }
+    return w;
+  }
+  function padCell(str, target, align) {
+    var diff = Math.max(0, target - dispWidth(str));
+    if (align === "right") return " ".repeat(diff) + str;
+    if (align === "center") {
+      var l = Math.floor(diff / 2), r = diff - l;
+      return " ".repeat(l) + str + " ".repeat(r);
+    }
+    return str + " ".repeat(diff);
+  }
+  function escHtml(s) {
+    return String(s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
+  }
+  function csvCell(s, sep) {
+    var v = String(s == null ? "" : s);
+    if (/^[=+\-@\t\r]/.test(v)) v = "'" + v;
+    if (v.indexOf(sep) !== -1 || /[",\n\r]/.test(v)) return '"' + v.replace(/"/g, '""') + '"';
+    return v;
+  }
+  function escMdCell(s) {
+    var v = String(s == null ? "" : s).replace(/\r?\n/g, "<br>");
+    return $("optEscapePipe").checked ? v.replace(/\|/g, "\\|") : v;
+  }
+
+  function parseDelimited(text, delim) {
+    var rows = [], row = [], field = "", inQ = false;
+    for (var i = 0; i < text.length; i++) {
+      var ch = text[i];
+      if (inQ) {
+        if (ch === '"') {
+          if (text[i + 1] === '"') { field += '"'; i++; }
+          else inQ = false;
+        } else field += ch;
+      } else {
+        if (ch === '"') inQ = true;
+        else if (ch === delim) { row.push(field); field = ""; }
+        else if (ch === "\n") { row.push(field); rows.push(row); row = []; field = ""; }
+        else if (ch !== "\r") field += ch;
+      }
+    }
+    if (field.length || row.length) { row.push(field); rows.push(row); }
+    return rows.filter(function (r) { return r.some(function (c) { return c.length > 0; }); });
+  }
+  function parseMarkdownTable(text) {
+    var lines = text.split(/\r?\n/).map(function (l) { return l.trim(); }).filter(Boolean);
+    var rows = [], aligns = [];
+    lines.forEach(function (line, idx) {
+      var stripped = line.replace(/^\|/, "").replace(/\|$/, "");
+      /* Split on unescaped pipe */
+      var cells = [], cur = "";
+      for (var i = 0; i < stripped.length; i++) {
+        if (stripped[i] === "\\" && stripped[i + 1] === "|") { cur += "|"; i++; }
+        else if (stripped[i] === "|") { cells.push(cur.trim()); cur = ""; }
+        else cur += stripped[i];
+      }
+      cells.push(cur.trim());
+      if (idx === 1 && cells.every(function (c) { return /^:?-{2,}:?$/.test(c); })) {
+        aligns = cells.map(function (c) {
+          var l = c[0] === ":", r = c[c.length - 1] === ":";
+          return (l && r) ? "center" : (r ? "right" : "left");
+        });
+        return;
+      }
+      rows.push(cells);
+    });
+    return { rows: rows, aligns: aligns };
+  }
+  function autoParse(raw) {
+    var text = String(raw || "").trim();
+    if (!text) return null;
+    var first = text.split(/\r?\n/)[0];
+    if (first.indexOf("|") !== -1 && text.split(/\r?\n/).length >= 2) {
+      var md = parseMarkdownTable(text);
+      if (md.rows.length) return md;
+    }
+    var delim = "\t";
+    if (first.indexOf("\t") === -1) {
+      var commas = (first.match(/,/g) || []).length;
+      var semis = (first.match(/;/g) || []).length;
+      delim = semis > commas ? ";" : ",";
+    }
+    var rows = parseDelimited(text, delim);
+    if (!rows.length) return null;
+    var maxCols = rows.reduce(function (m, r) { return Math.max(m, r.length); }, 1);
+    rows = rows.map(function (r) { while (r.length < maxCols) r.push(""); return r; });
+    return { rows: rows, aligns: rows[0].map(function () { return "left"; }) };
+  }
+
+  function generateOutput() {
+    var rows = data.rows;
+    var cols = rows[0].length;
+    var pretty = $("optPretty").checked;
+    var useHdr = $("optHeader").checked;
+    var out = "";
+
+    if (outFmt === "md") {
+      var escRows = rows.map(function (r) { return r.map(escMdCell); });
+      var widths = [];
+      for (var c = 0; c < cols; c++) {
+        var mx = 3;
+        for (var r = 0; r < escRows.length; r++) mx = Math.max(mx, dispWidth(escRows[r][c]));
+        widths.push(mx);
+      }
+      var sepRow = [];
+      for (var sc = 0; sc < cols; sc++) {
+        var al = data.aligns[sc] || "left";
+        var dashes = pretty ? widths[sc] : 3;
+        if (al === "center") sepRow.push(":" + "-".repeat(Math.max(1, dashes - 2)) + ":");
+        else if (al === "right") sepRow.push("-".repeat(Math.max(2, dashes - 1)) + ":");
+        else sepRow.push(pretty ? "-".repeat(dashes) : "---");
+      }
+      var fmtRow = function (rr) {
+        return "| " + rr.map(function (val, idx) {
+          return pretty ? padCell(val, widths[idx], data.aligns[idx] || "left") : val;
+        }).join(" | ") + " |";
+      };
+      var lines = [];
+      if (useHdr) {
+        lines.push(fmtRow(escRows[0]));
+        lines.push("| " + sepRow.join(" | ") + " |");
+        for (var i = 1; i < escRows.length; i++) lines.push(fmtRow(escRows[i]));
+      } else {
+        lines.push("| " + sepRow.map(function (_, idx) { return pretty ? padCell("Col " + (idx + 1), widths[idx], "left") : "Col " + (idx + 1); }).join(" | ") + " |");
+        lines.push("| " + sepRow.join(" | ") + " |");
+        for (var j = 0; j < escRows.length; j++) lines.push(fmtRow(escRows[j]));
+      }
+      out = lines.join("\n");
+    } else if (outFmt === "html") {
+      var h = ["<table>"];
+      if (useHdr && rows.length) {
+        h.push("  <thead>");
+        h.push("    <tr>");
+        rows[0].forEach(function (val, ci) {
+          var al = data.aligns[ci] || "left";
+          h.push('      <th style="text-align:' + al + '">' + escHtml(val) + "</th>");
+        });
+        h.push("    </tr>");
+        h.push("  </thead>");
+      }
+      h.push("  <tbody>");
+      for (var hr = useHdr ? 1 : 0; hr < rows.length; hr++) {
+        h.push("    <tr>");
+        rows[hr].forEach(function (val, ci) {
+          var al = data.aligns[ci] || "left";
+          h.push('      <td style="text-align:' + al + '">' + escHtml(val) + "</td>");
+        });
+        h.push("    </tr>");
+      }
+      h.push("  </tbody>");
+      h.push("</table>");
+      out = h.join("\n");
+    } else if (outFmt === "csv") {
+      out = rows.map(function (r) { return r.map(function (v) { return csvCell(v, ","); }).join(","); }).join("\n");
+    } else if (outFmt === "tsv") {
+      out = rows.map(function (r) { return r.map(function (v) { return String(v).replace(/\t/g, " ").replace(/\r?\n/g, " "); }).join("\t"); }).join("\n");
+    } else if (outFmt === "ascii") {
+      var aw = [];
+      for (var ac = 0; ac < cols; ac++) {
+        var amx = 3;
+        for (var ar = 0; ar < rows.length; ar++) amx = Math.max(amx, dispWidth(rows[ar][ac]));
+        aw.push(amx);
+      }
+      var border = "+" + aw.map(function (w) { return "-".repeat(w + 2); }).join("+") + "+";
+      var alines = [border];
+      rows.forEach(function (rr, ri) {
+        alines.push("| " + rr.map(function (val, ci) { return padCell(val, aw[ci], data.aligns[ci] || "left"); }).join(" | ") + " |");
+        if (useHdr && ri === 0) alines.push(border.replace(/-/g, "="));
+      });
+      alines.push(border);
+      out = alines.join("\n");
+    } else if (outFmt === "json") {
+      if (useHdr && rows.length >= 1) {
+        var keys = rows[0].map(function (k, idx) { return k || ("col_" + (idx + 1)); });
+        var arr = [];
+        for (var jr = 1; jr < rows.length; jr++) {
+          var obj = {};
+          keys.forEach(function (k, idx) { obj[k] = rows[jr][idx]; });
+          arr.push(obj);
+        }
+        out = JSON.stringify(arr, null, 2);
+      } else {
+        out = JSON.stringify(rows, null, 2);
+      }
+    }
+    $("outCode").value = out;
+  }
+
+  function renderPreview() {
+    var tbl = $("previewTbl");
+    tbl.textContent = "";
+    var useHdr = $("optHeader").checked;
+    var start = 0;
+    if (useHdr && data.rows.length) {
+      var thead = document.createElement("thead");
+      var tr = document.createElement("tr");
+      data.rows[0].forEach(function (val, ci) {
+        var th = document.createElement("th");
+        th.style.textAlign = data.aligns[ci] || "left";
+        th.textContent = val;
+        tr.appendChild(th);
+      });
+      thead.appendChild(tr); tbl.appendChild(thead);
+      start = 1;
+    }
+    var tbody = document.createElement("tbody");
+    for (var r = start; r < data.rows.length; r++) {
+      var trb = document.createElement("tr");
+      data.rows[r].forEach(function (val, ci) {
+        var td = document.createElement("td");
+        td.style.textAlign = data.aligns[ci] || "left";
+        td.textContent = val;
+        trb.appendChild(td);
+      });
+      tbody.appendChild(trb);
+    }
+    tbl.appendChild(tbody);
+  }
+
+  function renderEditor() {
+    var tbl = $("editGrid");
+    tbl.textContent = "";
+    var cols = data.rows[0].length;
+    var useHdr = $("optHeader").checked;
+
+    /* Column controls row (alignment, sort, move) */
+    var ctrlTr = document.createElement("tr");
+    ctrlTr.className = "col-tools";
+    var corner = document.createElement("th"); corner.textContent = "#"; ctrlTr.appendChild(corner);
+    for (var c = 0; c < cols; c++) {
+      (function (ci) {
+        var th = document.createElement("th");
+        var bar = document.createElement("div"); bar.className = "mini-bar";
+        [["left", "L"], ["center", "C"], ["right", "R"]].forEach(function (pair) {
+          var b = document.createElement("button");
+          b.type = "button"; b.className = "mini-btn" + (data.aligns[ci] === pair[0] ? " active" : "");
+          b.textContent = pair[1]; b.title = "Align " + pair[0];
+          b.addEventListener("click", function () { data.aligns[ci] = pair[0]; renderEditor(); });
+          bar.appendChild(b);
+        });
+        var sortBtn = document.createElement("button");
+        sortBtn.type = "button"; sortBtn.className = "mini-btn";
+        sortBtn.textContent = data.sortDir[ci] === "asc" ? "↑" : "↓";
+        sortBtn.title = "Sort column";
+        sortBtn.addEventListener("click", function () {
+          var dir = data.sortDir[ci] === "asc" ? "desc" : "asc";
+          data.sortDir[ci] = dir;
+          var head = useHdr ? data.rows[0] : null;
+          var body = useHdr ? data.rows.slice(1) : data.rows.slice();
+          body.sort(function (a, b) {
+            var va = a[ci], vb = b[ci];
+            var na = Number(va), nb = Number(vb);
+            var cmp = (va !== "" && vb !== "" && isFinite(na) && isFinite(nb))
+              ? na - nb
+              : String(va).localeCompare(String(vb));
+            return dir === "asc" ? cmp : -cmp;
+          });
+          data.rows = head ? [head].concat(body) : body;
+          renderEditor();
+        });
+        bar.appendChild(sortBtn);
+        if (ci > 0) {
+          var ml = document.createElement("button");
+          ml.type = "button"; ml.className = "mini-btn"; ml.textContent = "◀"; ml.title = "Move left";
+          ml.addEventListener("click", function () {
+            data.rows.forEach(function (r) { var t = r[ci - 1]; r[ci - 1] = r[ci]; r[ci] = t; });
+            var ta = data.aligns[ci - 1]; data.aligns[ci - 1] = data.aligns[ci]; data.aligns[ci] = ta;
+            renderEditor();
+          });
+          bar.appendChild(ml);
+        }
+        th.appendChild(bar); ctrlTr.appendChild(th);
+      })(c);
+    }
+    tbl.appendChild(ctrlTr);
+
+    data.rows.forEach(function (row, ri) {
+      var tr = document.createElement("tr");
+      var idxTd = document.createElement("td"); idxTd.className = "row-idx";
+      idxTd.textContent = (useHdr && ri === 0) ? "H" : String(useHdr ? ri : ri + 1);
+      tr.appendChild(idxTd);
+      row.forEach(function (val, ci) {
+        var td = document.createElement("td");
+        var inp = document.createElement("input");
+        inp.type = "text";
+        inp.className = "cell-in" + (useHdr && ri === 0 ? " hdr" : "");
+        inp.value = val;
+        inp.style.textAlign = data.aligns[ci] || "left";
+        inp.addEventListener("input", function () {
+          data.rows[ri][ci] = inp.value;
+          generateOutput();
+          renderPreview();
+        });
+        td.appendChild(inp); tr.appendChild(td);
+      });
+      tbl.appendChild(tr);
+    });
+
+    generateOutput();
+    renderPreview();
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    lsSet(LANG_KEY, l);
+    document.documentElement.lang = HTML_LANG[l] || l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = T("metaTitle");
+    var md = $("metaDesc"); if (md) md.setAttribute("content", T("metaDesc"));
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+      el.textContent = T(el.getAttribute("data-i18n"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+      el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria")));
+    });
+    Array.prototype.forEach.call($("langSwitch").querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l));
+    });
+  }
+
+  initTheme();
+  $("importBtn").addEventListener("click", function () {
+    var parsed = autoParse($("importInput").value);
+    if (!parsed) return;
+    data.rows = parsed.rows;
+    data.aligns = parsed.aligns;
+    data.sortDir = {};
+    renderEditor();
+    showToast(T("parsed", { r: parsed.rows.length, c: parsed.rows[0].length }));
+  });
+  $("addRowBtn").addEventListener("click", function () {
+    data.rows.push(new Array(data.rows[0].length).fill(""));
+    renderEditor();
+  });
+  $("remRowBtn").addEventListener("click", function () {
+    if (data.rows.length > 1) { data.rows.pop(); renderEditor(); }
+  });
+  $("addColBtn").addEventListener("click", function () {
+    data.rows.forEach(function (r, idx) { r.push(idx === 0 ? "Col " + (r.length + 1) : ""); });
+    data.aligns.push("left");
+    renderEditor();
+  });
+  $("remColBtn").addEventListener("click", function () {
+    if (data.rows[0].length > 1) {
+      data.rows.forEach(function (r) { r.pop(); });
+      data.aligns.pop();
+      renderEditor();
+    }
+  });
+  $("transposeBtn").addEventListener("click", function () {
+    var rLen = data.rows.length, cLen = data.rows[0].length;
+    var next = [];
+    for (var c = 0; c < cLen; c++) {
+      var nr = [];
+      for (var r = 0; r < rLen; r++) nr.push(data.rows[r][c]);
+      next.push(nr);
+    }
+    data.rows = next;
+    data.aligns = next[0].map(function (_, i) { return data.aligns[i] || "left"; });
+    data.sortDir = {};
+    renderEditor();
+  });
+  $("sampleBtn").addEventListener("click", function () { data = defaultData(); renderEditor(); });
+  $("clearBtn").addEventListener("click", function () {
+    data.rows = data.rows.map(function (r) { return r.map(function () { return ""; }); });
+    renderEditor();
+  });
+  ["optPretty", "optHeader", "optEscapePipe"].forEach(function (id) {
+    $(id).addEventListener("change", function () { renderEditor(); });
+  });
+  Array.prototype.forEach.call($("fmtTabs").querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () {
+      outFmt = b.getAttribute("data-fmt");
+      Array.prototype.forEach.call($("fmtTabs").querySelectorAll("button"), function (x) {
+        x.setAttribute("aria-selected", String(x === b));
+      });
+      generateOutput();
+    });
+  });
+  $("copyOutBtn").addEventListener("click", function () {
+    var txt = $("outCode").value;
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { showToast(T("copied")); }).catch(fb);
+    } else fb();
+    function fb() {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(T("copied")); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+  $("dlOutBtn").addEventListener("click", function () {
+    var extMap = { md: "md", html: "html", csv: "csv", tsv: "tsv", ascii: "txt", json: "json" };
+    var txt = $("outCode").value;
+    if (!txt) return;
+    var blob = new Blob([outFmt === "csv" ? "\uFEFF" + txt : txt], { type: "text/plain;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "table." + (extMap[outFmt] || "txt");
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+  });
+  $("themeBtn").addEventListener("click", function () {
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  Array.prototype.forEach.call($("langSwitch").querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+  });
+
+  applyLang(detectLang());
+  renderEditor();
+})();
+</script>
+</body>
+</html>

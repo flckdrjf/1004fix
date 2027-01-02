@@ -41,5 +41,6 @@ s=(s||navigator.language||"en").slice(0,2).toLowerCase();if(s==="cn")s="zh";set(
 document.querySelectorAll("nav button").forEach(function(b){b.addEventListener("click",function(){var l=b.getAttribute("data-l");try{localStorage.setItem("fix_lang",l)}catch(e){}set(l)})})
 })();
 </script>
+<footer style="text-align:center;padding:18px 16px 26px;font-size:12.5px;opacity:.8;border-top:1px solid rgba(128,128,128,.2);margin-top:28px">© 2026 Fix · © fix_c</footer>
 </body>
 </html>
