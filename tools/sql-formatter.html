@@ -1,0 +1,1053 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Format, beautify, minify, and syntax-highlight SQL queries for Standard SQL, PostgreSQL, MySQL, SQLite, and SQL Server — 100% locally in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://1004fix.pages.dev/tools/sql-formatter">
+<link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/tools/sql-formatter">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SQL Formatter, Beautifier &amp; Minifier — Fix">
+<meta property="og:description" content="Format, beautify, minify, and highlight SQL queries 100% locally in your browser with zero uploads.">
+<meta property="og:url" content="https://1004fix.pages.dev/tools/sql-formatter">
+<meta property="og:image" content="https://1004fix.pages.dev/assets/og/tools.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>SQL Formatter, Beautifier &amp; Minifier — Fix</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(65% 42% at 50% 0%,rgba(37,99,235,.09),transparent 72%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#516278;
+    --border:#dde5ef;
+    --border-strong:#c7d3e2;
+    --accent:#2563eb;
+    --accent-hover:#1d4ed8;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --tok-kw:#1d4ed8;
+    --tok-str:#047857;
+    --tok-num:#b45309;
+    --tok-com:#64748b;
+    --tok-op:#7c3aed;
+    --tok-id:#0f766e;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+    --radius:16px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(65% 42% at 50% 0%,rgba(59,130,246,.16),transparent 72%);
+    --surface:#121b2e;
+    --surface2:#18233a;
+    --text:#e8eef7;
+    --muted:#9aaac2;
+    --border:#22304b;
+    --border-strong:#304264;
+    --accent:#3b82f6;
+    --accent-hover:#60a5fa;
+    --accent-ink:#071225;
+    --accent-soft:#172b52;
+    --green:#34d399;
+    --green-soft:#103329;
+    --tok-kw:#60a5fa;
+    --tok-str:#34d399;
+    --tok-num:#fbbf24;
+    --tok-com:#94a3b8;
+    --tok-op:#38bdf8;
+    --tok-id:#5eead4;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.32);
+  }
+  body{
+    margin:0;min-height:100vh;background:var(--bg-grad),var(--bg);color:var(--text);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,input,select,textarea{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .container{width:100%;max-width:1100px;margin:0 auto;padding:0 16px}
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--surface) 88%,transparent);
+    backdrop-filter:blur(10px);border-bottom:1px solid var(--border);
+  }
+  .header-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:800;margin-inline-end:auto;white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand-mark{
+    width:30px;height:30px;border-radius:8px;background:linear-gradient(145deg,#dc2626,#991b1b);
+    color:#fde68a;display:grid;place-items:center;font-weight:900;font-size:17px;
+  }
+  .brand-name{font-size:17px;letter-spacing:-.02em}
+  .brand-tag{font-size:12px;color:var(--muted);font-weight:600;border-inline-start:1px solid var(--border);padding-inline-start:8px}
+  .lang-switch{
+    display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;
+    background:var(--surface2);border:1px solid var(--border);
+  }
+  .lang-switch button{
+    border:0;background:transparent;color:var(--muted);font-size:11.5px;font-weight:700;
+    padding:4px 7px;border-radius:7px;cursor:pointer;
+  }
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{
+    width:34px;height:34px;border-radius:10px;border:1px solid var(--border);background:var(--surface);
+    display:grid;place-items:center;cursor:pointer;color:var(--text);flex:0 0 34px;
+  }
+  .icon-btn svg{width:18px;height:18px}
+  [data-theme="dark"] .icon-btn .moon{display:none}
+  [data-theme="light"] .icon-btn .sun,html:not([data-theme]) .icon-btn .sun{display:none}
+  main{padding:20px 0 28px}
+  .crumb{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .hero h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.025em;line-height:1.18}
+  .hero .sub{margin:0 0 14px;color:var(--muted);font-size:15.5px;max-width:740px}
+  .privacy-pill{
+    display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;
+    color:var(--green);background:var(--green-soft);padding:5px 11px;border-radius:999px;margin-bottom:14px;
+  }
+  .ad-slot{
+    margin:16px 0;min-height:66px;border-radius:12px;border:1px dashed var(--border-strong);
+    background:color-mix(in srgb,var(--surface2) 70%,transparent);display:grid;place-items:center;
+    color:var(--muted);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .options-row{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:12px}
+  .field label{display:block;font-size:12px;font-weight:700;color:var(--muted);margin-bottom:4px}
+  select{
+    width:100%;height:38px;padding:0 10px;border-radius:9px;
+    border:1px solid var(--border-strong);background:var(--surface2);font-size:13.5px;
+  }
+  .chk-row{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin-bottom:12px;font-size:13px;color:var(--muted);font-weight:600}
+  .chk-row label{display:inline-flex;align-items:center;gap:6px;cursor:pointer;color:var(--text)}
+  .chk-row input[type="checkbox"]{width:16px;height:16px;accent-color:var(--accent)}
+  .btn-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .btn{
+    height:38px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);
+    background:var(--surface);color:var(--text);font-weight:700;font-size:13.5px;
+    cursor:pointer;display:inline-flex;align-items:center;gap:6px;white-space:nowrap;
+  }
+  .btn:hover{background:var(--surface2)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:var(--accent-hover)}
+  .btn.sm{height:32px;padding:0 10px;font-size:12.5px;border-radius:8px}
+  .editor-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px}
+  .pane{display:flex;flex-direction:column;min-width:0}
+  .pane-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+  .pane-head h2{margin:0;font-size:15px;font-weight:800}
+  .tabs{display:inline-flex;background:var(--surface2);border:1px solid var(--border);border-radius:8px;padding:2px;gap:2px}
+  .tabs button{border:0;background:transparent;padding:3px 9px;border-radius:6px;font-size:12px;font-weight:700;color:var(--muted);cursor:pointer}
+  .tabs button[aria-selected="true"]{background:var(--surface);color:var(--text);box-shadow:0 1px 2px rgba(0,0,0,.08)}
+  textarea.code-box{
+    width:100%;min-height:360px;padding:12px 14px;border-radius:12px;
+    border:1px solid var(--border-strong);background:var(--surface2);
+    font:13.5px/1.6 var(--mono);tab-size:4;resize:vertical;direction:ltr;text-align:left;
+  }
+  pre.highlight-box{
+    margin:0;width:100%;min-height:360px;max-height:580px;overflow:auto;
+    padding:12px 14px;border-radius:12px;border:1px solid var(--border-strong);background:var(--surface2);
+    font:13.5px/1.6 var(--mono);tab-size:4;white-space:pre;direction:ltr;text-align:left;
+  }
+  .tk-kw{color:var(--tok-kw);font-weight:700}
+  .tk-str{color:var(--tok-str)}
+  .tk-num{color:var(--tok-num)}
+  .tk-com{color:var(--tok-com);font-style:italic}
+  .tk-op{color:var(--tok-op)}
+  .tk-id{color:var(--tok-id)}
+  .stats-grid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px;margin-top:14px}
+  .stat{background:var(--surface2);border:1px solid var(--border);border-radius:10px;padding:9px 11px;min-width:0}
+  .stat .k{font-size:11.5px;color:var(--muted);font-weight:600}
+  .stat .v{font-family:var(--mono);font-size:15px;font-weight:800;font-variant-numeric:tabular-nums}
+  .toast{font-size:12.5px;color:var(--green);font-weight:700;min-height:1.2em;margin-inline-start:auto}
+  .note{font-size:13px;color:var(--muted);margin:0}
+  .tips-list{margin:8px 0 0;padding-inline-start:18px;font-size:13.5px;color:var(--muted)}
+  .tips-list li{margin:4px 0}
+  .site-footer{border-top:1px solid var(--border);margin-top:24px;padding:20px 0 28px;background:var(--surface);font-size:13px;color:var(--muted);text-align:center}
+  .footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+  .footer-copy{font-weight:700;color:var(--text);margin:8px 0 4px}
+  .site-footer p{margin:4px 0}
+  @media (max-width:860px){
+    .editor-grid{grid-template-columns:1fr}
+    .options-row{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .stats-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .brand-tag{display:none}
+    .lang-switch{width:100%;justify-content:space-between;order:3}
+    .lang-switch button{flex:1;padding:5px 2px;font-size:10.5px}
+    .card{padding:14px}
+    textarea.code-box,pre.highlight-box{min-height:240px}
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span class="brand-name">Fix</span>
+      <span class="brand-tag" data-i18n="brandTag">Free browser-local tools</span>
+    </a>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false">KO</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">CN</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false">AR</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme" data-i18n-aria="themeToggle">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <p class="crumb"><a href="/#tools" data-i18n="backTools">← All Tools</a></p>
+  <div class="hero">
+    <h1 data-i18n="h1">SQL Formatter, Beautifier &amp; Minifier</h1>
+    <p class="sub" data-i18n="sub">Beautify or minify SQL queries safely in your browser. Preserves quoted strings, identifiers, dollar-quoted blocks, and comments with zero uploads.</p>
+    <div class="privacy-pill" data-i18n="privacyPill">🔒 0 external requests · 0 personal data · Runs locally</div>
+  </div>
+
+  <!-- AD_SLOT_TOOL_TOP -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-top" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotTop">Ad Slot · Top</span></div>
+
+  <section class="card" aria-label="SQL Formatter controls">
+    <div class="options-row">
+      <div class="field">
+        <label for="dialectSel" data-i18n="lblDialect">SQL Dialect</label>
+        <select id="dialectSel">
+          <option value="standard">Standard SQL</option>
+          <option value="postgres">PostgreSQL</option>
+          <option value="mysql">MySQL / MariaDB</option>
+          <option value="sqlite">SQLite</option>
+          <option value="tsql">SQL Server (T-SQL)</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="caseSel" data-i18n="lblCase">Keyword Case</label>
+        <select id="caseSel">
+          <option value="upper" data-i18n="caseUpper">UPPERCASE</option>
+          <option value="lower" data-i18n="caseLower">lowercase</option>
+          <option value="preserve" data-i18n="casePreserve">Preserve</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="indentSel" data-i18n="lblIndent">Indentation</label>
+        <select id="indentSel">
+          <option value="2" data-i18n="ind2">2 spaces</option>
+          <option value="4" data-i18n="ind4">4 spaces</option>
+          <option value="tab" data-i18n="indTab">Tab</option>
+        </select>
+      </div>
+      <div class="field">
+        <label for="commaSel" data-i18n="lblComma">Comma Style</label>
+        <select id="commaSel">
+          <option value="trailing" data-i18n="commaTrail">Trailing (,)</option>
+          <option value="leading" data-i18n="commaLead">Leading (,)</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="chk-row">
+      <label><input type="checkbox" id="keepComments" checked><span data-i18n="chkComments">Preserve comments</span></label>
+      <label><input type="checkbox" id="liveFmt" checked><span data-i18n="chkLive">Auto-format on input</span></label>
+    </div>
+
+    <div class="btn-bar">
+      <button type="button" class="btn primary" id="formatBtn" data-i18n="btnFormat">Format SQL</button>
+      <button type="button" class="btn" id="minifyBtn" data-i18n="btnMinify">Minify</button>
+      <button type="button" class="btn" id="sampleBtn" data-i18n="btnSample">Sample Query</button>
+      <button type="button" class="btn" id="clearBtn" data-i18n="btnClear">Clear</button>
+      <span class="toast" id="toastMsg" role="status" aria-live="polite"></span>
+    </div>
+
+    <div class="editor-grid">
+      <div class="pane">
+        <div class="pane-head">
+          <h2 data-i18n="lblInput">Input SQL</h2>
+        </div>
+        <textarea class="code-box" id="sqlIn" spellcheck="false" aria-label="Input SQL"></textarea>
+      </div>
+
+      <div class="pane">
+        <div class="pane-head">
+          <h2 data-i18n="lblOutput">Formatted SQL</h2>
+          <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap">
+            <div class="tabs" role="tablist">
+              <button type="button" role="tab" id="tabHighlight" aria-selected="true" data-i18n="tabHl">Highlight</button>
+              <button type="button" role="tab" id="tabPlain" aria-selected="false" data-i18n="tabPlain">Plain Text</button>
+            </div>
+            <button type="button" class="btn sm" id="copyBtn" data-i18n="btnCopy">Copy</button>
+            <button type="button" class="btn sm" id="dlBtn" data-i18n="btnDl">.sql</button>
+          </div>
+        </div>
+        <pre class="highlight-box" id="sqlHighlight" aria-live="polite"></pre>
+        <textarea class="code-box" id="sqlOut" readonly hidden aria-label="Formatted SQL output"></textarea>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat"><div class="k" data-i18n="stStmts">Statements</div><div class="v" id="stStmts">0</div></div>
+      <div class="stat"><div class="k" data-i18n="stLines">Output Lines</div><div class="v" id="stLines">0</div></div>
+      <div class="stat"><div class="k" data-i18n="stChars">Chars (in → out)</div><div class="v" id="stChars">0 → 0</div></div>
+      <div class="stat"><div class="k" data-i18n="stBytes">UTF-8 Bytes</div><div class="v" id="stBytes">0</div></div>
+      <div class="stat"><div class="k" data-i18n="stDelta">Size Delta</div><div class="v" id="stDelta">0%</div></div>
+    </div>
+  </section>
+
+  <!-- AD_SLOT_TOOL_MID -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-mid" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotMid">Ad Slot · Middle</span></div>
+
+  <section class="card">
+    <h2 style="margin:0 0 6px;font-size:16px" data-i18n="tipsTitle">Safety &amp; Syntax Notes</h2>
+    <ul class="tips-list">
+      <li data-i18n="tip1">Single-quoted strings ('...'), double-quoted identifiers ("..."), backticks (`...`), [brackets], and PostgreSQL $tag$ blocks are never altered.</li>
+      <li data-i18n="tip2">Syntax highlighting is rendered safely via DOM text nodes — zero innerHTML injection risk.</li>
+      <li data-i18n="tip3">Supports SELECT, WITH (CTE), JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, INSERT, UPDATE, DELETE, CREATE TABLE, and UNION.</li>
+    </ul>
+  </section>
+
+  <!-- AD_SLOT_TOOL_BOTTOM -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotBottom">Ad Slot · Bottom</span></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footerPrivacy">100% browser-local processing — SQL queries never leave your device.</p>
+    <p data-i18n="footerDisclaimer">Formatting helper only. Always review generated SQL before executing against a database.</p>
+    <p data-i18n="footerAi">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="footer-links">
+      <a href="/">Fix</a>
+      <a href="/about.html" data-i18n="fAbout">About</a>
+      <a href="/privacy.html" data-i18n="fPrivacy">Privacy</a>
+      <a href="/contact.html" data-i18n="fContact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2026 Fix · © fix_c</p>
+    <p class="fx-all"><a href="/all">전체 도구·게임 · All tools &amp; games</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
+  var I18N = {
+    en: {
+      metaTitle: "SQL Formatter, Beautifier & Minifier — Fix",
+      metaDesc: "Format, beautify, minify, and syntax-highlight SQL queries for Standard SQL, PostgreSQL, MySQL, SQLite, and SQL Server — 100% locally in your browser.",
+      brandTag: "Free browser-local tools", langLabel: "Language", themeToggle: "Toggle light / dark theme",
+      backTools: "← All Tools",
+      h1: "SQL Formatter, Beautifier & Minifier",
+      sub: "Beautify or minify SQL queries safely in your browser. Preserves quoted strings, identifiers, dollar-quoted blocks, and comments with zero uploads.",
+      privacyPill: "🔒 0 external requests · 0 personal data · Runs locally",
+      adLabel: "Advertisement", adSlotTop: "Ad Slot · Top", adSlotMid: "Ad Slot · Middle", adSlotBottom: "Ad Slot · Bottom",
+      lblDialect: "SQL Dialect", lblCase: "Keyword Case", caseUpper: "UPPERCASE", caseLower: "lowercase", casePreserve: "Preserve",
+      lblIndent: "Indentation", ind2: "2 spaces", ind4: "4 spaces", indTab: "Tab",
+      lblComma: "Comma Style", commaTrail: "Trailing (,)", commaLead: "Leading (,)",
+      chkComments: "Preserve comments", chkLive: "Auto-format on input",
+      btnFormat: "Format SQL", btnMinify: "Minify", btnSample: "Sample Query", btnClear: "Clear",
+      lblInput: "Input SQL", lblOutput: "Formatted SQL", tabHl: "Highlight", tabPlain: "Plain Text",
+      btnCopy: "Copy", btnDl: "Download .sql", copied: "Copied to clipboard!",
+      stStmts: "Statements", stLines: "Output Lines", stChars: "Chars (in → out)", stBytes: "UTF-8 Bytes", stDelta: "Size Delta",
+      tipsTitle: "Safety & Syntax Notes",
+      tip1: "Single-quoted strings ('...'), double-quoted identifiers (\"...\"), backticks (`...`), [brackets], and PostgreSQL $tag$ blocks are never altered.",
+      tip2: "Syntax highlighting is rendered safely via DOM text nodes — zero innerHTML injection risk.",
+      tip3: "Supports SELECT, WITH (CTE), JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, INSERT, UPDATE, DELETE, CREATE TABLE, and UNION.",
+      footerPrivacy: "100% browser-local processing — SQL queries never leave your device.",
+      footerDisclaimer: "Formatting helper only. Always review generated SQL before executing against a database.",
+      footerAi: "Built with AI assistance and reviewed for accuracy.",
+      fAbout: "About", fPrivacy: "Privacy", fContact: "Contact"
+    },
+    ko: {
+      metaTitle: "SQL 포매터 · 정렬 · 압축기 — Fix",
+      metaDesc: "Standard SQL, PostgreSQL, MySQL, SQLite, SQL Server 쿼리를 브라우저 로컬에서 안전하게 정렬, 구문 강조, 압축합니다.",
+      brandTag: "무료 브라우저 로컬 도구", langLabel: "언어", themeToggle: "밝게 / 어둡게 테마 전환",
+      backTools: "← 전체 도구",
+      h1: "SQL 포매터 · 정렬 · 압축기",
+      sub: "SQL 쿼리를 브라우저에서 즉시 정렬하거나 한 줄로 압축합니다. 문자열·식별자·주석·PostgreSQL 달러 인용 블록을 손상 없이 보존합니다.",
+      privacyPill: "🔒 외부 요청 0 · 개인정보 0 · 브라우저 로컬 실행",
+      adLabel: "광고", adSlotTop: "광고 슬롯 · 상단", adSlotMid: "광고 슬롯 · 중단", adSlotBottom: "광고 슬롯 · 하단",
+      lblDialect: "SQL 방언", lblCase: "키워드 대소문자", caseUpper: "대문자 (UPPER)", caseLower: "소문자 (lower)", casePreserve: "원본 유지",
+      lblIndent: "들여쓰기", ind2: "스페이스 2칸", ind4: "스페이스 4칸", indTab: "탭 (Tab)",
+      lblComma: "쉼표 위치", commaTrail: "뒤쪽 (,)", commaLead: "앞쪽 (,)",
+      chkComments: "주석 유지", chkLive: "입력 즉시 자동 정렬",
+      btnFormat: "SQL 정렬", btnMinify: "압축 (Minify)", btnSample: "예시 쿼리", btnClear: "지우기",
+      lblInput: "입력 SQL", lblOutput: "결과 SQL", tabHl: "구문 강조", tabPlain: "일반 텍스트",
+      btnCopy: "복사", btnDl: ".sql 저장", copied: "클립보드에 복사되었습니다!",
+      stStmts: "구문 수", stLines: "출력 줄 수", stChars: "글자 수 (전 → 후)", stBytes: "UTF-8 바이트", stDelta: "크기 변화",
+      tipsTitle: "안전 및 구문 안내",
+      tip1: "작은따옴표 문자열('...'), 큰따옴표 식별자(\"...\"), 백틱(`...`), [대괄호], PostgreSQL $tag$ 블록 내부는 변경하지 않습니다.",
+      tip2: "구문 강조는 DOM 텍스트 노드로 안전하게 렌더링되어 innerHTML 삽입 위험이 없습니다.",
+      tip3: "SELECT, WITH(CTE), JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, INSERT, UPDATE, DELETE, CREATE TABLE, UNION 등을 지원합니다.",
+      footerPrivacy: "100% 브라우저 로컬 처리 — SQL 쿼리가 기기 밖으로 전송되지 않습니다.",
+      footerDisclaimer: "정렬 보조 도구입니다. 실제 DB 실행 전 쿼리를 반드시 확인하세요.",
+      footerAi: "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+      fAbout: "소개", fPrivacy: "개인정보처리방침", fContact: "문의"
+    },
+    ja: {
+      metaTitle: "SQL フォーマッター・整形・圧縮ツール — Fix",
+      metaDesc: "Standard SQL / PostgreSQL / MySQL / SQLite / SQL Server のクエリをブラウザ内で安全に整形・ハイライト・圧縮します。",
+      brandTag: "無料ブラウザローカルツール", langLabel: "言語", themeToggle: "ライト / ダーク切替",
+      backTools: "← ツール一覧",
+      h1: "SQL フォーマッター・整形・圧縮ツール",
+      sub: "SQL クエリをブラウザ内で即座に整形・1行圧縮。文字列リテラル・識別子・コメントを壊さず保持します。",
+      privacyPill: "🔒 外部通信 0 · 個人情報 0 · ローカル実行",
+      adLabel: "広告", adSlotTop: "広告枠 · 上部", adSlotMid: "広告枠 · 中段", adSlotBottom: "広告枠 · 下部",
+      lblDialect: "SQL 方言", lblCase: "キーワード大小文字", caseUpper: "大文字 (UPPER)", caseLower: "小文字 (lower)", casePreserve: "そのまま",
+      lblIndent: "インデント", ind2: "スペース2", ind4: "スペース4", indTab: "タブ",
+      lblComma: "カンマ位置", commaTrail: "末尾 (,)", commaLead: "先頭 (,)",
+      chkComments: "コメント保持", chkLive: "入力時に自動整形",
+      btnFormat: "SQL 整形", btnMinify: "圧縮 (Minify)", btnSample: "サンプル", btnClear: "クリア",
+      lblInput: "入力 SQL", lblOutput: "出力 SQL", tabHl: "ハイライト", tabPlain: "テキスト",
+      btnCopy: "コピー", btnDl: ".sql 保存", copied: "コピーしました！",
+      stStmts: "ステートメント数", stLines: "出力行数", stChars: "文字数 (前 → 後)", stBytes: "UTF-8 バイト", stDelta: "サイズ変化",
+      tipsTitle: "安全性と対応構文",
+      tip1: "シングルクォート文字列、ダブルクォート識別子、バッククォート、[ブラケット]、$tag$ ブロックを安全に保護します。",
+      tip2: "ハイライト表示は DOM テキストノードで描画するため XSS リスクはありません。",
+      tip3: "SELECT / WITH / JOIN / WHERE / GROUP BY / HAVING / ORDER BY / LIMIT / INSERT / UPDATE / DELETE / CREATE TABLE / UNION に対応。",
+      footerPrivacy: "100% ブラウザ内処理 — SQL クエリは外部へ送信されません。",
+      footerDisclaimer: "整形補助ツールです。実行前に必ずクエリをご確認ください。",
+      footerAi: "AIの支援を受けて作成し、精度を確認しています。",
+      fAbout: "概要", fPrivacy: "プライバシー", fContact: "お問い合わせ"
+    },
+    zh: {
+      metaTitle: "SQL 格式化・美化与压缩工具 — Fix",
+      metaDesc: "在浏览器本地安全格式化、压缩和高亮 Standard SQL、PostgreSQL、MySQL、SQLite、SQL Server 查询语句。",
+      brandTag: "免费浏览器本地工具", langLabel: "语言", themeToggle: "切换浅色/深色主题",
+      backTools: "← 全部工具",
+      h1: "SQL 格式化・美化与压缩工具",
+      sub: "在浏览器本地一键美化或压缩 SQL 查询，完整保留字符串、标识符、注释与 PostgreSQL 美元引号块。",
+      privacyPill: "🔒 0 外部请求 · 0 个人信息 · 纯本地运行",
+      adLabel: "广告", adSlotTop: "广告位 · 顶部", adSlotMid: "广告位 · 中部", adSlotBottom: "广告位 · 底部",
+      lblDialect: "SQL 方言", lblCase: "关键字大小写", caseUpper: "大写 (UPPER)", caseLower: "小写 (lower)", casePreserve: "保持原样",
+      lblIndent: "缩进", ind2: "2 个空格", ind4: "4 个空格", indTab: "制表符 (Tab)",
+      lblComma: "逗号风格", commaTrail: "行尾逗号 (,)", commaLead: "行首逗号 (,)",
+      chkComments: "保留注释", chkLive: "输入时自动格式化",
+      btnFormat: "格式化 SQL", btnMinify: "压缩", btnSample: "示例查询", btnClear: "清空",
+      lblInput: "输入 SQL", lblOutput: "输出结果", tabHl: "语法高亮", tabPlain: "纯文本",
+      btnCopy: "复制", btnDl: "下载 .sql", copied: "已复制到剪贴板！",
+      stStmts: "语句数", stLines: "输出行数", stChars: "字符数 (前 → 后)", stBytes: "UTF-8 字节", stDelta: "体积变化",
+      tipsTitle: "安全与语法说明",
+      tip1: "不会修改单引号字符串、双引号标识符、反引号、[方括号] 及 PostgreSQL $tag$ 块内容。",
+      tip2: "语法高亮通过纯 DOM 文本节点渲染，零 innerHTML 注入风险。",
+      tip3: "支持 SELECT、WITH、JOIN、WHERE、GROUP BY、HAVING、ORDER BY、LIMIT、INSERT、UPDATE、DELETE、CREATE TABLE 与 UNION。",
+      footerPrivacy: "100% 浏览器本地处理 — SQL 查询绝不会离开您的设备。",
+      footerDisclaimer: "仅为排版辅助工具，执行前请务必核实 SQL 内容。",
+      footerAi: "借助 AI 辅助开发并已校核准确性。",
+      fAbout: "关于", fPrivacy: "隐私", fContact: "联系"
+    },
+    hi: {
+      metaTitle: "SQL फ़ॉर्मेटर, ब्यूटिफ़ायर और मिनिफ़ायर — Fix",
+      metaDesc: "Standard SQL, PostgreSQL, MySQL, SQLite और SQL Server क्वेरी को ब्राउज़र में लोकली फ़ॉर्मेट, हाईलाइट और मिनिफ़ाई करें।",
+      brandTag: "मुफ़्त ब्राउज़र-लोकल टूल्स", langLabel: "भाषा", themeToggle: "लाइट / डार्क थीम बदलें",
+      backTools: "← सभी टूल्स",
+      h1: "SQL फ़ॉर्मेटर, ब्यूटिफ़ायर और मिनिफ़ायर",
+      sub: "SQL क्वेरी को सुरक्षित रूप से ब्राउज़र में फ़ॉर्मेट या मिनिफ़ाई करें। स्ट्रिंग, आइडेंटिफ़ायर और कमेंट सुरक्षित रहते हैं।",
+      privacyPill: "🔒 0 बाहरी अनुरोध · 0 व्यक्तिगत डेटा · लोकल निष्पादन",
+      adLabel: "विज्ञापन", adSlotTop: "विज्ञापन स्थान · ऊपर", adSlotMid: "विज्ञापन स्थान · मध्य", adSlotBottom: "विज्ञापन स्थान · नीचे",
+      lblDialect: "SQL प्रकार", lblCase: "कीवर्ड केस", caseUpper: "बड़े अक्षर (UPPER)", caseLower: "छोटे अक्षर (lower)", casePreserve: "यथावत रखें",
+      lblIndent: "इंडेंटेशन", ind2: "2 स्पेस", ind4: "4 स्पेस", indTab: "टैब",
+      lblComma: "कॉमा शैली", commaTrail: "अंत में (,)", commaLead: "शुरू में (,)",
+      chkComments: "कमेंट रखें", chkLive: "टाइप करते समय ऑटो-फ़ॉर्मेट",
+      btnFormat: "SQL फ़ॉर्मेट", btnMinify: "मिनिफ़ाई", btnSample: "उदाहरण क्वेरी", btnClear: "साफ़ करें",
+      lblInput: "इनपुट SQL", lblOutput: "आउटपुट SQL", tabHl: "हाईलाइट", tabPlain: "सादा टेक्स्ट",
+      btnCopy: "कॉपी", btnDl: ".sql डाउनलोड", copied: "क्लिपबोर्ड पर कॉपी हो गया!",
+      stStmts: "स्टेटमेंट", stLines: "पंक्तियाँ", stChars: "अक्षर (पहले → बाद)", stBytes: "UTF-8 बाइट्स", stDelta: "आकार परिवर्तन",
+      tipsTitle: "सुरक्षा व सिंटैक्स नोट्स",
+      tip1: "सिंगल-कोटेड स्ट्रिंग, डबल-कोटेड आइडेंटिफ़ायर, बैकटिक, [ब्रैकेट] और $tag$ ब्लॉक कभी बदले नहीं जाते।",
+      tip2: "सिंटैक्स हाईलाइटिंग सुरक्षित DOM टेक्स्ट नोड्स से रेंडर होती है।",
+      tip3: "SELECT, WITH, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, INSERT, UPDATE, DELETE, CREATE TABLE और UNION समर्थित।",
+      footerPrivacy: "100% ब्राउज़र-लोकल प्रोसेसिंग — आपकी SQL क्वेरी कहीं भेजी नहीं जाती।",
+      footerDisclaimer: "केवल फ़ॉर्मेटिंग सहायता। डेटाबेस पर चलाने से पहले अवश्य जाँचें।",
+      footerAi: "AI की सहायता से निर्मित और सटीकता के लिए समीक्षित।",
+      fAbout: "परिचय", fPrivacy: "गोपनीयता", fContact: "संपर्क"
+    },
+    es: {
+      metaTitle: "Formateador y Minificador SQL — Fix",
+      metaDesc: "Formatea, embellece, minifica y resalta consultas SQL de Standard SQL, PostgreSQL, MySQL, SQLite y SQL Server localmente en tu navegador.",
+      brandTag: "Herramientas locales gratis", langLabel: "Idioma", themeToggle: "Cambiar tema claro / oscuro",
+      backTools: "← Todas las herramientas",
+      h1: "Formateador, Embellecedor y Minificador SQL",
+      sub: "Formatea o minifica consultas SQL en tu navegador sin subidas. Conserva cadenas, identificadores, bloques dollar-quoted y comentarios.",
+      privacyPill: "🔒 0 peticiones externas · 0 datos personales · Local",
+      adLabel: "Publicidad", adSlotTop: "Espacio publicitario · Superior", adSlotMid: "Espacio publicitario · Medio", adSlotBottom: "Espacio publicitario · Inferior",
+      lblDialect: "Dialecto SQL", lblCase: "Mayúsculas", caseUpper: "MAYÚSCULAS", caseLower: "minúsculas", casePreserve: "Conservar",
+      lblIndent: "Sangría", ind2: "2 espacios", ind4: "4 espacios", indTab: "Tabulación",
+      lblComma: "Estilo de comas", commaTrail: "Al final (,)", commaLead: "Al inicio (,)",
+      chkComments: "Conservar comentarios", chkLive: "Autoformatear al escribir",
+      btnFormat: "Formatear SQL", btnMinify: "Minificar", btnSample: "Consulta de ejemplo", btnClear: "Limpiar",
+      lblInput: "SQL de entrada", lblOutput: "SQL formateado", tabHl: "Resaltado", tabPlain: "Texto plano",
+      btnCopy: "Copiar", btnDl: "Descargar .sql", copied: "¡Copiado al portapapeles!",
+      stStmts: "Sentencias", stLines: "Líneas", stChars: "Caracteres (in → out)", stBytes: "Bytes UTF-8", stDelta: "Cambio de tamaño",
+      tipsTitle: "Notas de seguridad y sintaxis",
+      tip1: "Las cadenas entre comillas simples, identificadores con comillas dobles, backticks, [corchetes] y bloques $tag$ no se alteran.",
+      tip2: "El resaltado se renderiza con nodos de texto DOM seguros sin innerHTML.",
+      tip3: "Compatible con SELECT, WITH, JOIN, WHERE, GROUP BY, HAVING, ORDER BY, LIMIT, INSERT, UPDATE, DELETE, CREATE TABLE y UNION.",
+      footerPrivacy: "Procesamiento 100% local — tus consultas nunca salen del dispositivo.",
+      footerDisclaimer: "Solo herramienta de formato. Revisa siempre tu SQL antes de ejecutarlo.",
+      footerAi: "Creada con asistencia de IA y revisada.",
+      fAbout: "Acerca de", fPrivacy: "Privacidad", fContact: "Contacto"
+    },
+    ar: {
+      metaTitle: "منسّق ومضغّط SQL — Fix",
+      metaDesc: "نسّق واضغط وأبرز بناء استعلامات SQL محليًا في متصفحك دون رفع أي بيانات.",
+      brandTag: "أدوات مجانية تعمل محليًا", langLabel: "اللغة", themeToggle: "تبديل المظهر الفاتح / الداكن",
+      backTools: "→ جميع الأدوات",
+      h1: "منسّق ومضغّط SQL",
+      sub: "نسّق استعلامات SQL أو اضغطها فورًا داخل متصفحك مع الحفاظ التام على النصوص والمعرّفات والتعليقات.",
+      privacyPill: "🔒 0 طلبات خارجية · 0 بيانات شخصية · تشغيل محلي",
+      adLabel: "إعلان", adSlotTop: "مساحة إعلانية · أعلى", adSlotMid: "مساحة إعلانية · وسط", adSlotBottom: "مساحة إعلانية · أسفل",
+      lblDialect: "لهجة SQL", lblCase: "حالة الكلمات المفتاحية", caseUpper: "أحرف كبيرة (UPPER)", caseLower: "أحرف صغيرة (lower)", casePreserve: "الإبقاء",
+      lblIndent: "المسافة البادئة", ind2: "مسافتان", ind4: "4 مسافات", indTab: "جدولة (Tab)",
+      lblComma: "موضع الفاصلة", commaTrail: "نهاية السطر (,)", commaLead: "بداية السطر (,)",
+      chkComments: "الاحتفاظ بالتعليقات", chkLive: "تنسيق تلقائي أثناء الكتابة",
+      btnFormat: "تنسيق SQL", btnMinify: "ضغط", btnSample: "استعلام تجريبي", btnClear: "مسح",
+      lblInput: "SQL المُدخل", lblOutput: "SQL المنسّق", tabHl: "تلوين البناء", tabPlain: "نص عادي",
+      btnCopy: "نسخ", btnDl: "تنزيل .sql", copied: "تم النسخ!",
+      stStmts: "العبارات", stLines: "الأسطر", stChars: "الأحرف (قبل ← بعد)", stBytes: "بايت UTF-8", stDelta: "فرق الحجم",
+      tipsTitle: "ملاحظات الأمان والبناء",
+      tip1: "تُحفظ السلاسل النصية والمعرّفات المحصورة والأقواس وكتل $tag$ دون تغيير.",
+      tip2: "يتم عرض التلوين عبر عقد نصية آمنة دون استخدام innerHTML.",
+      tip3: "يدعم SELECT وWITH وJOIN وWHERE وGROUP BY وHAVING وORDER BY وLIMIT وINSERT وUPDATE وDELETE وCREATE TABLE وUNION.",
+      footerPrivacy: "معالجة محلية 100% — لا تغادر استعلاماتك جهازك أبدًا.",
+      footerDisclaimer: "أداة مساعدة للتنسيق فقط. راجع الاستعلام قبل تنفيذه.",
+      footerAi: "أُنشئت بمساعدة الذكاء الاصطناعي وروجعت.",
+      fAbout: "نبذة", fPrivacy: "الخصوصية", fContact: "تواصل"
+    }
+  };
+
+  var SAMPLE_SQL = "-- Monthly active buyer report\nwith active_orders as (select o.user_id, o.order_id, o.total_amount, date_trunc('month', o.created_at) as order_month from orders o where o.status in ('paid','shipped') and o.created_at >= '2026-01-01' /* exclude test accounts */ and o.user_id not in (select id from test_users)) select u.country, ao.order_month, count(distinct ao.order_id) as order_count, round(sum(ao.total_amount), 2) as gross_revenue from active_orders ao inner join users u on u.id = ao.user_id left join discounts d on d.order_id = ao.order_id group by u.country, ao.order_month having sum(ao.total_amount) > 1000 order by gross_revenue desc, u.country asc limit 50;";
+
+  var BASE_KEYWORDS = new Set([
+    "SELECT","FROM","WHERE","AND","OR","NOT","IN","IS","NULL","AS","ON","JOIN","INNER","LEFT","RIGHT","FULL","OUTER","CROSS","NATURAL",
+    "GROUP","BY","HAVING","ORDER","ASC","DESC","LIMIT","OFFSET","UNION","ALL","INTERSECT","EXCEPT","DISTINCT","CASE","WHEN","THEN","ELSE","END",
+    "WITH","RECURSIVE","INSERT","INTO","VALUES","UPDATE","SET","DELETE","CREATE","ALTER","DROP","TABLE","VIEW","INDEX","IF","EXISTS","PRIMARY","KEY",
+    "FOREIGN","REFERENCES","UNIQUE","CHECK","DEFAULT","CONSTRAINT","AUTO_INCREMENT","SERIAL","BIGSERIAL","IDENTITY","RETURNING","OVER","PARTITION",
+    "WINDOW","ROWS","RANGE","BETWEEN","LIKE","ILIKE","SIMILAR","TO","CAST","TRUE","FALSE","COALESCE","NULLIF","ROUND","COUNT","SUM","AVG","MIN","MAX",
+    "DATE_TRUNC","NOW","CURRENT_TIMESTAMP","EXTRACT","CONCAT","LOWER","UPPER","TRIM","LENGTH","SUBSTRING","REPLACE","MERGE","USING","MATCHED","TRUNCATE",
+    "BEGIN","COMMIT","ROLLBACK","TRANSACTION","EXPLAIN","ANALYZE","GRANT","REVOKE","ASC","DESC","NULLS","FIRST","LAST","TOP","FETCH","NEXT","ONLY","PRAGMA",
+    "INT","INTEGER","BIGINT","SMALLINT","NUMERIC","DECIMAL","FLOAT","DOUBLE","REAL","VARCHAR","CHAR","TEXT","BOOLEAN","BOOL","DATE","TIME","TIMESTAMP","JSON","JSONB","UUID","BLOB","BYTEA"
+  ]);
+  var DIALECT_EXTRA = {
+    postgres: ["ILIKE","SIMILAR","RETURNING","CONFLICT","NOTHING","JSONB","SERIAL","BIGSERIAL","MATERIALIZED","LATERAL","ARRAY","UNNEST","FILTER"],
+    mysql: ["AUTO_INCREMENT","UNSIGNED","ENGINE","CHARSET","COLLATE","DUPLICATE","STRAIGHT_JOIN","FORCE","USE","SHOW","DESCRIBE","IFNULL","GROUP_CONCAT"],
+    sqlite: ["AUTOINCREMENT","PRAGMA","VACUUM","ATTACH","DETACH","GLOB","WITHOUT","ROWID","STRICT"],
+    tsql: ["TOP","NOLOCK","NVARCHAR","DATETIME2","GETDATE","ISNULL","IDENTITY","GO","EXEC","DECLARE","BEGIN","TRY","CATCH","OUTPUT","PIVOT","UNPIVOT"],
+    standard: []
+  };
+
+  function getKeywords(dialect) {
+    var set = new Set(BASE_KEYWORDS);
+    (DIALECT_EXTRA[dialect] || []).forEach(function (k) { set.add(k); });
+    return set;
+  }
+
+  /* Safe SQL tokenizer: preserves strings, identifiers, dollar-quotes, comments */
+  function tokenize(sql) {
+    var tokens = [];
+    var i = 0, len = sql.length;
+    while (i < len) {
+      var ch = sql[i], nxt = sql[i + 1];
+      if (/\s/.test(ch)) {
+        var s = i; while (i < len && /\s/.test(sql[i])) i++;
+        tokens.push({ type: "ws", value: sql.slice(s, i) });
+        continue;
+      }
+      if (ch === "-" && nxt === "-") {
+        var lc = i; while (i < len && sql[i] !== "\n") i++;
+        tokens.push({ type: "line_comment", value: sql.slice(lc, i) });
+        continue;
+      }
+      if (ch === "#" && $("dialectSel").value === "mysql") {
+        var hc = i; while (i < len && sql[i] !== "\n") i++;
+        tokens.push({ type: "line_comment", value: sql.slice(hc, i) });
+        continue;
+      }
+      if (ch === "/" && nxt === "*") {
+        var bc = i; i += 2;
+        while (i < len && !(sql[i] === "*" && sql[i + 1] === "/")) i++;
+        if (i < len) i += 2;
+        tokens.push({ type: "block_comment", value: sql.slice(bc, i) });
+        continue;
+      }
+      if (ch === "$") {
+        var dm = sql.slice(i).match(/^\$[A-Za-z_][A-Za-z0-9_]*\$|^\$\$/);
+        if (dm) {
+          var tag = dm[0], start = i; i += tag.length;
+          var close = sql.indexOf(tag, i);
+          i = close === -1 ? len : close + tag.length;
+          tokens.push({ type: "string", value: sql.slice(start, i) });
+          continue;
+        }
+      }
+      if (ch === "'") {
+        var sq = i; i++;
+        while (i < len) {
+          if (sql[i] === "\\" && i + 1 < len && $("dialectSel").value === "mysql") { i += 2; continue; }
+          if (sql[i] === "'") {
+            if (sql[i + 1] === "'") { i += 2; continue; }
+            i++; break;
+          }
+          i++;
+        }
+        tokens.push({ type: "string", value: sql.slice(sq, i) });
+        continue;
+      }
+      if (ch === '"' || ch === "`") {
+        var q = ch, id = i; i++;
+        while (i < len) {
+          if (sql[i] === q) {
+            if (sql[i + 1] === q) { i += 2; continue; }
+            i++; break;
+          }
+          i++;
+        }
+        tokens.push({ type: "ident_quoted", value: sql.slice(id, i) });
+        continue;
+      }
+      if (ch === "[" && $("dialectSel").value === "tsql") {
+        var br = i; i++;
+        while (i < len && sql[i] !== "]") i++;
+        if (i < len) i++;
+        tokens.push({ type: "ident_quoted", value: sql.slice(br, i) });
+        continue;
+      }
+      if (/[0-9]/.test(ch)) {
+        var nm = i; i++;
+        while (i < len && /[0-9._eE+-]/.test(sql[i])) {
+          if ((sql[i] === "+" || sql[i] === "-") && !/[eE]/.test(sql[i - 1])) break;
+          i++;
+        }
+        tokens.push({ type: "number", value: sql.slice(nm, i) });
+        continue;
+      }
+      if (/[A-Za-z_]/.test(ch)) {
+        var wd = i; i++;
+        while (i < len && /[A-Za-z0-9_$]/.test(sql[i])) i++;
+        tokens.push({ type: "word", value: sql.slice(wd, i) });
+        continue;
+      }
+      if (ch === "(" || ch === ")" || ch === "," || ch === ";") {
+        tokens.push({ type: "punct", value: ch });
+        i++; continue;
+      }
+      var two = sql.slice(i, i + 2);
+      if (["<>", "!=", "<=", ">=", "::", "||", "->"].indexOf(two) !== -1) {
+        var three = sql.slice(i, i + 3);
+        if (three === "->>" || three === "#>>") {
+          tokens.push({ type: "op", value: three }); i += 3;
+        } else {
+          tokens.push({ type: "op", value: two }); i += 2;
+        }
+        continue;
+      }
+      tokens.push({ type: "op", value: ch });
+      i++;
+    }
+    return tokens;
+  }
+
+  function applyCase(word, mode, kwSet) {
+    var up = word.toUpperCase();
+    if (!kwSet.has(up)) return word;
+    if (mode === "upper") return up;
+    if (mode === "lower") return word.toLowerCase();
+    return word;
+  }
+
+  var CLAUSE_SINGLE = new Set(["SELECT","FROM","WHERE","HAVING","LIMIT","OFFSET","VALUES","SET","RETURNING","UNION","INTERSECT","EXCEPT","WITH","INSERT","UPDATE","DELETE","CREATE","ALTER","DROP","TRUNCATE","USING"]);
+  var CLAUSE_JOIN = new Set(["INNER","LEFT","RIGHT","FULL","CROSS","NATURAL","JOIN"]);
+  var CLAUSE_TWO = { "GROUP": "BY", "ORDER": "BY", "INSERT": "INTO", "PARTITION": "BY", "CREATE": "TABLE", "DELETE": "FROM" };
+
+  function formatSql(sql, opts) {
+    var kwSet = getKeywords(opts.dialect);
+    var raw = tokenize(sql);
+    var tokens = [];
+    for (var i = 0; i < raw.length; i++) {
+      var tk = raw[i];
+      if (tk.type === "ws") continue;
+      if (!opts.keepComments && (tk.type === "line_comment" || tk.type === "block_comment")) continue;
+      tokens.push(tk);
+    }
+    if (!tokens.length) return { text: "", stmts: 0 };
+
+    var stmts = 0;
+    for (var s = 0; s < tokens.length; s++) if (tokens[s].value === ";") stmts++;
+    if (tokens[tokens.length - 1].value !== ";") stmts++;
+
+    if (opts.minify) {
+      var FN_NAMES = ["COUNT","SUM","AVG","MIN","MAX","ROUND","COALESCE","NULLIF","DATE_TRUNC","CAST","CONCAT","LOWER","UPPER","TRIM","LENGTH","SUBSTRING","REPLACE","EXTRACT","IFNULL","GROUP_CONCAT","UNNEST","NOW","GETDATE","ISNULL"];
+      var mOut = "";
+      for (var k = 0; k < tokens.length; k++) {
+        var cur = tokens[k], prev = tokens[k - 1];
+        var val = cur.type === "word" ? applyCase(cur.value, opts.kwCase, kwSet) : cur.value;
+        if (prev) {
+          var isFnCall = cur.value === "(" && prev.type === "word" && (!kwSet.has(prev.value.toUpperCase()) || FN_NAMES.indexOf(prev.value.toUpperCase()) !== -1);
+          var noSpaceBefore = isFnCall || cur.value === "," || cur.value === ";" || cur.value === ")" || cur.value === "." || cur.value === "::";
+          var noSpaceAfter = prev.value === "(" || prev.value === "." || prev.value === "::";
+          if (!noSpaceBefore && !noSpaceAfter) {
+            if (prev.type === "line_comment") mOut += "\n";
+            else mOut += " ";
+          }
+        }
+        mOut += val;
+      }
+      return { text: mOut.trim(), stmts: stmts };
+    }
+
+    var indUnit = opts.indent === "tab" ? "\t" : " ".repeat(Number(opts.indent));
+    var out = "";
+    var depth = 0;
+    var atLineStart = true;
+    var inSelectCols = false;
+    var parenStack = [];
+
+    function newline(level) {
+      out = out.replace(/[ \t]+$/, "");
+      if (out.length && out[out.length - 1] !== "\n") out += "\n";
+      out += indUnit.repeat(Math.max(0, level));
+      atLineStart = true;
+    }
+    function write(str) {
+      out += str;
+      atLineStart = false;
+    }
+    function spaceIfNeeded(prev, cur) {
+      if (atLineStart || !prev) return false;
+      if (out.length && (out[out.length - 1] === " " || out[out.length - 1] === "\n" || out[out.length - 1] === "\t")) return false;
+      if (cur.value === "," || cur.value === ";" || cur.value === ")" || cur.value === "." || cur.value === "::") return false;
+      if (prev.value === "(" || prev.value === "." || prev.value === "::") return false;
+      if (cur.value === "(" && prev.type === "word" && !kwSet.has(prev.value.toUpperCase())) return false;
+      if (cur.value === "(" && prev.type === "word" && ["COUNT","SUM","AVG","MIN","MAX","ROUND","COALESCE","NULLIF","DATE_TRUNC","CAST","CONCAT","LOWER","UPPER","TRIM","LENGTH","SUBSTRING","REPLACE","EXTRACT","IFNULL","GROUP_CONCAT","UNNEST","NOW","GETDATE","ISNULL"].indexOf(prev.value.toUpperCase()) !== -1) return false;
+      return true;
+    }
+
+    var prev = null;
+    for (var j = 0; j < tokens.length; j++) {
+      var tok = tokens[j];
+      var next = tokens[j + 1];
+      var up = tok.type === "word" ? tok.value.toUpperCase() : "";
+      var nextUp = next && next.type === "word" ? next.value.toUpperCase() : "";
+      var text = tok.type === "word" ? applyCase(tok.value, opts.kwCase, kwSet) : tok.value;
+
+      if (tok.type === "line_comment") {
+        if (!atLineStart) write(" ");
+        write(text);
+        newline(depth + (inSelectCols ? 1 : 0));
+        prev = tok;
+        continue;
+      }
+      if (tok.type === "block_comment") {
+        if (!atLineStart) write(" ");
+        write(text);
+        write(" ");
+        prev = tok;
+        continue;
+      }
+      if (tok.value === ";") {
+        inSelectCols = false;
+        out = out.replace(/[ \t]+$/, "");
+        write(";");
+        if (next) { out += "\n\n"; atLineStart = true; depth = 0; }
+        prev = tok;
+        continue;
+      }
+      if (tok.value === "(") {
+        if (spaceIfNeeded(prev, tok)) write(" ");
+        write("(");
+        var isSub = nextUp === "SELECT" || nextUp === "WITH";
+        parenStack.push({ isSub: isSub, prevSelectCols: inSelectCols });
+        if (isSub) {
+          depth++;
+          inSelectCols = false;
+          newline(depth);
+        }
+        prev = tok;
+        continue;
+      }
+      if (tok.value === ")") {
+        var ctx = parenStack.pop() || { isSub: false, prevSelectCols: false };
+        if (ctx.isSub) {
+          depth = Math.max(0, depth - 1);
+          inSelectCols = ctx.prevSelectCols;
+          newline(depth);
+        }
+        write(")");
+        prev = tok;
+        continue;
+      }
+      if (tok.value === ",") {
+        if (inSelectCols && parenStack.every(function (c) { return c.isSub; })) {
+          if (opts.comma === "leading") {
+            newline(depth + 1);
+            write(", ");
+          } else {
+            write(",");
+            newline(depth + 1);
+          }
+        } else {
+          write(", ");
+        }
+        prev = tok;
+        continue;
+      }
+
+      if (tok.type === "word" && parenStack.filter(function (c) { return !c.isSub; }).length === 0) {
+        /* Top-level or direct subquery clause breaks */
+        if (CLAUSE_TWO[up] && nextUp === CLAUSE_TWO[up]) {
+          if (out.length) newline(depth);
+          inSelectCols = false;
+          write(text + " " + applyCase(next.value, opts.kwCase, kwSet));
+          j++; prev = next;
+          continue;
+        }
+        if (up === "SELECT") {
+          if (out.length) newline(depth);
+          write(text);
+          inSelectCols = true;
+          newline(depth + 1);
+          prev = tok;
+          continue;
+        }
+        if (CLAUSE_JOIN.has(up)) {
+          var isJoinLead = (up === "INNER" || up === "LEFT" || up === "RIGHT" || up === "FULL" || up === "CROSS" || up === "NATURAL");
+          if (isJoinLead || !(prev && CLAUSE_JOIN.has(prev.value.toUpperCase()) && prev.value.toUpperCase() !== "JOIN")) {
+            inSelectCols = false;
+            if (out.length) newline(depth);
+          } else if (spaceIfNeeded(prev, tok)) {
+            write(" ");
+          }
+          write(text);
+          prev = tok;
+          continue;
+        }
+        if (CLAUSE_SINGLE.has(up)) {
+          if (up === "UNION" || up === "INTERSECT" || up === "EXCEPT") {
+            inSelectCols = false;
+            if (out.length) newline(depth);
+            write(text);
+            if (nextUp === "ALL") { write(" " + applyCase(next.value, opts.kwCase, kwSet)); j++; prev = next; }
+            newline(depth);
+            prev = tok;
+            continue;
+          }
+          if (up === "SET" && prev && prev.value.toUpperCase() === "CHARACTER") {
+            write(" " + text); prev = tok; continue;
+          }
+          if (out.length) newline(depth);
+          inSelectCols = false;
+          write(text);
+          prev = tok;
+          continue;
+        }
+        if ((up === "AND" || up === "OR") && !inSelectCols) {
+          newline(depth + 1);
+          write(text);
+          prev = tok;
+          continue;
+        }
+      }
+
+      if (spaceIfNeeded(prev, tok)) write(" ");
+      write(text);
+      prev = tok;
+    }
+
+    return { text: out.replace(/[ \t]+$/gm, "").trim(), stmts: stmts };
+  }
+
+  function renderHighlight(sql, dialect) {
+    var box = $("sqlHighlight");
+    box.textContent = "";
+    var kwSet = getKeywords(dialect);
+    var tokens = tokenize(sql);
+    var frag = document.createDocumentFragment();
+    tokens.forEach(function (tk) {
+      if (tk.type === "ws") {
+        frag.appendChild(document.createTextNode(tk.value));
+      } else if (tk.type === "line_comment" || tk.type === "block_comment") {
+        var c = document.createElement("span"); c.className = "tk-com"; c.textContent = tk.value; frag.appendChild(c);
+      } else if (tk.type === "string") {
+        var s = document.createElement("span"); s.className = "tk-str"; s.textContent = tk.value; frag.appendChild(s);
+      } else if (tk.type === "number") {
+        var n = document.createElement("span"); n.className = "tk-num"; n.textContent = tk.value; frag.appendChild(n);
+      } else if (tk.type === "ident_quoted") {
+        var id = document.createElement("span"); id.className = "tk-id"; id.textContent = tk.value; frag.appendChild(id);
+      } else if (tk.type === "word" && kwSet.has(tk.value.toUpperCase())) {
+        var kw = document.createElement("span"); kw.className = "tk-kw"; kw.textContent = tk.value; frag.appendChild(kw);
+      } else if (tk.type === "op" || tk.type === "punct") {
+        var op = document.createElement("span"); op.className = "tk-op"; op.textContent = tk.value; frag.appendChild(op);
+      } else {
+        frag.appendChild(document.createTextNode(tk.value));
+      }
+    });
+    box.appendChild(frag);
+  }
+
+  var lang = "en";
+  var lastMode = "format";
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function T(k) {
+    var d = I18N[lang] || I18N.en;
+    return Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k);
+  }
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s) { s = String(s).toLowerCase().split("-")[0]; if (s === "cn") s = "zh"; if (I18N[s]) return s; }
+    var n = ""; try { n = String(navigator.language || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
+    return "en";
+  }
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    lsSet(THEME_KEY, t === "dark" ? "dark" : "light");
+  }
+  function initTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return applyTheme(s);
+    var dark = false;
+    try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) {}
+    applyTheme(dark ? "dark" : "light");
+  }
+  function showToast(msg) {
+    $("toastMsg").textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { $("toastMsg").textContent = ""; }, 1800);
+  }
+  function utf8Bytes(str) {
+    try { return new TextEncoder().encode(str).length; } catch (e) { return str.length; }
+  }
+
+  function run(mode) {
+    lastMode = mode || lastMode;
+    var src = $("sqlIn").value;
+    var opts = {
+      dialect: $("dialectSel").value,
+      kwCase: $("caseSel").value,
+      indent: $("indentSel").value,
+      comma: $("commaSel").value,
+      keepComments: $("keepComments").checked,
+      minify: lastMode === "minify"
+    };
+    var res = formatSql(src, opts);
+    $("sqlOut").value = res.text;
+    renderHighlight(res.text, opts.dialect);
+
+    var inLen = src.length, outLen = res.text.length;
+    var lines = res.text ? res.text.split("\n").length : 0;
+    var delta = inLen ? Math.round(((outLen - inLen) / inLen) * 100) : 0;
+    $("stStmts").textContent = String(res.stmts);
+    $("stLines").textContent = String(lines);
+    $("stChars").textContent = inLen + " → " + outLen;
+    $("stBytes").textContent = String(utf8Bytes(res.text));
+    $("stDelta").textContent = (delta > 0 ? "+" : "") + delta + "%";
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    lsSet(LANG_KEY, l);
+    document.documentElement.lang = HTML_LANG[l] || l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = T("metaTitle");
+    var md = $("metaDesc"); if (md) md.setAttribute("content", T("metaDesc"));
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+      el.textContent = T(el.getAttribute("data-i18n"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+      el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria")));
+    });
+    Array.prototype.forEach.call($("langSwitch").querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l));
+    });
+  }
+
+  initTheme();
+  $("sqlIn").value = SAMPLE_SQL;
+
+  $("formatBtn").addEventListener("click", function () { run("format"); });
+  $("minifyBtn").addEventListener("click", function () { run("minify"); });
+  $("sampleBtn").addEventListener("click", function () { $("sqlIn").value = SAMPLE_SQL; run("format"); });
+  $("clearBtn").addEventListener("click", function () { $("sqlIn").value = ""; run("format"); });
+  $("sqlIn").addEventListener("input", function () { if ($("liveFmt").checked) run(lastMode); });
+  ["dialectSel", "caseSel", "indentSel", "commaSel", "keepComments"].forEach(function (id) {
+    $(id).addEventListener("change", function () { run(lastMode); });
+  });
+  $("tabHighlight").addEventListener("click", function () {
+    $("tabHighlight").setAttribute("aria-selected", "true");
+    $("tabPlain").setAttribute("aria-selected", "false");
+    $("sqlHighlight").hidden = false;
+    $("sqlOut").hidden = true;
+  });
+  $("tabPlain").addEventListener("click", function () {
+    $("tabHighlight").setAttribute("aria-selected", "false");
+    $("tabPlain").setAttribute("aria-selected", "true");
+    $("sqlHighlight").hidden = true;
+    $("sqlOut").hidden = false;
+  });
+  $("copyBtn").addEventListener("click", function () {
+    var txt = $("sqlOut").value;
+    if (!txt) return;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(function () { showToast(T("copied")); }).catch(fb);
+    } else fb();
+    function fb() {
+      var ta = document.createElement("textarea");
+      ta.value = txt; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(T("copied")); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  });
+  $("dlBtn").addEventListener("click", function () {
+    var txt = $("sqlOut").value;
+    if (!txt) return;
+    var blob = new Blob([txt], { type: "application/sql;charset=utf-8" });
+    var a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = lastMode === "minify" ? "query.min.sql" : "query.formatted.sql";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+  });
+  $("themeBtn").addEventListener("click", function () {
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  Array.prototype.forEach.call($("langSwitch").querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+  });
+
+  applyLang(detectLang());
+  run("format");
+})();
+</script>
+</body>
+</html>

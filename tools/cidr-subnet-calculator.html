@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#2563eb" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#0b1220" media="(prefers-color-scheme: dark)">
+<meta name="description" id="metaDesc" content="Calculate IPv4 network, broadcast, netmask, wildcard, usable host range, 32-bit binary mask, subnet splits, and IP membership 100% locally in your browser.">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://1004fix.pages.dev/tools/cidr-subnet-calculator">
+<link rel="alternate" hreflang="x-default" href="https://1004fix.pages.dev/tools/cidr-subnet-calculator">
+<link rel="icon" href="/favicon.ico" sizes="48x48">
+<link rel="icon" href="/icons/favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:title" content="IPv4 CIDR &amp; Subnet Calculator — Fix">
+<meta property="og:description" content="Calculate IPv4 network, broadcast, netmask, wildcard, usable host range, 32-bit binary mask, subnet splits, and IP membership locally in your browser.">
+<meta property="og:url" content="https://1004fix.pages.dev/tools/cidr-subnet-calculator">
+<meta property="og:image" content="https://1004fix.pages.dev/assets/og/tools.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<title>IPv4 CIDR &amp; Subnet Calculator — Fix</title>
+<style>
+  *,*::before,*::after{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  :root{
+    color-scheme:light;
+    --bg:#f4f7fb;
+    --bg-grad:radial-gradient(65% 42% at 50% 0%,rgba(37,99,235,.09),transparent 72%);
+    --surface:#ffffff;
+    --surface2:#eef2f8;
+    --text:#0f172a;
+    --muted:#516278;
+    --border:#dde5ef;
+    --border-strong:#c7d3e2;
+    --accent:#2563eb;
+    --accent-hover:#1d4ed8;
+    --accent-ink:#ffffff;
+    --accent-soft:#e6efff;
+    --net-bg:#dbeafe;
+    --net-ink:#1e40af;
+    --host-bg:#dcfce7;
+    --host-ink:#166534;
+    --green:#0b8a5f;
+    --green-soft:#e2f6ee;
+    --amber:#b45309;
+    --amber-soft:#fef3c7;
+    --red:#b91c1c;
+    --red-soft:#fee2e2;
+    --shadow:0 1px 2px rgba(15,23,42,.04),0 8px 24px rgba(15,23,42,.06);
+    --radius:16px;
+    --mono:ui-monospace,SFMono-Regular,Menlo,Monaco,Consolas,"Liberation Mono",monospace;
+  }
+  [data-theme="dark"]{
+    color-scheme:dark;
+    --bg:#0b1220;
+    --bg-grad:radial-gradient(65% 42% at 50% 0%,rgba(59,130,246,.16),transparent 72%);
+    --surface:#121b2e;
+    --surface2:#18233a;
+    --text:#e8eef7;
+    --muted:#9aaac2;
+    --border:#22304b;
+    --border-strong:#304264;
+    --accent:#3b82f6;
+    --accent-hover:#60a5fa;
+    --accent-ink:#071225;
+    --accent-soft:#172b52;
+    --net-bg:#1e3a8a;
+    --net-ink:#dbeafe;
+    --host-bg:#14532d;
+    --host-ink:#dcfce7;
+    --green:#34d399;
+    --green-soft:#103329;
+    --amber:#fbbf24;
+    --amber-soft:#3b290b;
+    --red:#f87171;
+    --red-soft:#3b161b;
+    --shadow:0 1px 2px rgba(0,0,0,.35),0 12px 30px rgba(0,0,0,.32);
+  }
+  body{
+    margin:0;
+    min-height:100vh;
+    background:var(--bg-grad),var(--bg);
+    color:var(--text);
+    font:15px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans KR","Noto Sans JP","Noto Sans SC","Noto Sans Devanagari","Noto Sans Arabic",sans-serif;
+    overflow-x:hidden;
+  }
+  a{color:var(--accent);text-decoration:none}
+  a:hover{text-decoration:underline}
+  button,input,select{font:inherit;color:inherit}
+  :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+  .container{width:100%;max-width:1040px;margin:0 auto;padding:0 16px}
+  .site-header{
+    position:sticky;top:0;z-index:20;
+    background:color-mix(in srgb,var(--surface) 88%,transparent);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--border);
+  }
+  .header-in{display:flex;align-items:center;gap:10px;padding:10px 0;flex-wrap:wrap}
+  .brand{display:inline-flex;align-items:center;gap:8px;color:var(--text);font-weight:800;margin-inline-end:auto;white-space:nowrap}
+  .brand:hover{text-decoration:none}
+  .brand-mark{
+    width:30px;height:30px;border-radius:8px;
+    background:linear-gradient(145deg,#dc2626,#991b1b);
+    color:#fde68a;display:grid;place-items:center;
+    font-weight:900;font-size:17px;box-shadow:0 2px 6px rgba(153,27,27,.28);
+  }
+  .brand-name{font-size:17px;letter-spacing:-.02em}
+  .brand-tag{font-size:12px;color:var(--muted);font-weight:600;border-inline-start:1px solid var(--border);padding-inline-start:8px}
+  .lang-switch{
+    display:inline-flex;align-items:center;gap:2px;
+    padding:3px;border-radius:10px;background:var(--surface2);
+    border:1px solid var(--border);flex-wrap:nowrap;
+  }
+  .lang-switch button{
+    border:0;background:transparent;color:var(--muted);
+    font-size:11.5px;font-weight:700;padding:4px 7px;border-radius:7px;cursor:pointer;
+    transition:background .15s,color .15s;
+  }
+  .lang-switch button:hover{color:var(--text)}
+  .lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+  .icon-btn{
+    width:34px;height:34px;border-radius:10px;
+    border:1px solid var(--border);background:var(--surface);
+    display:grid;place-items:center;cursor:pointer;color:var(--text);flex:0 0 34px;
+  }
+  .icon-btn svg{width:18px;height:18px}
+  [data-theme="dark"] .icon-btn .moon{display:none}
+  [data-theme="light"] .icon-btn .sun,html:not([data-theme]) .icon-btn .sun{display:none}
+  main{padding:20px 0 28px}
+  .crumb{font-size:13px;color:var(--muted);margin:0 0 10px}
+  .hero h1{margin:0 0 6px;font-size:clamp(24px,4vw,34px);letter-spacing:-.025em;line-height:1.18}
+  .hero .sub{margin:0 0 14px;color:var(--muted);font-size:15.5px;max-width:740px}
+  .privacy-pill{
+    display:inline-flex;align-items:center;gap:6px;
+    font-size:12.5px;font-weight:700;color:var(--green);
+    background:var(--green-soft);padding:5px 11px;border-radius:999px;margin-bottom:14px;
+  }
+  .ad-slot{
+    margin:16px 0;min-height:66px;border-radius:12px;
+    border:1px dashed var(--border-strong);background:color-mix(in srgb,var(--surface2) 70%,transparent);
+    display:grid;place-items:center;color:var(--muted);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;
+  }
+  .card{
+    background:var(--surface);border:1px solid var(--border);
+    border-radius:var(--radius);padding:18px;box-shadow:var(--shadow);margin-bottom:16px;
+  }
+  .card h2{margin:0 0 12px;font-size:17px;letter-spacing:-.015em;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+  .controls-grid{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,.8fr) auto;gap:12px;align-items:end}
+  .field label{display:block;font-size:12.5px;font-weight:700;color:var(--muted);margin-bottom:5px}
+  .input,select{
+    width:100%;height:42px;padding:0 12px;border-radius:10px;
+    border:1px solid var(--border-strong);background:var(--surface2);
+    font-family:var(--mono);font-size:15px;font-variant-numeric:tabular-nums;
+  }
+  .input.err{border-color:var(--red);background:var(--red-soft)}
+  .btn{
+    height:42px;padding:0 14px;border-radius:10px;border:1px solid var(--border-strong);
+    background:var(--surface);color:var(--text);font-weight:700;font-size:13.5px;
+    cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;white-space:nowrap;
+    transition:background .15s,border-color .15s,transform .08s;
+  }
+  .btn:hover{background:var(--surface2)}
+  .btn:active{transform:translateY(1px)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+  .btn.primary:hover{background:var(--accent-hover)}
+  .btn.sm{height:34px;padding:0 11px;font-size:12.5px;border-radius:8px}
+  .slider-row{margin-top:14px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+  .slider-row input[type="range"]{flex:1;min-width:180px;accent-color:var(--accent)}
+  .cidr-badge{font-family:var(--mono);font-weight:800;font-size:15px;padding:4px 10px;border-radius:8px;background:var(--accent-soft);color:var(--accent);min-width:54px;text-align:center}
+  .presets{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+  .preset{
+    border:1px solid var(--border);background:var(--surface2);color:var(--text);
+    border-radius:999px;padding:4px 10px;font-size:12px;font-family:var(--mono);font-weight:700;cursor:pointer;
+  }
+  .preset:hover,.preset.active{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .error-msg{color:var(--red);font-size:13px;font-weight:700;margin:8px 0 0;min-height:1.2em}
+  .kpi-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:14px}
+  .kpi{
+    background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:12px;min-width:0;
+  }
+  .kpi .k{font-size:12px;color:var(--muted);font-weight:600;margin-bottom:3px}
+  .kpi .v{font-family:var(--mono);font-size:16px;font-weight:800;font-variant-numeric:tabular-nums;word-break:break-all}
+  .detail-table{width:100%;border-collapse:collapse;font-size:13.5px}
+  .detail-table th,.detail-table td{padding:9px 10px;border-bottom:1px solid var(--border);text-align:start;vertical-align:middle}
+  .detail-table th{color:var(--muted);font-weight:700;width:32%;font-size:13px}
+  .detail-table td.mono{font-family:var(--mono);font-variant-numeric:tabular-nums;font-weight:600;word-break:break-all}
+  .detail-table tr:last-child th,.detail-table tr:last-child td{border-bottom:0}
+  .copy-mini{
+    margin-inline-start:8px;border:1px solid var(--border);background:var(--surface);
+    border-radius:6px;padding:2px 7px;font-size:11.5px;cursor:pointer;color:var(--muted);
+  }
+  .copy-mini:hover{color:var(--accent);border-color:var(--accent)}
+  .badge{display:inline-flex;align-items:center;padding:2px 8px;border-radius:999px;font-size:11.5px;font-weight:700}
+  .badge.net{background:var(--net-bg);color:var(--net-ink)}
+  .badge.host{background:var(--host-bg);color:var(--host-ink)}
+  .badge.warn{background:var(--amber-soft);color:var(--amber)}
+  .legend{display:flex;gap:12px;font-size:12px;color:var(--muted);align-items:center;flex-wrap:wrap;margin-bottom:10px}
+  .dot{width:10px;height:10px;border-radius:3px;display:inline-block;margin-inline-end:4px;vertical-align:-1px}
+  .dot.net{background:var(--accent)}
+  .dot.host{background:var(--green)}
+  .octets{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;direction:ltr}
+  .octet{background:var(--surface2);border:1px solid var(--border);border-radius:12px;padding:9px;min-width:0}
+  .octet-head{display:flex;justify-content:space-between;font-family:var(--mono);font-size:12px;color:var(--muted);margin-bottom:6px;font-weight:700}
+  .bits{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+  .bit{
+    border:0;border-radius:5px;padding:6px 0;font-family:var(--mono);font-size:12px;font-weight:800;
+    cursor:pointer;text-align:center;transition:transform .08s,filter .12s;
+  }
+  .bit:hover{filter:brightness(.94)}
+  .bit:active{transform:scale(.94)}
+  .bit.net{background:var(--net-bg);color:var(--net-ink)}
+  .bit.host{background:var(--host-bg);color:var(--host-ink)}
+  .bit.on{box-shadow:inset 0 -2px 0 currentColor}
+  .checker-row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+  .checker-row .field{flex:1;min-width:200px}
+  .checker-result{
+    margin-top:10px;padding:10px 12px;border-radius:10px;font-size:13.5px;font-weight:700;
+    background:var(--surface2);border:1px solid var(--border);
+  }
+  .checker-result.in{background:var(--green-soft);border-color:color-mix(in srgb,var(--green) 40%,transparent);color:var(--green)}
+  .checker-result.out{background:var(--red-soft);border-color:color-mix(in srgb,var(--red) 40%,transparent);color:var(--red)}
+  .split-controls{display:flex;gap:10px;align-items:end;flex-wrap:wrap;margin-bottom:12px}
+  .split-controls .field{min-width:190px;max-width:280px;flex:1}
+  .table-wrap{overflow-x:auto;border:1px solid var(--border);border-radius:12px;-webkit-overflow-scrolling:touch}
+  .sub-table{width:100%;border-collapse:collapse;font-size:12.5px;font-family:var(--mono);font-variant-numeric:tabular-nums;min-width:600px}
+  .sub-table th,.sub-table td{padding:8px 10px;border-bottom:1px solid var(--border);text-align:start;white-space:nowrap}
+  .sub-table thead th{background:var(--surface2);font-family:inherit;font-size:12px;color:var(--muted);font-weight:800;position:sticky;top:0}
+  .sub-table tbody tr:last-child td{border-bottom:0}
+  .sub-table tbody tr:hover{background:color-mix(in srgb,var(--accent-soft) 50%,transparent)}
+  .note{font-size:12.5px;color:var(--muted);margin:8px 0 0}
+  .toast{font-size:12.5px;color:var(--green);font-weight:700;min-height:1.2em}
+  .site-footer{border-top:1px solid var(--border);margin-top:24px;padding:20px 0 28px;background:var(--surface);font-size:13px;color:var(--muted);text-align:center}
+  .footer-links{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin:8px 0}
+  .footer-copy{font-weight:700;color:var(--text);margin:8px 0 4px}
+  .site-footer p{margin:4px 0}
+  @media (max-width:860px){
+    .kpi-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .octets{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+  @media (max-width:640px){
+    .brand-tag{display:none}
+    .controls-grid{grid-template-columns:1fr}
+    .lang-switch{width:100%;justify-content:space-between;order:3}
+    .lang-switch button{flex:1;padding:5px 2px;font-size:10.5px}
+    .kpi-grid{grid-template-columns:1fr}
+    .octets{grid-template-columns:1fr}
+    .card{padding:14px}
+    .detail-table th{width:42%}
+  }
+</style>
+</head>
+<body>
+<header class="site-header">
+  <div class="container header-in">
+    <a class="brand" href="/">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span class="brand-name">Fix</span>
+      <span class="brand-tag" data-i18n="brandTag">Free browser-local tools</span>
+    </a>
+    <div class="lang-switch" id="langSwitch" role="group" aria-label="Language" data-i18n-aria="langLabel">
+      <button type="button" data-lang="ko" lang="ko" aria-pressed="false">KO</button>
+      <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+      <button type="button" data-lang="ja" lang="ja" aria-pressed="false">JA</button>
+      <button type="button" data-lang="zh" lang="zh-CN" aria-pressed="false">CN</button>
+      <button type="button" data-lang="hi" lang="hi" aria-pressed="false">HI</button>
+      <button type="button" data-lang="es" lang="es" aria-pressed="false">ES</button>
+      <button type="button" data-lang="ar" lang="ar" aria-pressed="false">AR</button>
+    </div>
+    <button type="button" class="icon-btn" id="themeBtn" aria-label="Toggle theme" data-i18n-aria="themeToggle">
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8 8 0 0 1 9.5 4 8 8 0 1 0 20 14.5Z"/></svg>
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+    </button>
+  </div>
+</header>
+
+<main class="container">
+  <p class="crumb"><a href="/#tools" data-i18n="backTools">← All Tools</a></p>
+  <div class="hero">
+    <h1 data-i18n="h1">IPv4 CIDR &amp; Subnet Calculator</h1>
+    <p class="sub" data-i18n="sub">Compute network/broadcast addresses, subnet &amp; wildcard masks, usable host ranges, 32-bit binary layout, IP membership, and subnet splits — 100% locally in your browser.</p>
+    <div class="privacy-pill" data-i18n="privacyPill">🔒 0 external requests · 0 personal data · Runs locally</div>
+  </div>
+
+  <!-- AD_SLOT_TOOL_TOP -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-top" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotTop">Ad Slot · Top</span></div>
+
+  <section class="card" aria-labelledby="inputTitle">
+    <h2 id="inputTitle">
+      <span data-i18n="secInput">Network Input</span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" id="copySummaryBtn" data-i18n="copySummary">Copy Summary</button>
+        <button type="button" class="btn sm" id="resetBtn" data-i18n="resetBtn">Reset</button>
+      </span>
+    </h2>
+    <div class="controls-grid">
+      <div class="field">
+        <label for="ipInput" data-i18n="lblIp">IPv4 Address or CIDR (e.g. 192.168.1.10/24)</label>
+        <input class="input" id="ipInput" type="text" value="192.168.1.0/24" autocomplete="off" spellcheck="false" inputmode="decimal">
+      </div>
+      <div class="field">
+        <label for="prefixSelect" data-i18n="lblPrefix">CIDR Prefix / Netmask</label>
+        <select id="prefixSelect"></select>
+      </div>
+      <button type="button" class="btn primary" id="calcBtn" data-i18n="calcBtn">Calculate</button>
+    </div>
+    <div class="slider-row">
+      <span class="note" style="margin:0" data-i18n="lblSlider">Prefix length</span>
+      <input type="range" id="prefixSlider" min="0" max="32" value="24" aria-label="CIDR prefix slider">
+      <span class="cidr-badge" id="cidrBadge">/24</span>
+    </div>
+    <div class="presets" id="presets" aria-label="Quick presets"></div>
+    <p class="error-msg" id="errMsg" role="alert" aria-live="polite"></p>
+    <p class="toast" id="toastMsg" role="status" aria-live="polite"></p>
+  </section>
+
+  <section class="card" aria-labelledby="resultTitle">
+    <h2 id="resultTitle">
+      <span data-i18n="secResult">Subnet Summary</span>
+      <span class="badge net" id="scopeBadge">Private (RFC 1918)</span>
+    </h2>
+    <div class="kpi-grid">
+      <div class="kpi"><div class="k" data-i18n="kNetwork">Network Address</div><div class="v" id="outNet">—</div></div>
+      <div class="kpi"><div class="k" data-i18n="kBroadcast">Broadcast Address</div><div class="v" id="outBcast">—</div></div>
+      <div class="kpi"><div class="k" data-i18n="kUsable">Usable Hosts</div><div class="v" id="outUsable">—</div></div>
+      <div class="kpi"><div class="k" data-i18n="kTotal">Total Addresses</div><div class="v" id="outTotal">—</div></div>
+    </div>
+    <div class="table-wrap">
+      <table class="detail-table" id="detailTable">
+        <tbody id="detailBody"></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="card" aria-labelledby="binTitle">
+    <h2 id="binTitle" data-i18n="secBinary">32-Bit Binary Visualizer (click any bit to toggle)</h2>
+    <div class="legend">
+      <span><i class="dot net"></i><span data-i18n="legNet">Network bits</span> (<strong id="netBitsCount">24</strong>)</span>
+      <span><i class="dot host"></i><span data-i18n="legHost">Host bits</span> (<strong id="hostBitsCount">8</strong>)</span>
+    </div>
+    <div class="octets" id="octets"></div>
+    <p class="note" id="binNote" data-i18n="binNote">Mask bits highlighted in blue define the network prefix; green bits identify hosts inside the subnet.</p>
+  </section>
+
+  <!-- AD_SLOT_TOOL_MID -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-mid" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotMid">Ad Slot · Middle</span></div>
+
+  <section class="card" aria-labelledby="checkTitle">
+    <h2 id="checkTitle" data-i18n="secCheck">IP-in-Subnet Checker</h2>
+    <div class="checker-row">
+      <div class="field">
+        <label for="checkIpInput" data-i18n="lblCheckIp">IPv4 address to test</label>
+        <input class="input" id="checkIpInput" type="text" value="192.168.1.42" autocomplete="off" spellcheck="false">
+      </div>
+      <button type="button" class="btn primary" id="checkIpBtn" data-i18n="btnCheck">Check</button>
+    </div>
+    <div class="checker-result" id="checkerResult" aria-live="polite">—</div>
+  </section>
+
+  <section class="card" aria-labelledby="splitTitle">
+    <h2 id="splitTitle">
+      <span data-i18n="secSplit">Subnet Splitter (FLSM)</span>
+      <span style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn sm" id="copyCsvBtn" data-i18n="copyCsv">Copy CSV</button>
+        <button type="button" class="btn sm" id="dlCsvBtn" data-i18n="dlCsv">Download CSV</button>
+      </span>
+    </h2>
+    <div class="split-controls">
+      <div class="field">
+        <label for="splitSelect" data-i18n="lblSplitPrefix">Split into subnet prefix</label>
+        <select id="splitSelect"></select>
+      </div>
+      <p class="note" id="splitInfo" style="margin:0"></p>
+    </div>
+    <div class="table-wrap">
+      <table class="sub-table">
+        <thead>
+          <tr>
+            <th>#</th>
+            <th data-i18n="thCidr">CIDR</th>
+            <th data-i18n="thNetwork">Network</th>
+            <th data-i18n="thRange">Usable Host Range</th>
+            <th data-i18n="thBroadcast">Broadcast</th>
+            <th data-i18n="thHosts">Usable</th>
+          </tr>
+        </thead>
+        <tbody id="splitBody"></tbody>
+      </table>
+    </div>
+    <p class="note" id="splitCapNote"></p>
+  </section>
+
+  <!-- AD_SLOT_TOOL_BOTTOM -->
+  <div class="ad-slot" role="complementary" data-ad-slot="tool-bottom" aria-label="Advertisement" data-i18n-aria="adLabel"><span data-i18n="adSlotBottom">Ad Slot · Bottom</span></div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <p data-i18n="footerPrivacy">100% browser-local processing — no IP addresses or inputs are uploaded or stored.</p>
+    <p data-i18n="footerDisclaimer">For network planning reference only. Always verify routing rules before production changes.</p>
+    <p data-i18n="footerAi">Built with AI assistance and reviewed for accuracy.</p>
+    <div class="footer-links">
+      <a href="/">Fix</a>
+      <a href="/about.html" data-i18n="fAbout">About</a>
+      <a href="/privacy.html" data-i18n="fPrivacy">Privacy</a>
+      <a href="/contact.html" data-i18n="fContact">Contact</a>
+    </div>
+    <p class="footer-copy">© 2026 Fix · © fix_c</p>
+    <p class="fx-all"><a href="/all">전체 도구·게임 · All tools &amp; games</a></p>
+  </div>
+</footer>
+
+<script>
+(function () {
+  "use strict";
+  var LANG_KEY = "fix_lang", THEME_KEY = "fix_theme";
+  var HTML_LANG = { ko: "ko", en: "en", ja: "ja", zh: "zh-CN", hi: "hi", es: "es", ar: "ar" };
+  var I18N = {
+    en: {
+      metaTitle: "IPv4 CIDR & Subnet Calculator — Fix",
+      metaDesc: "Calculate IPv4 network, broadcast, netmask, wildcard, usable host range, 32-bit binary mask, subnet splits, and IP membership 100% locally in your browser.",
+      brandTag: "Free browser-local tools", langLabel: "Language", themeToggle: "Toggle light / dark theme",
+      backTools: "← All Tools",
+      h1: "IPv4 CIDR & Subnet Calculator",
+      sub: "Compute network/broadcast addresses, subnet & wildcard masks, usable host ranges, 32-bit binary layout, IP membership, and subnet splits — 100% locally in your browser.",
+      privacyPill: "🔒 0 external requests · 0 personal data · Runs locally",
+      adLabel: "Advertisement", adSlotTop: "Ad Slot · Top", adSlotMid: "Ad Slot · Middle", adSlotBottom: "Ad Slot · Bottom",
+      secInput: "Network Input", copySummary: "Copy Summary", resetBtn: "Reset",
+      lblIp: "IPv4 Address or CIDR (e.g. 192.168.1.10/24)", lblPrefix: "CIDR Prefix / Netmask", calcBtn: "Calculate",
+      lblSlider: "Prefix length",
+      secResult: "Subnet Summary", kNetwork: "Network Address", kBroadcast: "Broadcast Address", kUsable: "Usable Hosts", kTotal: "Total Addresses",
+      rCidr: "CIDR Notation", rInputIp: "Input IP", rMask: "Subnet Mask", rWildcard: "Wildcard Mask",
+      rRange: "Usable Host Range", rClass: "IP Class", rScope: "Address Scope", rIpType: "Binary IP", rBinMask: "Binary Netmask",
+      rHexIp: "Hex IP", rHexMask: "Hex Mask", rIntIp: "32-bit Integer",
+      secBinary: "32-Bit Binary Visualizer (click any bit to toggle)", legNet: "Network bits", legHost: "Host bits",
+      binNote: "Blue bits define the network prefix; green bits identify hosts inside the subnet.",
+      secCheck: "IP-in-Subnet Checker", lblCheckIp: "IPv4 address to test", btnCheck: "Check",
+      inSubnet: "{ip} IS inside {cidr} (offset #{off}).", outSubnet: "{ip} is NOT inside {cidr}.",
+      secSplit: "Subnet Splitter (FLSM)", copyCsv: "Copy CSV", dlCsv: "Download CSV", lblSplitPrefix: "Split into subnet prefix",
+      splitSummary: "{n} subnets · {h} usable hosts each",
+      splitCap: "Showing first {shown} of {total} subnets (CSV exports first {shown}).",
+      splitNone: "Prefix /32 cannot be split into smaller IPv4 subnets.",
+      thCidr: "CIDR", thNetwork: "Network", thRange: "Usable Host Range", thBroadcast: "Broadcast", thHosts: "Usable",
+      errIp: "Please enter a valid IPv4 address (0–255 per octet) and optional /0–/32 prefix.",
+      errCheckIp: "Please enter a valid IPv4 address to test.",
+      copied: "Copied to clipboard!", copyBtn: "Copy",
+      scPrivate: "Private (RFC 1918)", scPublic: "Public / Global", scLoop: "Loopback (RFC 1122)",
+      scLink: "Link-Local (RFC 3927)", scCgnat: "CGNAT (RFC 6598)", scMulti: "Multicast (RFC 5771)", scRes: "Reserved / Special",
+      p2pNote: "Point-to-point (/31, RFC 3021)", singleNote: "Single host (/32)",
+      footerPrivacy: "100% browser-local processing — no IP addresses or inputs are uploaded or stored.",
+      footerDisclaimer: "For network planning reference only. Always verify routing rules before production changes.",
+      footerAi: "Built with AI assistance and reviewed for accuracy.",
+      fAbout: "About", fPrivacy: "Privacy", fContact: "Contact"
+    },
+    ko: {
+      metaTitle: "IPv4 CIDR · 서브넷 계산기 — Fix",
+      metaDesc: "네트워크·브로드캐스트 주소, 서브넷/와일드카드 마스크, 호스트 범위, 32비트 이진수 시각화, 서브넷 분할 및 IP 포함 여부를 브라우저 로컬에서 계산합니다.",
+      brandTag: "무료 브라우저 로컬 도구", langLabel: "언어", themeToggle: "밝게 / 어둡게 테마 전환",
+      backTools: "← 전체 도구",
+      h1: "IPv4 CIDR · 서브넷 계산기",
+      sub: "네트워크·브로드캐스트 주소, 서브넷·와일드카드 마스크, 사용 가능 호스트 범위, 32비트 이진 비트맵, 서브넷 분할, IP 포함 여부를 100% 브라우저 로컬에서 계산합니다.",
+      privacyPill: "🔒 외부 요청 0 · 개인정보 0 · 브라우저 로컬 실행",
+      adLabel: "광고", adSlotTop: "광고 슬롯 · 상단", adSlotMid: "광고 슬롯 · 중단", adSlotBottom: "광고 슬롯 · 하단",
+      secInput: "네트워크 입력", copySummary: "요약 복사", resetBtn: "초기화",
+      lblIp: "IPv4 주소 또는 CIDR (예: 192.168.1.10/24)", lblPrefix: "CIDR 프리픽스 / 마스크", calcBtn: "계산하기",
+      lblSlider: "프리픽스 길이",
+      secResult: "서브넷 요약 결과", kNetwork: "네트워크 주소", kBroadcast: "브로드캐스트 주소", kUsable: "사용 가능 호스트", kTotal: "전체 주소 수",
+      rCidr: "CIDR 표기", rInputIp: "입력 IP", rMask: "서브넷 마스크", rWildcard: "와일드카드 마스크",
+      rRange: "호스트 IP 범위", rClass: "IP 클래스", rScope: "주소 구분", rIpType: "이진수 IP", rBinMask: "이진수 마스크",
+      rHexIp: "16진수 IP", rHexMask: "16진수 마스크", rIntIp: "32비트 정수",
+      secBinary: "32비트 이진수 시각화 (비트 클릭 시 반전)", legNet: "네트워크 비트", legHost: "호스트 비트",
+      binNote: "파란 비트는 네트워크 프리픽스, 초록 비트는 서브넷 내 호스트 영역입니다.",
+      secCheck: "IP 서브넷 포함 확인", lblCheckIp: "확인할 IPv4 주소", btnCheck: "확인",
+      inSubnet: "{ip} 주소는 {cidr} 범위에 포함됩니다 (오프셋 #{off}).", outSubnet: "{ip} 주소는 {cidr} 범위에 포함되지 않습니다.",
+      secSplit: "서브넷 분할기 (FLSM)", copyCsv: "CSV 복사", dlCsv: "CSV 다운로드", lblSplitPrefix: "분할할 서브넷 프리픽스",
+      splitSummary: "총 {n}개 서브넷 · 각 {h}개 호스트",
+      splitCap: "전체 {total}개 중 앞 {shown}개를 표시합니다 (CSV도 앞 {shown}개 저장).",
+      splitNone: "/32 프리픽스는 더 작은 IPv4 서브넷으로 분할할 수 없습니다.",
+      thCidr: "CIDR", thNetwork: "네트워크", thRange: "사용 가능 범위", thBroadcast: "브로드캐스트", thHosts: "호스트",
+      errIp: "올바른 IPv4 주소(각 옥텟 0~255)와 /0~/32 프리픽스를 입력하세요.",
+      errCheckIp: "확인할 올바른 IPv4 주소를 입력하세요.",
+      copied: "클립보드에 복사되었습니다!", copyBtn: "복사",
+      scPrivate: "사설망 (RFC 1918)", scPublic: "공인 IP", scLoop: "루프백 (RFC 1122)",
+      scLink: "링크 로컬 (RFC 3927)", scCgnat: "CGNAT (RFC 6598)", scMulti: "멀티캐스트 (RFC 5771)", scRes: "예약 / 특수 대역",
+      p2pNote: "점대점 (/31, RFC 3021)", singleNote: "단일 호스트 (/32)",
+      footerPrivacy: "100% 브라우저 로컬 처리 — IP 주소나 입력값이 전송되거나 저장되지 않습니다.",
+      footerDisclaimer: "네트워크 설계 참고용입니다. 실제 라우팅 적용 전 반드시 검증하세요.",
+      footerAi: "AI의 도움을 받아 제작하고 정확성을 검토했습니다.",
+      fAbout: "소개", fPrivacy: "개인정보처리방침", fContact: "문의"
+    },
+    ja: {
+      metaTitle: "IPv4 CIDR・サブネット計算機 — Fix",
+      metaDesc: "ネットワーク/ブロードキャストアドレス、サブネットマスク、ワイルドカード、ホスト範囲、32ビット2進表示、サブネット分割をブラウザ内で計算します。",
+      brandTag: "無料ブラウザローカルツール", langLabel: "言語", themeToggle: "ライト / ダーク切替",
+      backTools: "← ツール一覧",
+      h1: "IPv4 CIDR・サブネット計算機",
+      sub: "ネットワーク・ブロードキャストアドレス、サブネット/ワイルドカードマスク、ホスト範囲、32ビット2進表示、分割表、IP包含チェックをブラウザ内で完結。",
+      privacyPill: "🔒 外部通信 0 · 個人情報 0 · ローカル実行",
+      adLabel: "広告", adSlotTop: "広告枠 · 上部", adSlotMid: "広告枠 · 中段", adSlotBottom: "広告枠 · 下部",
+      secInput: "ネットワーク入力", copySummary: "要約をコピー", resetBtn: "リセット",
+      lblIp: "IPv4 アドレスまたは CIDR（例: 192.168.1.10/24）", lblPrefix: "CIDR プレフィックス / マスク", calcBtn: "計算する",
+      lblSlider: "プレフィックス長",
+      secResult: "サブネット概要", kNetwork: "ネットワークアドレス", kBroadcast: "ブロードキャスト", kUsable: "利用可能ホスト数", kTotal: "総アドレス数",
+      rCidr: "CIDR 表記", rInputIp: "入力 IP", rMask: "サブネットマスク", rWildcard: "ワイルドカードマスク",
+      rRange: "利用可能ホスト範囲", rClass: "IP クラス", rScope: "アドレス種別", rIpType: "2進数 IP", rBinMask: "2進数マスク",
+      rHexIp: "16進数 IP", rHexMask: "16進数マスク", rIntIp: "32ビット整数",
+      secBinary: "32ビット2進数ビジュアライザー（クリックで反転）", legNet: "ネットワークビット", legHost: "ホストビット",
+      binNote: "青がネットワーク部、緑がサブネット内のホスト部です。",
+      secCheck: "IP サブネット包含チェック", lblCheckIp: "判定する IPv4 アドレス", btnCheck: "判定",
+      inSubnet: "{ip} は {cidr} の範囲内です（オフセット #{off}）。", outSubnet: "{ip} は {cidr} の範囲外です。",
+      secSplit: "サブネット分割 (FLSM)", copyCsv: "CSV コピー", dlCsv: "CSV ダウンロード", lblSplitPrefix: "分割先プレフィックス",
+      splitSummary: "{n} サブネット · 各 {h} ホスト",
+      splitCap: "全 {total} 件中、先頭 {shown} 件を表示中（CSVも先頭 {shown} 件）。",
+      splitNone: "/32 はこれ以上分割できません。",
+      thCidr: "CIDR", thNetwork: "ネットワーク", thRange: "ホスト範囲", thBroadcast: "ブロードキャスト", thHosts: "ホスト数",
+      errIp: "正しい IPv4 アドレス（0〜255）と /0〜/32 プレフィックスを入力してください。",
+      errCheckIp: "正しい IPv4 アドレスを入力してください。",
+      copied: "コピーしました！", copyBtn: "コピー",
+      scPrivate: "プライベート (RFC 1918)", scPublic: "グローバル / パブリック", scLoop: "ループバック (RFC 1122)",
+      scLink: "リンクローカル (RFC 3927)", scCgnat: "CGNAT (RFC 6598)", scMulti: "マルチキャスト (RFC 5771)", scRes: "予約 / 特殊",
+      p2pNote: "P2P (/31, RFC 3021)", singleNote: "単一ホスト (/32)",
+      footerPrivacy: "100% ブラウザ内処理 — 入力されたIPアドレスは送信・保存されません。",
+      footerDisclaimer: "設計参考用です。本番適用前に必ず経路設定をご確認ください。",
+      footerAi: "AIの支援を受けて作成し、精度を確認しています。",
+      fAbout: "概要", fPrivacy: "プライバシー", fContact: "お問い合わせ"
+    },
+    zh: {
+      metaTitle: "IPv4 CIDR 与子网计算器 — Fix",
+      metaDesc: "在浏览器本地计算网络地址、广播地址、子网掩码、通配符掩码、可用主机范围、32位二进制掩码、子网划分与IP归属检测。",
+      brandTag: "免费浏览器本地工具", langLabel: "语言", themeToggle: "切换浅色/深色主题",
+      backTools: "← 全部工具",
+      h1: "IPv4 CIDR 与子网计算器",
+      sub: "本地计算网络/广播地址、子网与反掩码、可用主机范围、32位二进制位图、子网划分与 IP 归属检测，零外部请求。",
+      privacyPill: "🔒 0 外部请求 · 0 个人信息 · 纯本地运行",
+      adLabel: "广告", adSlotTop: "广告位 · 顶部", adSlotMid: "广告位 · 中部", adSlotBottom: "广告位 · 底部",
+      secInput: "网络输入", copySummary: "复制摘要", resetBtn: "重置",
+      lblIp: "IPv4 地址或 CIDR（如 192.168.1.10/24）", lblPrefix: "CIDR 前缀 / 掩码", calcBtn: "计算",
+      lblSlider: "前缀长度",
+      secResult: "子网摘要", kNetwork: "网络地址", kBroadcast: "广播地址", kUsable: "可用主机数", kTotal: "总地址数",
+      rCidr: "CIDR 表示", rInputIp: "输入 IP", rMask: "子网掩码", rWildcard: "通配符掩码",
+      rRange: "可用主机范围", rClass: "IP 类别", rScope: "地址类型", rIpType: "二进制 IP", rBinMask: "二进制掩码",
+      rHexIp: "十六进制 IP", rHexMask: "十六进制掩码", rIntIp: "32位整数",
+      secBinary: "32位二进制可视化（点击任意位切换）", legNet: "网络位", legHost: "主机位",
+      binNote: "蓝色为网络前缀位，绿色为子网主机位。",
+      secCheck: "IP 归属子网检测", lblCheckIp: "要检测的 IPv4 地址", btnCheck: "检测",
+      inSubnet: "{ip} 位于 {cidr} 范围内（偏移 #{off}）。", outSubnet: "{ip} 不在 {cidr} 范围内。",
+      secSplit: "子网划分 (FLSM)", copyCsv: "复制 CSV", dlCsv: "下载 CSV", lblSplitPrefix: "划分子网前缀",
+      splitSummary: "共 {n} 个子网 · 每个 {h} 台可用主机",
+      splitCap: "共 {total} 个，显示前 {shown} 个（CSV 导出前 {shown} 个）。",
+      splitNone: "/32 前缀无法继续划分 IPv4 子网。",
+      thCidr: "CIDR", thNetwork: "网络地址", thRange: "可用范围", thBroadcast: "广播地址", thHosts: "可用主机",
+      errIp: "请输入有效的 IPv4 地址（0–255）及可选的 /0–/32 前缀。",
+      errCheckIp: "请输入有效的 IPv4 地址。",
+      copied: "已复制到剪贴板！", copyBtn: "复制",
+      scPrivate: "私有网络 (RFC 1918)", scPublic: "公网 IP", scLoop: "回环地址 (RFC 1122)",
+      scLink: "链路本地 (RFC 3927)", scCgnat: "CGNAT (RFC 6598)", scMulti: "组播 (RFC 5771)", scRes: "保留/特殊",
+      p2pNote: "点对点 (/31, RFC 3021)", singleNote: "单个主机 (/32)",
+      footerPrivacy: "100% 浏览器本地处理 — 不会上传或保存任何 IP 地址。",
+      footerDisclaimer: "仅供网络规划参考，生产变更前请务必核实。",
+      footerAi: "借助 AI 辅助开发并已校核准确性。",
+      fAbout: "关于", fPrivacy: "隐私", fContact: "联系"
+    },
+    hi: {
+      metaTitle: "IPv4 CIDR और सबनेट कैलकुलेटर — Fix",
+      metaDesc: "ब्राउज़र में लोकली IPv4 नेटवर्क, ब्रॉडकास्ट, नेटमास्क, वाइल्डकार्ड, होस्ट रेंज, 32-बिट बाइनरी और सबनेट विभाजन की गणना करें।",
+      brandTag: "मुफ़्त ब्राउज़र-लोकल टूल्स", langLabel: "भाषा", themeToggle: "लाइट / डार्क थीम बदलें",
+      backTools: "← सभी टूल्स",
+      h1: "IPv4 CIDR और सबनेट कैलकुलेटर",
+      sub: "नेटवर्क/ब्रॉडकास्ट पता, सबनेट व वाइल्डकार्ड मास्क, उपयोगी होस्ट रेंज, 32-बिट बाइनरी, IP जाँच और सबनेट विभाजन — 100% ब्राउज़र में लोकली।",
+      privacyPill: "🔒 0 बाहरी अनुरोध · 0 व्यक्तिगत डेटा · लोकल 실행",
+      adLabel: "विज्ञापन", adSlotTop: "विज्ञापन स्थान · ऊपर", adSlotMid: "विज्ञापन स्थान · मध्य", adSlotBottom: "विज्ञापन स्थान · नीचे",
+      secInput: "नेटवर्क इनपुट", copySummary: "सारांश कॉपी करें", resetBtn: "रीसेट",
+      lblIp: "IPv4 पता या CIDR (उदा. 192.168.1.10/24)", lblPrefix: "CIDR प्रीफ़िक्स / मास्क", calcBtn: "गणना करें",
+      lblSlider: "प्रीफ़िक्स लंबाई",
+      secResult: "सबनेट सारांश", kNetwork: "नेटवर्क पता", kBroadcast: "ब्रॉडकास्ट पता", kUsable: "उपयोगी होस्ट", kTotal: "कुल पते",
+      rCidr: "CIDR संकेतन", rInputIp: "इनपुट IP", rMask: "सबनेट मास्क", rWildcard: "वाइल्डकार्ड मास्क",
+      rRange: "उपयोगी होस्ट रेंज", rClass: "IP क्लास", rScope: "पता प्रकार", rIpType: "बाइनरी IP", rBinMask: "बाइनरी मास्क",
+      rHexIp: "हेक्स IP", rHexMask: "हेक्स मास्क", rIntIp: "32-बिट पूर्णांक",
+      secBinary: "32-बिट बाइनरी दृश्य (बदलने के लिए बिट क्लिक करें)", legNet: "नेटवर्क बिट्स", legHost: "होस्ट बिट्स",
+      binNote: "नीले बिट नेटवर्क प्रीफ़िक्स और हरे बिट सबनेट होस्ट दर्शाते हैं।",
+      secCheck: "IP सबनेट जाँचकर्ता", lblCheckIp: "जाँचने के लिए IPv4 पता", btnCheck: "जाँचें",
+      inSubnet: "{ip} पता {cidr} के अंदर है (ऑफ़सेट #{off})।", outSubnet: "{ip} पता {cidr} के अंदर नहीं है।",
+      secSplit: "सबनेट स्प्लिटर (FLSM)", copyCsv: "CSV कॉपी करें", dlCsv: "CSV डाउनलोड", lblSplitPrefix: "लक्ष्य सबनेट प्रीफ़िक्स",
+      splitSummary: "{n} सबनेट · प्रत्येक में {h} होस्ट",
+      splitCap: "कुल {total} में से पहले {shown} दिख रहे हैं (CSV में भी पहले {shown})।",
+      splitNone: "/32 को और छोटे IPv4 सबनेट में नहीं बाँटा जा सकता।",
+      thCidr: "CIDR", thNetwork: "नेटवर्क", thRange: "होस्ट रेंज", thBroadcast: "ब्रॉडकास्ट", thHosts: "उपयोगी",
+      errIp: "कृपया मान्य IPv4 पता (0–255) और /0–/32 प्रीफ़िक्स दर्ज करें।",
+      errCheckIp: "कृपया मान्य IPv4 पता दर्ज करें।",
+      copied: "क्लिपबोर्ड पर कॉपी हो गया!", copyBtn: "कॉपी",
+      scPrivate: "प्राइवेट (RFC 1918)", scPublic: "पब्लिक IP", scLoop: "लूपबैक (RFC 1122)",
+      scLink: "लिंक-लोकल (RFC 3927)", scCgnat: "CGNAT (RFC 6598)", scMulti: "मल्टीकास्ट (RFC 5771)", scRes: "आरक्षित / विशेष",
+      p2pNote: "पॉइंट-टू-पॉइंट (/31, RFC 3021)", singleNote: "एकल होस्ट (/32)",
+      footerPrivacy: "100% ब्राउज़र-लोकल प्रोसेसिंग — कोई IP डेटा अपलोड या सहेजा नहीं जाता।",
+      footerDisclaimer: "केवल नेटवर्क योजना संदर्भ हेतु। उपयोग से पहले सत्यापित करें।",
+      footerAi: "AI की सहायता से निर्मित और सटीकता के लिए समीक्षित।",
+      fAbout: "परिचय", fPrivacy: "गोपनीयता", fContact: "संपर्क"
+    },
+    es: {
+      metaTitle: "Calculadora IPv4 CIDR y Subredes — Fix",
+      metaDesc: "Calcula red, broadcast, máscara, wildcard, rango útil, binario de 32 bits, división de subredes y pertenencia de IP localmente en tu navegador.",
+      brandTag: "Herramientas locales gratis", langLabel: "Idioma", themeToggle: "Cambiar tema claro / oscuro",
+      backTools: "← Todas las herramientas",
+      h1: "Calculadora IPv4 CIDR y Subredes",
+      sub: "Calcula red/broadcast, máscara y wildcard, rango de hosts útiles, mapa binario de 32 bits, división de subredes y pertenencia IP sin salir de tu navegador.",
+      privacyPill: "🔒 0 peticiones externas · 0 datos personales · Local",
+      adLabel: "Publicidad", adSlotTop: "Espacio publicitario · Superior", adSlotMid: "Espacio publicitario · Medio", adSlotBottom: "Espacio publicitario · Inferior",
+      secInput: "Entrada de red", copySummary: "Copiar resumen", resetBtn: "Restablecer",
+      lblIp: "Dirección IPv4 o CIDR (ej. 192.168.1.10/24)", lblPrefix: "Prefijo CIDR / Máscara", calcBtn: "Calcular",
+      lblSlider: "Longitud de prefijo",
+      secResult: "Resumen de subred", kNetwork: "Dirección de red", kBroadcast: "Dirección broadcast", kUsable: "Hosts útiles", kTotal: "Total direcciones",
+      rCidr: "Notación CIDR", rInputIp: "IP ingresada", rMask: "Máscara de subred", rWildcard: "Máscara wildcard",
+      rRange: "Rango de hosts útiles", rClass: "Clase IP", rScope: "Ámbito", rIpType: "IP en binario", rBinMask: "Máscara binaria",
+      rHexIp: "IP hexadecimal", rHexMask: "Máscara hexadecimal", rIntIp: "Entero 32 bits",
+      secBinary: "Visualizador binario de 32 bits (clic para alternar)", legNet: "Bits de red", legHost: "Bits de host",
+      binNote: "Los bits azules marcan la red; los verdes, los hosts.",
+      secCheck: "Comprobador de IP en subred", lblCheckIp: "Dirección IPv4 a probar", btnCheck: "Comprobar",
+      inSubnet: "{ip} SÍ pertenece a {cidr} (desplazamiento #{off}).", outSubnet: "{ip} NO pertenece a {cidr}.",
+      secSplit: "Divisor de subredes (FLSM)", copyCsv: "Copiar CSV", dlCsv: "Descargar CSV", lblSplitPrefix: "Dividir en prefijo",
+      splitSummary: "{n} subredes · {h} hosts útiles cada una",
+      splitCap: "Mostrando las primeras {shown} de {total} subredes (CSV exporta {shown}).",
+      splitNone: "/32 no puede dividirse en subredes IPv4 más pequeñas.",
+      thCidr: "CIDR", thNetwork: "Red", thRange: "Rango útil", thBroadcast: "Broadcast", thHosts: "Útiles",
+      errIp: "Introduce una dirección IPv4 válida (0–255) y prefijo /0–/32 opcional.",
+      errCheckIp: "Introduce una dirección IPv4 válida.",
+      copied: "¡Copiado al portapapeles!", copyBtn: "Copiar",
+      scPrivate: "Privada (RFC 1918)", scPublic: "Pública", scLoop: "Loopback (RFC 1122)",
+      scLink: "Link-Local (RFC 3927)", scCgnat: "CGNAT (RFC 6598)", scMulti: "Multicast (RFC 5771)", scRes: "Reservada / Especial",
+      p2pNote: "Punto a punto (/31, RFC 3021)", singleNote: "Host único (/32)",
+      footerPrivacy: "Procesamiento 100% local — ninguna dirección IP se sube ni almacena.",
+      footerDisclaimer: "Solo como referencia de planificación. Verifica antes de aplicar cambios.",
+      footerAi: "Creada con asistencia de IA y revisada.",
+      fAbout: "Acerca de", fPrivacy: "Privacidad", fContact: "Contacto"
+    },
+    ar: {
+      metaTitle: "حاسبة IPv4 CIDR والشبكات الفرعية — Fix",
+      metaDesc: "احسب عنوان الشبكة والبث والقناع والماسك العكسي ونطاق الأجهزة والتمثيل الثنائي وتقسيم الشبكات الفرعية محليًا في متصفحك.",
+      brandTag: "أدوات مجانية تعمل محليًا", langLabel: "اللغة", themeToggle: "تبديل المظهر الفاتح / الداكن",
+      backTools: "→ جميع الأدوات",
+      h1: "حاسبة IPv4 CIDR والشبكات الفرعية",
+      sub: "احسب عناوين الشبكة والبث، قناع الشبكة، القناع العكسي، نطاق المضيفين، التمثيل الثنائي 32 بت، وتقسيم الشبكات محليًا دون أي طلبات خارجية.",
+      privacyPill: "🔒 0 طلبات خارجية · 0 بيانات شخصية · تشغيل محلي",
+      adLabel: "إعلان", adSlotTop: "مساحة إعلانية · أعلى", adSlotMid: "مساحة إعلانية · وسط", adSlotBottom: "مساحة إعلانية · أسفل",
+      secInput: "إدخال الشبكة", copySummary: "نسخ الملخص", resetBtn: "إعادة ضبط",
+      lblIp: "عنوان IPv4 أو CIDR (مثال: 192.168.1.10/24)", lblPrefix: "بادئة CIDR / القناع", calcBtn: "احسب",
+      lblSlider: "طول البادئة",
+      secResult: "ملخص الشبكة", kNetwork: "عنوان الشبكة", kBroadcast: "عنوان البث", kUsable: "الأجهزة القابلة للاستخدام", kTotal: "إجمالي العناوين",
+      rCidr: "صيغة CIDR", rInputIp: "IP المُدخل", rMask: "قناع الشبكة", rWildcard: "قناع البدل",
+      rRange: "نطاق المضيفين", rClass: "فئة IP", rScope: "نوع النطاق", rIpType: "IP ثنائي", rBinMask: "قناع ثنائي",
+      rHexIp: "IP ست عشري", rHexMask: "قناع ست عشري", rIntIp: "عدد 32 بت",
+      secBinary: "مُصوّر 32 بت الثنائي (انقر للتبديل)", legNet: "بتات الشبكة", legHost: "بتات المضيف",
+      binNote: "تُحدّد البتات الزرقاء الشبكة والخضراء المضيفين.",
+      secCheck: "فحص انتماء IP للشبكة", lblCheckIp: "عنوان IPv4 للفحص", btnCheck: "فحص",
+      inSubnet: "{ip} يقع داخل {cidr} (الإزاحة #{off}).", outSubnet: "{ip} لا يقع داخل {cidr}.",
+      secSplit: "مقسّم الشبكات الفرعية (FLSM)", copyCsv: "نسخ CSV", dlCsv: "تنزيل CSV", lblSplitPrefix: "التقسيم إلى بادئة",
+      splitSummary: "{n} شبكة فرعية · {h} مضيفًا لكل منها",
+      splitCap: "عرض أول {shown} من أصل {total} شبكة (تصدير CSV يشمل {shown}).",
+      splitNone: "لا يمكن تقسيم البادئة /32 أكثر من ذلك.",
+      thCidr: "CIDR", thNetwork: "الشبكة", thRange: "النطاق القابل للاستخدام", thBroadcast: "البث", thHosts: "المضيفون",
+      errIp: "يرجى إدخال عنوان IPv4 صالح (0–255) وبادئة /0–/32.",
+      errCheckIp: "يرجى إدخال عنوان IPv4 صالح.",
+      copied: "تم النسخ!", copyBtn: "نسخ",
+      scPrivate: "خاصة (RFC 1918)", scPublic: "عامة", scLoop: "استرجاع (RFC 1122)",
+      scLink: "محلية للرابط (RFC 3927)", scCgnat: "CGNAT (RFC 6598)", scMulti: "بث متعدد (RFC 5771)", scRes: "محجوزة / خاصة",
+      p2pNote: "نقطة إلى نقطة (/31, RFC 3021)", singleNote: "مضيف واحد (/32)",
+      footerPrivacy: "معالجة محلية 100% — لا تُرسَل أو تُحفَظ أي عناوين IP.",
+      footerDisclaimer: "لأغراض التخطيط المرجعي فقط. تحقق من الإعدادات قبل التطبيق.",
+      footerAi: "أُنشئت بمساعدة الذكاء الاصطناعي وروجعت.",
+      fAbout: "نبذة", fPrivacy: "الخصوصية", fContact: "تواصل"
+    }
+  };
+
+  /* Fix minor typo in Hindi privacyPill cleanly */
+  I18N.hi.privacyPill = "🔒 0 बाहरी अनुरोध · 0 व्यक्तिगत डेटा · लोकल निष्पादन";
+
+  var lang = "en";
+  var state = { ip: 0xC0A80100, prefix: 24, splitPrefix: 26 };
+  var lastCsvRows = [];
+
+  function $(id) { return document.getElementById(id); }
+  function lsGet(k) { try { return window.localStorage.getItem(k); } catch (e) { return null; } }
+  function lsSet(k, v) { try { window.localStorage.setItem(k, v); } catch (e) {} }
+  function T(k, vars) {
+    var d = I18N[lang] || I18N.en;
+    var s = Object.prototype.hasOwnProperty.call(d, k) ? d[k] : (I18N.en[k] != null ? I18N.en[k] : k);
+    if (vars) s = s.replace(/\{(\w+)\}/g, function (_, g) { return vars[g] != null ? String(vars[g]) : _; });
+    return s;
+  }
+  function fmtInt(n) {
+    try { return new Intl.NumberFormat(lang === "ar" ? "ar-u-nu-latn" : HTML_LANG[lang]).format(n); }
+    catch (e) { return String(n); }
+  }
+  function detectLang() {
+    var s = lsGet(LANG_KEY);
+    if (s) { s = String(s).toLowerCase().split("-")[0]; if (s === "cn") s = "zh"; if (I18N[s]) return s; }
+    var n = ""; try { n = String(navigator.language || "").toLowerCase(); } catch (e) {}
+    if (n.indexOf("ko") === 0) return "ko";
+    if (n.indexOf("ja") === 0) return "ja";
+    if (n.indexOf("zh") === 0) return "zh";
+    if (n.indexOf("hi") === 0) return "hi";
+    if (n.indexOf("es") === 0) return "es";
+    if (n.indexOf("ar") === 0) return "ar";
+    return "en";
+  }
+  function applyTheme(t) {
+    document.documentElement.setAttribute("data-theme", t === "dark" ? "dark" : "light");
+    lsSet(THEME_KEY, t === "dark" ? "dark" : "light");
+  }
+  function initTheme() {
+    var s = lsGet(THEME_KEY);
+    if (s === "dark" || s === "light") return applyTheme(s);
+    var dark = false;
+    try { dark = window.matchMedia("(prefers-color-scheme: dark)").matches; } catch (e) {}
+    applyTheme(dark ? "dark" : "light");
+  }
+
+  /* Unsigned 32-bit IPv4 helpers */
+  function maskFromPrefix(p) {
+    return p === 0 ? 0 : (0xFFFFFFFF << (32 - p)) >>> 0;
+  }
+  function ipToInt(str) {
+    var s = String(str || "").trim();
+    var m = s.match(/^(\d{1,3})\.(\d{1,3})\.(\d{1,3})\.(\d{1,3})$/);
+    if (!m) return null;
+    var val = 0;
+    for (var i = 1; i <= 4; i++) {
+      var o = Number(m[i]);
+      if (o < 0 || o > 255 || (m[i].length > 1 && m[i][0] === "0")) return null;
+      val = ((val << 8) | o) >>> 0;
+    }
+    return val >>> 0;
+  }
+  function intToIp(n) {
+    n = n >>> 0;
+    return [(n >>> 24) & 255, (n >>> 16) & 255, (n >>> 8) & 255, n & 255].join(".");
+  }
+  function intToBin(n) {
+    n = n >>> 0;
+    var out = [];
+    for (var i = 3; i >= 0; i--) {
+      out.push(((n >>> (i * 8)) & 255).toString(2).padStart(8, "0"));
+    }
+    return out.join(".");
+  }
+  function intToHex(n) {
+    return "0x" + (n >>> 0).toString(16).toUpperCase().padStart(8, "0");
+  }
+  function parseCidrInput(raw) {
+    var s = String(raw || "").trim();
+    if (!s) return null;
+    var parts = s.split("/");
+    if (parts.length > 2) return null;
+    var ip = ipToInt(parts[0]);
+    if (ip === null) return null;
+    var prefix = state.prefix;
+    if (parts.length === 2) {
+      if (!/^\d{1,2}$/.test(parts[1].trim())) return null;
+      prefix = Number(parts[1].trim());
+      if (prefix < 0 || prefix > 32) return null;
+    }
+    return { ip: ip >>> 0, prefix: prefix };
+  }
+  function ipClass(n) {
+    var f = (n >>> 24) & 255;
+    if (f < 128) return "A";
+    if (f < 192) return "B";
+    if (f < 224) return "C";
+    if (f < 240) return "D (Multicast)";
+    return "E (Reserved)";
+  }
+  function ipScopeKey(n) {
+    var a = (n >>> 24) & 255, b = (n >>> 16) & 255;
+    if (a === 10) return "scPrivate";
+    if (a === 172 && b >= 16 && b <= 31) return "scPrivate";
+    if (a === 192 && b === 168) return "scPrivate";
+    if (a === 127) return "scLoop";
+    if (a === 169 && b === 254) return "scLink";
+    if (a === 100 && b >= 64 && b <= 127) return "scCgnat";
+    if (a >= 224 && a <= 239) return "scMulti";
+    if (a === 0 || a >= 240) return "scRes";
+    return "scPublic";
+  }
+  function computeSubnet(ip, prefix) {
+    var mask = maskFromPrefix(prefix);
+    var wildcard = (~mask) >>> 0;
+    var network = (ip & mask) >>> 0;
+    var broadcast = (network | wildcard) >>> 0;
+    var total = Math.pow(2, 32 - prefix);
+    var usable, first, last, rangeNote = "";
+    if (prefix === 32) {
+      usable = 1; first = network; last = network; rangeNote = T("singleNote");
+    } else if (prefix === 31) {
+      usable = 2; first = network; last = broadcast; rangeNote = T("p2pNote");
+    } else {
+      usable = total - 2;
+      first = (network + 1) >>> 0;
+      last = (broadcast - 1) >>> 0;
+    }
+    return { ip: ip >>> 0, prefix: prefix, mask: mask, wildcard: wildcard, network: network, broadcast: broadcast, total: total, usable: usable, first: first, last: last, rangeNote: rangeNote };
+  }
+
+  function csvCell(v) {
+    var s = String(v == null ? "" : v);
+    if (/^[=+\-@\t\r]/.test(s)) s = "'" + s;
+    if (/[",\n\r]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+
+  function showToast(msg) {
+    $("toastMsg").textContent = msg;
+    clearTimeout(showToast._t);
+    showToast._t = setTimeout(function () { $("toastMsg").textContent = ""; }, 1800);
+  }
+  function copyStr(text) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { showToast(T("copied")); }).catch(fallback);
+    } else fallback();
+    function fallback() {
+      var ta = document.createElement("textarea");
+      ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand("copy"); showToast(T("copied")); } catch (e) {}
+      document.body.removeChild(ta);
+    }
+  }
+
+  function buildPrefixSelect() {
+    var sel = $("prefixSelect");
+    sel.textContent = "";
+    for (var p = 0; p <= 32; p++) {
+      var opt = document.createElement("option");
+      opt.value = String(p);
+      opt.textContent = "/" + p + " — " + intToIp(maskFromPrefix(p));
+      sel.appendChild(opt);
+    }
+  }
+  function buildPresets() {
+    var wrap = $("presets");
+    wrap.textContent = "";
+    [8, 12, 16, 20, 22, 24, 25, 26, 27, 28, 29, 30, 31, 32].forEach(function (p) {
+      var b = document.createElement("button");
+      b.type = "button";
+      b.className = "preset" + (state.prefix === p ? " active" : "");
+      b.textContent = "/" + p;
+      b.addEventListener("click", function () {
+        state.prefix = p;
+        if (state.splitPrefix <= p && p < 32) state.splitPrefix = Math.min(32, p + 2);
+        $("ipInput").value = intToIp(state.ip) + "/" + p;
+        renderAll();
+      });
+      wrap.appendChild(b);
+    });
+  }
+
+  function renderDetails(info) {
+    var body = $("detailBody");
+    body.textContent = "";
+    var scopeKey = ipScopeKey(info.network);
+    var scopeEl = $("scopeBadge");
+    scopeEl.textContent = T(scopeKey);
+    scopeEl.className = "badge " + (scopeKey === "scPrivate" || scopeKey === "scLoop" || scopeKey === "scLink" ? "net" : (scopeKey === "scPublic" ? "host" : "warn"));
+
+    var rangeStr = intToIp(info.first) + (info.first === info.last ? "" : " – " + intToIp(info.last));
+    if (info.rangeNote) rangeStr += "  (" + info.rangeNote + ")";
+
+    var rows = [
+      [T("rCidr"), intToIp(info.network) + "/" + info.prefix, true],
+      [T("rInputIp"), intToIp(info.ip), true],
+      [T("rMask"), intToIp(info.mask), true],
+      [T("rWildcard"), intToIp(info.wildcard), true],
+      [T("rRange"), rangeStr, true],
+      [T("rClass"), ipClass(info.network), false],
+      [T("rScope"), T(scopeKey), false],
+      [T("rIpType"), intToBin(info.ip), true],
+      [T("rBinMask"), intToBin(info.mask), true],
+      [T("rHexIp"), intToHex(info.ip), true],
+      [T("rHexMask"), intToHex(info.mask), true],
+      [T("rIntIp"), String(info.ip >>> 0), true]
+    ];
+    rows.forEach(function (r) {
+      var tr = document.createElement("tr");
+      var th = document.createElement("th"); th.textContent = r[0];
+      var td = document.createElement("td"); td.className = "mono"; td.textContent = r[1];
+      if (r[2]) {
+        var btn = document.createElement("button");
+        btn.type = "button"; btn.className = "copy-mini"; btn.textContent = T("copyBtn");
+        btn.addEventListener("click", function () { copyStr(r[1]); });
+        td.appendChild(btn);
+      }
+      tr.appendChild(th); tr.appendChild(td); body.appendChild(tr);
+    });
+  }
+
+  function renderBinary(info) {
+    $("netBitsCount").textContent = String(info.prefix);
+    $("hostBitsCount").textContent = String(32 - info.prefix);
+    var wrap = $("octets");
+    wrap.textContent = "";
+    for (var o = 0; o < 4; o++) {
+      var byteVal = (info.ip >>> ((3 - o) * 8)) & 255;
+      var box = document.createElement("div");
+      box.className = "octet";
+      var head = document.createElement("div");
+      head.className = "octet-head";
+      var hl = document.createElement("span"); hl.textContent = "O" + (o + 1);
+      var hr = document.createElement("span"); hr.textContent = String(byteVal);
+      head.appendChild(hl); head.appendChild(hr);
+      var bits = document.createElement("div");
+      bits.className = "bits";
+      for (var b = 0; b < 8; b++) {
+        var bitIdx = o * 8 + b;
+        var bitVal = (byteVal >>> (7 - b)) & 1;
+        var btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "bit " + (bitIdx < info.prefix ? "net" : "host") + (bitVal ? " on" : "");
+        btn.textContent = String(bitVal);
+        btn.setAttribute("aria-label", "Bit " + (bitIdx + 1) + " = " + bitVal);
+        (function (shift) {
+          btn.addEventListener("click", function () {
+            state.ip = (state.ip ^ (1 << shift)) >>> 0;
+            $("ipInput").value = intToIp(state.ip) + "/" + state.prefix;
+            renderAll();
+          });
+        })(31 - bitIdx);
+        bits.appendChild(btn);
+      }
+      box.appendChild(head); box.appendChild(bits); wrap.appendChild(box);
+    }
+  }
+
+  function renderChecker(info) {
+    var box = $("checkerResult");
+    var val = ipToInt($("checkIpInput").value);
+    if (val === null) {
+      box.className = "checker-result";
+      box.textContent = T("errCheckIp");
+      return;
+    }
+    var inside = ((val & info.mask) >>> 0) === info.network;
+    var cidr = intToIp(info.network) + "/" + info.prefix;
+    var off = ((val - info.network) >>> 0);
+    box.className = "checker-result " + (inside ? "in" : "out");
+    box.textContent = inside
+      ? T("inSubnet", { ip: intToIp(val), cidr: cidr, off: fmtInt(off) })
+      : T("outSubnet", { ip: intToIp(val), cidr: cidr });
+  }
+
+  function renderSplitter(info) {
+    var sel = $("splitSelect");
+    var tbody = $("splitBody");
+    var splitInfo = $("splitInfo");
+    var capNote = $("splitCapNote");
+    sel.textContent = "";
+    tbody.textContent = "";
+    lastCsvRows = [];
+
+    if (info.prefix >= 32) {
+      sel.disabled = true;
+      splitInfo.textContent = T("splitNone");
+      capNote.textContent = "";
+      return;
+    }
+    sel.disabled = false;
+    var target = state.splitPrefix;
+    if (target <= info.prefix || target > 32) {
+      target = Math.min(32, info.prefix + 2);
+      state.splitPrefix = target;
+    }
+    for (var p = info.prefix + 1; p <= 32; p++) {
+      var opt = document.createElement("option");
+      opt.value = String(p);
+      var cnt = Math.pow(2, p - info.prefix);
+      opt.textContent = "/" + p + " (" + fmtInt(cnt) + ")";
+      sel.appendChild(opt);
+    }
+    sel.value = String(target);
+
+    var totalSubs = Math.pow(2, target - info.prefix);
+    var shown = Math.min(totalSubs, 256);
+    var blockSize = Math.pow(2, 32 - target);
+    var subUsable = target === 32 ? 1 : (target === 31 ? 2 : blockSize - 2);
+    splitInfo.textContent = T("splitSummary", { n: fmtInt(totalSubs), h: fmtInt(subUsable) });
+
+    lastCsvRows.push(["#", "CIDR", "Network", "First Usable", "Last Usable", "Broadcast", "Usable Hosts"]);
+    for (var i = 0; i < shown; i++) {
+      var net = (info.network + i * blockSize) >>> 0;
+      var sub = computeSubnet(net, target);
+      var cidr = intToIp(sub.network) + "/" + target;
+      var firstStr = intToIp(sub.first), lastStr = intToIp(sub.last), bcastStr = intToIp(sub.broadcast);
+      var range = firstStr === lastStr ? firstStr : firstStr + " – " + lastStr;
+      lastCsvRows.push([i + 1, cidr, intToIp(sub.network), firstStr, lastStr, bcastStr, sub.usable]);
+
+      var tr = document.createElement("tr");
+      [String(i + 1), cidr, intToIp(sub.network), range, bcastStr, fmtInt(sub.usable)].forEach(function (v) {
+        var td = document.createElement("td"); td.textContent = v; tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    }
+    capNote.textContent = totalSubs > shown ? T("splitCap", { shown: fmtInt(shown), total: fmtInt(totalSubs) }) : "";
+  }
+
+  function renderAll() {
+    var info = computeSubnet(state.ip, state.prefix);
+    $("prefixSelect").value = String(state.prefix);
+    $("prefixSlider").value = String(state.prefix);
+    $("cidrBadge").textContent = "/" + state.prefix;
+    $("outNet").textContent = intToIp(info.network);
+    $("outBcast").textContent = intToIp(info.broadcast);
+    $("outUsable").textContent = fmtInt(info.usable);
+    $("outTotal").textContent = fmtInt(info.total);
+    renderDetails(info);
+    renderBinary(info);
+    renderChecker(info);
+    renderSplitter(info);
+    Array.prototype.forEach.call($("presets").querySelectorAll(".preset"), function (el) {
+      el.classList.toggle("active", el.textContent === "/" + state.prefix);
+    });
+  }
+
+  function applyLang(l) {
+    if (!I18N[l]) l = "en";
+    lang = l;
+    lsSet(LANG_KEY, l);
+    document.documentElement.lang = HTML_LANG[l] || l;
+    document.documentElement.dir = l === "ar" ? "rtl" : "ltr";
+    document.title = T("metaTitle");
+    var md = $("metaDesc"); if (md) md.setAttribute("content", T("metaDesc"));
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (el) {
+      el.textContent = T(el.getAttribute("data-i18n"));
+    });
+    Array.prototype.forEach.call(document.querySelectorAll("[data-i18n-aria]"), function (el) {
+      el.setAttribute("aria-label", T(el.getAttribute("data-i18n-aria")));
+    });
+    Array.prototype.forEach.call($("langSwitch").querySelectorAll("button"), function (b) {
+      b.setAttribute("aria-pressed", String(b.getAttribute("data-lang") === l));
+    });
+    renderAll();
+  }
+
+  function parseAndApply() {
+    var parsed = parseCidrInput($("ipInput").value);
+    if (!parsed) {
+      $("ipInput").classList.add("err");
+      $("errMsg").textContent = T("errIp");
+      return;
+    }
+    $("ipInput").classList.remove("err");
+    $("errMsg").textContent = "";
+    state.ip = parsed.ip;
+    state.prefix = parsed.prefix;
+    renderAll();
+  }
+
+  buildPrefixSelect();
+  buildPresets();
+  initTheme();
+
+  $("calcBtn").addEventListener("click", parseAndApply);
+  $("ipInput").addEventListener("input", function () {
+    var parsed = parseCidrInput($("ipInput").value);
+    if (parsed) {
+      $("ipInput").classList.remove("err");
+      $("errMsg").textContent = "";
+      state.ip = parsed.ip;
+      state.prefix = parsed.prefix;
+      renderAll();
+    } else {
+      $("errMsg").textContent = T("errIp");
+    }
+  });
+  $("ipInput").addEventListener("keydown", function (e) { if (e.key === "Enter") parseAndApply(); });
+  $("prefixSelect").addEventListener("change", function () {
+    state.prefix = Number($("prefixSelect").value);
+    $("ipInput").value = intToIp(state.ip) + "/" + state.prefix;
+    $("ipInput").classList.remove("err");
+    $("errMsg").textContent = "";
+    renderAll();
+  });
+  $("prefixSlider").addEventListener("input", function () {
+    state.prefix = Number($("prefixSlider").value);
+    $("ipInput").value = intToIp(state.ip) + "/" + state.prefix;
+    $("ipInput").classList.remove("err");
+    $("errMsg").textContent = "";
+    renderAll();
+  });
+  $("splitSelect").addEventListener("change", function () {
+    state.splitPrefix = Number($("splitSelect").value);
+    renderSplitter(computeSubnet(state.ip, state.prefix));
+  });
+  $("checkIpBtn").addEventListener("click", function () { renderChecker(computeSubnet(state.ip, state.prefix)); });
+  $("checkIpInput").addEventListener("input", function () { renderChecker(computeSubnet(state.ip, state.prefix)); });
+  $("copySummaryBtn").addEventListener("click", function () {
+    var info = computeSubnet(state.ip, state.prefix);
+    var txt = [
+      "CIDR: " + intToIp(info.network) + "/" + info.prefix,
+      "Network: " + intToIp(info.network),
+      "Broadcast: " + intToIp(info.broadcast),
+      "Netmask: " + intToIp(info.mask),
+      "Wildcard: " + intToIp(info.wildcard),
+      "Range: " + intToIp(info.first) + (info.first === info.last ? "" : " - " + intToIp(info.last)),
+      "Usable Hosts: " + info.usable,
+      "Total Addresses: " + info.total
+    ].join("\n");
+    copyStr(txt);
+  });
+  $("copyCsvBtn").addEventListener("click", function () {
+    if (!lastCsvRows.length) return;
+    copyStr(lastCsvRows.map(function (r) { return r.map(csvCell).join(","); }).join("\n"));
+  });
+  $("dlCsvBtn").addEventListener("click", function () {
+    if (!lastCsvRows.length) return;
+    var csv = "\uFEFF" + lastCsvRows.map(function (r) { return r.map(csvCell).join(","); }).join("\r\n");
+    var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+    var a = document.createElement("a");
+    var info = computeSubnet(state.ip, state.prefix);
+    a.href = URL.createObjectURL(blob);
+    a.download = "subnets-" + intToIp(info.network) + "-" + info.prefix + ".csv";
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 500);
+  });
+  $("resetBtn").addEventListener("click", function () {
+    state = { ip: 0xC0A80100, prefix: 24, splitPrefix: 26 };
+    $("ipInput").value = "192.168.1.0/24";
+    $("checkIpInput").value = "192.168.1.42";
+    $("ipInput").classList.remove("err");
+    $("errMsg").textContent = "";
+    renderAll();
+  });
+  $("themeBtn").addEventListener("click", function () {
+    applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+  });
+  Array.prototype.forEach.call($("langSwitch").querySelectorAll("button"), function (b) {
+    b.addEventListener("click", function () { applyLang(b.getAttribute("data-lang")); });
+  });
+
+  applyLang(detectLang());
+})();
+</script>
+</body>
+</html>
